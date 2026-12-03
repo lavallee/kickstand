@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
-SITE_URL = "https://lavallee.github.io/kickstand"
+SITE_URL = "https://kickstand.fyi"
 DIRECTORY_REPO = "https://github.com/lavallee/kickstand-directory"
 
 
