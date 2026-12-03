@@ -1,5 +1,12 @@
 # Roadmap — ergo
 
+## Task-specific dataset guidance
+
+The [product direction](plans/dataset-guidance/orientation.md) explores how
+Kickstand can help an agent choose, check, and reuse public data through the
+life of an analysis. The [ACS comparison prototype](experiments/acs/README.md)
+tests one consequential decision on real publisher evidence.
+
 ## Outcome 1 — Consolidate and release the 0.1 contract
 
 - Resolve lessons from the njschooldata conversion into the spec, template,
