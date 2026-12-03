@@ -15,8 +15,9 @@
   .cov td:first-child { text-align: left; }
   .cov td.c { font-size: 1.05em; }
   .cov td.p { opacity: .8; font-size: 1.05em; }
-  .muted { opacity: .68; }
-  .gen { font-size: .82em; opacity: .75; letter-spacing: .08em; }
+  .muted { color: var(--text-2); }
+  .gen { font-size: .82em; letter-spacing: .08em; }
+  .review-table-scroll { overflow-x: auto; }
 </style>
 </head>
 <body>
@@ -82,61 +83,63 @@
   weak at the next.</p>
 
   <figure class="article-figure">
-    <table>
-      <thead>
-        <tr><th>Benchmark</th><th>The job</th><th>Data</th><th>Scored by</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><a href="https://huggingface.co/spaces/adyen/DABstep">DABstep</a></td>
-          <td>Answer analysis questions that require reading the manual</td>
-          <td>One payments firm&#x27;s files and internal docs</td>
-          <td>Exact answer match, easy and hard tiers</td>
-        </tr>
-        <tr>
-          <td><a href="https://bird-bench.github.io/">BIRD</a></td>
-          <td>Write SQL from a question; ships a domain note that can be withheld</td>
-          <td>95 databases, 37 domains</td>
-          <td>Execution accuracy — does the query return the right rows</td>
-        </tr>
-        <tr>
-          <td><a href="https://spider2-sql.github.io/">Spider 2.0</a></td>
-          <td>The same, at enterprise scale, plus authoring a dbt project</td>
-          <td>Real warehouses, hundreds of columns per database</td>
-          <td>Execution accuracy, three tracks</td>
-        </tr>
-        <tr>
-          <td><a href="https://beaverbench.github.io/">BEAVER</a></td>
-          <td>Query warehouses no model was trained on; five sub-skills scored apart</td>
-          <td><em>Private</em> company warehouses</td>
-          <td>Execution accuracy, plus per-sub-skill F1</td>
-        </tr>
-        <tr>
-          <td><a href="https://github.com/uiuc-kang-lab/ELT-Bench">ELT-Bench</a></td>
-          <td>Build a pipeline: <em>extract</em> from sources, <em>load</em> to a warehouse, <em>transform</em> into modelled tables</td>
-          <td>Source systems plus a live warehouse</td>
-          <td>Success rate per stage</td>
-        </tr>
-        <tr>
-          <td><a href="https://github.com/TRAIS-Lab/dca-bench">DCA-Bench</a></td>
-          <td>Find a defect nobody pointed at, with four levels of hint</td>
-          <td>Curated public datasets with known flaws</td>
-          <td>Detection rate at each hint level</td>
-        </tr>
-        <tr>
-          <td><a href="https://arxiv.org/abs/2601.02598">LongDA</a></td>
-          <td>Reproduce published statistics from microdata and its codebook</td>
-          <td>17 US federal surveys; codebooks average 263,500 tokens</td>
-          <td>Match against the official published figure</td>
-        </tr>
-        <tr>
-          <td><a href="https://arxiv.org/abs/2607.06482">DataGovBench</a></td>
-          <td>Answer questions over government open-data files</td>
-          <td>178 open-data datasets</td>
-          <td>Answer quality, 0–1</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="review-table-scroll" role="region" aria-label="Public benchmark comparison" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Benchmark</th><th>The job</th><th>Data</th><th>Scored by</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://huggingface.co/spaces/adyen/DABstep">DABstep</a></td>
+            <td>Answer analysis questions that require reading the manual</td>
+            <td>One payments firm&#x27;s files and internal docs</td>
+            <td>Exact answer match, easy and hard tiers</td>
+          </tr>
+          <tr>
+            <td><a href="https://bird-bench.github.io/">BIRD</a></td>
+            <td>Write SQL from a question; ships a domain note that can be withheld</td>
+            <td>95 databases, 37 domains</td>
+            <td>Execution accuracy — does the query return the right rows</td>
+          </tr>
+          <tr>
+            <td><a href="https://spider2-sql.github.io/">Spider 2.0</a></td>
+            <td>The same, at enterprise scale, plus authoring a dbt project</td>
+            <td>Real warehouses, hundreds of columns per database</td>
+            <td>Execution accuracy, three tracks</td>
+          </tr>
+          <tr>
+            <td><a href="https://beaverbench.github.io/">BEAVER</a></td>
+            <td>Query warehouses no model was trained on; five sub-skills scored apart</td>
+            <td><em>Private</em> company warehouses</td>
+            <td>Execution accuracy, plus per-sub-skill F1</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/uiuc-kang-lab/ELT-Bench">ELT-Bench</a></td>
+            <td>Build a pipeline: <em>extract</em> from sources, <em>load</em> to a warehouse, <em>transform</em> into modelled tables</td>
+            <td>Source systems plus a live warehouse</td>
+            <td>Success rate per stage</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/TRAIS-Lab/dca-bench">DCA-Bench</a></td>
+            <td>Find a defect nobody pointed at, with four levels of hint</td>
+            <td>Curated public datasets with known flaws</td>
+            <td>Detection rate at each hint level</td>
+          </tr>
+          <tr>
+            <td><a href="https://arxiv.org/abs/2601.02598">LongDA</a></td>
+            <td>Reproduce published statistics from microdata and its codebook</td>
+            <td>17 US federal surveys; codebooks average 263,500 tokens</td>
+            <td>Match against the official published figure</td>
+          </tr>
+          <tr>
+            <td><a href="https://arxiv.org/abs/2607.06482">DataGovBench</a></td>
+            <td>Answer questions over government open-data files</td>
+            <td>178 open-data datasets</td>
+            <td>Answer quality, 0–1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <figcaption>Published between 2024 and July 2026. Scores from these
     benchmarks are never comparable to each other.</figcaption>
   </figure>
@@ -233,26 +236,28 @@
   comes nearest and explicitly places variance estimation out of scope.</p>
 
   <figure class="article-figure">
-    <table class="cov">
-      <thead>
-        <tr><th>Benchmark</th><th>Find</th><th>Acquire</th><th>Understand</th><th>Clean</th><th>Join</th><th>Analyse</th><th>Validate</th><th>Publish</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>DABstep</td><td></td><td></td><td class="c">●</td><td></td><td></td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>BIRD</td><td></td><td></td><td class="c">●</td><td></td><td class="p">○</td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>Spider 2.0</td><td></td><td></td><td class="p">○</td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>BEAVER</td><td></td><td></td><td class="p">○</td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>ELT-Bench</td><td class="p">○</td><td class="c">●</td><td class="c">●</td><td class="p">○</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>DCA-Bench</td><td></td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>LongDA</td><td></td><td></td><td class="c">●</td><td class="p">○</td><td></td><td class="c">●</td><td class="p">○</td><td></td></tr>
-        <tr><td>DataGovBench</td><td></td><td></td><td class="p">○</td><td class="p">○</td><td class="p">○</td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>CoDA-Bench, KramaBench, LakeQA</td><td class="c">●</td><td class="p">○</td><td></td><td></td><td></td><td class="p">○</td><td></td><td></td></tr>
-        <tr><td>PrepBench, Wrangle Your Data</td><td></td><td></td><td></td><td class="c">●</td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>MaDI-Bench, OpenSanctions pairs</td><td></td><td></td><td></td><td class="p">○</td><td class="c">●</td><td></td><td></td><td></td></tr>
-        <tr><td>TableBench, MMTU, DataAgentBench</td><td></td><td></td><td class="p">○</td><td></td><td></td><td class="c">●</td><td></td><td></td></tr>
-        <tr><td>P-Bench, StatQA</td><td></td><td></td><td></td><td></td><td></td><td class="p">○</td><td class="c">●</td><td></td></tr>
-      </tbody>
-    </table>
+    <div class="review-table-scroll" role="region" aria-label="Benchmark coverage by task" tabindex="0">
+      <table class="cov">
+        <thead>
+          <tr><th>Benchmark</th><th>Find</th><th>Acquire</th><th>Understand</th><th>Clean</th><th>Join</th><th>Analyse</th><th>Validate</th><th>Publish</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DABstep</td><td></td><td></td><td class="c">●</td><td></td><td></td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>BIRD</td><td></td><td></td><td class="c">●</td><td></td><td class="p">○</td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>Spider 2.0</td><td></td><td></td><td class="p">○</td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>BEAVER</td><td></td><td></td><td class="p">○</td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>ELT-Bench</td><td class="p">○</td><td class="c">●</td><td class="c">●</td><td class="p">○</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>DCA-Bench</td><td></td><td></td><td class="c">●</td><td class="c">●</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>LongDA</td><td></td><td></td><td class="c">●</td><td class="p">○</td><td></td><td class="c">●</td><td class="p">○</td><td></td></tr>
+          <tr><td>DataGovBench</td><td></td><td></td><td class="p">○</td><td class="p">○</td><td class="p">○</td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>CoDA-Bench, KramaBench, LakeQA</td><td class="c">●</td><td class="p">○</td><td></td><td></td><td></td><td class="p">○</td><td></td><td></td></tr>
+          <tr><td>PrepBench, Wrangle Your Data</td><td></td><td></td><td></td><td class="c">●</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>MaDI-Bench, OpenSanctions pairs</td><td></td><td></td><td></td><td class="p">○</td><td class="c">●</td><td></td><td></td><td></td></tr>
+          <tr><td>TableBench, MMTU, DataAgentBench</td><td></td><td></td><td class="p">○</td><td></td><td></td><td class="c">●</td><td></td><td></td></tr>
+          <tr><td>P-Bench, StatQA</td><td></td><td></td><td></td><td></td><td></td><td class="p">○</td><td class="c">●</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
     <figcaption><strong>●</strong> central to the benchmark ·
     <strong>○</strong> tested incidentally · blank, not tested. The two columns
     at the ends are the story: <strong>Find</strong> was unmeasured until 2026,
@@ -262,48 +267,50 @@
   <h2>What has moved since early 2026</h2>
 
   <figure class="article-figure">
-    <table>
-      <thead>
-        <tr><th>Benchmark &amp; track</th><th>Then</th><th>Now</th><th>System behind &quot;now&quot;</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Spider 2.0-Lite</td>
-          <td>60.15 (2026-02)</td><td><strong>76.23</strong> (2026-07-28)</td>
-          <td>Tianqiong Data Agent + GLM 5.2 <span class="gen">CURRENT</span></td>
-        </tr>
-        <tr>
-          <td>ELT-Bench, extract &amp; load</td>
-          <td>37% (Sonnet 3.5)</td><td><strong>96%</strong> (2026-03-31)</td>
-          <td>SWE-Agent + Claude Sonnet 4.5 <span class="gen">PRIOR</span> — model change only</td>
-        </tr>
-        <tr>
-          <td>ELT-Bench, transformation</td>
-          <td>3.9% (2025)</td><td><strong>22.66%</strong> (2026-03-31)</td>
-          <td>SWE-Agent + Claude Sonnet 4.5 <span class="gen">PRIOR</span></td>
-        </tr>
-        <tr>
-          <td>BIRD, single trained model</td>
-          <td>77.14 (2026-03-12)</td><td><strong>80.04</strong> (2026-06-03)</td>
-          <td>Gemini-SQL2 <span class="gen">CURRENT</span></td>
-        </tr>
-        <tr class="muted">
-          <td>BIRD, test with oracle knowledge</td>
-          <td>81.95 (2025-12-16)</td><td>81.95 — unbeaten</td>
-          <td>AskData + GPT-4o <span class="gen">OBSOLETE</span>; 15 newer entries, none ahead</td>
-        </tr>
-        <tr class="muted">
-          <td>DABstep, hard (validated)</td>
-          <td>89.95 (2026-02-22)</td><td>89.95 — board closed</td>
-          <td>NVIDIA KGMON, multi-model pipeline</td>
-        </tr>
-        <tr class="muted">
-          <td>BEAVER, end-to-end</td>
-          <td>—</td><td><strong>11.4%</strong> (2026-05-13, v3)</td>
-          <td>ReFoRCE + Claude-4.5-Sonnet <span class="gen">PRIOR</span></td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="review-table-scroll" role="region" aria-label="Benchmark scores over time" tabindex="0">
+      <table>
+        <thead>
+          <tr><th>Benchmark &amp; track</th><th>Then</th><th>Now</th><th>System behind &quot;now&quot;</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spider 2.0-Lite</td>
+            <td>60.15 (2026-02)</td><td><strong>76.23</strong> (2026-07-28)</td>
+            <td>Tianqiong Data Agent + GLM 5.2 <span class="gen">CURRENT</span></td>
+          </tr>
+          <tr>
+            <td>ELT-Bench, extract &amp; load</td>
+            <td>37% (Sonnet 3.5)</td><td><strong>96%</strong> (2026-03-31)</td>
+            <td>SWE-Agent + Claude Sonnet 4.5 <span class="gen">PRIOR</span> — model change only</td>
+          </tr>
+          <tr>
+            <td>ELT-Bench, transformation</td>
+            <td>3.9% (2025)</td><td><strong>22.66%</strong> (2026-03-31)</td>
+            <td>SWE-Agent + Claude Sonnet 4.5 <span class="gen">PRIOR</span></td>
+          </tr>
+          <tr>
+            <td>BIRD, single trained model</td>
+            <td>77.14 (2026-03-12)</td><td><strong>80.04</strong> (2026-06-03)</td>
+            <td>Gemini-SQL2 <span class="gen">CURRENT</span></td>
+          </tr>
+          <tr class="muted">
+            <td>BIRD, test with oracle knowledge</td>
+            <td>81.95 (2025-12-16)</td><td>81.95 — unbeaten</td>
+            <td>AskData + GPT-4o <span class="gen">OBSOLETE</span>; 15 newer entries, none ahead</td>
+          </tr>
+          <tr class="muted">
+            <td>DABstep, hard (validated)</td>
+            <td>89.95 (2026-02-22)</td><td>89.95 — board closed</td>
+            <td>NVIDIA KGMON, multi-model pipeline</td>
+          </tr>
+          <tr class="muted">
+            <td>BEAVER, end-to-end</td>
+            <td>—</td><td><strong>11.4%</strong> (2026-05-13, v3)</td>
+            <td>ReFoRCE + Claude-4.5-Sonnet <span class="gen">PRIOR</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
     <figcaption>Greyed rows have not improved. Compare only within a row —
     across rows the tasks, data and scoring all differ.</figcaption>
   </figure>

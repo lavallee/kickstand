@@ -315,6 +315,7 @@
 .fact { border-left: 2px solid var(--border-strong); padding-left: var(--sp-3); }
 .fact dt { font-size: var(--text-xs); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .fact dd {
+  overflow-wrap: anywhere;
   margin: var(--sp-1) 0 0;
   font-family: var(--font-numeric);
   font-variant-numeric: tabular-nums;
@@ -700,7 +701,7 @@
 
 .pg__filter:hover { border-color: var(--accent); color: var(--accent); }
 .pg__filter[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
-.pg__filter-count { font-variant-numeric: tabular-nums; opacity: 0.7; }
+.pg__filter-count { font-variant-numeric: tabular-nums; }
 
 .entry {
   border: 1px solid var(--border);
@@ -748,6 +749,7 @@
 
 .entry__prose { margin-top: var(--sp-3); font-size: var(--text-sm); color: var(--text-2); border-top: 1px solid var(--border); padding-top: var(--sp-3); }
 .entry__prose p { margin: 0 0 var(--sp-2); line-height: var(--leading-normal); }
+.entry__prose code { overflow-wrap: anywhere; }
 .entry__prose p:last-child { margin-bottom: 0; }
 .entry__rule { margin: var(--sp-1) 0 0; padding-left: 1.3em; }
 .entry__rule li { font-size: var(--text-sm); color: var(--text); }

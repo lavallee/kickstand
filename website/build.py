@@ -1699,6 +1699,16 @@ def main() -> int:
         shutil.rmtree(review_destination)
     shutil.copytree(review_source, review_destination, symlinks=True)
 
+    review_index = review_destination / "index.html"
+    review_html = review_index.read_text(encoding="utf-8")
+    review_index.write_text(
+        review_html.replace(
+            'class="article-masthead__label" href="https://kickstand.fyi/"',
+            'class="article-masthead__label" href="../"',
+        ),
+        encoding="utf-8",
+    )
+
     commands = sum(len(s["commands"]) for s in walk["steps"])
     refusals = sum(1 for s in walk["steps"] if s["refused"])
     print(

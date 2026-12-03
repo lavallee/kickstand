@@ -13,3 +13,11 @@ artoo deploy website
 ```
 
 Check the published home, `/directory/`, `/start.html`, and `/review/` after deployment. The [directory repository](https://github.com/lavallee/kickstand-directory) owns the JSON index and maintains its links separately. The validator, file fences, manifest keys, exports, and code anchors retain the Ergo 0.5 contract.
+
+The Pages settings use the `gh-pages` branch and its root directory. The default
+Pages URL is [lavallee.github.io/kickstand](https://lavallee.github.io/kickstand/).
+To attach the custom domain, set `kickstand.fyi` in the repository’s Pages
+settings. The Cloudflare DNS records at the apex use GitHub Pages’ four IPv4
+addresses with proxying disabled. Confirm that Pages accepts the DNS records and
+has issued the certificate, then enable HTTPS enforcement and check the four
+public routes at the custom domain. See the [GitHub Pages custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
