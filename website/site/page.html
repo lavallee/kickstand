@@ -32,25 +32,23 @@
 <main class="pg">
 
   <header class="wk__lede">
-    <p class="section-kicker">A real page</p>
-    <h1 id="pg-title">The example data page</h1>
-    <p class="lede" id="pg-lede">Loading the page's own export…</p>
-    <p class="demo-note" id="pg-vintage">
-      Unlike the <a href="walkthrough.html">walkthrough</a>, nothing here is invented: this
-      is <code>examples/spr.md</code> from the repository, condensed from the working page
-      in <a href="https://github.com/lavallee/njschooldata">njschooldata</a>, and every
-      field below was read out of it by <code>ergo.py export</code> when the site was built.
-      What you are looking at is a render — the markdown file is the canonical artifact,
-      and it reads perfectly well without any of this.
-    </p>
+    <p class="section-kicker">Worked example</p>
+    <h1 id="pg-title">New Jersey School Performance Reports</h1>
+    <p class="lede" id="pg-lede">A worked report on using New Jersey’s school data.</p>
+    <p><a href="directory/reports/spr.html">Read the directory's summary of the original report</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/examples/spr.md">Open this example’s Markdown</a></p>
   </header>
 
   <section id="pg-manifest-section">
-    <p class="section-kicker">The manifest</p>
-    <h2>What this page is about</h2>
-    <div class="pg__manifest facts" id="pg-manifest"></div>
+    <h2>What to check first</h2>
     <div class="pg__pitfall" id="pg-pitfall"></div>
     <div id="pg-unknowns"></div>
+    <details>
+      <summary>Dataset details and coverage</summary>
+      <div class="pg__manifest facts" id="pg-manifest"></div>
+    </details>
+    <p><a href="#pg-issues">Specific issues</a> · <a href="#pg-practices">How to use the data</a> ·
+      <a href="#pg-validation-section">What was checked</a></p>
   </section>
 
   <section>

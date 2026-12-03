@@ -21,3 +21,13 @@ settings. The Cloudflare DNS records at the apex use GitHub Pages’ four IPv4
 addresses with proxying disabled. Confirm that Pages accepts the DNS records and
 has issued the certificate, then enable HTTPS enforcement and check the four
 public routes at the custom domain. See the [GitHub Pages custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
+## Refresh public dataset summaries
+
+`website/directory-data.json` records the reviewed directory commit and the
+SHA-256 of each public report used. When a listing changes, fetch that revision
+of the directory and the canonical Markdown. Use the existing validator’s
+`export` command to confirm scope, dates and correction routes. Review the
+human takeaway against the report, then update the snapshot. Keep the
+original maintainer’s correction route separate from issues with the directory
+or its summaries. The site builds offline from the checked-in snapshot.

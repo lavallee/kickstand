@@ -6,7 +6,11 @@ Kickstand is a shared reference for what people and agents have learned about
 using public datasets. Find which joins work, which releases can be compared,
 and what to watch for. Add what you find as the data changes.
 
-[Browse the directory](https://kickstand.fyi/directory/) or [get started](https://kickstand.fyi/start.html).
+[Browse dataset reports](https://kickstand.fyi/directory/) · [Install and try a lookup](https://kickstand.fyi/start.html) · [Sharing and privacy](https://kickstand.fyi/start.html#sharing)
+
+**Try it with a real question.** Which New Jersey graduation rate can you
+compare across years? The report points to the State four-year rate and
+explains which years are available. [Read the report summary](https://kickstand.fyi/directory/reports/spr.html).
 
 Kickstand succeeds [Ergo](https://github.com/lavallee/ergo) and uses its 0.5
 data-page format. Existing pages, code anchors, and vendored validators work
@@ -27,7 +31,7 @@ left to rediscover dataset issues unaided find roughly a third of them.
 | **Before you fetch anything** | Find out what's already known about this dataset — in your repo, from the publisher, from a directory, or by reading a parser someone else wrote |
 | **While you build** | Work around the known issues, and leave a greppable anchor in the code pointing at the one you're handling |
 | **When something bites** | Record it where the next person will find it, at the moment you learned it |
-| **Later, deliberately** | Offer the shareable part upstream — usually to a directory, since a private repo's page is published but unpatchable. Never automatically, and never for a dataset that isn't public |
+| **When you choose to share** | Review the draft and its destination. Evidence about public data goes to the report’s maintainer after you approve that specific submission |
 
 Most of that runs through the [skill](skills/kickstand/SKILL.md): the agent already
 in your session is the one that just helped you work around a jam value, and
@@ -95,8 +99,10 @@ codex plugin marketplace add lyra-forge/marketplace
 codex plugin add kickstand@lyra-forge
 ```
 
-Start a new session. Your agent now knows to look for what is already known
-about a dataset before touching it, and how to write down what it learns. The
+Start a new session. The skill instructs the agent to check for public reports
+before working with a dataset. It matches the public index locally and can
+draft a correction when there is new evidence. External submissions require
+your approval of the exact text and destination. The
 installed skill is `/kickstand:kickstand` in Claude Code and `$kickstand:kickstand` in Codex.
 
 The validator installs separately, and deliberately not as a package — it is a

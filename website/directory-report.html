@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | Kickstand</title>
+<meta name="description" content="{{takeaway}}">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../../index.html">Kickstand</a>
+  <a href="../index.html">Browse reports</a>
+</nav>
+<main class="page page--narrow">
+  <header>
+    <h1>{{title}}</h1>
+    <p>Data publisher · {{publisher}}</p>
+  </header>
+  <section class="prose">
+    <h2>What to check before using this data</h2>
+    <p class="lede">{{takeaway}}</p>
+    {{facts}}
+    <p>This summary reflects the linked report. Use that report for the full scope, evidence, and limits of the findings.</p>
+    <p><a class="btn btn--solid" href="{{report}}">Read the original report</a>
+      <a class="btn btn--quiet" href="{{subject}}">Open the dataset source</a></p>
+    {{related}}
+    <h2>Share a correction</h2>
+    {{corrections}}
+    <p><a href="../../start.html#sharing">How Kickstand drafts and shares findings</a></p>
+  </section>
+</main>
+<script src="../../lib/artoo-kit/kit.js"></script>
+</body>
+</html>

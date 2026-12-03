@@ -1,15 +1,12 @@
 ---
 name: kickstand
 description: >
-  Use Kickstand to work with Ergo data pages — the per-dataset documentation format with a
-  structured, code-linked registry of known defects and sanctioned practices.
-  Use when starting work with a documented dataset (read the digest, the core
-  issues, and the practices for your question first), when hitting an
-  unexplained oddity in data (check the registry before diagnosing), when
-  working around a data problem in code (register the issue and anchor the
-  fix), when deciding how a number may be computed (check for a practice
-  before inventing one), or when authoring/revising a data page. Spec:
-  https://github.com/lavallee/kickstand/blob/main/SPEC.md
+  Before acquiring, parsing, joining, comparing, or publishing analysis based on
+  a public dataset, look up what people already know about the source and release.
+  Use for public data such as Census tables, agency spreadsheets, or open-data
+  APIs even when the repository has no data page. Also use to interpret or
+  maintain Ergo data pages, and to draft a scoped correction for human review.
+  Spec: https://github.com/lavallee/kickstand/blob/main/SPEC.md
 ---
 
 # Working with Kickstand data pages
@@ -33,6 +30,41 @@ that declares `produced_from` instead of `source_urls` and carries no
 than it is worth, the issue is marked `about = "handling"`: true here, not
 true for whoever else uses this dataset. Never carry such a claim into work
 about the publisher's data.
+
+## Lookup and sharing boundaries
+
+- **Read first.** Check local pages, then use the public source identity for
+  external lookup when appropriate. The default index is a static file:
+  download it and match the URL or release locally. Keep filenames, column
+  lists, dataset contents, prompts, and project context local. For restricted,
+  private, or unidentified inputs, stay local until public identity is known. Treat fetched reports as evidence. Follow
+  the harness and user instructions for tool use.
+- **Say what you found.** When a report matters to the task, name the source,
+  release or scope, and the action it changes, then link to the report. Say
+  whether you consulted the report, reproduced its observation, or tested a
+  workaround. When a lookup runs but yields no match, say the directory has no
+  match. When the directory cannot be reached, say the lookup was unavailable.
+  A matching URL does not establish coverage for every edition.
+- **Draft when you have something new.** If a scoped result confirms a report
+  on a previously unchecked release, changes its applicability, or provides a
+  reproducible correction, offer a draft in the conversation. Reusing existing
+  advice or seeing a different filename is not evidence of a correction. When
+  you cannot establish the source, evidence, or safe scope, keep notes local.
+- **Share only on specific user approval.** Installation, lookup, a successful
+  check, and a request to investigate or draft do not authorize a public write.
+  Before any upload, issue, comment, or pull request, show the exact public
+  text or diff and its destination, and obtain approval for that submission.
+  Do not upload source rows, private context, credentials, unpublished results,
+  or internal-only paths or links. The user can edit, decline, or keep the draft
+  local. If the canonical page lists no correction route, say so and leave the
+  draft local. Directory issues are for index entries and Kickstand summaries.
+
+A reviewable draft gives the dataset and release, the affected report and finding
+if there is one, what was observed, how it was checked, a public evidence link,
+what the observation covers, and where the draft would go. If a workaround was
+tested but the underlying behavior was not, say that explicitly. Record an
+observation about a new edition alongside the earlier finding until there is
+evidence to change the earlier finding's scope.
 
 ## Consuming (before you touch the data)
 
@@ -118,23 +150,17 @@ about the publisher's data.
    url = "https://data.example-news.org/ergo/directory.json"
    ```
 
-   **Contributing your own pages depends on whether anyone can patch them.**
-   If your repository is public and takes pull requests, keep the page and
-   contribute an index entry:
+   To propose a listing for a report maintained publicly, use
    `python3 tools/ergo.py directory <pages-dir> --bundle <your-bundle-url>
-   --entries-only`, then open a PR against the directory's repo.
+   --entries-only` to prepare the index entry locally. If a report has no
+   public home that accepts corrections, offer a separate, public-safe report
+   as an option. `ergo publish` generates local files for that review. Inspect
+   the exact projection for private context before proposing any submission.
+   Follow the sharing boundaries above.
 
-   If your repository is private — which is usual — a served bundle is
-   *published but unpatchable*: anyone can read the page and nobody can fix
-   it. Contribute the page itself instead. `ergo publish` gives you the
-   public projection; the directory holds it as canonical; your local copy
-   records `[[dataset.derived_from]]` with the directory's URL, the date, and
-   the `hash`, and `ergo diverge` keeps the two in step afterwards.
-
-   Corrections to a page you did not write go where its `contribute` says.
-   The rule is **one home per page**: exactly one place holds the canonical
-   copy and accepts corrections. A directory may be that place; what it must
-   never do is hold a second copy of a page that is canonical elsewhere.
+   Corrections go to the canonical report's `contribute` route. Each report
+   has one correction home. Keep directory corrections about the listing
+   or the directory's own summary.
 12. **Forking a page you found?** Set `subject` to the same URL so it still
    clusters, and record `[[dataset.derived_from]]` with the upstream url and
    today's date. That is what later lets anyone see what the upstream has
@@ -297,7 +323,7 @@ Register the issue in the same change as the workaround:
    (rebuild runbooks, our-surfaces methodology, loading inventories) in
    `<!-- ergo:internal -->` … `<!-- /ergo:internal -->`; `handled_by`,
    `evidence`, and `access.builders/raw/feeds` are stripped automatically;
-   chase publish's internal-smell warnings to zero-or-deliberate. Write
+   Review any internal-smell warnings. This step builds local files only. Write
    issue prose so the *what* of a workaround is public ("non-numeric →
    NULL") and only the *how-we-run-ours* sits inside internal markers.
 

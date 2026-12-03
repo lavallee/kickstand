@@ -30,6 +30,9 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from build_directory import build_directory
+
+
 ARTIFACT = Path(__file__).resolve().parent
 REPO = ARTIFACT.parent
 SITE = ARTIFACT / "site"
@@ -1690,6 +1693,8 @@ def main() -> int:
             f"window.{global_name} = {body};\n", encoding="utf-8"
         )
         print(f"· wrote site/data/{name}.json + {name}.js")
+
+    build_directory(ARTIFACT, SITE)
 
     review_source = REPO / "review" / "site"
     review_destination = SITE / "review"

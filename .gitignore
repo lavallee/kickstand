@@ -7,3 +7,8 @@ __pycache__/
 
 # Artoo assembles the public review under the website at build time.
 /website/site/review/
+
+# Public directory and sitemap are assembled from the reviewed index.
+/website/site/directory/index.html
+/website/site/directory/reports/
+/website/site/sitemap.xml

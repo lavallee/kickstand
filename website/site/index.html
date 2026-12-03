@@ -22,7 +22,7 @@
     <a href="format.html">Format</a>
     <a href="page.html">Example page</a>
     <a href="start.html">Start</a>
-    <a href="directory/">Directory</a>
+    <a href="directory/index.html">Directory</a>
     <a href="review/">Background</a>
     <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
@@ -36,20 +36,18 @@
       from which joins work to which releases you can compare. Add what you find
       as the data changes.</p>
     <p class="hero__actions">
-      <a class="btn btn--solid" href="directory/">Browse datasets</a>
+      <a class="btn btn--solid" href="directory/index.html">Browse datasets</a>
       <a class="btn btn--quiet" href="start.html">Install Kickstand</a>
-      <a class="btn btn--quiet" href="walkthrough.html">Watch a page come together</a>
-      <a class="btn btn--quiet" href="review/">Read the background</a>
+      <a class="btn btn--quiet" href="start.html#sharing">Sharing and privacy</a>
     </p>
   </div>
   <div>
-    <p class="pane-label">From the walkthrough’s example data page</p>
-    <div id="hero-record">
-      <div class="record">
-        <div class="record__chip"><strong>docs/data/&lt;slug&gt;.md</strong></div>
-        <pre><code>Generated at build time from a real data page.</code></pre>
-      </div>
-    </div>
+    <section class="hero-report" aria-labelledby="hero-report-title">
+      <h2 id="hero-report-title">Comparing New Jersey graduation rates?</h2>
+      <p>Start with the State four-year rate for a trend. The Federal rate has data
+        for essentially one year in the trend series covered by this report.</p>
+      <p><a href="directory/reports/spr.html">Read the report summary and check its scope</a></p>
+    </section>
   </div>
 </header>
 
@@ -71,24 +69,18 @@
       a technical guide on a server that blocks automated clients. NJDOE&rsquo;s pandemic
       caveat sits on sheet one of sixty-three, titled <em>&ldquo;Important 2020-2021
       Notes&rdquo;</em>, and no cell in the data mentions it exists.
-      <a href="review/">The full survey is here</a>.</p>
+      <a href="https://github.com/lavallee/kickstand/blob/main/docs/publisher-guidance-survey.md">Read the publisher guidance survey</a>.</p>
   </section>
 
   <section class="prose">
     <p class="section-kicker">What changes</p>
-    <h2>Your agent goes and looks first</h2>
-    <p>Install the plugin and your agent picks up a habit it does not have by default:
-      before it touches a dataset it goes looking for what is already known — the
-      publisher&rsquo;s notes, the four parsers on GitHub that already hit this, an
-      existing page if one exists. Then it writes down what it worked out, in a format
-      the next person can check.</p>
-    <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace</code></div>
-    <div class="cmd"><code>/plugin install kickstand@lyra-forge</code></div>
-    <p>What you get back is a lead, not a verdict. The page tells you where to look and
-      what to look for; you still confirm it. That sounds like a weak promise until you
-      notice the expensive part was never the reading — it was not knowing there was
-      anything to read.</p>
-    <p><a href="start.html">The ten-minute version →</a></p>
+    <h2>Look up the dataset before you use it</h2>
+    <p>The Kickstand skill tells Claude Code and Codex to check for relevant reports
+      before acquiring, joining, or comparing public data. A good result tells you
+      what to do differently, which release it applies to, and where to check the evidence.</p>
+    <p>If the agent finds a correction backed by public evidence, it can draft it for you.
+      You approve the exact text and destination before it is sent.</p>
+    <p><a href="start.html">Install and try a lookup</a> · <a href="start.html#sharing">See the sharing rules</a></p>
   </section>
 
   <section class="prose">
