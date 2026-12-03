@@ -6,6 +6,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+SITE_URL = "https://lavallee.github.io/kickstand"
 DIRECTORY_REPO = "https://github.com/lavallee/kickstand-directory"
 
 
@@ -70,6 +71,7 @@ def build_directory(artifact: Path, site: Path) -> None:
                 report_template, title=title, publisher=escape(entry["publisher"]), takeaway=takeaway,
                 facts=f'<dl class="directory-facts">{fact_list}</dl>', related=related, corrections=corrections,
                 report=public_url(entry["report"]), subject=public_url(entry["subject"]),
+                canonical=f"{SITE_URL}/directory/reports/{slug}.html",
             ),
             encoding="utf-8",
         )
@@ -79,12 +81,15 @@ def build_directory(artifact: Path, site: Path) -> None:
             old_report.unlink()
 
     (site / "directory" / "index.html").write_text(
-        fill(directory_template, reports="\n".join(cards), collection=escape(snapshot["collection"])),
+        fill(directory_template, reports="\n".join(cards), collection=escape(snapshot["collection"]),
+             canonical=f"{SITE_URL}/directory/"),
         encoding="utf-8",
     )
-    sitemap = (artifact / "sitemap.xml").read_text(encoding="utf-8")
+    sitemap = fill((artifact / "sitemap.xml").read_text(encoding="utf-8"), site_url=SITE_URL)
     report_urls = "".join(
-        f"  <url><loc>https://kickstand.fyi/directory/reports/{slug}.html</loc></url>\n"
+        f"  <url><loc>{SITE_URL}/directory/reports/{slug}.html</loc></url>\n"
         for slug in slugs
     )
     (site / "sitemap.xml").write_text(sitemap.replace("</urlset>", f"{report_urls}</urlset>"), encoding="utf-8")
+    robots = fill((artifact / "robots.txt").read_text(encoding="utf-8"), site_url=SITE_URL)
+    (site / "robots.txt").write_text(robots, encoding="utf-8")
