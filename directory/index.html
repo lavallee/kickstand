@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Public datasets | Kickstand</title>
-<meta name="description" content="Browse shared data pages and find where to report a correction.">
+<title>Public dataset reports | Kickstand</title>
+<meta name="description" content="Search public dataset reports by name, topic, publisher or source URL.">
 <link rel="icon" href="../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../lib/artoo-kit/base.css">
-<link rel="stylesheet" href="../lib/artoo-kit/article.css">
 <link rel="stylesheet" href="../lib/artoo-kit/components.css">
 <link rel="stylesheet" href="../site.css">
 </head>
@@ -17,24 +16,83 @@
   <a class="brand" href="../index.html">Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../start.html">Start</a>
-    <a href="../page.html">Example page</a>
+    <a href="../start.html">Install</a>
+    <a href="../start.html#sharing">Sharing and privacy</a>
     <a href="https://github.com/lavallee/kickstand-directory">Directory repository</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <main class="page">
-  <section class="prose">
-    <h1>Public datasets</h1>
-    <p>Find what people have learned about a dataset, including which releases a finding applies to and where it came from.</p>
-    <p><a class="btn btn--solid" href="https://github.com/lavallee/kickstand-directory#browse-datasets">Browse data pages</a>
-      <a class="btn btn--quiet" href="https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json">Open the JSON index</a></p>
-    <h2>Share a finding</h2>
-    <p>Follow the correction link on the data page, or
-      <a href="https://github.com/lavallee/kickstand-directory/blob/main/CONTRIBUTING.md">learn how to add a page to the directory</a>.</p>
-  </section>
+  <header>
+    <h1>Public dataset reports</h1>
+    <p class="lede">Read what people learned while working with a source. The current directory covers New Jersey public education data and the U.S. Census Bureau’s ACS 5-year estimates.</p>
+    <p><a href="https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json">Machine-readable index</a> ·
+      <a href="https://github.com/lavallee/kickstand-directory/blob/main/CONTRIBUTING.md">Add a dataset report</a></p>
+  </header>
+  <div class="directory-search" hidden>
+    <label for="dataset-search">Search reports</label>
+    <input id="dataset-search" type="search" placeholder="Try graduation, school funding or a source URL" autocomplete="off">
+    <p id="dataset-count" role="status"></p>
+  </div>
+  <p id="dataset-empty" hidden>Try a publisher name or a shorter phrase. A missing report means the directory has no match for this search.</p>
+  <ul class="directory-list" id="dataset-list">
+    <li data-search="ACS5, American Community Survey, tract median household income, geography, margin of error, poverty, https://api.census.gov/data/2019/acs/acs5 https://api.census.gov/data/2024/acs/acs5 https://www.census.gov/data/developers/data-sets/acs-5year.html U.S. Census Bureau acs-5year">
+      <h2><a href="reports/acs-5year.html">American Community Survey 5-year estimates</a></h2>
+      <p>For a tract-level comparison, start with non-overlapping five-year windows such as 2015–2019 and 2020–2024. Check that both releases use comparable tracts and measures, and keep the margins of error.</p>
+    </li>
+    <li data-search="School district audits, ACFR, AMR, excess surplus https://www.nj.gov/education/finance/fp/acfr/ NJ Department of Education, Office of Fiscal Accountability and Compliance auditor-management-reports">
+      <h2><a href="reports/auditor-management-reports.html">NJ District Auditor&#x27;s Management Reports</a></h2>
+      <p>Use the FY2025 excess-surplus schedule to read an audited fiscal period. For proposed spending, use the budget records. The excess-surplus figure does not establish how much cash a district holds today.</p>
+    </li>
+    <li data-search="teachers, administrators, staff FTE, workforce https://www.nj.gov/education/doedata/cs/index.shtml New Jersey Department of Education certificated-staff">
+      <h2><a href="reports/certificated-staff.html">NJDOE Certificated Staff</a></h2>
+      <p>Check which staff series and edition you are using before plotting a trend. The district release lists four certificated roles and provides no authoritative all-role district total. An apparently blank demographic cell often represents a published zero.</p>
+    </li>
+    <li data-search="district budgets, public records, board documents https://njschooldata.fyi/data/district-source-notes/ njschooldata (curated from public records) district-source-notes">
+      <h2><a href="reports/district-source-notes.html">District source notes (knowledge layer)</a></h2>
+      <p>Use these notes to find statements and records that explain local decisions. They give context for the budget displayed alongside them. Check the linked document before using a note to support a claim.</p>
+    </li>
+    <li data-search="school accountability, ESSA, CSI, ATSI, chronic absenteeism https://www.nj.gov/education/title1/accountability/ NJ Department of Education essa-accountability-workbooks">
+      <h2><a href="reports/essa-accountability-workbooks.html">NJDOE ESSA Accountability Calculation Workbooks</a></h2>
+      <p>Before comparing a school&#x27;s results across years, check that both years use the same weighting formula for that type of school. New Jersey changed the formula for high schools in 2024–25, and mixed-grade schools had two changes.</p>
+    </li>
+    <li data-search="student counts, race and ethnicity, demographics https://www.nj.gov/education/doedata/enr/ NJ Dept. of Education fall-enrollment">
+      <h2><a href="reports/fall-enrollment.html">NJ DOE Fall Enrollment Reports</a></h2>
+      <p>Start trends for ‘Two or More Races’ and ‘Native Hawaiian/Pacific Islander’ in 2006–07. Earlier zeroes in the warehouse mean those categories did not exist. The definition of ‘Asian’ also changed that year.</p>
+    </li>
+    <li data-search="special education, IEP, disability, IDEA Section 618 https://www.nj.gov/education/specialed/monitor/ideapublicdata/ NJ Department of Education, Office of Special Education idea-classification-rates">
+      <h2><a href="reports/idea-classification-rates.html">NJDOE IDEA Section 618 Classification Rates</a></h2>
+      <p>Treat October 2019 as a break in the series. Earlier counts included public and non-public students, and the later figures cover public-school students. Keep suppressed, uncollected and explicitly zero values distinct.</p>
+    </li>
+    <li data-search="support staff, staff FTE, non-certified, workforce https://www.nj.gov/education/doedata/ncs/index.shtml New Jersey Department of Education noncertificated-staff">
+      <h2><a href="reports/noncertificated-staff.html">NJDOE Non-Certificated Staff</a></h2>
+      <p>Use the district total published by NJDOE. Summing rounded role figures can differ from that total. The figures measure full-time equivalents, so use a headcount source for questions about how many people work there.</p>
+    </li>
+    <li data-search="school report cards, graduation rate, federal rate, state rate, assessment https://www.nj.gov/education/spr/ NJ Dept. of Education, Office of Performance Reports spr">
+      <h2><a href="reports/spr.html">NJ School Performance Reports</a></h2>
+      <p>Start with the State four-year graduation rate for a New Jersey trend. The Federal rate is populated for essentially one year in the trend data reviewed by this report. Check each tab’s actual year coverage before plotting.</p>
+    </li>
+    <li data-search="suspensions, expulsions, school safety, reported incidents, SSDS https://www.nj.gov/education/spr/ NJ Department of Education, Office of Performance Reports spr-discipline-safety">
+      <h2><a href="reports/spr-discipline-safety.html">NJDOE SPR Discipline and Safety</a></h2>
+      <p>Keep 2019–20 and 2020–21 discipline figures apart from adjacent years. The publisher identifies a comparability break. A ‘less than five’ marker can include zero, so use it as a range from zero through four.</p>
+    </li>
+    <li data-search="school funding, aid formula, GBM, adjustment aid https://www.nj.gov/education/stateaid/ New Jersey Department of Education, Office of School Finance state-aid">
+      <h2><a href="reports/state-aid.html">NJDOE K-12 State Aid (GBM District Details)</a></h2>
+      <p>Check which aid categories are present before comparing district totals. Adjustment Aid appears in FY24 and FY25 and disappears in FY26 and FY27. The statutory aid collar applies to primary aid categories.</p>
+    </li>
+    <li data-search="school district reserves, surplus, TGES, indicator 20, indicator 21 https://www.nj.gov/education/guide/ New Jersey Department of Education tges-fund-balance">
+      <h2><a href="reports/tges-fund-balance.html">NJDOE TGES Fund Balance (Indicators 20 &amp; 21)</a></h2>
+      <p>Read ‘Actual (Used) or Generated’ as the movement in fund balance over the year. A negative amount means reserves were drawn down. For year-end reserves, find the separately reported balance.</p>
+    </li>
+    <li data-search="school budget, user-friendly budgets, cost per pupil, planned enrollment https://www.nj.gov/education/budget/ufb/index.shtml New Jersey Department of Education, User Friendly Budgets ufb">
+      <h2><a href="reports/ufb.html">NJDOE User-Friendly Budgets</a></h2>
+      <p>Check whether a column reports actual, revised, original or proposed spending before comparing amounts. Use NJDOE’s published comparative per-pupil cost for that measure. It uses its own calculation.</p>
+    </li>
+  </ul>
+  <p class="demo-note">Each report keeps its original author and correction route. Multiple reports can cover the same source from different perspectives.</p>
 </main>
-<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../directory.js"></script>
 <script src="../site.js"></script>
+<script src="../lib/artoo-kit/kit.js"></script>
 </body>
 </html>

@@ -54,13 +54,13 @@
 
   var pitfall = document.getElementById("pg-pitfall");
   if (pitfall && d.pitfall) {
-    pitfall.appendChild(el("p", "pane-label", "The pitfall — required, and the line that travels"));
+    pitfall.appendChild(el("p", "pane-label", "The main risk"));
     pitfall.appendChild(el("p", null, d.pitfall));
   }
 
   var unknowns = document.getElementById("pg-unknowns");
   if (unknowns && (d.unknowns || []).length) {
-    unknowns.appendChild(el("p", "pane-label", "Where this page's knowledge stops"));
+    unknowns.appendChild(el("p", "pane-label", "What this report has not covered"));
     var list = document.createElement("ul");
     d.unknowns.forEach(function (line) {
       var item = document.createElement("li");
@@ -125,9 +125,9 @@
     entry.appendChild(head);
 
     [
-      field("misuse", issue.misuse, "misuse"),
-      field("instead", issue.instead, "instead"),
-      field("detection", issue.detection),
+      field("Common mistake", issue.misuse, "misuse"),
+      field("What to do", issue.instead, "instead"),
+      field("How to spot it", issue.detection),
       field("handled by", (issue.handled_by || []).join(" · ")),
       field("discovered", issue.discovered)
     ].forEach(function (node) { if (node) entry.appendChild(node); });

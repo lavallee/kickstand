@@ -1,5 +1,5 @@
 window.__ERGO_FORMAT__ = {
-  "generated": "2026-12-03T00:50:40+00:00",
+  "generated": "2026-12-03T01:19:18+00:00",
   "blocks": [
     {
       "table": "dataset",
