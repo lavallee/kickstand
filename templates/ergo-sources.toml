@@ -13,7 +13,7 @@
 
 [[source]]
 name = "default"
-url = "https://raw.githubusercontent.com/lavallee/ergo-directory/main/directory.json"
+url = "https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json"
 
 # Add your own — a directory is just a JSON file at a stable URL, so a git
 # repo with one file in it is a complete implementation.

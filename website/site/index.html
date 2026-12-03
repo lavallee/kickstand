@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ergo — the data page format</title>
-<meta name="description" content="A schema tells you what the columns are. It can't tell you which ones lie. ergo is a markdown format for documenting a dataset's known issues — scoped, typed, versioned, and linked to the code that works around them.">
+<title>Kickstand · A shared reference for public datasets</title>
+<meta name="description" content="Find out what others have learned about a public dataset, from which joins work to which releases you can compare. Add what you find as the data changes.">
 <link rel="icon" href="lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
@@ -15,42 +15,35 @@
 <body>
 
 <nav class="site-nav">
-  <a class="brand" href="index.html">ergo</a>
+  <a class="brand" href="index.html">Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="walkthrough.html">Walkthrough</a>
     <a href="format.html">Format</a>
     <a href="page.html">Example page</a>
     <a href="start.html">Start</a>
+    <a href="directory/">Directory</a>
     <a href="review/">Background</a>
-    <a href="https://github.com/lavallee/ergo">GitHub</a>
+    <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 
 <header class="hero">
   <div>
-    <p class="hero__kicker">
-      <span>The data page format</span>
-      <span class="badge badge--accent" data-fact="version">v0.5</span>
-      <span data-fact="spec-status">draft spec</span>
-    </p>
-    <h1>Somebody already found out. You are about to find out again.</h1>
-    <p class="hero__dek">New Jersey's education department labels one row
-      <em>&ldquo;Eight Grade&rdquo;</em>. Not eighth. For years that typo dropped about
-      100,000 students into a row with no grade at all, and nothing in the numbers said
-      so. A maintainer eventually caught it and fixed it in their parser. If you open
-      that file tomorrow, you will find it the hard way — unless someone hands you
-      the note.</p>
+    <h1>Know what you’re working with.</h1>
+    <p class="hero__dek">Find out what others have learned about a public dataset,
+      from which joins work to which releases you can compare. Add what you find
+      as the data changes.</p>
     <p class="hero__actions">
-      <a class="btn btn--solid" href="start.html">Install it</a>
+      <a class="btn btn--solid" href="directory/">Browse datasets</a>
+      <a class="btn btn--quiet" href="start.html">Install Kickstand</a>
       <a class="btn btn--quiet" href="walkthrough.html">Watch a page come together</a>
       <a class="btn btn--quiet" href="review/">Read the background</a>
     </p>
   </div>
   <div>
-    <p class="pane-label">Not that one &mdash; a different issue, from the demo page this
-      site builds step by step in the walkthrough</p>
+    <p class="pane-label">From the walkthrough’s example data page</p>
     <div id="hero-record">
       <div class="record">
         <div class="record__chip"><strong>docs/data/&lt;slug&gt;.md</strong></div>
@@ -65,7 +58,7 @@
   <section class="prose">
     <p class="section-kicker">The problem</p>
     <h2>The note usually exists. It is just somewhere nobody looks.</h2>
-    <p>The &ldquo;Eight Grade&rdquo; typo is not exotic. Working with government data means
+    <p>Working with government data means
       a steady supply of them: the suppression rule hiding in a rate column, the category
       whose meaning narrowed in 2006, the boundary that moved, the two published
       calculations with one name and only one of them a real trend.</p>
@@ -90,7 +83,7 @@
       existing page if one exists. Then it writes down what it worked out, in a format
       the next person can check.</p>
     <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace</code></div>
-    <div class="cmd"><code>/plugin install ergo@lyra-forge</code></div>
+    <div class="cmd"><code>/plugin install kickstand@lyra-forge</code></div>
     <p>What you get back is a lead, not a verdict. The page tells you where to look and
       what to look for; you still confirm it. That sounds like a weak promise until you
       notice the expensive part was never the reading — it was not knowing there was
@@ -184,8 +177,8 @@
     <dl class="facts" id="facts"></dl>
     <p class="hero__actions">
       <a class="btn" href="start.html">Adopt it</a>
-      <a class="btn btn--quiet" href="https://github.com/lavallee/ergo/blob/main/SPEC.md">Read the spec</a>
-      <a class="btn btn--quiet" href="https://github.com/lavallee/ergo/blob/main/skills/ergo/SKILL.md">Wire up an agent</a>
+      <a class="btn btn--quiet" href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Read the spec</a>
+      <a class="btn btn--quiet" href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md">Wire up an agent</a>
     </p>
   </section>
 
@@ -193,13 +186,13 @@
 
 <footer class="site-foot">
   <div class="site-foot__inner">
-    <p>ergo — format and tooling for data pages. MIT licensed. Sibling of
+    <p>Kickstand uses the Ergo data-page format. MIT licensed. Sibling of
       <a href="https://github.com/lavallee/flip">flip</a>.</p>
     <p>
-      <a href="https://github.com/lavallee/ergo">Repository</a> ·
-      <a href="https://github.com/lavallee/ergo/blob/main/SPEC.md">Spec</a> ·
-      <a href="https://github.com/lavallee/ergo/blob/main/docs/survey.md">Survey</a> ·
-      <a href="https://github.com/lavallee/ergo/blob/main/CHANGELOG.md">Changelog</a>
+      <a href="https://github.com/lavallee/kickstand">Repository</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/docs/survey.md">Survey</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/CHANGELOG.md">Changelog</a>
     </p>
   </div>
 </footer>

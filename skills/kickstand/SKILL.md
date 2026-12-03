@@ -1,7 +1,7 @@
 ---
-name: ergo
+name: kickstand
 description: >
-  Work with ergo data pages — the per-dataset documentation format with a
+  Use Kickstand to work with Ergo data pages — the per-dataset documentation format with a
   structured, code-linked registry of known defects and sanctioned practices.
   Use when starting work with a documented dataset (read the digest, the core
   issues, and the practices for your question first), when hitting an
@@ -9,10 +9,10 @@ description: >
   working around a data problem in code (register the issue and anchor the
   fix), when deciding how a number may be computed (check for a practice
   before inventing one), or when authoring/revising a data page. Spec:
-  https://github.com/lavallee/ergo
+  https://github.com/lavallee/kickstand/blob/main/SPEC.md
 ---
 
-# Working with ergo data pages
+# Working with Kickstand data pages
 
 A data page is one markdown file per dataset carrying fenced `toml ergo`
 blocks: a `[dataset]` manifest, `[issue]` entries, `[practice]` entries, and
@@ -98,6 +98,10 @@ about the publisher's data.
       mystery file, on `recognizes` (publisher domain, filename glob, column
       fingerprint). Report a signature match **with its basis** ("matched 14
       of 16 column names"); never assert identity silently.
+
+   4. **Kickstand’s public directory.** When the project has no configured
+      directory or lookup misses, consult the [public JSON index](https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json)
+      for public datasets. Match on the public source identity.
 
    **Several pages will document the same dataset, and that is correct** —
    different projects ask different questions, so their `core` marks and

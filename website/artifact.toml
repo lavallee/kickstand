@@ -1,7 +1,7 @@
 [artifact]
-slug = "ergo-site"
-title = "ergo — the data page format"
-description = "Every dataset has a list of things that will bite you. ergo is where that list lives."
+slug = "kickstand-site"
+title = "Kickstand"
+description = "A shared reference for what people have learned about public datasets."
 kind = "explainer"
 status = "live"
 created = "2026-07-28"
@@ -14,10 +14,9 @@ commands = ["python3 build.py"]
 target = "github-pages"
 
 [deploy.github-pages]
-commit = false
-mode = "workflow"
-own_root = true
-publish_dir = "website/site"
+mode = "branch"
+branch = "gh-pages"
+push = true
 subpath = ""
 
 [[libraries]]

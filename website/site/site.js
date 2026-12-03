@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  var SPEC_URL = "https://github.com/lavallee/ergo/blob/main/SPEC.md";
+  var SPEC_URL = "https://github.com/lavallee/kickstand/blob/main/SPEC.md";
 
   // -- copy buttons on command lines ---------------------------------------
   // Added by script so a reader without clipboard support never sees a control

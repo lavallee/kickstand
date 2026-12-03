@@ -298,7 +298,7 @@ try:
     check("entry points at the bundle, not page content",
           entry["bundle"] == "https://example.org/ergo/" and "issues" not in entry)
     check("contribute travels into the entry (§10 one home)",
-          entry.get("contribute") == "https://github.com/lavallee/ergo/issues",
+          entry.get("contribute") == "https://github.com/lavallee/kickstand/issues",
           str(entry.get("contribute")))
     check("recognition signatures emitted", bool(entry.get("recognizes")))
 except (ValueError, KeyError, IndexError) as e:

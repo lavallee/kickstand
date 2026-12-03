@@ -1,12 +1,12 @@
 {
-  "name": "ergo",
+  "name": "kickstand",
   "version": "0.5.0",
-  "description": "Read and write checkable data pages that preserve dataset pitfalls and sanctioned practices.",
+  "description": "Find what others have learned about public datasets and share what you confirm. Uses the Ergo data-page format.",
   "author": {
     "name": "Marc Lavallee"
   },
-  "homepage": "https://lavallee.github.io/ergo/",
-  "repository": "https://github.com/lavallee/ergo",
+  "homepage": "https://kickstand.fyi/",
+  "repository": "https://github.com/lavallee/kickstand",
   "license": "MIT",
   "keywords": [
     "data",
@@ -20,9 +20,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "ergo — dataset pitfalls, written down",
-    "shortDescription": "Dataset pitfalls and sanctioned practices",
-    "longDescription": "Check what is already known before touching a dataset, record new pitfalls in a durable format, and preserve the practices that govern honest use.",
+    "displayName": "Kickstand",
+    "shortDescription": "A shared reference for public datasets",
+    "longDescription": "Find what others have learned about public datasets and share what you confirm. Uses the Ergo data-page format.",
     "developerName": "Marc Lavallee",
     "category": "Research",
     "capabilities": [
@@ -30,11 +30,11 @@
       "Read",
       "Write"
     ],
-    "websiteURL": "https://lavallee.github.io/ergo/",
+    "websiteURL": "https://kickstand.fyi/",
     "defaultPrompt": [
-      "Use Ergo to inspect this dataset's known pitfalls.",
-      "Use Ergo to document the data problem I just found.",
-      "Recover an Ergo data page from this existing loader."
+      "Use Kickstand to find what is known about this dataset.",
+      "Document what I found about this release.",
+      "Recover a data page from this loader."
     ]
   }
 }

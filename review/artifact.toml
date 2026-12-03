@@ -11,10 +11,9 @@ updated = "2026-08-11"
 target = "github-pages"
 
 [deploy.github-pages]
-commit = false
-mode = "workflow"
-own_root = false
-publish_dir = "review/site"
+mode = "branch"
+branch = "gh-pages"
+push = true
 subpath = "review"
 
 [[libraries]]

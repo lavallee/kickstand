@@ -1691,6 +1691,14 @@ def main() -> int:
         )
         print(f"· wrote site/data/{name}.json + {name}.js")
 
+    review_source = REPO / "review" / "site"
+    review_destination = SITE / "review"
+    if not (review_source / "index.html").is_file():
+        raise BuildError("The public review has no index.html")
+    if review_destination.exists():
+        shutil.rmtree(review_destination)
+    shutil.copytree(review_source, review_destination, symlinks=True)
+
     commands = sum(len(s["commands"]) for s in walk["steps"])
     refusals = sum(1 for s in walk["steps"] if s["refused"])
     print(

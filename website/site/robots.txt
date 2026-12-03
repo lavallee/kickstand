@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lavallee.github.io/ergo/sitemap.xml
+Sitemap: https://kickstand.fyi/sitemap.xml

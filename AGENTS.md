@@ -1,11 +1,11 @@
-# ergo
+# Kickstand
 
 Format and tooling for **data pages** — per-dataset documentation carrying a
 structured, code-linked registry of a dataset's known pitfalls. See
 [README.md](README.md) for what it is and [SPEC.md](SPEC.md) for the format.
 
-This repo *is* the format, so the conventions below are ergo's own rules applied
-to ergo. Changing one of them is a spec change, not a preference.
+Kickstand succeeds Ergo and carries its data-page format forward. The
+serialized names, code anchors, and stdlib validator form the compatibility contract.
 
 ## Working on the format
 
@@ -22,8 +22,8 @@ to ergo. Changing one of them is a spec change, not a preference.
   drift fails its build rather than shipping stale.
 - **Plugin packaging is dual-harness**: `.claude-plugin/plugin.json` and
   `.codex-plugin/plugin.json` package the same `skills/` tree and keep one
-  version. The public install paths are `/plugin install ergo@lyra-forge` and
-  `codex plugin add ergo@lyra-forge`.
+  version. The public install paths are `/plugin install kickstand@lyra-forge` and
+  `codex plugin add kickstand@lyra-forge`.
 - **Plain language.** Real terms of art from data work where they are more precise,
   ordinary English otherwise, and nothing invented. No process vocabulary about
   gates, floors, or things being earned. This is why 0.4 renamed `bite` to `pitfall`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # ergo.py — validator, digest, and exporter for ergo data pages.
-# Format: https://github.com/lavallee/ergo (SPEC.md) · ergo format 0.5 · tool 0.5.0
+# Format: https://github.com/lavallee/kickstand (SPEC.md) · ergo format 0.5 · tool 0.5.0
 # Stdlib only, Python >= 3.11 (tomllib). Vendor this file freely; it has no deps.
 """
 Usage:

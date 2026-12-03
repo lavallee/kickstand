@@ -7,7 +7,7 @@ against something.
 **Most of its arguments shipped in 0.5** and are no longer proposals:
 `[quote]` and `[reference]` (§8), `[dataset.acquisition]` with a closed
 `access` field (§4), `produced_from` and `about = "handling"` (§4–5), and
-`ergo scan` plus `skills/ergo/reading-implementations.md` (§12–13). Where a
+`ergo scan` plus `skills/kickstand/reading-implementations.md` (§12–13). Where a
 section below says a thing has "no home", read it as the argument that
 produced the change rather than a description of the format. What remains
 unspecified: the fetch receipt (a content hash on `derived_from`, so

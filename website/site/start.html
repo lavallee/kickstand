@@ -15,15 +15,16 @@
 <body>
 
 <nav class="site-nav">
-  <a class="brand" href="index.html">ergo</a>
+  <a class="brand" href="index.html">Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="walkthrough.html">Walkthrough</a>
     <a href="format.html">Format</a>
     <a href="page.html">Example page</a>
     <a href="start.html">Start</a>
+    <a href="directory/">Directory</a>
     <a href="review/">Background</a>
-    <a href="https://github.com/lavallee/ergo">GitHub</a>
+    <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -50,9 +51,13 @@
         offer the public-safe part back. Everything below can be done by hand, but this is
         what makes it happen without being asked.</p>
       <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace</code></div>
-      <div class="cmd"><code>/plugin install ergo@lyra-forge</code></div>
+      <div class="cmd"><code>/plugin install kickstand@lyra-forge</code></div>
+      <p>In Codex:</p>
+      <div class="cmd"><code>codex plugin marketplace add lyra-forge/marketplace
+codex plugin add kickstand@lyra-forge</code></div>
+      <p>Looking for a source? <a href="directory/">Browse the public directory</a>.</p>
       <p>Start a new session afterwards. Not using Claude Code? Copy
-        <a href="https://github.com/lavallee/ergo/tree/main/skills/ergo">skills/ergo/</a>
+        <a href="https://github.com/lavallee/kickstand/tree/main/skills/kickstand">skills/kickstand/</a>
         into whatever your agent reads.</p>
     </li>
 
@@ -62,7 +67,7 @@
         is recorded in its header, and a repository that carries its own validator can
         still be checked in five years.</p>
       <div class="cmd"><code>mkdir -p tools docs/data</code></div>
-      <div class="cmd"><code>curl -sSLo tools/ergo.py https://raw.githubusercontent.com/lavallee/ergo/main/tools/ergo.py</code></div>
+      <div class="cmd"><code>curl -sSLo tools/ergo.py https://raw.githubusercontent.com/lavallee/kickstand/main/tools/ergo.py</code></div>
     </li>
 
     <li>
@@ -143,7 +148,7 @@ them, and `python3 tools/ergo.py check docs/data --repo .` validates that
 contract.</code></pre>
       </div>
       <p>For agents that maintain the pages as well as read them, copy
-        <a href="https://github.com/lavallee/ergo/blob/main/skills/ergo/SKILL.md">the
+        <a href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md">the
         skill</a> into your skills directory. It covers both roles: consulting the
         registry before writing code, and registering an issue at the moment of
         discovery.</p>
@@ -185,11 +190,11 @@ contract.</code></pre>
 
 <footer class="site-foot">
   <div class="site-foot__inner">
-    <p>ergo — format and tooling for data pages. MIT licensed.</p>
+    <p>Kickstand uses the Ergo data-page format. MIT licensed.</p>
     <p>
-      <a href="https://github.com/lavallee/ergo">Repository</a> ·
-      <a href="https://github.com/lavallee/ergo/blob/main/SPEC.md">Spec</a> ·
-      <a href="https://github.com/lavallee/ergo/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/lavallee/kickstand">Repository</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/blob/main/CONTRIBUTING.md">Contributing</a>
     </p>
   </div>
 </footer>

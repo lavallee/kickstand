@@ -1,4 +1,4 @@
-# ergo — the data page format
+# The Ergo data-page format
 
 **Status:** draft v0.5 · 2026-07-31
 **What this is:** a spec for documenting datasets the way working data
@@ -1252,7 +1252,7 @@ alongside the pages:
 ```toml
 [[source]]
 name = "default"
-url = "https://raw.githubusercontent.com/lavallee/ergo-directory/main/directory.json"
+url = "https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json"
 
 [[source]]
 name = "my-newsroom"
@@ -1395,8 +1395,8 @@ python3 tools/ergo.py new     SLUG [--dir DIR]
 
 ## 13. Skills — teaching agents the format
 
-The repo ships `skills/ergo/SKILL.md`, an agent skill covering both roles,
-plus `skills/ergo/reading-implementations.md`, loaded on demand when
+The repo ships `skills/kickstand/SKILL.md`, an agent skill covering both roles,
+plus `skills/kickstand/reading-implementations.md`, loaded on demand when
 bootstrapping a page from a codebase (§12, `scan`):
 
 - **Consuming:** on first contact with a dataset, read the digest, then the
@@ -1500,7 +1500,7 @@ in a host project may depend on an export that the page can't regenerate.
   of its upstream's issues it inherits, rather than leaving a reader to follow
   `produced_from` and work it out.
 - **A directory at more than one publisher's scale.** One exists —
-  [ergo-directory](https://github.com/lavallee/ergo-directory), the default
+  [ergo-directory](https://github.com/lavallee/kickstand-directory), the default
   in `ergo-sources.toml`, with its own validator that enforces the one-home
   rule mechanically. Every entry in it today comes from a single publisher,
   so nothing has yet tested the parts a format cannot settle: who merges, who

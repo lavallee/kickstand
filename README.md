@@ -1,7 +1,16 @@
-# ergo
+# Kickstand
 
-**ergo helps you and your agents work around data pitfalls, and share what
-you've learned.**
+**Know what you’re working with.**
+
+Kickstand is a shared reference for what people and agents have learned about
+using public datasets. Find which joins work, which releases can be compared,
+and what to watch for. Add what you find as the data changes.
+
+[Browse the directory](https://kickstand.fyi/directory/) or [get started](https://kickstand.fyi/start.html).
+
+Kickstand succeeds [Ergo](https://github.com/lavallee/ergo) and uses its 0.5
+data-page format. Existing pages, code anchors, and vendored validators work
+with the new project.
 
 Anyone who has worked with government data knows the real burden isn't the
 schema. It's the pitfalls: the misspelled columns, the suppression markers
@@ -20,7 +29,7 @@ left to rediscover dataset issues unaided find roughly a third of them.
 | **When something bites** | Record it where the next person will find it, at the moment you learned it |
 | **Later, deliberately** | Offer the shareable part upstream — usually to a directory, since a private repo's page is published but unpatchable. Never automatically, and never for a dataset that isn't public |
 
-Most of that runs through the [skill](skills/ergo/SKILL.md): the agent already
+Most of that runs through the [skill](skills/kickstand/SKILL.md): the agent already
 in your session is the one that just helped you work around a jam value, and
 it is holding everything the record needs. That's the difference from every
 documentation tradition that came before — the moment of learning and the
@@ -38,7 +47,7 @@ python3 tools/ergo.py scan src/          # places where someone already handled 
 
 `scan` is a cheap pre-pass — eleven regexes that find *where to look*. The
 reading is in
-[skills/ergo/reading-implementations.md](skills/ergo/reading-implementations.md),
+[skills/kickstand/reading-implementations.md](skills/kickstand/reading-implementations.md),
 which puts tests, fixtures, NEWS files and commit history ahead of the parsing
 code, because that's where the reasons are. Run against three open-source
 packages it recovered most of a hand-built reference catalog's findings and
@@ -66,8 +75,6 @@ without guesswork and an agent reads with nothing in between:
   a date, `[reference]` for what other people have already built, and
   `[validation]` for what happened when a claim met real files.
 
-Data + documented caveats ⇒ justified use. Hence the name.
-
 The pages are plain files in your repo. That matters more than readability:
 they sit next to the code they describe, they diff legibly in a pull request,
 and nothing sits between an agent and the text.
@@ -78,26 +85,26 @@ The skill is the product, so the shortest path is the plugin. In Claude Code:
 
 ```
 /plugin marketplace add lyra-forge/marketplace
-/plugin install ergo@lyra-forge
+/plugin install kickstand@lyra-forge
 ```
 
 In Codex:
 
 ```bash
 codex plugin marketplace add lyra-forge/marketplace
-codex plugin add ergo@lyra-forge
+codex plugin add kickstand@lyra-forge
 ```
 
 Start a new session. Your agent now knows to look for what is already known
 about a dataset before touching it, and how to write down what it learns. The
-installed skill is `/ergo:ergo` in Claude Code and `$ergo:ergo` in Codex.
+installed skill is `/kickstand:kickstand` in Claude Code and `$kickstand:kickstand` in Codex.
 
 The validator installs separately, and deliberately not as a package — it is a
 single dependency-free file you copy into the repository that holds the pages,
 so a project can still be checked in five years:
 
 ```bash
-curl -sSLo tools/ergo.py https://raw.githubusercontent.com/lavallee/ergo/main/tools/ergo.py
+curl -sSLo tools/ergo.py https://raw.githubusercontent.com/lavallee/kickstand/main/tools/ergo.py
 ```
 
 Then:
@@ -108,7 +115,7 @@ python3 tools/ergo.py check docs/data --repo .          # gate the corpus
 python3 tools/ergo.py digest docs/data --write docs/data/INDEX.md
 ```
 
-Not using Claude Code or Codex? Copy [`skills/ergo/`](skills/ergo/) into
+Not using Claude Code or Codex? Copy [`skills/kickstand/`](skills/kickstand/) into
 whatever your agent reads, and plant a two-line pointer in `AGENTS.md` so it
 finds the pages.
 
@@ -118,12 +125,12 @@ finds the pages.
 and practice registries and their taxonomies, code linkage, what backs a page,
 the index/digest, directories, authoring discipline, tooling, and interop.
 
-**[The site](https://lavallee.github.io/ergo/)** is the illustrated version: a
-[walkthrough](https://lavallee.github.io/ergo/walkthrough.html) of one page
+**[The site](https://kickstand.fyi/)** is the illustrated version: a
+[walkthrough](https://kickstand.fyi/walkthrough.html) of one page
 being built by real commands (including the three times the validator
-refuses), the [format map](https://lavallee.github.io/ergo/format.html), the
-[example page](https://lavallee.github.io/ergo/page.html) rendered from its own
-export, and a [start guide](https://lavallee.github.io/ergo/start.html). Built
+refuses), the [format map](https://kickstand.fyi/format.html), the
+[example page](https://kickstand.fyi/page.html) rendered from its own
+export, and a [start guide](https://kickstand.fyi/start.html). Built
 from this repository by `website/build.py`, so it cannot describe a format the
 tool no longer enforces.
 
@@ -133,7 +140,7 @@ practice, agency documentation, agent-readable docs — the same gap everywhere:
 **caveats live in prose.** No existing format makes an issue scoped, typed,
 versioned, and code-linked at once.
 
-**[Models and data](https://lavallee.github.io/ergo/review/)** is the background:
+**[Models and data](https://kickstand.fyi/review/)** is the background:
 what the benchmark record actually shows about models doing data work — which
 parts have improved, which have not, what supplying documentation is measurably
 worth, and which stages of a data project nobody is measuring at all. It makes
@@ -145,7 +152,7 @@ write one, which is nearly always.
 
 ## Design commitments
 
-Shared with ergo's sibling, [flip](https://github.com/lavallee/flip):
+Shared with Kickstand’s sibling, [flip](https://github.com/lavallee/flip):
 
 - **Plain files, no services.** Markdown with embedded TOML blocks. Readable
   with `less`, diffable with `git`, parseable with Python ≥ 3.11's stdlib.
