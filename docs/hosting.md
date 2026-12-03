@@ -19,8 +19,9 @@ Pages URL is [lavallee.github.io/kickstand](https://lavallee.github.io/kickstand
 To attach the custom domain, set `kickstand.fyi` in the repository’s Pages
 settings. The Cloudflare DNS records at the apex use GitHub Pages’ four IPv4
 addresses with proxying disabled. Confirm that Pages accepts the DNS records and
-has issued the certificate, then enable HTTPS enforcement and check the four
-public routes at the custom domain. See the [GitHub Pages custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+has issued the certificate, then enable HTTPS enforcement. Set `SITE_URL` in
+`website/build_directory.py` to the new origin, rebuild and deploy. Check the
+public routes and sitemap on the custom domain. See the [GitHub Pages custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## Refresh public dataset summaries
 

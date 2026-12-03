@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 WEBSITE = Path(__file__).resolve().parents[1] / "website"
 sys.path.insert(0, str(WEBSITE))
 
-from build_directory import build_directory, public_url
+from build_directory import SITE_URL, build_directory, public_url
 
 
 class DirectoryTest(unittest.TestCase):
@@ -18,11 +18,14 @@ class DirectoryTest(unittest.TestCase):
             build_directory(WEBSITE, site)
             listing = (site / "directory" / "index.html").read_text()
             sitemap = (site / "sitemap.xml").read_text()
+            robots = (site / "robots.txt").read_text()
+            self.assertIn(f"Sitemap: {SITE_URL}/sitemap.xml", robots)
             for entry in entries:
                 report = f'reports/{entry["slug"]}.html'
                 html = (site / "directory" / report).read_text()
                 self.assertIn(report, listing)
-                self.assertIn(f"/directory/{report}", sitemap)
+                self.assertIn(f"<loc>{SITE_URL}/directory/{report}</loc>", sitemap)
+                self.assertIn(f'rel="canonical" href="{SITE_URL}/directory/{report}"', html)
                 self.assertIn(public_url(entry["report"]), html)
                 self.assertIn(public_url(entry["subject"]), html)
                 if entry["corrections"]:

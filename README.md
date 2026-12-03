@@ -6,11 +6,11 @@ Kickstand is a shared reference for what people and agents have learned about
 using public datasets. Find which joins work, which releases can be compared,
 and what to watch for. Add what you find as the data changes.
 
-[Browse dataset reports](https://kickstand.fyi/directory/) · [Install and try a lookup](https://kickstand.fyi/start.html) · [Sharing and privacy](https://kickstand.fyi/start.html#sharing)
+[Browse dataset reports](https://lavallee.github.io/kickstand/directory/) · [Install and try a lookup](https://lavallee.github.io/kickstand/start.html) · [Sharing and privacy](https://lavallee.github.io/kickstand/start.html#sharing)
 
 **Try it with a real question.** Which New Jersey graduation rate can you
 compare across years? The report points to the State four-year rate and
-explains which years are available. [Read the report summary](https://kickstand.fyi/directory/reports/spr.html).
+explains which years are available. [Read the report summary](https://lavallee.github.io/kickstand/directory/reports/spr.html).
 
 Kickstand succeeds [Ergo](https://github.com/lavallee/ergo) and uses its 0.5
 data-page format. Existing pages, code anchors, and vendored validators work
@@ -131,12 +131,12 @@ finds the pages.
 and practice registries and their taxonomies, code linkage, what backs a page,
 the index/digest, directories, authoring discipline, tooling, and interop.
 
-**[The site](https://kickstand.fyi/)** is the illustrated version: a
-[walkthrough](https://kickstand.fyi/walkthrough.html) of one page
+**[The site](https://lavallee.github.io/kickstand/)** is the illustrated version: a
+[walkthrough](https://lavallee.github.io/kickstand/walkthrough.html) of one page
 being built by real commands (including the three times the validator
-refuses), the [format map](https://kickstand.fyi/format.html), the
-[example page](https://kickstand.fyi/page.html) rendered from its own
-export, and a [start guide](https://kickstand.fyi/start.html). Built
+refuses), the [format map](https://lavallee.github.io/kickstand/format.html), the
+[example page](https://lavallee.github.io/kickstand/page.html) rendered from its own
+export, and a [start guide](https://lavallee.github.io/kickstand/start.html). Built
 from this repository by `website/build.py`, so it cannot describe a format the
 tool no longer enforces.
 
@@ -146,7 +146,7 @@ practice, agency documentation, agent-readable docs — the same gap everywhere:
 **caveats live in prose.** No existing format makes an issue scoped, typed,
 versioned, and code-linked at once.
 
-**[Models and data](https://kickstand.fyi/review/)** is the background:
+**[Models and data](https://lavallee.github.io/kickstand/review/)** is the background:
 what the benchmark record actually shows about models doing data work — which
 parts have improved, which have not, what supplying documentation is measurably
 worth, and which stages of a data project nobody is measuring at all. It makes
