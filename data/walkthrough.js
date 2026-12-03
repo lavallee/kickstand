@@ -1,5 +1,5 @@
 window.__ERGO_WALK__ = {
-  "generated": "2026-12-03T00:45:23+00:00",
+  "generated": "2026-12-03T00:50:40+00:00",
   "dataset": {
     "slug": "ridgeway-311",
     "title": "Ridgeway County 311 service requests"
