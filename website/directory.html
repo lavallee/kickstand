@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public dataset reports | Kickstand</title>
+<meta name="description" content="Search public dataset reports by name, topic, publisher or source URL.">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<nav class="site-nav">
+  <a class="brand" href="../index.html">Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../start.html">Install</a>
+    <a href="../start.html#sharing">Sharing and privacy</a>
+    <a href="https://github.com/lavallee/kickstand-directory">Directory repository</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<main class="page">
+  <header>
+    <h1>Public dataset reports</h1>
+    <p class="lede">Read what people learned while working with a source. The current directory covers {{collection}}.</p>
+    <p><a href="https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json">Machine-readable index</a> ·
+      <a href="https://github.com/lavallee/kickstand-directory/blob/main/CONTRIBUTING.md">Add a dataset report</a></p>
+  </header>
+  <div class="directory-search" hidden>
+    <label for="dataset-search">Search reports</label>
+    <input id="dataset-search" type="search" placeholder="Try graduation, school funding or a source URL" autocomplete="off">
+    <p id="dataset-count" role="status"></p>
+  </div>
+  <p id="dataset-empty" hidden>Try a publisher name or a shorter phrase. A missing report means the directory has no match for this search.</p>
+  <ul class="directory-list" id="dataset-list">
+{{reports}}
+  </ul>
+  <p class="demo-note">Each report keeps its original author and correction route. Multiple reports can cover the same source from different perspectives.</p>
+</main>
+<script src="../directory.js"></script>
+<script src="../site.js"></script>
+<script src="../lib/artoo-kit/kit.js"></script>
+</body>
+</html>

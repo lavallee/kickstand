@@ -1,6 +1,6 @@
 {
   "name": "kickstand",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Find what others have learned about public datasets and share what you confirm. Uses the Ergo data-page format.",
   "author": {
     "name": "Marc Lavallee"

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start — your first data page in ten minutes</title>
-<meta name="description" content="Vendor one Python file, scaffold a page, register the issue you already know about, anchor the code that handles it, and put the check in CI.">
+<title>Use Kickstand | Install, read and share</title>
+<meta name="description" content="Install Kickstand for Claude Code or Codex, look up your first public dataset, and decide what your agent may share.">
 <link rel="icon" href="lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
@@ -32,34 +32,57 @@
 <main class="page page--narrow">
 
   <header>
-    <p class="section-kicker">Start</p>
-    <h1>Your first data page in ten minutes</h1>
-    <p class="lede">From an empty repository to a documented dataset with the check
-      running in CI. Step one wants Claude Code; everything after it needs Python 3.11
-      and nothing else, and works by hand if you would rather.</p>
-    <p class="demo-note">Start with a dataset you already know something about. The point
-      of the first page is not to be complete — it is to get the one issue that has
-      already cost you a day out of your head and into a file.</p>
+    <h1>Use Kickstand with your agent</h1>
+    <p class="lede">Look up what others learned before you use a public dataset.
+      <a href="directory/index.html">Browse the reports</a> directly to try it.</p>
+    <p><a href="#install">Install the skill</a> · <a href="#sharing">Sharing and privacy</a> ·
+      <a href="#write">Write a data page</a></p>
   </header>
 
-  <ol class="steps">
-
-    <li>
-      <h3>Install the plugin</h3>
-      <p>The skill is the part your agent uses. It teaches it to look for what is already
-        known about a dataset before touching it, to write down what it learns, and to
-        offer the public-safe part back. Everything below can be done by hand, but this is
-        what makes it happen without being asked.</p>
-      <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace</code></div>
-      <div class="cmd"><code>/plugin install kickstand@lyra-forge</code></div>
-      <p>In Codex:</p>
-      <div class="cmd"><code>codex plugin marketplace add lyra-forge/marketplace
+  <section class="prose" id="install">
+    <h2>Install the skill</h2>
+    <p>In Claude Code:</p>
+    <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace
+/plugin install kickstand@lyra-forge</code></div>
+    <p>In Codex:</p>
+    <div class="cmd"><code>codex plugin marketplace add lyra-forge/marketplace
 codex plugin add kickstand@lyra-forge</code></div>
-      <p>Looking for a source? <a href="directory/">Browse the public directory</a>.</p>
-      <p>Start a new session afterwards. Not using Claude Code? Copy
-        <a href="https://github.com/lavallee/kickstand/tree/main/skills/kickstand">skills/kickstand/</a>
-        into whatever your agent reads.</p>
-    </li>
+    <h3>Try a lookup</h3>
+    <p>Start a new session. Invoke the Kickstand skill and give it a question like this:</p>
+    <div class="record"><pre><code>Can I use the 2023 and 2024 American Community Survey five-year releases to
+compare household income for the same census tract? Use Kickstand to check.
+Link to the report and tell me what still needs verification.</code></pre></div>
+    <p>You should get an explanation of why the releases overlap, a better pair
+      to start with, and checks for geography and uncertainty.
+      <a href="directory/reports/acs-5year.html">Read the report yourself</a>.</p>
+  </section>
+
+  <section class="prose" id="sharing">
+    <h2>Sharing and privacy</h2>
+    <dl class="directory-facts">
+      <dt>When you look up a dataset</dt>
+      <dd>The skill checks local documentation and can download public indexes and reports.
+        It matches the downloaded index locally. Private or unidentified inputs stay local.</dd>
+      <dt>When you learn something new</dt>
+      <dd>The agent can offer a draft in the conversation if you confirmed a finding in
+        another release or found an evidence-backed correction. Ordinary lookups need no contribution.</dd>
+      <dt>Before anything is sent</dt>
+      <dd>Review the exact text or diff and where it would go. A public issue, comment, pull
+        request or upload requires your approval of that specific submission.
+        You can edit, decline or keep the draft local.</dd>
+    </dl>
+    <p>For a read-only session, ask: “Look up the report and cite it. Keep any findings in this session.”</p>
+    <p>A useful draft names the release, the finding, what was checked, a public evidence
+      link, and what the result covers. It leaves out private details, credentials,
+      unpublished results and raw rows. If the report has no public correction route,
+      keep the draft local.</p>
+    <p>The plugin provides instructions to your agent. The harness controls network
+      and publishing permissions. <a href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md#lookup-and-sharing-boundaries">Read the skill's instructions</a>.</p>
+  </section>
+
+  <h2 id="write">Write your first data page</h2>
+  <p>Start with one issue that cost you time. The validator needs Python 3.11 or newer.</p>
+  <ol class="steps">
 
     <li>
       <h3>Vendor the tool</h3>
@@ -171,8 +194,7 @@ contract.</code></pre>
       is computed one way and not another, that is a <code>[practice]</code> rather than an
       issue — see <a href="format.html">the format map</a>. It should name the plausible
       wrong move it replaces; if nothing is being ruled out, you are writing documentation.</p>
-    <p><strong>Publish the bundle.</strong> If the data is public, the documentation
-      probably should be too. <code>publish</code> writes a served directory: an
+    <p><strong>Publish the bundle.</strong> If you want to share a report about public data, first review what the projection contains. <code>publish</code> writes a served directory: an
       <code>index.json</code> plus each page's public projection, with your rebuild
       runbooks and repo paths stripped out.</p>
     <div class="cmd"><code>python3 tools/ergo.py publish docs/data --dir site/ergo --base-url https://example.org/ergo/</code></div>
@@ -181,7 +203,7 @@ contract.</code></pre>
       URL, recognition signatures — to open against someone else's directory file, and your
       page stays yours.</p>
     <p>If your repository is private, a bundle served out of it is readable by anyone and
-      fixable by nobody. Contribute the page itself instead; the directory becomes its home,
+      fixable by nobody. If you choose to publish it, you can propose a reviewed report for the directory to host,
       and <code>diverge</code> keeps your working copy and the public one in step.</p>
     <p><a href="walkthrough.html">Watch all of this happen with real output →</a></p>
   </section>
