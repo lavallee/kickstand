@@ -121,6 +121,13 @@ python3 tools/ergo.py check docs/data --repo .          # gate the corpus
 python3 tools/ergo.py digest docs/data --write docs/data/INDEX.md
 ```
 
+To try the validator right away on this repository's bundled example and templates:
+
+```bash
+python3 tools/ergo.py check examples templates --strict
+# 2 page(s), 6 issue(s), 3 practice(s): 0 error(s), 0 warning(s)
+```
+
 Not using Claude Code or Codex? Copy [`skills/kickstand/`](skills/kickstand/) into
 whatever your agent reads, and plant a two-line pointer in `AGENTS.md` so it
 finds the pages.
@@ -170,6 +177,12 @@ Shared with Kickstand’s sibling, [flip](https://github.com/lavallee/flip):
   rewrites your pages.
 - **Plain language.** Real terms of art from data work where they're more
   precise, ordinary English otherwise, and nothing invented.
+
+## Non-goals
+
+- **Not a hosted catalog or metadata service:** Pages live as plain Markdown/TOML files next to your code, with no server or database required.
+- **Not a runtime data-validation library:** Tools like Great Expectations, Pandera, or dbt tests check your rows at runtime; Kickstand records the dataset quirks, comparability breaks, and practices that tell you *what* to check and why.
+- **Not a dataset host or schema registry:** Pages link to upstream sources and document pitfalls rather than mirroring raw data or replacing formal schemas.
 
 Status: spec draft v0.5, proven against
 [njschooldata](https://github.com/lavallee/njschooldata)'s NJ DOE datasets and
