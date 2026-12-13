@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures · Kickstand</title>
+<meta name="description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
+<link rel="canonical" href="https://kickstand.fyi/datasets/social-capital-atlas/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/social-capital-atlas.md">
+<meta property="og:title" content="Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures · Kickstand">
+<meta property="og:description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
+<meta property="og:url" content="https://kickstand.fyi/datasets/social-capital-atlas/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Social Capital Atlas (Opportunity Insights)",
+  "description": "In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.",
+  "url": "https://kickstand.fyi/datasets/social-capital-atlas/",
+  "sameAs": "https://socialcapital.org/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Opportunity Insights"
+  },
+  "keywords": [
+    "Economic Mobility",
+    "social-capital-atlas",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is economic connectedness (ec_zip) in the Social Capital Atlas twice the raw friend share?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Opportunity Insights defines ec_zip as the average of twice the high-SES friend share across low-SES people in a ZIP area. Keep the published scale for comparisons and when using ec_se_zip, or divide by two to report the underlying 0–1 share while retaining the privacy-noise caveat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is included in the Social Capital Atlas primary sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The primary sample consists of active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Reports should state this eligibility rather than describing estimates as representing all ages and social networks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some ZIP areas disappear or show missing values when mapping the Social Capital Atlas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two issues cause gaps: the 2022 Atlas ZIP CSV includes identifiers shorter than five characters that fail to join unless read as text and padded to five characters, and privacy thresholds withhold connectedness metrics below 100 low-SES and 100 high-SES users (and volunteering, clustering, and support ratios below 100 users). Keep missing cells separate from zero."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Economic Mobility · Opportunity Insights · 9 verified items</p>
+    <h1>Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures</h1>
+    <p class="v2-lead">Civic journalists, researchers, nonprofits, and residents rely on Opportunity Insights&#x27; Social Capital Atlas to examine economic mobility, economic connectedness, exposure, friending bias, volunteering rates, and community cohesion across U.S. ZIP areas, counties, and cities. Because these figures inform local reporting and policy analysis, misreading the metric scale, sample eligibility, privacy thresholds, or geographic crosswalks can distort neighborhood comparisons.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Direct answer</p>
+      <p>In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/economic-connectedness-ec-zip-doubled-scale/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://socialcapital.org/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../social-capital-atlas.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“What share of friends of low-SES residents in a ZIP area are high-SES, and how does economic connectedness compare across neighboring ZIP areas?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
+        <h3>What an unguided agent gets wrong</h3>
+        <p>Reads ec_zip directly as a 0–1 proportion, doubling the implied high-SES friend share (social-capital-atlas/ec-scale), while joining unpadded ZIP codes that drop areas with leading zeros (social-capital-atlas/zcta-key) and describing the result as all residents rather than the May 28, 2022 Facebook user sample (social-capital-atlas/analysis-population).</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
+        <h3>The fact that catches it before publication</h3>
+        <p>Editor&#x27;s Receipt confirms ec_zip is either kept on its published 2x scale alongside ec_se_zip or divided by two with the privacy-noise caveat noted, reports five-character text ZIP/ZCTA join coverage, and states the May 28, 2022 Facebook user sample eligibility.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 verified pitfalls</h2>
+    <article class="v2-trap" id="social-capital-atlas/ec-scale">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/ec-scale</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Economic connectedness (ec_zip) is scaled to twice the underlying friend share</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area. Reading the published value as an unscaled 0–1 proportion doubles the implied share.</div>
+    <div><strong>What to do:</strong> Use the published scale for comparisons and when pairing with ec_se_zip. Divide by two if expressing the underlying share on a 0–1 scale, and retain the privacy-noise caveat.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf</a></div>
+</article><article class="v2-trap" id="social-capital-atlas/analysis-population">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/analysis-population</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Primary sample covers active Facebook users aged 25–44, not all residents</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The primary sample includes active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Omitting this eligibility makes estimates read as if they represent all ages and social networks.</div>
+    <div><strong>What to do:</strong> Explicitly describe the sample eligibility criteria and May 28, 2022 reference date whenever generalizing about local residents.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf</a></div>
+</article><article class="v2-trap" id="social-capital-atlas/zcta-key">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/zcta-key</strong> · probe · retrieved 2026-12-05</div>
+  <h3>ZIP identifiers shorter than five characters silently drop from joins</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The 2022 Atlas ZIP CSV includes identifiers shorter than five characters. Joining unpadded keys or parsing them as integers can silently drop areas from maps and tables.</div>
+    <div><strong>What to do:</strong> Read the ZIP identifier as text, restore it to five characters with leading zeros, and use a ZCTA-compatible join key.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://socialcapital.org/">https://socialcapital.org/</a></div>
+</article><article class="v2-trap" id="social-capital-atlas/thresholds-connectedness">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/thresholds-connectedness</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Privacy suppression thresholds differ by metric and must not be filled with zero</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Economic connectedness, exposure, and friending bias are released only for cells with at least 100 low-SES and at least 100 high-SES Facebook users. Filling missing values with zero produces spurious low-connectedness areas.</div>
+    <div><strong>What to do:</strong> Keep missing measures separate from zero and check privacy release rules before comparing geographic coverage across measures.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf</a></div>
+</article><article class="v2-trap" id="social-capital-atlas/crosswalk-date-is-not-measure-date">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/crosswalk-date-is-not-measure-date</strong> · issue · retrieved 2026-12-05</div>
+  <h3>Crosswalk vintage year can overwrite the 2022 Atlas measure year</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Urban Institute issue 363 documented a join that replaced the Atlas metric year 2022 with the crosswalk year 2020, turning a geography vintage into a false observation year in a longitudinal file.</div>
+    <div><strong>What to do:</strong> Keep the Atlas measure year and the crosswalk vintage year in distinct fields and verify the output year after joining.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://api.github.com/repos/UI-Research/mobility-from-poverty/issues/363">https://api.github.com/repos/UI-Research/mobility-from-poverty/issues/363</a></div>
+</article><article class="v2-trap" id="social-capital-atlas/city-crosswalk-vintage">
+  <div class="v2-inline-meta"><strong>social-capital-atlas/city-crosswalk-vintage</strong> · code · retrieved 2026-12-05</div>
+  <h3>Mismatched ZCTA or postal ZIP crosswalks shift or drop city estimates</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The Urban Institute city workflow maps Atlas ZIP measures using a crosswalk from 2010 ZCTAs to 2021 Census Places. Substituting a newer ZCTA vintage or a postal ZIP crosswalk can shift or drop observations.</div>
+    <div><strong>What to do:</strong> Match the crosswalk to both geography vintages before deriving city estimates and measure join coverage explicitly.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://socialcapital.org/">https://socialcapital.org/</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Keep ec_zip on its published scale for comparisons and with ec_se_zip, or divide by two when expressing the underlying high-SES friend share on a 0–1 scale while retaining the privacy-noise caveat.</li><li>Read ZIP, county, and state identifiers as text, pad ZIP keys shorter than five characters to five digits, and verify join coverage against a 2010 ZCTA-compatible crosswalk.</li><li>Preserve suppressed cells as missing rather than zero, and check availability separately for connectedness metrics (at least 100 low-SES and 100 high-SES users) versus volunteering and cohesion metrics (at least 100 users).</li><li>Keep the 2022 Atlas measure year separate from any crosswalk vintage year and verify the output year after every geographic join.</li><li>State the primary sample definition (active U.S. Facebook users aged 25–44 with at least 100 U.S.-based friends and a residential ZIP as of May 28, 2022) when generalizing about residents.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 verified public items for social-capital-atlas</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>social-capital-atlas/analysis-population</code></td><td>definition</td><td>The primary sample includes active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022.</td><td>Describe sample eligibility when generalizing about residents.</td><td><a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/city-crosswalk-vintage</code></td><td>implementation</td><td>The Urban Institute city workflow uses a crosswalk from 2010 ZCTAs to 2021 Census Places for the Atlas ZIP measures.</td><td>Match the crosswalk to both geography vintages before deriving city estimates, and measure coverage of the join.</td><td><a href="https://socialcapital.org/">code</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/crosswalk-date-is-not-measure-date</code></td><td>pitfall</td><td>Urban Institute issue 363 reports that its join replaced the metric year 2022 with the crosswalk year 2020.</td><td>Keep the Atlas year and the crosswalk year in distinct fields. Check the output year after the join.</td><td><a href="https://api.github.com/repos/UI-Research/mobility-from-poverty/issues/363">issue</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/ec-scale</code></td><td>definition</td><td>ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area.</td><td>Use the published scale for comparisons. Divide by two if expressing the underlying share on a 0–1 scale, and retain the privacy-noise caveat.</td><td><a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/ec-standard-error</code></td><td>tip</td><td>The Atlas defines the ZIP economic connectedness standard error to include sampling error and privacy-noise error.</td><td>Use ec_se_zip for uncertainty on the published ec_zip estimate and keep both fields at their published scale.</td><td><a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/standardize-location-keys</code></td><td>implementation</td><td>The Urban Institute implementation standardizes ZIP, county and state FIPS formats and removes missing economic connectedness values as part of its cleaning.</td><td>Normalize geographic identifiers as text and measure missingness before filtering to rows usable for estimation.</td><td><a href="https://socialcapital.org/">code</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/thresholds-cohesion</code></td><td>pitfall</td><td>Volunteering rates, clustering and support ratios are released only for cells with at least 100 Facebook users.</td><td>Check availability separately for volunteering and cohesion measures when building a multi-measure table.</td><td><a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/thresholds-connectedness</code></td><td>pitfall</td><td>Economic connectedness, exposure and friending bias are released only for cells with at least 100 low-SES and at least 100 high-SES Facebook users.</td><td>Keep missing measures separate from zero and avoid comparing coverage across measures without checking the privacy rules.</td><td><a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>social-capital-atlas/zcta-key</code></td><td>pitfall</td><td>The 2022 Atlas ZIP CSV includes identifiers shorter than five characters.</td><td>Read the identifier as text, restore it to five characters and use a ZCTA-compatible join key.</td><td><a href="https://socialcapital.org/">probe</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why is economic connectedness (ec_zip) in the Social Capital Atlas twice the raw friend share?</h3><p>Opportunity Insights defines ec_zip as the average of twice the high-SES friend share across low-SES people in a ZIP area. Keep the published scale for comparisons and when using ec_se_zip, or divide by two to report the underlying 0–1 share while retaining the privacy-noise caveat.</p></div><div class="v2-faq__item"><h3>Who is included in the Social Capital Atlas primary sample?</h3><p>The primary sample consists of active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Reports should state this eligibility rather than describing estimates as representing all ages and social networks.</p></div><div class="v2-faq__item"><h3>Why do some ZIP areas disappear or show missing values when mapping the Social Capital Atlas?</h3><p>Two issues cause gaps: the 2022 Atlas ZIP CSV includes identifiers shorter than five characters that fail to join unless read as text and padded to five characters, and privacy thresholds withhold connectedness metrics below 100 low-SES and 100 high-SES users (and volunteering, clustering, and support ratios below 100 users). Keep missing cells separate from zero.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics · Kickstand</title>
+<meta name="description" content="NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New">
+<link rel="canonical" href="https://kickstand.fyi/problems/nypd-complaint-data-fbi-ucr-mismatch/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/nypd-complaint-data-fbi-ucr-mismatch.md">
+<meta property="og:title" content="Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics · Kickstand">
+<meta property="og:description" content="NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New">
+<meta property="og:url" content="https://kickstand.fyi/problems/nypd-complaint-data-fbi-ucr-mismatch/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics",
+  "description": "NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New York State Penal Law definitions rather than federal UCR definitions. Comparing the two series directly causes definition differences across sources to be mistaken for real shifts in crime rates. Before comparing NYPD complaint totals against UCR figures or other agencies, use a documented crosswalk or switch to a crime series built on matched definitions.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Verify you are not comparing NYPD Penal Law complaint categories directly to FBI UCR totals without a documented crosswalk."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Separate report date from occurrence date, and verify actual report-date coverage in your extract rather than relying on stale dataset descriptions."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Inspect detailed offense classifications for attempted murder under felony assault and note that multi-offense complaints record only the most serious offense."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Aggregate rape, sex-crime, and uncoded complaints at the precinct level so station-house coordinate substitutions are not mapped as incident hotspots."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Order paged API pulls by an explicit unique row key, reconcile any overlap with year-to-date feeds by complaint ID, and record the extract snapshot date."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do NYPD Complaint Data Historic totals differ from FBI UCR crime numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The New York City Police Department publishes complaint categories based on New York State Penal Law definitions, which NYPD notes are not comparable to FBI UCR reported crime. Use a documented crosswalk or a matched-definition series before comparing totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do NYPD crime maps show heavy clusters at police precinct station houses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NYPD assigns rape and sex-crime complaints—as well as many complaints that could not be geocoded—to the precinct station-house location. Use precinct-level groupings instead of treating station-house coordinates as exact incident sites."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can historical NYPD complaint counts change between downloads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. NYPD treats each extract as an approximation of current records because complaints can be revised, and new complaints are released by report date even years after an incident occurred. Always record when and how you pulled your snapshot."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · NYPD Complaint Data Historic</p>
+  <h1>Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New York State Penal Law definitions rather than federal UCR definitions. Comparing the two series directly causes definition differences across sources to be mistaken for real shifts in crime rates. Before comparing NYPD complaint totals against UCR figures or other agencies, use a documented crosswalk or switch to a crime series built on matched definitions.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/nyc-qgea-i56i/">Full nyc-qgea-i56i case study (20 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../nypd-complaint-data-fbi-ucr-mismatch.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Verify you are not comparing NYPD Penal Law complaint categories directly to FBI UCR totals without a documented crosswalk.</li><li>Separate report date from occurrence date, and verify actual report-date coverage in your extract rather than relying on stale dataset descriptions.</li><li>Inspect detailed offense classifications for attempted murder under felony assault and note that multi-offense complaints record only the most serious offense.</li><li>Aggregate rape, sex-crime, and uncoded complaints at the precinct level so station-house coordinate substitutions are not mapped as incident hotspots.</li><li>Order paged API pulls by an explicit unique row key, reconcile any overlap with year-to-date feeds by complaint ID, and record the extract snapshot date.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228">https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do NYPD Complaint Data Historic totals differ from FBI UCR crime numbers?</h3><p>The New York City Police Department publishes complaint categories based on New York State Penal Law definitions, which NYPD notes are not comparable to FBI UCR reported crime. Use a documented crosswalk or a matched-definition series before comparing totals.</p></div><div class="v2-faq__item"><h3>Why do NYPD crime maps show heavy clusters at police precinct station houses?</h3><p>NYPD assigns rape and sex-crime complaints—as well as many complaints that could not be geocoded—to the precinct station-house location. Use precinct-level groupings instead of treating station-house coordinates as exact incident sites.</p></div><div class="v2-faq__item"><h3>Can historical NYPD complaint counts change between downloads?</h3><p>Yes. NYPD treats each extract as an approximation of current records because complaints can be revised, and new complaints are released by report date even years after an incident occurred. Always record when and how you pulled your snapshot.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

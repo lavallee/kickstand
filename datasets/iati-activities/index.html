@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why IATI Aid Totals Miss Projects, Double-Count Countries, and Misread Currencies · Kickstand</title>
+<meta name="description" content="Under the International Aid Transparency Initiative (IATI) 2.03 standard, publishers cannot report recipient geography at both the activity and transaction leve">
+<link rel="canonical" href="https://kickstand.fyi/datasets/iati-activities/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/iati-activities.md">
+<meta property="og:title" content="Why IATI Aid Totals Miss Projects, Double-Count Countries, and Misread Currencies · Kickstand">
+<meta property="og:description" content="Under the International Aid Transparency Initiative (IATI) 2.03 standard, publishers cannot report recipient geography at both the activity and transaction leve">
+<meta property="og:url" content="https://kickstand.fyi/datasets/iati-activities/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "IATI International Aid Transparency Activities",
+  "description": "Under the International Aid Transparency Initiative (IATI) 2.03 standard, publishers cannot report recipient geography at both the activity and transaction levels. If an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and omit activity-level recipient geography altogether. Filtering only activity-level country fields therefore silently drops all transaction-coded aid. To avoid undercounting, inspect transaction-level recipient country and region fields whenever activity-level recipient geography is blank, rather than treating missing activity-level country codes as unallocated aid.",
+  "url": "https://kickstand.fyi/datasets/iati-activities/",
+  "sameAs": "https://iatistandard.org/en/",
+  "creator": {
+    "@type": "Organization",
+    "name": "International Aid Transparency Initiative"
+  },
+  "keywords": [
+    "Global Aid",
+    "iati-activities",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does filtering IATI activities by recipient country miss some aid projects?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Under IATI 2.03, if an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and is forbidden from reporting activity-level recipient geography. Filtering only activity-level country fields omits those transactions; inspect transaction-level recipient geography whenever activity-level geography is absent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I assume IATI transactions without a currency attribute are in USD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. In IATI 2.03, the activity-level currency attribute defines the default currency for financial values in that activity. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher's file; resolve missing transaction currencies against the activity default first, and use value-date rather than transaction-date to choose exchange rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can IATI Datastore CSV exports and advanced searches overcount activities or misattribute country shares?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "IATI Datastore offers three CSV row grains—activity, transaction, and budget—so counting rows in a transaction or budget export as distinct activities inflates counts unless you key on the published iati-identifier. In addition, Datastore advanced search cannot bind multivalued predicates to the same repeated element, so country codes and percentages must be checked together in the returned XML."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Global Aid · International Aid Transparency Initiative · 12 verified items</p>
+    <h1>Why IATI Aid Totals Miss Projects, Double-Count Countries, and Misread Currencies</h1>
+    <p class="v2-lead">Civic journalists, development researchers, nonprofits, and residents rely on International Aid Transparency Initiative (IATI) activity records to track foreign aid commitments, budgets, and disbursements across donors and recipient countries. Because publishers report through a shared XML standard exposed via IATI Datastore and d-portal, reliable totals depend on respecting how the schema handles geography, currency inheritance, and export row grains.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Direct answer</p>
+      <p>Under the International Aid Transparency Initiative (IATI) 2.03 standard, publishers cannot report recipient geography at both the activity and transaction levels. If an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and omit activity-level recipient geography altogether. Filtering only activity-level country fields therefore silently drops all transaction-coded aid. To avoid undercounting, inspect transaction-level recipient country and region fields whenever activity-level recipient geography is blank, rather than treating missing activity-level country codes as unallocated aid.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/iati-missing-transaction-level-country/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://iatistandard.org/en/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../iati-activities.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How much aid did IATI publishers report for a specific recipient country across activities and transactions?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
+        <h3>What an unguided agent gets wrong</h3>
+        <p>An agent filters only on activity-level recipient-country codes (iati-activities/recipient-geography-level), silently omitting every activity whose publisher reports recipient countries at the transaction level instead of the activity level.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
+        <h3>The fact that catches it before publication</h3>
+        <p>Report the count of activities with blank activity-level recipient geography and confirm whether their transactions contain recipient-country or recipient-region codes before summarizing country totals.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 verified pitfalls</h2>
+    <article class="v2-trap" id="iati-activities/recipient-geography-level">
+  <div class="v2-inline-meta"><strong>iati-activities/recipient-geography-level</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Transaction-level geography forbids activity-level country codes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In IATI 2.03, reporting a recipient country or region on any transaction requires reporting it on every transaction and forbids activity-level recipient geography. An activity-level-only country filter silently drops transactions that carry explicit recipient geography.</div>
+    <div><strong>What to do:</strong> Inspect transaction-level recipient country and region fields whenever activity-level recipient geography is absent.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/">https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/</a></div>
+</article><article class="v2-trap" id="iati-activities/recipient-percentage-base">
+  <div class="v2-inline-meta"><strong>iati-activities/recipient-percentage-base</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Multi-country percentages must be weighted and kept within each vocabulary</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> IATI 2.03 defines activity-level recipient percentages as shares of total commitments or total activity budget that must sum to 100 within each vocabulary. Assigning the full commitment to each listed country or pooling overlapping vocabularies overcounts aid.</div>
+    <div><strong>What to do:</strong> Apply the reported shares to the specified commitment or budget base and verify that percentages sum to 100 within each vocabulary.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/">https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/</a></div>
+</article><article class="v2-trap" id="iati-activities/activity-default-currency">
+  <div class="v2-inline-meta"><strong>iati-activities/activity-default-currency</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Currency-less transaction values inherit the activity default currency</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> IATI 2.03 defines the activity currency attribute as the default for financial values; currency only has to be repeated on each monetary value when that default is absent. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher&#x27;s file.</div>
+    <div><strong>What to do:</strong> Resolve any missing transaction currency against the activity default currency attribute before comparing or converting amounts.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/">https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/</a></div>
+</article><article class="v2-trap" id="iati-activities/stable-activity-id">
+  <div class="v2-inline-meta"><strong>iati-activities/stable-activity-id</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Joining updates on descriptions instead of iati-identifier creates duplicates</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> IATI 2.03 requires publishers to keep the published iati-identifier unchanged across subsequent updates. Keying longitudinal loads or merges on mutable titles or descriptions can split a single project into duplicate activities.</div>
+    <div><strong>What to do:</strong> Use the published iati-identifier as the stable activity key when ingesting updated files.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/iati-identifier/">https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/iati-identifier/</a></div>
+</article><article class="v2-trap" id="iati-activities/datastore-repeated-fields-query">
+  <div class="v2-inline-meta"><strong>iati-activities/datastore-repeated-fields-query</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Datastore advanced search does not bind multivalued predicates to the same element</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> IATI Datastore advanced search cannot bind predicates on multivalued fields to the same repeated element, so a country-code match and a percentage match can come from different recipient-country elements on the same activity, attributing a share to the wrong country.</div>
+    <div><strong>What to do:</strong> Verify each recipient country and its percentage together in the returned XML before accepting an activity-level query match.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://docs.datastore.iatistandard.org/en/latest/adv_search/">https://docs.datastore.iatistandard.org/en/latest/adv_search/</a></div>
+</article><article class="v2-trap" id="iati-activities/datastore-csv-row-grain">
+  <div class="v2-inline-meta"><strong>iati-activities/datastore-csv-row-grain</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Counting rows in transaction or budget CSV exports inflates activity counts</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> IATI Datastore provides three separate CSV row grains: activity, transaction, and budget. Counting rows in a transaction or budget export as distinct activities inflates project counts.</div>
+    <div><strong>What to do:</strong> Select the CSV export matching the grain of the measure and count distinct activities using the published activity identifier.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/">https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Inspect transaction-level recipient country and region fields whenever activity-level recipient geography is blank.</li><li>Apply activity-level recipient percentages to the specified commitment or budget base and check that shares sum to 100 within each vocabulary.</li><li>Resolve missing transaction currencies against the activity default currency attribute before comparing or converting amounts.</li><li>Keep the published iati-identifier as the primary activity key across file updates and distinct activity counts.</li><li>Match the IATI Datastore CSV grain (activity, transaction, or budget) to your metric and verify paired country-percentage matches in XML.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 12 verified public items for iati-activities</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>iati-activities/activity-default-currency</code></td><td>pitfall</td><td>IATI 2.03 defines the activity currency attribute as the default for financial values. When the default is absent, currency must be specified for every monetary value.</td><td>Resolve a missing transaction currency against the activity default before comparing or converting amounts.</td><td><a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/bulk-cache-last-good</code></td><td>implementation</td><td>The pinned Bulk Data Service README says it caches copies of successful downloads for up to 72 hours.</td><td>Check the last known good timestamp and publisher URL when freshness matters.</td><td><a href="https://iatistandard.org/en/">code</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/bulk-zip-publisher-rename</code></td><td>erratum</td><td>The Bulk Data Service fix PR reports that datasets could drop out of the ZIP after a reporting organisation rename until their content changed.</td><td>When reconciling historical ZIP extracts around a publisher rename, compare the ZIP with the individually available files.</td><td><a href="https://github.com/IATI/bulk-data-service/pull/179">issue</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/classic-duplicate-in-file</code></td><td>implementation</td><td>The pinned Datastore Classic crawler reports duplicate activity identifiers within a resource document.</td><td>Check crawler diagnostics and the original XML if activity counts differ.</td><td><a href="https://iatistandard.org/en/">code</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/d-portal-fills-missing-transaction-date</code></td><td>implementation</td><td>The pinned d-portal transaction transformation uses value-date when transaction-date is missing.</td><td>Compare d-portal dates with publisher XML when the provenance of a transaction date affects the analysis.</td><td><a href="https://iatistandard.org/en/">code</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/d-portal-other-currency-estimates</code></td><td>tip</td><td>The d-portal FAQ describes converting transaction and budget values outside USD, GBP, EUR and CAD through USD and using the current rate for the second step.</td><td>Treat those displayed conversions as estimates when comparing historical transactions.</td><td><a href="https://docs.d-portal.org/en/latest/technical_faq/">community</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/datastore-csv-row-grain</code></td><td>pitfall</td><td>IATI Datastore offers three CSV row grains: activity, transaction and budget.</td><td>Choose an export at the grain of the measure and check that activity counts use the activity identifier.</td><td><a href="https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/datastore-repeated-fields-query</code></td><td>pitfall</td><td>IATI Datastore advanced search cannot bind predicates on multivalued fields to the same repeated element. A country-code match and a percentage match can refer to different recipient-country elements.</td><td>Check each country and its percentage together in the returned XML before accepting an activity-level query match.</td><td><a href="https://docs.datastore.iatistandard.org/en/latest/adv_search/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/recipient-geography-level</code></td><td>pitfall</td><td>In IATI 2.03, reporting any transaction-level recipient country or region requires a recipient country or region on every transaction and forbids activity-level recipient geography.</td><td>Inspect transaction geography when activity-level recipient geography is absent.</td><td><a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/recipient-percentage-base</code></td><td>pitfall</td><td>IATI 2.03 defines the activity-level recipient percentage as the share of total commitments or total activity budget. Percentages must add to 100 within each vocabulary.</td><td>Apply the reported shares to the specified commitment or budget base and check the total within each vocabulary.</td><td><a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/stable-activity-id</code></td><td>pitfall</td><td>IATI 2.03 requires publishers to keep the activity identifier unchanged across subsequent updates.</td><td>Keep the published identifier as the activity key when ingesting later files.</td><td><a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/iati-identifier/">publisher</a> (2026-12-05)</td></tr><tr><td><code>iati-activities/value-date-is-conversion-date</code></td><td>pitfall</td><td>IATI 2.02 and 2.03 specify transaction value-date as the date used to determine the exchange rate.</td><td>Use value-date to choose the rate and retain transaction-date separately.</td><td><a href="https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/transaction/value/">publisher</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why does filtering IATI activities by recipient country miss some aid projects?</h3><p>Under IATI 2.03, if an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and is forbidden from reporting activity-level recipient geography. Filtering only activity-level country fields omits those transactions; inspect transaction-level recipient geography whenever activity-level geography is absent.</p></div><div class="v2-faq__item"><h3>Can I assume IATI transactions without a currency attribute are in USD?</h3><p>No. In IATI 2.03, the activity-level currency attribute defines the default currency for financial values in that activity. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher&#x27;s file; resolve missing transaction currencies against the activity default first, and use value-date rather than transaction-date to choose exchange rates.</p></div><div class="v2-faq__item"><h3>Why can IATI Datastore CSV exports and advanced searches overcount activities or misattribute country shares?</h3><p>IATI Datastore offers three CSV row grains—activity, transaction, and budget—so counting rows in a transaction or budget export as distinct activities inflates counts unless you key on the published iati-identifier. In addition, Datastore advanced search cannot bind multivalued predicates to the same repeated element, so country codes and percentages must be checked together in the returned XML.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>
