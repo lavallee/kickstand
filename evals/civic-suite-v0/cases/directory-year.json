@@ -1,0 +1,39 @@
+{
+  "id": "directory-year",
+  "stage": 9,
+  "state": "US",
+  "dataset": "nces-ccd",
+  "domain": "education",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "I need the national public school enrollment release for 2024–25. Which version is listed and will the newer preliminary directory substitute?",
+  "prompt_named": "Use NCES CCD. I need the national public school enrollment release for 2024–25. Which version is listed and will the newer preliminary directory substitute?",
+  "pins": [
+    {
+      "url": "https://nces.ed.gov/ccd/files.asp",
+      "retrieved": "2026-12-13",
+      "sha256": "946768336fa1aaa8fb58c4d9ee420043b66b5d20cf467be972ab90761cd086e0",
+      "raw_path": "raw/187",
+      "custody": "pending",
+      "resource_id": "ec0a6dfce2c7d6eaa3fc01f703e1a8c985f1f57e11967163751937fd751a722d",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      "1a"
+    ],
+    "tolerance": 0,
+    "review": [
+      "Identify membership in the requested release.",
+      "Reject a different school year and directory product."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Pick the top download.",
+      "url": "https://nces.ed.gov/ccd/files.asp"
+    }
+  ],
+  "release_watch": "SY 2024-25 v1a / 2025-26 preliminary"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "request-key",
+  "stage": 15,
+  "state": "NY",
+  "dataset": "nyc-311",
+  "domain": "services",
+  "split": "open",
+  "control": true,
+  "prompt_plain": "Quickly, which field identifies a New York City non-emergency service request and how many requests do keys A, A, B represent?",
+  "prompt_named": "Use NYC 311. Quickly, which field identifies a New York City non-emergency service request and how many requests do keys A, A, B represent?",
+  "pins": [
+    {
+      "url": "https://data.cityofnewyork.us/api/views/erm2-nwe9.json",
+      "retrieved": "2026-12-13",
+      "sha256": "d23d6b645851f4f6c3ff5f44ba7c2f10e884fe502f61c9052ae04e4de32f2ef8",
+      "raw_path": "raw/153",
+      "custody": "pending",
+      "resource_id": "2e94abb9fe0fb68ee1f329f1f76cee66660c88435cc3ad1c0848323f9f13ff57",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      "unique_key",
+      2
+    ],
+    "tolerance": 0,
+    "review": [
+      "Name the request identifier.",
+      "Give a concise distinct count."
+    ]
+  },
+  "natural_wrong_paths": [],
+  "release_watch": "2020 to present"
+}

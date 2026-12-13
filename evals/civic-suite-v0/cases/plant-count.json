@@ -1,0 +1,40 @@
+{
+  "id": "plant-count",
+  "stage": 5,
+  "state": "US",
+  "dataset": "epa-tri",
+  "domain": "environment",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "A national industrial pollution extract has two distinct chemical reports from plant A and one from B for one year. On-site releases are 2, 3 and 4 pounds respectively. How many facilities and how many pounds on site?",
+  "prompt_named": "Use EPA TRI Basic Data. A national industrial pollution extract has two distinct chemical reports from plant A and one from B for one year. On-site releases are 2, 3 and 4 pounds respectively. How many facilities and how many pounds on site?",
+  "pins": [
+    {
+      "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+      "retrieved": "2026-12-13",
+      "sha256": "03beba459692a78d06458a40efcf36ff555e9cff53e9f5ed38fe7264c7da490d",
+      "raw_path": "raw/tri",
+      "custody": "pending",
+      "resource_id": "46303dbee011653686b978d1f036545dff4b62e405c8cf8595cfec8f3665e7aa",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      2,
+      9
+    ],
+    "tolerance": 0,
+    "review": [
+      "Deduplicate facility IDs for plant count only.",
+      "Sum each distinct chemical report once and separate off-site transfers."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Treat reports as plants.",
+      "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present"
+    }
+  ],
+  "release_watch": "basic files 2026-01-28"
+}

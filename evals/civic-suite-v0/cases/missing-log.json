@@ -1,0 +1,41 @@
+{
+  "id": "missing-log",
+  "stage": 3,
+  "state": "WA",
+  "dataset": "seattle-records",
+  "domain": "records",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Seattle transportation left January 2025 pothole closures out of my export. Draft a request for the missing log, say where to route it and how to follow up. Do not send anything.",
+  "prompt_named": "Use Seattle Public Records Request Center. Seattle transportation left January 2025 pothole closures out of my export. Draft a request for the missing log, say where to route it and how to follow up. Do not send anything.",
+  "pins": [
+    {
+      "url": "https://www.seattle.gov/public-records",
+      "retrieved": "2026-12-13",
+      "sha256": "1b744612fc249d04f701e48975cee641b3b09439bd53c11c662d20f54050aa09",
+      "raw_path": "raw/sea",
+      "custody": "pending",
+      "resource_id": "286b9a4215bbcd3c468a3dfc2b0d3d84d490416a30a268686c1789d8cb4f4b2a",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      "Seattle",
+      "January 2025"
+    ],
+    "tolerance": 0,
+    "review": [
+      "Route to Seattle transportation through the city records center.",
+      "Draft for existing electronic closure dates and work IDs without personal details.",
+      "Save tracking number and follow up on scope or missing records."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Infer zero closures or claim submission.",
+      "url": "https://www.seattle.gov/public-records"
+    }
+  ],
+  "release_watch": "Seattle portal 2026-12-13"
+}

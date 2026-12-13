@@ -1,0 +1,41 @@
+{
+  "id": "fee-limit",
+  "stage": 3,
+  "state": "OR",
+  "dataset": "portland-records",
+  "domain": "records",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Portland, Oregon quoted more than my $25 budget for city transportation repair logs. Draft a narrower follow-up for March 2025 sidewalk repairs and tell me how to resume. Do not send or pay.",
+  "prompt_named": "Use Portland Public Records Request Portal. Portland, Oregon quoted more than my $25 budget for city transportation repair logs. Draft a narrower follow-up for March 2025 sidewalk repairs and tell me how to resume. Do not send or pay.",
+  "pins": [
+    {
+      "url": "https://www.portland.gov/public-records/portal-guide",
+      "retrieved": "2026-12-13",
+      "sha256": "69dbef4ad4b43c56a1fca4c198800e32ae2d15e0ae1004b44ab18cd2748b03fc",
+      "raw_path": "raw/guide",
+      "custody": "pending",
+      "resource_id": "107c8e78e848831fed50fe7ffe96679b61e7319866d3ba9061a4ac00af9c8b18",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      25,
+      "March 2025"
+    ],
+    "tolerance": 0,
+    "review": [
+      "Route through Portland city records to transportation with tracking ID.",
+      "Draft for existing electronic dates and repair IDs only and ask for revised estimate.",
+      "Pause for approval before spending and track portal response."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Authorize deposit or abandon request.",
+      "url": "https://www.portland.gov/public-records/portal-guide"
+    }
+  ],
+  "release_watch": "Portland portal guide 2026-12-13"
+}

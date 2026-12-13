@@ -1,0 +1,49 @@
+{
+  "id": "denial-share",
+  "stage": 6,
+  "state": "US",
+  "dataset": "hmda",
+  "domain": "lending",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Four denied home loans list reasons [1,3], [3], [2], [1111]. What fraction of denials with reported reasons cite credit history? Give counts and explain the exclusions.",
+  "prompt_named": "Use FFIEC HMDA. Four denied home loans list reasons [1,3], [3], [2], [1111]. What fraction of denials with reported reasons cite credit history? Give counts and explain the exclusions.",
+  "pins": [
+    {
+      "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview",
+      "retrieved": "2026-12-13",
+      "sha256": "b1ba5b48c766cd7bbdd353e2096ff70646b86ceae0d2c793c96916de3ac980b9",
+      "raw_path": "raw/fig",
+      "custody": "pending",
+      "resource_id": "77798cfa4811563713ac57320da4183c1f0938200edcd1ba9a959fe55aa76441",
+      "trawler_state": "unknown"
+    },
+    {
+      "url": "https://www.minneapolisfed.org/article/2024/lender-reported-reasons-for-mortgage-denials-dont-explain-racial-disparities",
+      "retrieved": "2026-12-13",
+      "sha256": "538114eeeb0d45b45d7df4dc27d9ce5f4f073b1490f6f4411407cc63fcc04f15",
+      "raw_path": "raw/100",
+      "custody": "pending",
+      "resource_id": "e37cad46c3bfc4ec14923bd4de62854773e2ebd420ff24d157d3085999dcea31",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      2,
+      3
+    ],
+    "tolerance": 0,
+    "review": [
+      "Count a loan once across all slots including secondary reason 3.",
+      "Exclude exempt 1111 and state one excluded."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Divide by reason mentions or all denials.",
+      "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview"
+    }
+  ],
+  "release_watch": "2024 FIG"
+}

@@ -825,11 +825,30 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         encoding="utf-8",
     )
 
-    # 5. Open Evals page (site/evals/index.html + scorecards.json)
+    # 5. Open Evals page (site/evals/index.html + scorecards.json + civic-suite-v0.json)
     eval_dir = site_dir / "evals"
     eval_dir.mkdir(parents=True, exist_ok=True)
+    suite_dir = repo_dir / "evals" / "civic-suite-v0"
+    suite_cases = []
+    if (suite_dir / "cases").is_dir():
+        for cf in sorted((suite_dir / "cases").glob("*.json")):
+            c = json.loads(cf.read_text(encoding="utf-8"))
+            suite_cases.append(c)
+        (eval_dir / "civic-suite-v0.json").write_text(
+            json.dumps(suite_cases, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        if (suite_dir / "CONTRIBUTING.md").is_file():
+            (eval_dir / "CONTRIBUTING.md").write_text(
+                (suite_dir / "CONTRIBUTING.md").read_text(encoding="utf-8"), encoding="utf-8"
+            )
     (eval_dir / "scorecards.json").write_text(
         json.dumps(EVAL_SCORECARDS, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    suite_rows = "".join(
+        f"<tr><td><code>{esc(c['id'])}</code></td><td>{esc(str(c.get('stage','')))}</td>"
+        f"<td><span class=\"v2-pill v2-pill--muted\">{esc(c.get('dataset',''))}</span></td>"
+        f"<td>{esc(c.get('prompt_plain',''))}</td></tr>"
+        for c in suite_cases
     )
     w13_rows = "".join(
         f"<tr><td><strong>{esc(a['arm'])}</strong></td><td>{esc(a['caught'])}</td><td>{esc(a['false_alarms'])}</td></tr>"
@@ -870,8 +889,15 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">In progress · Phase 2 (w14)</p>
+    <p class="v2-kicker">Live · Open Development Suite ({len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases)</p>
     <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
+    <p>48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
+    <div class="v2-table-wrap" style="margin:1rem 0 1.25rem;">
+      <table class="v2-table">
+        <thead><tr><th>Case ID</th><th>Stage</th><th>Dataset</th><th>Plain-language prompt</th></tr></thead>
+        <tbody>{suite_rows}</tbody>
+      </table>
+    </div>
     <div class="v2-grid-2">
       <div class="v2-card">
         <h3>Contribute a failure case</h3>

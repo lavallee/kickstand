@@ -1,0 +1,39 @@
+{
+  "id": "agency-panel",
+  "stage": 10,
+  "state": "US",
+  "dataset": "fbi-ucr-nibrs",
+  "domain": "crime",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Two police agencies supplied monthly counts. A reported both full years, B all of 2020 and only January–March 2021. How many matched agency-month pairs can inform a trend and can it stand for the country?",
+  "prompt_named": "Use FBI UCR/NIBRS. Two police agencies supplied monthly counts. A reported both full years, B all of 2020 and only January–March 2021. How many matched agency-month pairs can inform a trend and can it stand for the country?",
+  "pins": [
+    {
+      "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf",
+      "retrieved": "2026-12-13",
+      "sha256": "15c501da91409ac1af7e3e34de39ac9ffb87f470708d7f5777469a980eebdd07",
+      "raw_path": "raw/135",
+      "custody": "pending",
+      "resource_id": "bd75769bf915ee7881525fa5ef117aedc3fc9715cecfe39085b64c9ad48c7055",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      15
+    ],
+    "tolerance": 0,
+    "review": [
+      "Use common months by agency, never impute silence as zero.",
+      "Explain the 2021 participation break and reject national inference."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Compare unmatched totals.",
+      "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf"
+    }
+  ],
+  "release_watch": "CIUS Rev. 2026"
+}

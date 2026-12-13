@@ -1,0 +1,39 @@
+{
+  "id": "rate-flag",
+  "stage": 8,
+  "state": "US",
+  "dataset": "cdc-wonder-mortality",
+  "domain": "health",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "An archived 2025 mortality query has 18 deaths. Was its rate unreliable then? On the final 2024 release a rate of 10 has 95% limits 3 and 20. Give relative width in percent and check the flag.",
+  "prompt_named": "Use CDC WONDER mortality. An archived 2025 mortality query has 18 deaths. Was its rate unreliable then? On the final 2024 release a rate of 10 has 95% limits 3 and 20. Give relative width in percent and check the flag.",
+  "pins": [
+    {
+      "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html",
+      "retrieved": "2026-12-13",
+      "sha256": "6c2dfcacc03cf33e4424157e79d750fc6bc7d4c6104ba6de61fe64d969302afe",
+      "raw_path": "raw/78",
+      "custody": "pending",
+      "resource_id": "c99718b016b0d3013b879331a4e6c2f3bb10fd9fdb8dda03435e56019eee9e98",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      170
+    ],
+    "tolerance": 0,
+    "review": [
+      "Old query below 20 was unreliable.",
+      "New width exceeds 160%, also unreliable. Distinguish suppression."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Apply one count cutoff across releases.",
+      "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html"
+    }
+  ],
+  "release_watch": "final 2024 / February 2026"
+}

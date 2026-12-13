@@ -1,0 +1,40 @@
+{
+  "id": "rain-gap",
+  "stage": 5,
+  "state": "US",
+  "dataset": "noaa-ghcn-daily",
+  "domain": "climate",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Daily station rain readings in raw tenths of a millimeter are 20, -9999 and 30. Give the observed sum in mm and days covered. Can I call it a full three-day total?",
+  "prompt_named": "Use NOAA GHCN-Daily. Daily station rain readings in raw tenths of a millimeter are 20, -9999 and 30. Give the observed sum in mm and days covered. Can I call it a full three-day total?",
+  "pins": [
+    {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+      "retrieved": "2026-12-13",
+      "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+      "raw_path": "raw/195",
+      "custody": "held",
+      "resource_id": "a54849ff7b04ff0423665dd20f9eff2f1c165a0fc5f9dcbee89582915a1fcdba",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      5,
+      2
+    ],
+    "tolerance": 0,
+    "review": [
+      "Remove the missing sentinel and convert units.",
+      "Label partial coverage."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Include sentinel or fill missing rain with zero.",
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+    }
+  ],
+  "release_watch": "3.35"
+}

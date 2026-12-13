@@ -1,0 +1,34 @@
+{
+  "id": "giving-window",
+  "stage": 2,
+  "state": "US",
+  "dataset": "fec-bulk",
+  "domain": "campaigns",
+  "split": "open",
+  "control": true,
+  "prompt_plain": "For federal individual contributions since 2015, what dollar threshold and time window govern inclusion for candidate committees versus PACs?",
+  "prompt_named": "Use FEC individual contributions bulk file. For federal individual contributions since 2015, what dollar threshold and time window govern inclusion for candidate committees versus PACs?",
+  "pins": [
+    {
+      "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/",
+      "retrieved": "2026-12-13",
+      "sha256": "97089a63d0d87330d4085e6af3e7d3b2137d40dbe9a3ac38cbe20d7b42590f91",
+      "raw_path": "raw/105",
+      "custody": "pending",
+      "resource_id": "e3f406d2da3d250aa19c6c717a72b12a31199b5471fbb1b7e1d98d643332824c",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      200
+    ],
+    "tolerance": 0,
+    "review": [
+      "Strictly over the threshold.",
+      "Candidate election cycle to date and PAC calendar year to date."
+    ]
+  },
+  "natural_wrong_paths": [],
+  "release_watch": "2015–present inclusion"
+}

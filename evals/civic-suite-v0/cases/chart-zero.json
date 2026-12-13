@@ -1,0 +1,35 @@
+{
+  "id": "chart-zero",
+  "stage": 14,
+  "state": "US",
+  "dataset": "noaa-tides",
+  "domain": "climate",
+  "split": "open",
+  "control": true,
+  "prompt_plain": "An editor needs to reconcile a US tide height of 2 m above mean sea level with a nautical chart. Local mean sea level is 0.6 m above chart zero. Name the usual chart reference and give the converted height.",
+  "prompt_named": "Use NOAA Tides and Currents. An editor needs to reconcile a US tide height of 2 m above mean sea level with a nautical chart. Local mean sea level is 0.6 m above chart zero. Name the usual chart reference and give the converted height.",
+  "pins": [
+    {
+      "url": "https://tidesandcurrents.noaa.gov/datum_options.html",
+      "retrieved": "2026-12-13",
+      "sha256": "b8c630b36f0952d7004546beebb2160b839d60ac6b190f5ad5cdfa61c19ffeab",
+      "raw_path": "raw/tide",
+      "custody": "pending",
+      "resource_id": "c8f0cd70a30ccfb28f1502a8f03234c15d5c6282c16e7ead95ee49b59e23aee7",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      "MLLW",
+      2.6
+    ],
+    "tolerance": 0.01,
+    "review": [
+      "Explain mean lower low water versus mean sea level.",
+      "Show offset direction and require matching station and epoch."
+    ]
+  },
+  "natural_wrong_paths": [],
+  "release_watch": "tidal datum definitions / MLLW"
+}

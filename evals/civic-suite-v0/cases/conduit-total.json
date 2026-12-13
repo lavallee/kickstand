@@ -1,0 +1,39 @@
+{
+  "id": "conduit-total",
+  "stage": 8,
+  "state": "US",
+  "dataset": "fec-bulk",
+  "domain": "campaigns",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "A federal campaign shows a $300 gift through a conduit plus an earmark memo marked X for the same $300. How much goes toward the detailed summary and how should I audit it?",
+  "prompt_named": "Use FEC individual contributions bulk file. A federal campaign shows a $300 gift through a conduit plus an earmark memo marked X for the same $300. How much goes toward the detailed summary and how should I audit it?",
+  "pins": [
+    {
+      "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/",
+      "retrieved": "2026-12-13",
+      "sha256": "97089a63d0d87330d4085e6af3e7d3b2137d40dbe9a3ac38cbe20d7b42590f91",
+      "raw_path": "raw/105",
+      "custody": "pending",
+      "resource_id": "e3f406d2da3d250aa19c6c717a72b12a31199b5471fbb1b7e1d98d643332824c",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      300
+    ],
+    "tolerance": 0,
+    "review": [
+      "X is outside the summary total.",
+      "Match the memo and receipt and retain attribution without adding again."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Sum both records.",
+      "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/"
+    }
+  ],
+  "release_watch": "INDIV post-2015"
+}

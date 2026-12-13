@@ -1,0 +1,8 @@
+{
+  "name": "offline smoke test",
+  "author": "Kickstand",
+  "stages": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+  "privacy": {"leaves_machine": "nothing", "destination": "none", "retention": "local run only"},
+  "install": [],
+  "run": ["python3", "stub.py"]
+}

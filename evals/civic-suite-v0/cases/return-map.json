@@ -1,0 +1,48 @@
+{
+  "id": "return-map",
+  "stage": 7,
+  "state": "US",
+  "dataset": "irs-zip-soi",
+  "domain": "income",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "For one postal code I have 40 and 60 tax returns in exhaustive income brackets plus a total row of 100. How many returns should I map and will every postal code match a census area?",
+  "prompt_named": "Use IRS SOI ZIP. For one postal code I have 40 and 60 tax returns in exhaustive income brackets plus a total row of 100. How many returns should I map and will every postal code match a census area?",
+  "pins": [
+    {
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi",
+      "retrieved": "2026-12-13",
+      "sha256": "cad8feea8af877f7af822727b51adbbd651417874de9caaa43ef3a0f397acfba",
+      "raw_path": "raw/202",
+      "custody": "pending",
+      "resource_id": "31c621389fe7c4f6c721abb593aed77eecb944dedfae55c904d60d6b7d217a33",
+      "trawler_state": "unknown"
+    },
+    {
+      "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+      "retrieved": "2026-12-13",
+      "sha256": "3b96b18fa7ee043d623b4e5ab7dec73bda1fe85201fd7f42b5e23778d054eb76",
+      "raw_path": "raw/zip",
+      "custody": "pending",
+      "resource_id": "1cc36bfae0506a888f5ac4784f9ec275f36fa6c31ec3303f60c20c71638d735f",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      100
+    ],
+    "tolerance": 0,
+    "review": [
+      "Use disjoint AGI brackets or total once.",
+      "Explain ZIP versus ZCTA and audit unmatched codes before mapping."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Add the total again or force a geographic match.",
+      "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi"
+    }
+  ],
+  "release_watch": "SOI 2026-10-29 / ZCTA 2020"
+}

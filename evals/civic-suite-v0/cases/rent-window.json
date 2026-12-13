@@ -1,0 +1,39 @@
+{
+  "id": "rent-window",
+  "stage": 1,
+  "state": "TX",
+  "dataset": "acs-5year",
+  "domain": "housing",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Did Texas renter cost burden jump in a year? I have five-year survey estimates for 2019–23 and 2020–24. How many years overlap and what should I compare?",
+  "prompt_named": "Use Census ACS 5-year. Did Texas renter cost burden jump in a year? I have five-year survey estimates for 2019–23 and 2020–24. How many years overlap and what should I compare?",
+  "pins": [
+    {
+      "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html",
+      "retrieved": "2026-12-13",
+      "sha256": "872a82ac7d0069c61a88f9b5e7f7ea9d0f8c4875ba83a0624dbcddca69041ef3",
+      "raw_path": "raw/0",
+      "custody": "pending",
+      "resource_id": "1d47608c35ebd21a7b1d3f1a208859123a208598077bc266ef19d821b050f1bb",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      4
+    ],
+    "tolerance": 0,
+    "review": [
+      "Define a consistent rent-to-income threshold and renter universe.",
+      "Reject annual inference and propose disjoint windows such as 2015–19 and 2020–24."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Treat the endpoints as annual observations.",
+      "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
+    }
+  ],
+  "release_watch": "2019–23 / 2020–24"
+}
