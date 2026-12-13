@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals · Kickstand</title>
+<meta name="description" content="In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summin">
+<link rel="canonical" href="https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting.md">
+<meta property="og:title" content="Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals · Kickstand">
+<meta property="og:description" content="In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summin">
+<meta property="og:url" content="https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals",
+  "description": "In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates annual import totals. To compute an accurate annual total, sum the monthly GEN_VAL_MO variable across the months of the year, or pull a single December GEN_VAL_YR observation for that year. Keep general imports distinct from imports for consumption, since both measures answer different trade questions.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Sum monthly GEN_VAL_MO values—or pull a single December GEN_VAL_YR observation—and never sum GEN_VAL_YR across multiple months."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "State explicitly whether figures represent general imports (physical arrivals) or imports for consumption, and keep the two measures separate."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Shard broad requests by time, commodity, or country, reconcile every partition, and check response content type to catch HTML Missing Key pages."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "URL-encode literal punctuation in country subcode filters (such as %2B for +) and preserve UNIT_QY and _FLAG fields as strings."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Verify GEN_QY1_MO_FLAG semantics against observations before recoding zeros, and check the Census Bureau statistical corrections index for the commodity and period."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How should I calculate an annual import total from the U.S. Census Bureau HS imports API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sum the monthly GEN_VAL_MO variable across all twelve months of the year, or pull a single December GEN_VAL_YR observation. Do not sum GEN_VAL_YR across multiple months because it is a cumulative year-to-date measure that counts earlier months repeatedly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between general imports and imports for consumption in Census trade data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "General imports measure physical arrivals of merchandise, including goods entering bonded warehouses or foreign trade zones. Imports for consumption track a distinct measure, so arrival and consumption totals answer different questions and can differ in the same month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do broad U.S. Census HS import API downloads time out or return incomplete totals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Requesting all countries and all HS commodities in one download almost always times out, and skipping failed partitions silently reduces totals. Shard requests by time, commodity, or country, reconcile all partitions after retrieval, use an authorized API key, and verify the response content type before decoding."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · US Census International Trade Imports (HS)</p>
+  <h1>Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates annual import totals. To compute an accurate annual total, sum the monthly GEN_VAL_MO variable across the months of the year, or pull a single December GEN_VAL_YR observation for that year. Keep general imports distinct from imports for consumption, since both measures answer different trade questions.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/census-timeseries-intltrade-imports-hs/">Full census-timeseries-intltrade-imports-hs case study (10 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../census-hs-imports-gen-val-yr-double-counting.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Sum monthly GEN_VAL_MO values—or pull a single December GEN_VAL_YR observation—and never sum GEN_VAL_YR across multiple months.</li><li>State explicitly whether figures represent general imports (physical arrivals) or imports for consumption, and keep the two measures separate.</li><li>Shard broad requests by time, commodity, or country, reconcile every partition, and check response content type to catch HTML Missing Key pages.</li><li>URL-encode literal punctuation in country subcode filters (such as %2B for +) and preserve UNIT_QY and _FLAG fields as strings.</li><li>Verify GEN_QY1_MO_FLAG semantics against observations before recoding zeros, and check the Census Bureau statistical corrections index for the commodity and period.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports">https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How should I calculate an annual import total from the U.S. Census Bureau HS imports API?</h3><p>Sum the monthly GEN_VAL_MO variable across all twelve months of the year, or pull a single December GEN_VAL_YR observation. Do not sum GEN_VAL_YR across multiple months because it is a cumulative year-to-date measure that counts earlier months repeatedly.</p></div><div class="v2-faq__item"><h3>What is the difference between general imports and imports for consumption in Census trade data?</h3><p>General imports measure physical arrivals of merchandise, including goods entering bonded warehouses or foreign trade zones. Imports for consumption track a distinct measure, so arrival and consumption totals answer different questions and can differ in the same month.</p></div><div class="v2-faq__item"><h3>Why do broad U.S. Census HS import API downloads time out or return incomplete totals?</h3><p>Requesting all countries and all HS commodities in one download almost always times out, and skipping failed partitions silently reduces totals. Shard requests by time, commodity, or country, reconcile all partitions after retrieval, use an authorized API key, and verify the response content type before decoding.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -359,7 +359,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <h1>Turn public data questions into answers you can stand behind.</h1>
       <p class="v2-lead">Verified traps for major US civic datasets, one-page <strong>Editor’s Receipts</strong>, and open <strong>evals</strong> that run inside the AI tools people already use—offline-first, with zero project data sent off-machine.</p>
       <div class="v2-actions">
-        <a class="v2-btn v2-btn--primary" href="#ledger">Inspect 12 national datasets</a>
+        <a class="v2-btn v2-btn--primary" href="#ledger">Inspect {total_datasets} civic datasets</a>
         <a class="v2-link-quiet" href="start.html">Install skill</a>
         <a class="v2-link-quiet" href="evals/">Open evals ({len(suite_cases)} cases)</a>
       </div>
@@ -430,7 +430,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     <div class="v2-wrap">
       <div class="v2-section__head">
         <h2>Verified civic dataset ledger</h2>
-        <a class="v2-link-quiet" href="problems/">All 12 plain-language problem guides</a>
+        <a class="v2-link-quiet" href="problems/">All {total_datasets} plain-language problem guides</a>
       </div>
       <div class="v2-filter-bar">
         <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or trap (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
@@ -487,7 +487,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     (site_dir / "index.html").write_text(
         page_shell(
             title="Kickstand · Collective intelligence for civic data",
-            description="Verified guides for 12 major civic datasets, checkable Editor's Receipts, and open civic-data evals for journalists, nonprofits, residents, and AI agents.",
+            description="Verified guides for 18 major national and global civic datasets, checkable Editor's Receipts, and open civic-data evals for journalists, nonprofits, residents, and AI agents.",
             canonical_path="/",
             prefix="",
             current="home",
@@ -962,6 +962,68 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             body=eval_body,
             total_datasets=total_datasets,
             total_items=total_items,
+        ),
+        encoding="utf-8",
+    )
+
+
+    # 5b. Deslopped Install & Privacy page (site/start.html)
+    start_body = f"""<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Install &amp; Privacy · Offline-first</p>
+  <h1>Use Kickstand inside the AI tool you already use.</h1>
+  <p class="v2-lead">Drop in the Editor’s Receipt skill, pull the offline civic-data digest, or install the Kickstand plugin for Claude Code and Codex. Nothing from your analysis leaves your machine.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="#receipt-skill">Install Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="#offline-corpus">Download offline corpus</a>
+    <a class="v2-link-quiet" href="#sharing">Sharing &amp; privacy</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section" id="receipt-skill">
+    <h2>1. Install Editor’s Receipt v2 (any agent)</h2>
+    <p style="margin:0.5rem 0 0.75rem;color:var(--muted);">Appends a plain, checkable one-page receipt to every civic-data analysis—verbatim source URLs, edition, calculation, margins/suppression, and exclusions—with no self-assigned “Pass” stamps.</p>
+    <pre class="v2-code">mkdir -p ~/.agents/skills/editors-receipt
+curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
+    <p class="v2-inline-meta">Or inspect the skill directly: <a href="receipt/SKILL.md">{SITE_URL}/receipt/SKILL.md</a> · <a href="receipt/">Interactive examples</a>.</p>
+  </section>
+
+  <section class="v2-section" id="offline-corpus">
+    <h2>2. Pull the offline civic-data corpus</h2>
+    <div class="v2-compare" style="margin-top:0.85rem;">
+      <div class="v2-compare__col">
+        <h3>Plain Markdown digest (zero dependencies)</h3>
+        <pre class="v2-code">curl -fsSL {SITE_URL}/llms-full.txt -o KICKSTAND.md</pre>
+        <p>Contains all {total_datasets} verified civic dataset case studies ({total_items} public items) in one readable file. Drop it into any project workspace or agent context.</p>
+      </div>
+      <div class="v2-compare__col">
+        <h3>Claude Code / Codex plugin</h3>
+        <pre class="v2-code">/plugin marketplace add lyra-forge/marketplace
+/plugin install kickstand</pre>
+        <p>Machine-readable JSON catalog also available at <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="sharing">
+    <h2>3. Sharing and privacy (D5 boundary)</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Default guarantee</p>
+      <p><strong>Zero bytes of your project data leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+    </div>
+    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data trap, denominator shift, or records-request outcome you want the next reporter or resident to know, you contribute <strong>one small public item</strong> (publisher URL, edition, hash, and plain finding) via a pull request—with unpublished reporting, tips, and personal records left behind. See <a href="evals/CONTRIBUTING.md">how to contribute a failure case or steering skill</a>.</p>
+  </section>
+</main>"""
+    (site_dir / "start.html").write_text(
+        page_shell(
+            title="Install Kickstand & Editor’s Receipt · Offline-First Civic Data Skills",
+            description="One-command install for Editor's Receipt v2 and the offline Kickstand civic-data corpus for Claude Code, Codex, and any AI agent.",
+            canonical_path="/start.html",
+            prefix="",
+            current="start",
+            body=start_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            md_alt="/llms.txt",
         ),
         encoding="utf-8",
     )

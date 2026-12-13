@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Bank Logistics Performance Index (Source 66): Avoid Silent Source Mismatches and Coverage Shifts · Kickstand</title>
+<meta name="description" content="When fetching the World Bank Logistics Performance Index (LPI) from the World Bank API, an unqualified indicator request can silently return the World Developme">
+<link rel="canonical" href="https://kickstand.fyi/datasets/world-bank-source-66/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/world-bank-source-66.md">
+<meta property="og:title" content="World Bank Logistics Performance Index (Source 66): Avoid Silent Source Mismatches and Coverage Shifts · Kickstand">
+<meta property="og:description" content="When fetching the World Bank Logistics Performance Index (LPI) from the World Bank API, an unqualified indicator request can silently return the World Developme">
+<meta property="og:url" content="https://kickstand.fyi/datasets/world-bank-source-66/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "World Bank Logistics Performance Index (LPI)",
+  "description": "When fetching the World Bank Logistics Performance Index (LPI) from the World Bank API, an unqualified indicator request can silently return the World Development Indicators version with a different row count. The World Bank documents that a source ID query parameter is required to pull an indicator from a specific database, and WBGAPI defaults to database 2. To retrieve the survey LPI series reliably, pass source=66 (or db=66 in WBGAPI) explicitly and verify the returned sourceid metadata.",
+  "url": "https://kickstand.fyi/datasets/world-bank-source-66/",
+  "sameAs": "https://lpi.worldbank.org/",
+  "creator": {
+    "@type": "Organization",
+    "name": "World Bank"
+  },
+  "keywords": [
+    "Global Trade",
+    "world-bank-source-66",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do World Bank LPI API queries sometimes return different row counts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The World Bank Indicator API requires a source ID query parameter to fetch an indicator from a specific database, and clients such as WBGAPI default to database 2 (World Development Indicators). Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid in the returned metadata to ensure you pull the survey LPI series."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you compare 2018 and 2023 Logistics Performance Index averages directly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not without aligning economy coverage first. In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139, so comparing raw averages can mistake a sample-coverage change for a performance shift. Compare common economy codes for like-for-like averages and publish each edition's coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does LPI 2.0 replace the overall country ranking from the 2007–2023 LPI surveys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The 2007–2023 LPI editions are based on responses from international logistics operators on a 1-to-5 scale where higher scores mean better performance, whereas LPI 2.0 uses tracking measures and supports ranking countries only on individual indicators with no single overall ranking. End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Global Trade · World Bank · 12 verified items</p>
+    <h1>World Bank Logistics Performance Index (Source 66): Avoid Silent Source Mismatches and Coverage Shifts</h1>
+    <p class="v2-lead">Civic journalists, trade researchers, and nonprofits use the World Bank Logistics Performance Index to compare how national customs, freight, and logistics performance changes across economies over time. Residents and local businesses rely on reporting grounded in these benchmarks to understand how supply-chain bottlenecks affect trade and regional competitiveness.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Direct answer</p>
+      <p>When fetching the World Bank Logistics Performance Index (LPI) from the World Bank API, an unqualified indicator request can silently return the World Development Indicators version with a different row count. The World Bank documents that a source ID query parameter is required to pull an indicator from a specific database, and WBGAPI defaults to database 2. To retrieve the survey LPI series reliably, pass source=66 (or db=66 in WBGAPI) explicitly and verify the returned sourceid metadata.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/explicit-source-66-required/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://lpi.worldbank.org/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../world-bank-source-66.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Did global average Logistics Performance Index scores improve between 2018 and 2023?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
+        <h3>What an unguided agent gets wrong</h3>
+        <p>An agent averages all non-null overall LPI scores in each edition without aligning economy codes (world-bank-source-66/overall-score-coverage-changes), comparing 160 economies in 2018 against 139 economies in 2023 and reporting the change in sample coverage as a change in average country performance.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
+        <h3>The fact that catches it before publication</h3>
+        <p>The Editor&#x27;s Receipt records sourceid=66, verifies that collected rows match the API total across all pages, reports each edition&#x27;s non-null count (160 in 2018 vs. 139 in 2023), and confirms the comparison average is restricted to common economy codes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 verified pitfalls</h2>
+    <article class="v2-trap" id="world-bank-source-66/explicit-source">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/explicit-source</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Unqualified API pulls silently return the wrong World Bank database</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The World Bank API requires a source ID query parameter to target a specific source, and WBGAPI defaults to database 2. An unqualified LPI request can silently return the World Development Indicators version with a different row count.</div>
+    <div><strong>What to do:</strong> Send source=66 (or db=66 in WBGAPI) explicitly on every survey LPI request and verify the returned sourceid in the response metadata, even when fetching a single series.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries">https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries</a></div>
+</article><article class="v2-trap" id="world-bank-source-66/follow-api-pages">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/follow-api-pages</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>API pagination defaults to 50 rows and truncates country panels</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The World Bank API defaults to 50 results per page. Treating the first page as a complete download silently drops most economies from the country panel.</div>
+    <div><strong>What to do:</strong> Follow the response page count or set a validated page size, and reconcile the total collected rows against the API response&#x27;s reported total.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898581">https://datahelpdesk.worldbank.org/knowledgebase/articles/898581</a></div>
+</article><article class="v2-trap" id="world-bank-source-66/overall-score-coverage-changes">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/overall-score-coverage-changes</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Economy coverage dropped from 160 in 2018 to 139 in 2023</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In the captured source 66 overall-score series, 2018 contains 160 non-null rows while 2023 contains 139. Comparing raw edition averages can mistake a sample-coverage shift for a change in average country performance.</div>
+    <div><strong>What to do:</strong> Filter to common economy codes when computing like-for-like averages across editions, and publish each edition&#x27;s non-null coverage count.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://lpi.worldbank.org/">https://lpi.worldbank.org/</a></div>
+</article><article class="v2-trap" id="world-bank-source-66/sparse-editions">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/sparse-editions</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Survey LPI scores exist in only seven non-annual editions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The captured 2007–2023 source 66 overall score series has non-null values only in 2007, 2010, 2012, 2014, 2016, 2018, and 2023. Annual charts or carried-forward values (such as wbstats gapfill) can imply survey observations in gap years.</div>
+    <div><strong>What to do:</strong> Carry only the observed survey years through trends and joins, leave gapfill off for survey-only trends, and label any interpolation or carry-forward as derived.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://lpi.worldbank.org/">https://lpi.worldbank.org/</a></div>
+</article><article class="v2-trap" id="world-bank-source-66/confidence-intervals">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/confidence-intervals</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Small score gaps ignore 2023 approximate 80% confidence intervals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The 2023 survey methodology uses approximate 80 percent confidence intervals for LPI scores. Comparing point scores alone can present small differences as statistically significant without accounting for sampling error.</div>
+    <div><strong>What to do:</strong> Consult the reported confidence intervals and carry uncertainty into every comparison between economies or editions.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://documents1.worldbank.org/curated/en/099042123145531599/pdf/P17146804a6a570ac0a4f80895e320dda1e.pdf">https://documents1.worldbank.org/curated/en/099042123145531599/pdf/P17146804a6a570ac0a4f80895e320dda1e.pdf</a></div>
+</article><article class="v2-trap" id="world-bank-source-66/lpi-two-no-overall-rank">
+  <div class="v2-inline-meta"><strong>world-bank-source-66/lpi-two-no-overall-rank</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>LPI 2.0 has no single overall country ranking</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Unlike the 2007–2023 operator survey editions, LPI 2.0 supports ranking countries only on its individual indicators and has no single overall country ranking. Mislabeled LPI 2.0 ranks can falsely appear as successors to the overall LPI rank.</div>
+    <div><strong>What to do:</strong> End the survey overall-rank series at the survey editions, keep survey scores separate from LPI 2.0 tracking measures, and name the specific LPI 2.0 indicator in any new ranking.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://lpi.worldbank.org/en/about">https://lpi.worldbank.org/en/about</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid=66 in the returned response metadata.</li><li>Paginate past the World Bank API&#x27;s 50-row default and reconcile collected rows against the reported total.</li><li>Align on common economy codes for cross-edition averages and publish each edition&#x27;s non-null coverage (160 in 2018, 139 in 2023).</li><li>Plot only the seven observed survey editions (2007, 2010, 2012, 2014, 2016, 2018, 2023), keep wbstats gapfill off, and label any carry-forward as derived.</li><li>Include the 2023 approximate 80 percent confidence intervals in score comparisons and keep LPI 2.0 indicator rankings separate from the historical overall LPI rank.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 12 verified public items for world-bank-source-66</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>world-bank-source-66/confidence-intervals</code></td><td>pitfall</td><td>The 2023 survey methodology uses approximate 80 percent confidence intervals for LPI scores.</td><td>Consult the reported intervals and carry uncertainty into comparisons between economies or editions.</td><td><a href="https://documents1.worldbank.org/curated/en/099042123145531599/pdf/P17146804a6a570ac0a4f80895e320dda1e.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/explicit-source</code></td><td>tip</td><td>The World Bank documents that a source ID is required as a query parameter to look up an indicator from a specific source.</td><td>Send source=66 for the survey LPI and verify the returned sourceid even when fetching a single series.</td><td><a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/follow-api-pages</code></td><td>pitfall</td><td>The World Bank API defaults to 50 results per page.</td><td>Follow the response page count or use a validated page size and reconcile the collected rows with total.</td><td><a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898581">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/lpi-two-no-overall-rank</code></td><td>pitfall</td><td>LPI 2.0 supports ranking countries on its individual indicators and has no single country ranking.</td><td>End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking.</td><td><a href="https://lpi.worldbank.org/en/about">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/overall-score-coverage-changes</code></td><td>pitfall</td><td>In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139.</td><td>Compare common economy codes for like-for-like averages and publish each edition’s coverage.</td><td><a href="https://lpi.worldbank.org/">probe</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/overall-score-direction</code></td><td>definition</td><td>The historical index ranges from 1 to 5 and higher scores represent better performance.</td><td>Interpret an increase in the overall score as better measured performance on the survey scale and retain the edition when comparing countries.</td><td><a href="https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0038649/logistics-performance-index">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/sparse-editions</code></td><td>pitfall</td><td>The captured 2007–2023 source 66 overall score series has non-null values in 2007, 2010, 2012, 2014, 2016, 2018 and 2023.</td><td>Carry the observed years through a trend or join. Label any interpolation or carry-forward as derived.</td><td><a href="https://lpi.worldbank.org/">probe</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/survey-versus-tracking</code></td><td>pitfall</td><td>The World Bank describes the 2007–2023 LPI editions as responses from international logistics operators.</td><td>Keep the survey series separate from LPI 2.0 tracking measures when assessing trends.</td><td><a href="https://lpi.worldbank.org/en/about">publisher</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/wbgapi-database-default</code></td><td>implementation</td><td>WBGAPI defaults to database 2 and allows that default to be overridden per request or globally.</td><td>Pass db=66 explicitly, and validate the resulting time keys and economy coverage.</td><td><a href="https://lpi.worldbank.org/">code</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/wbstats-gapfill</code></td><td>implementation</td><td>The pinned wbstats documentation says gapfill carries the last available value forward until the next available period and limits backtracking by mrv.</td><td>Leave gapfill off for survey-only trends. Keep the observed edition with any carried-forward value.</td><td><a href="https://lpi.worldbank.org/">code</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/wbstats-source-selection-report</code></td><td>implementation</td><td>A wbstats issue warns that two World Bank databases may offer different versions of the same indicator.</td><td>For source 66 use a request that sets source explicitly and verify sourceid in the returned metadata.</td><td><a href="https://github.com/gshs-ornl/wbstats/issues/39">issue</a> (2026-12-05)</td></tr><tr><td><code>world-bank-source-66/wdi-pagination-test</code></td><td>implementation</td><td>The pinned WDI changelog says wdi.dl() warns if it retrieves fewer pages than announced by the API.</td><td>Treat a page-count warning as an incomplete pull and reconcile the real LPI response against its total and source ID.</td><td><a href="https://lpi.worldbank.org/">code</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do World Bank LPI API queries sometimes return different row counts?</h3><p>The World Bank Indicator API requires a source ID query parameter to fetch an indicator from a specific database, and clients such as WBGAPI default to database 2 (World Development Indicators). Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid in the returned metadata to ensure you pull the survey LPI series.</p></div><div class="v2-faq__item"><h3>Can you compare 2018 and 2023 Logistics Performance Index averages directly?</h3><p>Not without aligning economy coverage first. In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139, so comparing raw averages can mistake a sample-coverage change for a performance shift. Compare common economy codes for like-for-like averages and publish each edition&#x27;s coverage.</p></div><div class="v2-faq__item"><h3>Does LPI 2.0 replace the overall country ranking from the 2007–2023 LPI surveys?</h3><p>No. The 2007–2023 LPI editions are based on responses from international logistics operators on a 1-to-5 scale where higher scores mean better performance, whereas LPI 2.0 uses tracking measures and supports ranking countries only on individual indicators with no single overall ranking. End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

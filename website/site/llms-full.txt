@@ -1,5 +1,5 @@
 # Kickstand — Full Public Digest (llms-full.txt)
-Generated from 12 verified civic datasets (325 public items).
+Generated from 18 verified civic datasets (397 public items).
 
 # US Census ACS 5-Year: overlapping periods, wide margins of error, and shifting tracts
 
@@ -577,6 +577,78 @@ A: Socrata clients such as Sodapy default to a 1,000-row return limit, so a sing
 
 ---
 
+# NYPD Complaint Data Historic: Six Traps That Distort Crime Totals, Maps, and Trends
+
+- **Dataset:** NYPD Complaint Data Historic (`nyc-qgea-i56i`)
+- **Publisher:** New York City Police Department (https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i)
+- **Domain:** Crime & Policing
+- **Verified public items:** 20
+- **Canonical URL:** https://kickstand.fyi/datasets/nyc-qgea-i56i/
+
+## Direct answer
+
+NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New York State Penal Law definitions rather than federal UCR definitions. Comparing the two series directly causes definition differences across sources to be mistaken for real shifts in crime rates. Before comparing NYPD complaint totals against UCR figures or other agencies, use a documented crosswalk or switch to a crime series built on matched definitions.
+
+## Worked scenario
+
+- **Question:** How many crimes occurred in New York City during a specific calendar year according to NYPD Complaint Data Historic?
+- **Naive agent mistake:** The agent filters rows by report date and presents the total as crimes that occurred that year (nyc-qgea-i56i-report-cutoff), sweeping in incidents that happened years earlier and were only reported during that window.
+- **Editor's Receipt check:** Date-field audit: series filtered on occurrence date rather than report date, with a check documenting how late-reported complaints revise earlier occurrence years.
+
+## Top verified traps
+
+### Penal Law categories are not comparable to FBI UCR crime totals (`nyc-qgea-i56i-ucr-definitions`)
+- **What happens:** Published NYC complaint categories follow New York State Penal Law definitions, which the NYPD states are not comparable to FBI UCR reported crime; comparing them directly makes definition differences look like changes in crime rates.
+- **What to do:** Use a documented crosswalk or a crime series with matched definitions before comparing NYPD complaint totals to UCR figures.
+- **Source:** https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228 (publisher, retrieved 2026-12-05)
+
+### Rows are released by report date, not occurrence date (`nyc-qgea-i56i-report-cutoff`)
+- **What happens:** NYPD releases complaint records by report date, so a complaint can appear years after the incident occurred; filtering on report date can mislabel complaints filed in a year as crimes that occurred that year.
+- **What to do:** Use report date only for reporting volume, and use occurrence fields for occurrence trends while checking how later reports alter earlier years.
+- **Source:** https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228 (publisher, retrieved 2026-12-05)
+
+### Attempted murder is classified under felony assault (`nyc-qgea-i56i-attempted-murder`)
+- **What happens:** NYPD classifies attempted murder as felony assault in this dataset, so a murder-category query omits attempted murders while felony assault totals include them.
+- **What to do:** Inspect the detailed offense classification and explicitly document how attempted murder is handled in any murder or assault totals.
+- **Source:** https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228 (publisher, retrieved 2026-12-05)
+
+### Rape and sex-crime coordinates are placed at precinct station houses (`nyc-qgea-i56i-sex-crime-location`)
+- **What happens:** NYPD assigns rape and sex-crime complaints to the precinct station-house location, causing point maps to display artificial clusters around police stations unrelated to where offenses happened.
+- **What to do:** Aggregate rape and sex-crime counts at the precinct level and label any displayed coordinates as location substitutions.
+- **Source:** https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228 (publisher, retrieved 2026-12-05)
+
+### Combining historic and year-to-date feeds can double-count complaints (`nyc-qgea-i56i-historic-ytd-overlap`)
+- **What happens:** When historic and current complaint feeds overlap in the same year, summing both sources without reconciliation counts some complaints twice.
+- **What to do:** Check product coverage and complaint ID overlap before combining feeds, and either pick one preferred source per year or reconcile individual complaint records before counting.
+- **Source:** https://crimepulse.ca/new-york/about/ (community, retrieved 2026-12-05)
+
+### Unordered API pagination can duplicate and drop rows silently (`nyc-qgea-i56i-page-order`)
+- **What happens:** Unordered paged API requests can return overlapping pages, leaving a pipeline with the expected total row count while quietly containing both duplicated and missing complaints.
+- **What to do:** Sort by an explicit unique row key when paginating and verify completeness against a single stable snapshot.
+- **Source:** https://github.com/afeld/sodapy/issues/85 (issue, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Verify you are not comparing NYPD Penal Law complaint categories directly to FBI UCR totals without a documented crosswalk.
+- Separate report date from occurrence date, and verify actual report-date coverage in your extract rather than relying on stale dataset descriptions.
+- Inspect detailed offense classifications for attempted murder under felony assault and note that multi-offense complaints record only the most serious offense.
+- Aggregate rape, sex-crime, and uncoded complaints at the precinct level so station-house coordinate substitutions are not mapped as incident hotspots.
+- Order paged API pulls by an explicit unique row key, reconcile any overlap with year-to-date feeds by complaint ID, and record the extract snapshot date.
+
+## FAQs
+
+**Q: Why do NYPD Complaint Data Historic totals differ from FBI UCR crime numbers?**
+A: The New York City Police Department publishes complaint categories based on New York State Penal Law definitions, which NYPD notes are not comparable to FBI UCR reported crime. Use a documented crosswalk or a matched-definition series before comparing totals.
+
+**Q: Why do NYPD crime maps show heavy clusters at police precinct station houses?**
+A: NYPD assigns rape and sex-crime complaints—as well as many complaints that could not be geocoded—to the precinct station-house location. Use precinct-level groupings instead of treating station-house coordinates as exact incident sites.
+
+**Q: Can historical NYPD complaint counts change between downloads?**
+A: Yes. NYPD treats each extract as an approximation of current records because complaints can be revised, and new complaints are released by report date even years after an incident occurred. Always record when and how you pulled your snapshot.
+
+
+---
+
 # NOAA GHCN-Daily: -9999 missing sentinels, quality flags, and tenths-of-a-degree scaling
 
 - **Dataset:** NOAA Global Historical Climatology Network (GHCN-Daily) (`noaa-ghcn-daily`)
@@ -861,6 +933,366 @@ A: GED 26.1 can include coded events whose best estimate is zero when another fa
 
 **Q: Can I treat UCDP GED's low, best, and high estimates as statistical confidence intervals?**
 A: No. As documented in ucdpR's ucdp_scenarios() helper, the three reported estimates should be preserved as separate named analytical scenarios for sensitivity comparisons; calling them confidence intervals gives readers a false coverage guarantee.
+
+
+---
+
+# World Bank Logistics Performance Index (Source 66): Avoid Silent Source Mismatches and Coverage Shifts
+
+- **Dataset:** World Bank Logistics Performance Index (LPI) (`world-bank-source-66`)
+- **Publisher:** World Bank (https://lpi.worldbank.org/)
+- **Domain:** Global Trade
+- **Verified public items:** 12
+- **Canonical URL:** https://kickstand.fyi/datasets/world-bank-source-66/
+
+## Direct answer
+
+When fetching the World Bank Logistics Performance Index (LPI) from the World Bank API, an unqualified indicator request can silently return the World Development Indicators version with a different row count. The World Bank documents that a source ID query parameter is required to pull an indicator from a specific database, and WBGAPI defaults to database 2. To retrieve the survey LPI series reliably, pass source=66 (or db=66 in WBGAPI) explicitly and verify the returned sourceid metadata.
+
+## Worked scenario
+
+- **Question:** Did global average Logistics Performance Index scores improve between 2018 and 2023?
+- **Naive agent mistake:** An agent averages all non-null overall LPI scores in each edition without aligning economy codes (world-bank-source-66/overall-score-coverage-changes), comparing 160 economies in 2018 against 139 economies in 2023 and reporting the change in sample coverage as a change in average country performance.
+- **Editor's Receipt check:** The Editor's Receipt records sourceid=66, verifies that collected rows match the API total across all pages, reports each edition's non-null count (160 in 2018 vs. 139 in 2023), and confirms the comparison average is restricted to common economy codes.
+
+## Top verified traps
+
+### Unqualified API pulls silently return the wrong World Bank database (`world-bank-source-66/explicit-source`)
+- **What happens:** The World Bank API requires a source ID query parameter to target a specific source, and WBGAPI defaults to database 2. An unqualified LPI request can silently return the World Development Indicators version with a different row count.
+- **What to do:** Send source=66 (or db=66 in WBGAPI) explicitly on every survey LPI request and verify the returned sourceid in the response metadata, even when fetching a single series.
+- **Source:** https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries (publisher, retrieved 2026-12-05)
+
+### API pagination defaults to 50 rows and truncates country panels (`world-bank-source-66/follow-api-pages`)
+- **What happens:** The World Bank API defaults to 50 results per page. Treating the first page as a complete download silently drops most economies from the country panel.
+- **What to do:** Follow the response page count or set a validated page size, and reconcile the total collected rows against the API response's reported total.
+- **Source:** https://datahelpdesk.worldbank.org/knowledgebase/articles/898581 (publisher, retrieved 2026-12-05)
+
+### Economy coverage dropped from 160 in 2018 to 139 in 2023 (`world-bank-source-66/overall-score-coverage-changes`)
+- **What happens:** In the captured source 66 overall-score series, 2018 contains 160 non-null rows while 2023 contains 139. Comparing raw edition averages can mistake a sample-coverage shift for a change in average country performance.
+- **What to do:** Filter to common economy codes when computing like-for-like averages across editions, and publish each edition's non-null coverage count.
+- **Source:** https://lpi.worldbank.org/ (probe, retrieved 2026-12-05)
+
+### Survey LPI scores exist in only seven non-annual editions (`world-bank-source-66/sparse-editions`)
+- **What happens:** The captured 2007–2023 source 66 overall score series has non-null values only in 2007, 2010, 2012, 2014, 2016, 2018, and 2023. Annual charts or carried-forward values (such as wbstats gapfill) can imply survey observations in gap years.
+- **What to do:** Carry only the observed survey years through trends and joins, leave gapfill off for survey-only trends, and label any interpolation or carry-forward as derived.
+- **Source:** https://lpi.worldbank.org/ (probe, retrieved 2026-12-05)
+
+### Small score gaps ignore 2023 approximate 80% confidence intervals (`world-bank-source-66/confidence-intervals`)
+- **What happens:** The 2023 survey methodology uses approximate 80 percent confidence intervals for LPI scores. Comparing point scores alone can present small differences as statistically significant without accounting for sampling error.
+- **What to do:** Consult the reported confidence intervals and carry uncertainty into every comparison between economies or editions.
+- **Source:** https://documents1.worldbank.org/curated/en/099042123145531599/pdf/P17146804a6a570ac0a4f80895e320dda1e.pdf (publisher, retrieved 2026-12-05)
+
+### LPI 2.0 has no single overall country ranking (`world-bank-source-66/lpi-two-no-overall-rank`)
+- **What happens:** Unlike the 2007–2023 operator survey editions, LPI 2.0 supports ranking countries only on its individual indicators and has no single overall country ranking. Mislabeled LPI 2.0 ranks can falsely appear as successors to the overall LPI rank.
+- **What to do:** End the survey overall-rank series at the survey editions, keep survey scores separate from LPI 2.0 tracking measures, and name the specific LPI 2.0 indicator in any new ranking.
+- **Source:** https://lpi.worldbank.org/en/about (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid=66 in the returned response metadata.
+- Paginate past the World Bank API's 50-row default and reconcile collected rows against the reported total.
+- Align on common economy codes for cross-edition averages and publish each edition's non-null coverage (160 in 2018, 139 in 2023).
+- Plot only the seven observed survey editions (2007, 2010, 2012, 2014, 2016, 2018, 2023), keep wbstats gapfill off, and label any carry-forward as derived.
+- Include the 2023 approximate 80 percent confidence intervals in score comparisons and keep LPI 2.0 indicator rankings separate from the historical overall LPI rank.
+
+## FAQs
+
+**Q: Why do World Bank LPI API queries sometimes return different row counts?**
+A: The World Bank Indicator API requires a source ID query parameter to fetch an indicator from a specific database, and clients such as WBGAPI default to database 2 (World Development Indicators). Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid in the returned metadata to ensure you pull the survey LPI series.
+
+**Q: Can you compare 2018 and 2023 Logistics Performance Index averages directly?**
+A: Not without aligning economy coverage first. In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139, so comparing raw averages can mistake a sample-coverage change for a performance shift. Compare common economy codes for like-for-like averages and publish each edition's coverage.
+
+**Q: Does LPI 2.0 replace the overall country ranking from the 2007–2023 LPI surveys?**
+A: No. The 2007–2023 LPI editions are based on responses from international logistics operators on a 1-to-5 scale where higher scores mean better performance, whereas LPI 2.0 uses tracking measures and supports ranking countries only on individual indicators with no single overall ranking. End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking.
+
+
+---
+
+# Why IATI Aid Totals Miss Projects, Double-Count Countries, and Misread Currencies
+
+- **Dataset:** IATI International Aid Transparency Activities (`iati-activities`)
+- **Publisher:** International Aid Transparency Initiative (https://iatistandard.org/en/)
+- **Domain:** Global Aid
+- **Verified public items:** 12
+- **Canonical URL:** https://kickstand.fyi/datasets/iati-activities/
+
+## Direct answer
+
+Under the International Aid Transparency Initiative (IATI) 2.03 standard, publishers cannot report recipient geography at both the activity and transaction levels. If an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and omit activity-level recipient geography altogether. Filtering only activity-level country fields therefore silently drops all transaction-coded aid. To avoid undercounting, inspect transaction-level recipient country and region fields whenever activity-level recipient geography is blank, rather than treating missing activity-level country codes as unallocated aid.
+
+## Worked scenario
+
+- **Question:** How much aid did IATI publishers report for a specific recipient country across activities and transactions?
+- **Naive agent mistake:** An agent filters only on activity-level recipient-country codes (iati-activities/recipient-geography-level), silently omitting every activity whose publisher reports recipient countries at the transaction level instead of the activity level.
+- **Editor's Receipt check:** Report the count of activities with blank activity-level recipient geography and confirm whether their transactions contain recipient-country or recipient-region codes before summarizing country totals.
+
+## Top verified traps
+
+### Transaction-level geography forbids activity-level country codes (`iati-activities/recipient-geography-level`)
+- **What happens:** In IATI 2.03, reporting a recipient country or region on any transaction requires reporting it on every transaction and forbids activity-level recipient geography. An activity-level-only country filter silently drops transactions that carry explicit recipient geography.
+- **What to do:** Inspect transaction-level recipient country and region fields whenever activity-level recipient geography is absent.
+- **Source:** https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/ (publisher, retrieved 2026-12-05)
+
+### Multi-country percentages must be weighted and kept within each vocabulary (`iati-activities/recipient-percentage-base`)
+- **What happens:** IATI 2.03 defines activity-level recipient percentages as shares of total commitments or total activity budget that must sum to 100 within each vocabulary. Assigning the full commitment to each listed country or pooling overlapping vocabularies overcounts aid.
+- **What to do:** Apply the reported shares to the specified commitment or budget base and verify that percentages sum to 100 within each vocabulary.
+- **Source:** https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/ (publisher, retrieved 2026-12-05)
+
+### Currency-less transaction values inherit the activity default currency (`iati-activities/activity-default-currency`)
+- **What happens:** IATI 2.03 defines the activity currency attribute as the default for financial values; currency only has to be repeated on each monetary value when that default is absent. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher's file.
+- **What to do:** Resolve any missing transaction currency against the activity default currency attribute before comparing or converting amounts.
+- **Source:** https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/ (publisher, retrieved 2026-12-05)
+
+### Joining updates on descriptions instead of iati-identifier creates duplicates (`iati-activities/stable-activity-id`)
+- **What happens:** IATI 2.03 requires publishers to keep the published iati-identifier unchanged across subsequent updates. Keying longitudinal loads or merges on mutable titles or descriptions can split a single project into duplicate activities.
+- **What to do:** Use the published iati-identifier as the stable activity key when ingesting updated files.
+- **Source:** https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/iati-identifier/ (publisher, retrieved 2026-12-05)
+
+### Datastore advanced search does not bind multivalued predicates to the same element (`iati-activities/datastore-repeated-fields-query`)
+- **What happens:** IATI Datastore advanced search cannot bind predicates on multivalued fields to the same repeated element, so a country-code match and a percentage match can come from different recipient-country elements on the same activity, attributing a share to the wrong country.
+- **What to do:** Verify each recipient country and its percentage together in the returned XML before accepting an activity-level query match.
+- **Source:** https://docs.datastore.iatistandard.org/en/latest/adv_search/ (publisher, retrieved 2026-12-05)
+
+### Counting rows in transaction or budget CSV exports inflates activity counts (`iati-activities/datastore-csv-row-grain`)
+- **What happens:** IATI Datastore provides three separate CSV row grains: activity, transaction, and budget. Counting rows in a transaction or budget export as distinct activities inflates project counts.
+- **What to do:** Select the CSV export matching the grain of the measure and count distinct activities using the published activity identifier.
+- **Source:** https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/ (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Inspect transaction-level recipient country and region fields whenever activity-level recipient geography is blank.
+- Apply activity-level recipient percentages to the specified commitment or budget base and check that shares sum to 100 within each vocabulary.
+- Resolve missing transaction currencies against the activity default currency attribute before comparing or converting amounts.
+- Keep the published iati-identifier as the primary activity key across file updates and distinct activity counts.
+- Match the IATI Datastore CSV grain (activity, transaction, or budget) to your metric and verify paired country-percentage matches in XML.
+
+## FAQs
+
+**Q: Why does filtering IATI activities by recipient country miss some aid projects?**
+A: Under IATI 2.03, if an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and is forbidden from reporting activity-level recipient geography. Filtering only activity-level country fields omits those transactions; inspect transaction-level recipient geography whenever activity-level geography is absent.
+
+**Q: Can I assume IATI transactions without a currency attribute are in USD?**
+A: No. In IATI 2.03, the activity-level currency attribute defines the default currency for financial values in that activity. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher's file; resolve missing transaction currencies against the activity default first, and use value-date rather than transaction-date to choose exchange rates.
+
+**Q: Why can IATI Datastore CSV exports and advanced searches overcount activities or misattribute country shares?**
+A: IATI Datastore offers three CSV row grains—activity, transaction, and budget—so counting rows in a transaction or budget export as distinct activities inflates counts unless you key on the published iati-identifier. In addition, Datastore advanced search cannot bind multivalued predicates to the same repeated element, so country codes and percentages must be checked together in the returned XML.
+
+
+---
+
+# Why U.S. Census HS import totals get inflated, misclassified, or silently truncated
+
+- **Dataset:** US Census International Trade Imports (HS) (`census-timeseries-intltrade-imports-hs`)
+- **Publisher:** U.S. Census Bureau (https://www.census.gov/foreign-trade/data/index.html)
+- **Domain:** Trade & Tariffs
+- **Verified public items:** 10
+- **Canonical URL:** https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/
+
+## Direct answer
+
+In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates annual import totals. To compute an accurate annual total, sum the monthly GEN_VAL_MO variable across the months of the year, or pull a single December GEN_VAL_YR observation for that year. Keep general imports distinct from imports for consumption, since both measures answer different trade questions.
+
+## Worked scenario
+
+- **Question:** What was the total value of a specific HS commodity arriving in the United States from a trading partner over a full calendar year?
+- **Naive agent mistake:** Pulls twelve monthly rows with GEN_VAL_YR and sums them together (census-timeseries-intltrade-imports-hs-cumulative-value), counting earlier months repeatedly and overstating the annual total.
+- **Editor's Receipt check:** The Editor's Receipt specifies the exact variable aggregated (monthly GEN_VAL_MO summed across all 12 months, or a single December GEN_VAL_YR row), states whether the series is general imports or imports for consumption, and confirms all query partitions succeeded.
+
+## Top verified traps
+
+### GEN_VAL_YR is year-to-date, not a monthly flow (`census-timeseries-intltrade-imports-hs-cumulative-value`)
+- **What happens:** Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates multi-month or annual import totals.
+- **What to do:** Sum monthly GEN_VAL_MO values across the period, or read a single December GEN_VAL_YR observation for an annual total.
+- **Source:** https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports (community, retrieved 2026-12-05)
+
+### General imports and imports for consumption measure different events (`census-timeseries-intltrade-imports-hs-general-vs-consumption`)
+- **What happens:** General imports measure physical arrivals even when merchandise enters bonded warehouses or foreign trade zones, so arrival and consumption totals answer different questions and can differ in the same month.
+- **What to do:** Use general imports when measuring physical arrivals and keep the reported measure distinct from imports for consumption.
+- **Source:** https://www.census.gov/foreign-trade/guide/sec2.html (publisher, retrieved 2026-12-05)
+
+### Unpartitioned all-country, all-HS requests time out and drop data (`census-timeseries-intltrade-imports-hs-partition-broad-pulls`)
+- **What happens:** Requesting all countries and all HS commodities in one download almost always times out, which can silently reduce trade totals if failed partitions are skipped.
+- **What to do:** Shard the request by time, commodity, or country and reconcile every partition after retrieval.
+- **Source:** https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf (publisher, retrieved 2026-12-05)
+
+### GEN_QY1_MO_FLAG metadata points to quantity 2 despite its name (`census-timeseries-intltrade-imports-hs-quantity-flag-doc-conflict`)
+- **What happens:** The endpoint metadata labels GEN_QY1_MO_FLAG as a true-zero flag for quantity 2 despite the QY1 in its name, so a pipeline can treat missing quantities as measured zeros or apply the flag to the wrong quantity.
+- **What to do:** Confirm the flag's semantics against actual observations or with the U.S. Census Bureau before recoding zero or missing quantities.
+- **Source:** https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.json (publisher, retrieved 2026-12-05)
+
+### Unescaped punctuation in country subcode filters alters partner results (`census-timeseries-intltrade-imports-hs-escape-partner-subcodes`)
+- **What happens:** Special characters in country subcode filters can be interpreted by the API and return a different set of trading partners than intended.
+- **What to do:** URL-encode literal filter punctuation in country subcodes, for example encoding a plus sign as %2B.
+- **Source:** https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf (publisher, retrieved 2026-12-05)
+
+### Commodity-specific corrections live in a separate Census Bureau index (`census-timeseries-intltrade-imports-hs-unpublished-corrections`)
+- **What happens:** A cached observation can retain a discrepancy documented later in the U.S. Census Bureau's separate list of commodity-specific corrections from data-user investigations.
+- **What to do:** Check the statistical corrections index for the commodity and period, especially when reproducing a previously downloaded total.
+- **Source:** https://www.census.gov/foreign-trade/statistics/corrections/index.html (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Sum monthly GEN_VAL_MO values—or pull a single December GEN_VAL_YR observation—and never sum GEN_VAL_YR across multiple months.
+- State explicitly whether figures represent general imports (physical arrivals) or imports for consumption, and keep the two measures separate.
+- Shard broad requests by time, commodity, or country, reconcile every partition, and check response content type to catch HTML Missing Key pages.
+- URL-encode literal punctuation in country subcode filters (such as %2B for +) and preserve UNIT_QY and _FLAG fields as strings.
+- Verify GEN_QY1_MO_FLAG semantics against observations before recoding zeros, and check the Census Bureau statistical corrections index for the commodity and period.
+
+## FAQs
+
+**Q: How should I calculate an annual import total from the U.S. Census Bureau HS imports API?**
+A: Sum the monthly GEN_VAL_MO variable across all twelve months of the year, or pull a single December GEN_VAL_YR observation. Do not sum GEN_VAL_YR across multiple months because it is a cumulative year-to-date measure that counts earlier months repeatedly.
+
+**Q: What is the difference between general imports and imports for consumption in Census trade data?**
+A: General imports measure physical arrivals of merchandise, including goods entering bonded warehouses or foreign trade zones. Imports for consumption track a distinct measure, so arrival and consumption totals answer different questions and can differ in the same month.
+
+**Q: Why do broad U.S. Census HS import API downloads time out or return incomplete totals?**
+A: Requesting all countries and all HS commodities in one download almost always times out, and skipping failed partitions silently reduces totals. Shard requests by time, commodity, or country, reconcile all partitions after retrieval, use an authorized API key, and verify the response content type before decoding.
+
+
+---
+
+# Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures
+
+- **Dataset:** Social Capital Atlas (Opportunity Insights) (`social-capital-atlas`)
+- **Publisher:** Opportunity Insights (https://socialcapital.org/)
+- **Domain:** Economic Mobility
+- **Verified public items:** 9
+- **Canonical URL:** https://kickstand.fyi/datasets/social-capital-atlas/
+
+## Direct answer
+
+In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.
+
+## Worked scenario
+
+- **Question:** What share of friends of low-SES residents in a ZIP area are high-SES, and how does economic connectedness compare across neighboring ZIP areas?
+- **Naive agent mistake:** Reads ec_zip directly as a 0–1 proportion, doubling the implied high-SES friend share (social-capital-atlas/ec-scale), while joining unpadded ZIP codes that drop areas with leading zeros (social-capital-atlas/zcta-key) and describing the result as all residents rather than the May 28, 2022 Facebook user sample (social-capital-atlas/analysis-population).
+- **Editor's Receipt check:** Editor's Receipt confirms ec_zip is either kept on its published 2x scale alongside ec_se_zip or divided by two with the privacy-noise caveat noted, reports five-character text ZIP/ZCTA join coverage, and states the May 28, 2022 Facebook user sample eligibility.
+
+## Top verified traps
+
+### Economic connectedness (ec_zip) is scaled to twice the underlying friend share (`social-capital-atlas/ec-scale`)
+- **What happens:** ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area. Reading the published value as an unscaled 0–1 proportion doubles the implied share.
+- **What to do:** Use the published scale for comparisons and when pairing with ec_se_zip. Divide by two if expressing the underlying share on a 0–1 scale, and retain the privacy-noise caveat.
+- **Source:** https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf (publisher, retrieved 2026-12-05)
+
+### Primary sample covers active Facebook users aged 25–44, not all residents (`social-capital-atlas/analysis-population`)
+- **What happens:** The primary sample includes active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Omitting this eligibility makes estimates read as if they represent all ages and social networks.
+- **What to do:** Explicitly describe the sample eligibility criteria and May 28, 2022 reference date whenever generalizing about local residents.
+- **Source:** https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf (publisher, retrieved 2026-12-05)
+
+### ZIP identifiers shorter than five characters silently drop from joins (`social-capital-atlas/zcta-key`)
+- **What happens:** The 2022 Atlas ZIP CSV includes identifiers shorter than five characters. Joining unpadded keys or parsing them as integers can silently drop areas from maps and tables.
+- **What to do:** Read the ZIP identifier as text, restore it to five characters with leading zeros, and use a ZCTA-compatible join key.
+- **Source:** https://socialcapital.org/ (probe, retrieved 2026-12-05)
+
+### Privacy suppression thresholds differ by metric and must not be filled with zero (`social-capital-atlas/thresholds-connectedness`)
+- **What happens:** Economic connectedness, exposure, and friending bias are released only for cells with at least 100 low-SES and at least 100 high-SES Facebook users. Filling missing values with zero produces spurious low-connectedness areas.
+- **What to do:** Keep missing measures separate from zero and check privacy release rules before comparing geographic coverage across measures.
+- **Source:** https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf (publisher, retrieved 2026-12-05)
+
+### Crosswalk vintage year can overwrite the 2022 Atlas measure year (`social-capital-atlas/crosswalk-date-is-not-measure-date`)
+- **What happens:** Urban Institute issue 363 documented a join that replaced the Atlas metric year 2022 with the crosswalk year 2020, turning a geography vintage into a false observation year in a longitudinal file.
+- **What to do:** Keep the Atlas measure year and the crosswalk vintage year in distinct fields and verify the output year after joining.
+- **Source:** https://api.github.com/repos/UI-Research/mobility-from-poverty/issues/363 (issue, retrieved 2026-12-05)
+
+### Mismatched ZCTA or postal ZIP crosswalks shift or drop city estimates (`social-capital-atlas/city-crosswalk-vintage`)
+- **What happens:** The Urban Institute city workflow maps Atlas ZIP measures using a crosswalk from 2010 ZCTAs to 2021 Census Places. Substituting a newer ZCTA vintage or a postal ZIP crosswalk can shift or drop observations.
+- **What to do:** Match the crosswalk to both geography vintages before deriving city estimates and measure join coverage explicitly.
+- **Source:** https://socialcapital.org/ (code, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Keep ec_zip on its published scale for comparisons and with ec_se_zip, or divide by two when expressing the underlying high-SES friend share on a 0–1 scale while retaining the privacy-noise caveat.
+- Read ZIP, county, and state identifiers as text, pad ZIP keys shorter than five characters to five digits, and verify join coverage against a 2010 ZCTA-compatible crosswalk.
+- Preserve suppressed cells as missing rather than zero, and check availability separately for connectedness metrics (at least 100 low-SES and 100 high-SES users) versus volunteering and cohesion metrics (at least 100 users).
+- Keep the 2022 Atlas measure year separate from any crosswalk vintage year and verify the output year after every geographic join.
+- State the primary sample definition (active U.S. Facebook users aged 25–44 with at least 100 U.S.-based friends and a residential ZIP as of May 28, 2022) when generalizing about residents.
+
+## FAQs
+
+**Q: Why is economic connectedness (ec_zip) in the Social Capital Atlas twice the raw friend share?**
+A: Opportunity Insights defines ec_zip as the average of twice the high-SES friend share across low-SES people in a ZIP area. Keep the published scale for comparisons and when using ec_se_zip, or divide by two to report the underlying 0–1 share while retaining the privacy-noise caveat.
+
+**Q: Who is included in the Social Capital Atlas primary sample?**
+A: The primary sample consists of active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Reports should state this eligibility rather than describing estimates as representing all ages and social networks.
+
+**Q: Why do some ZIP areas disappear or show missing values when mapping the Social Capital Atlas?**
+A: Two issues cause gaps: the 2022 Atlas ZIP CSV includes identifiers shorter than five characters that fail to join unless read as text and padded to five characters, and privacy thresholds withhold connectedness metrics below 100 low-SES and 100 high-SES users (and volunteering, clustering, and support ratios below 100 users). Keep missing cells separate from zero.
+
+
+---
+
+# Our World in Data CO₂ & Greenhouse Gas Emissions: Six Data Traps That Distort Climate Totals
+
+- **Dataset:** Our World in Data CO₂ & Greenhouse Gas Emissions (`our-world-in-data-co2`)
+- **Publisher:** Our World in Data (https://github.com/owid/co2-data)
+- **Domain:** Climate & Emissions
+- **Verified public items:** 9
+- **Canonical URL:** https://kickstand.fyi/datasets/our-world-in-data-co2/
+
+## Direct answer
+
+Summing all rows in the Our World in Data CO₂ & Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the legacy extraction includes aggregate emissions alongside entities for individual nations. To report a global total accurately, select the published World series directly rather than summing rows. When building a custom group total, explicitly define a set of mutually exclusive entities before summing so overlapping aggregate rows cannot inflate the result.
+
+## Worked scenario
+
+- **Question:** What were total global CO₂ emissions in 2023 according to the Our World in Data CO₂ dataset?
+- **Naive agent mistake:** The agent filters the legacy CSV to year 2023 and sums the co2 column across every row, triggering trap our-world-in-data-co2/aggregate-entities: because aggregate rows sit alongside individual nations, the summed figure comes out several times higher than the published World total.
+- **Editor's Receipt check:** Confirm that the Editor's Receipt reads the published World series directly (or documents an explicit, mutually exclusive entity list) and shows row count = 1 for the global total rather than an unfiltered sum across all entities.
+
+## Top verified traps
+
+### Aggregate entities sit alongside individual nations (`our-world-in-data-co2/aggregate-entities`)
+- **What happens:** The legacy extraction stores aggregate emissions rows in the same table as individual nations, so summing rows without filtering counts overlapping geographies and can produce several times the published world total.
+- **What to do:** Select the published World series for a worldwide total, or explicitly define a mutually exclusive list of entities before summing.
+- **Source:** https://github.com/owid/co2-data (code, retrieved 2026-12-05)
+
+### 103 territorial rows lack consumption-based CO₂ in 2023 (`our-world-in-data-co2/consumption-coverage-2023`)
+- **What happens:** In 2023, 103 legacy CSV rows with territorial co2 have no consumption_co2 value; filling blank consumption entries with zero manufactures false gaps between territorial and consumption accounting.
+- **What to do:** Compare territorial and consumption series only on explicit matched coverage and report which entities were dropped.
+- **Source:** https://github.com/owid/co2-data (probe, retrieved 2026-12-05)
+
+### Energy columns break comparability between legacy and catalog editions (`our-world-in-data-co2/energy-measurement-break`)
+- **What happens:** The current catalog download measures energy as total energy supply, which Our World in Data notes is not directly comparable with the legacy substitution-method files; splicing the two can manufacture trends and distort derived ratios.
+- **What to do:** Keep the legacy and current energy measures separate, or rebuild the entire comparison from a single consistent edition.
+- **Source:** https://github.com/owid/co2-data (code, retrieved 2026-12-05)
+
+### Legacy GitHub CSV files are frozen after the Global Carbon Budget 2026 release (`our-world-in-data-co2/legacy-download-frozen`)
+- **What happens:** Our World in Data states that the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release, meaning a still-working GitHub download URL can silently freeze an automated workflow on stale data.
+- **What to do:** Switch ongoing pipelines to the Our World in Data catalog files and reserve the frozen GitHub snapshot for historical reproductions.
+- **Source:** https://github.com/owid/co2-data (code, retrieved 2026-12-05)
+
+### 32 reporting rows in 2023 have blank ISO codes (`our-world-in-data-co2/iso-code-coverage`)
+- **What happens:** In the 2023 legacy CSV slice, 32 rows with nonblank co2 values have a blank iso_code, so an inner join or filter on iso_code silently drops those qualifying rows.
+- **What to do:** Audit unmatched entities whenever joining on iso_code and retain country and year columns for reconciliation.
+- **Source:** https://github.com/owid/co2-data (probe, retrieved 2026-12-05)
+
+### Per-capita figures from 2024 onward rely on UN population projections (`our-world-in-data-co2/population-projections`)
+- **What happens:** The active catalog uses UN population projections starting in 2024, so analysts can mischaracterize recent per-capita emissions as using observed population counts.
+- **What to do:** Explicitly identify the population denominator as a UN projection whenever interpreting or publishing per-capita estimates from 2024 onward.
+- **Source:** https://catalog.ourworldindata.org/emissions/owid_co2/readme.md (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Select the published World series for global totals, or explicitly define mutually exclusive entities before summing.
+- Fetch current releases from the Our World in Data catalog instead of the legacy GitHub files frozen at the Global Carbon Budget 2026 release.
+- Match entity coverage explicitly before comparing territorial co2 with consumption_co2, and never replace blank consumption values with zero.
+- Keep legacy substitution-method energy columns separate from the current catalog's total energy supply series instead of splicing them.
+- Audit entities with blank iso_code before joining on ISO codes, and label per-capita denominators from 2024 onward as UN population projections.
+
+## FAQs
+
+**Q: Why does summing the co2 column in Our World in Data's CO₂ dataset exceed the published World total?**
+A: The legacy extraction contains aggregate emissions rows alongside individual nations. Summing all rows counts overlapping geographies and can produce several times the published world total. Select the World series directly for global totals, or explicitly define mutually exclusive entities before summing.
+
+**Q: Are the legacy GitHub files in owid/co2-data still receiving updates?**
+A: No. Our World in Data states that the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release. Automated workflows should pull from the Our World in Data catalog for current releases, and should not splice legacy substitution-method energy columns with the catalog's total energy supply columns.
+
+**Q: Why are many consumption_co2 values blank in 2023, and should blanks be filled with zero?**
+A: In the 2023 legacy CSV, 103 rows with territorial co2 values have no consumption_co2 value. Replacing those blanks with zero creates false differences between territorial and consumption accounting; instead, compare the two series on explicit matched coverage and report which entities were dropped.
 
 
 ---

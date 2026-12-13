@@ -4109,6 +4109,356 @@
     ]
   },
   {
+    "slug": "nyc-qgea-i56i",
+    "title": "NYPD Complaint Data Historic",
+    "publisher": "New York City Police Department",
+    "domain": "Crime & Policing",
+    "home_url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
+    "count": 20,
+    "items": [
+      {
+        "id": "nyc-qgea-i56i-attempted-murder",
+        "kind": "pitfall",
+        "observation": "NYPD classifies attempted murder as felony assault in this product.",
+        "action": "Use the detailed classification and document the attempted-murder treatment in any murder or assault totals.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A murder-category query can omit attempted murder, while felony assault can include it.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-correction-location",
+        "kind": "pitfall",
+        "observation": "NYPD geocodes complaints in Department of Correction jurisdiction on Riker’s Island.",
+        "action": "Treat those coordinates as jurisdiction-related location assignments. Avoid deriving facility counts from them.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Geocodes can be mistaken for evidence about which facilities experienced incidents.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-forms-missingness",
+        "kind": "pitfall",
+        "observation": "NYPD notes that frequent nulls can reflect changes to official forms where data was not previously collected. Nulls can also reflect information that was unavailable or unknown at report time.",
+        "action": "Profile coverage by field and report period. Preserve an explicit unavailable group when reporting demographic distributions.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A change in what forms collect can be misread as a demographic trend.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-historic-ytd-overlap",
+        "kind": "implementation",
+        "observation": "Crime Pulse chooses one complaint file per occurrence year. For overlapping years it uses the file with the larger complaint-from-date count.",
+        "action": "Check product coverage and complaint ID overlap before combining feeds. Choose a single preferred source per year or reconcile individual complaints before counting.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Adding the two source totals can count some complaints twice.",
+          "severity": "high"
+        },
+        "evidence_kind": "community",
+        "source_url": "https://crimepulse.ca/new-york/about/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-mala-prohibita-coverage",
+        "kind": "pitfall",
+        "observation": "Some mala prohibita offenses may be absent or poorly represented because they do not require a complaint report.",
+        "action": "Check whether the offense is tracked through arrests or summonses before treating the complaint series as comprehensive.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Complaint counts can understate those categories, even among offenses known to the department.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-most-serious-offense",
+        "kind": "pitfall",
+        "observation": "NYPD assigns the most serious offense to a complaint involving multiple offenses.",
+        "action": "Describe category totals as complaints counted under their most serious offense.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Treating each complaint’s offense as the full list of offenses undercounts secondary offenses.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-murder-report-date",
+        "kind": "pitfall",
+        "observation": "When a victim dies and the incident is upgraded to murder, NYPD uses the death date as the report date.",
+        "action": "Interpret the report date of these upgraded complaints as the death date. Keep the original incident date separate.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Murder reports around a cutoff can be assigned to the wrong period.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-occurrence-end-only",
+        "kind": "pitfall",
+        "observation": "A complaint with only a To Datetime has a known endpoint and no known start.",
+        "action": "Keep an end-only row separate from rows with an exact time. Account for it in the unknown-start count.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Backfilling a start from the endpoint assigns unsupported time information.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-occurrence-window",
+        "kind": "pitfall",
+        "observation": "When both complaint datetimes are present, NYPD records an occurrence range.",
+        "action": "Preserve both endpoints. If a chart bins by the start of a range, label that convention.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Binning every complaint at its start can make sparse occurrence information look like a precise hourly pattern.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-offense-label-variants",
+        "kind": "implementation",
+        "observation": "In the 2006–2016 project extract, the analysis found multiple OFNS_DESC values for a KY_CD.",
+        "action": "Profile the code-to-label mapping in your extract. When aggregating by key code, choose a documented display label after reviewing variants.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Grouping only by text can split the same category into separate counts.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-page-order",
+        "kind": "workaround",
+        "observation": "A Sodapy tracker report warns that unordered requests can return overlapping result pages.",
+        "action": "Order by an explicit unique row key when paging, and check completeness on one stable source snapshot.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A pipeline can receive the expected row total with both duplicated and dropped rows.",
+          "severity": "high"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://github.com/afeld/sodapy/issues/85",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-range-validation",
+        "kind": "implementation",
+        "observation": "The NYPD Crime Intelligence pipeline compares full timestamps when it can parse both. It falls back to calendar dates otherwise.",
+        "action": "Validate both date and time before calculating an interval. If time is unusable, flag calendar-date anomalies separately.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A date-only validity check misses inverted times on the same day.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-report-cutoff",
+        "kind": "pitfall",
+        "observation": "NYPD releases rows by report date. A complaint can be released years after its occurrence.",
+        "action": "Use report date for reporting volume. For occurrence trends, use the occurrence fields and check how later reports change earlier years.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A chart may label complaints filed this year as crimes that occurred this year.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-resident-denominator",
+        "kind": "pitfall",
+        "observation": "Vital City uses 2020 Census residents as the denominator for its precinct assault complaint rates. Five Manhattan precincts in the methodology have low residential populations and high daytime populations.",
+        "action": "When ranking rates, label the denominator as resident population. Show raw complaint counts alongside the rates.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A commuter-heavy precinct can appear disproportionately risky in a resident-rate ranking.",
+          "severity": "medium"
+        },
+        "evidence_kind": "community",
+        "source_url": "https://vital-city-nyc.github.io/nyc-assault-tracker/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-sex-crime-location",
+        "kind": "pitfall",
+        "observation": "NYPD assigns rape and sex-crime complaints to the precinct station-house location.",
+        "action": "Use precinct-level groupings for those categories. Describe coordinates as location substitutions if displaying them.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A point map can show a station-house cluster that is unrelated to the actual locations of the offenses.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-snapshot-revisions",
+        "kind": "pitfall",
+        "observation": "NYPD treats each extract as an approximation of current complaint records because complaints can be revised.",
+        "action": "Record when and how you obtained the extract. Compare older and newer snapshots before interpreting revised counts for a fixed time window.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Revised complaints can produce a different answer for the same historical query.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-stale-description",
+        "kind": "release-note",
+        "observation": "The saved default historic response contains 1,000 rows with a December 31, 2025 report date.",
+        "action": "Verify report-date coverage in the extract before setting the final year. Treat the observed page as a lower bound on coverage.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Taking 2019 as the latest year can discard available data.",
+          "severity": "high"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      },
+      {
+        "id": "nyc-qgea-i56i-train-next-stop",
+        "kind": "pitfall",
+        "observation": "NYPD places offenses on a moving train at the train's next stop.",
+        "action": "Label these as next-stop locations when interpreting station-level counts or joining to station geography.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Station rankings can attribute events to a station where they did not occur.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-ucr-definitions",
+        "kind": "pitfall",
+        "observation": "The published NYC complaint categories follow New York State Penal Law definitions, which NYPD says are not comparable to FBI UCR reported crime.",
+        "action": "Use a documented crosswalk or series with matched definitions before comparing totals.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "A definition change across sources can be mistaken for a change in crime rates.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "nyc-qgea-i56i-uncoded-location",
+        "kind": "pitfall",
+        "observation": "NYPD also places many complaints that it could not geocode at the station house for the precinct of occurrence.",
+        "action": "Avoid interpreting point clusters at station houses as precise incident locations. Use known area identifiers where possible.",
+        "consequence": {
+          "who": "Analysts using NYPD complaint data",
+          "how_wrong": "Nonmissing geocodes can mislead users about the precision and distribution of incidents.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      }
+    ]
+  },
+  {
     "slug": "noaa-ghcn-daily",
     "title": "NOAA Global Historical Climatology Network (GHCN-Daily)",
     "publisher": "NOAA NCEI",
@@ -4781,6 +5131,940 @@
         },
         "evidence_kind": "code",
         "source_url": "https://ucdp.uu.se/downloads/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      }
+    ]
+  },
+  {
+    "slug": "world-bank-source-66",
+    "title": "World Bank Logistics Performance Index (LPI)",
+    "publisher": "World Bank",
+    "domain": "Global Trade",
+    "home_url": "https://lpi.worldbank.org/",
+    "count": 12,
+    "items": [
+      {
+        "id": "world-bank-source-66/confidence-intervals",
+        "kind": "pitfall",
+        "observation": "The 2023 survey methodology uses approximate 80 percent confidence intervals for LPI scores.",
+        "action": "Consult the reported intervals and carry uncertainty into comparisons between economies or editions.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "Small score differences can be presented as statistically significant without accounting for sampling error.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://documents1.worldbank.org/curated/en/099042123145531599/pdf/P17146804a6a570ac0a4f80895e320dda1e.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/explicit-source",
+        "kind": "tip",
+        "observation": "The World Bank documents that a source ID is required as a query parameter to look up an indicator from a specific source.",
+        "action": "Send source=66 for the survey LPI and verify the returned sourceid even when fetching a single series.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "An unqualified pull can silently return the World Development Indicators version and a different row count.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/follow-api-pages",
+        "kind": "pitfall",
+        "observation": "The World Bank API defaults to 50 results per page.",
+        "action": "Follow the response page count or use a validated page size and reconcile the collected rows with total.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A first-page download can be treated as a complete country panel.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/lpi-two-no-overall-rank",
+        "kind": "pitfall",
+        "observation": "LPI 2.0 supports ranking countries on its individual indicators and has no single country ranking.",
+        "action": "End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A rank on a single LPI 2.0 indicator could be mislabeled as the successor to the overall LPI rank.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://lpi.worldbank.org/en/about",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/overall-score-coverage-changes",
+        "kind": "pitfall",
+        "observation": "In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139.",
+        "action": "Compare common economy codes for like-for-like averages and publish each edition’s coverage.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A change in sample coverage can be mistaken for a change in average country performance.",
+          "severity": "high"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://lpi.worldbank.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      },
+      {
+        "id": "world-bank-source-66/overall-score-direction",
+        "kind": "definition",
+        "observation": "The historical index ranges from 1 to 5 and higher scores represent better performance.",
+        "action": "Interpret an increase in the overall score as better measured performance on the survey scale and retain the edition when comparing countries.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "Rank and score directions can be conflated during sorting.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0038649/logistics-performance-index",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/sparse-editions",
+        "kind": "pitfall",
+        "observation": "The captured 2007–2023 source 66 overall score series has non-null values in 2007, 2010, 2012, 2014, 2016, 2018 and 2023.",
+        "action": "Carry the observed years through a trend or join. Label any interpolation or carry-forward as derived.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "An annual chart can imply survey observations in gap years.",
+          "severity": "high"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://lpi.worldbank.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      },
+      {
+        "id": "world-bank-source-66/survey-versus-tracking",
+        "kind": "pitfall",
+        "observation": "The World Bank describes the 2007–2023 LPI editions as responses from international logistics operators.",
+        "action": "Keep the survey series separate from LPI 2.0 tracking measures when assessing trends.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A change in measurement could be mistaken for a change in country performance.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://lpi.worldbank.org/en/about",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/wbgapi-database-default",
+        "kind": "implementation",
+        "observation": "WBGAPI defaults to database 2 and allows that default to be overridden per request or globally.",
+        "action": "Pass db=66 explicitly, and validate the resulting time keys and economy coverage.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A valid request can target a different database from the intended LPI source.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://lpi.worldbank.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/wbstats-gapfill",
+        "kind": "implementation",
+        "observation": "The pinned wbstats documentation says gapfill carries the last available value forward until the next available period and limits backtracking by mrv.",
+        "action": "Leave gapfill off for survey-only trends. Keep the observed edition with any carried-forward value.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A previous survey value can be shown as a new survey observation.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://lpi.worldbank.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/wbstats-source-selection-report",
+        "kind": "implementation",
+        "observation": "A wbstats issue warns that two World Bank databases may offer different versions of the same indicator.",
+        "action": "For source 66 use a request that sets source explicitly and verify sourceid in the returned metadata.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A database-dependent series can be treated as current for the intended product even though it came from another source.",
+          "severity": "high"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://github.com/gshs-ornl/wbstats/issues/39",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "world-bank-source-66/wdi-pagination-test",
+        "kind": "implementation",
+        "observation": "The pinned WDI changelog says wdi.dl() warns if it retrieves fewer pages than announced by the API.",
+        "action": "Treat a page-count warning as an incomplete pull and reconcile the real LPI response against its total and source ID.",
+        "consequence": {
+          "who": "Analysts using this dataset",
+          "how_wrong": "A partially fetched country panel can be treated as complete.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://lpi.worldbank.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      }
+    ]
+  },
+  {
+    "slug": "iati-activities",
+    "title": "IATI International Aid Transparency Activities",
+    "publisher": "International Aid Transparency Initiative",
+    "domain": "Global Aid",
+    "home_url": "https://iatistandard.org/en/",
+    "count": 12,
+    "items": [
+      {
+        "id": "iati-activities/activity-default-currency",
+        "kind": "pitfall",
+        "observation": "IATI 2.03 defines the activity currency attribute as the default for financial values. When the default is absent, currency must be specified for every monetary value.",
+        "action": "Resolve a missing transaction currency against the activity default before comparing or converting amounts.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher's file.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/bulk-cache-last-good",
+        "kind": "implementation",
+        "observation": "The pinned Bulk Data Service README says it caches copies of successful downloads for up to 72 hours.",
+        "action": "Check the last known good timestamp and publisher URL when freshness matters.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "A cached XML may reflect a previous successful fetch.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://iatistandard.org/en/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/bulk-zip-publisher-rename",
+        "kind": "erratum",
+        "observation": "The Bulk Data Service fix PR reports that datasets could drop out of the ZIP after a reporting organisation rename until their content changed.",
+        "action": "When reconciling historical ZIP extracts around a publisher rename, compare the ZIP with the individually available files.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Older bulk ZIP extracts can undercount a renamed publisher's files.",
+          "severity": "medium"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://github.com/IATI/bulk-data-service/pull/179",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/classic-duplicate-in-file",
+        "kind": "implementation",
+        "observation": "The pinned Datastore Classic crawler reports duplicate activity identifiers within a resource document.",
+        "action": "Check crawler diagnostics and the original XML if activity counts differ.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "An ingest issue can change the set of activities that can be queried.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://iatistandard.org/en/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/d-portal-fills-missing-transaction-date",
+        "kind": "implementation",
+        "observation": "The pinned d-portal transaction transformation uses value-date when transaction-date is missing.",
+        "action": "Compare d-portal dates with publisher XML when the provenance of a transaction date affects the analysis.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "An imputed date can move a transaction to another reporting period.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://iatistandard.org/en/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/d-portal-other-currency-estimates",
+        "kind": "tip",
+        "observation": "The d-portal FAQ describes converting transaction and budget values outside USD, GBP, EUR and CAD through USD and using the current rate for the second step.",
+        "action": "Treat those displayed conversions as estimates when comparing historical transactions.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Reopening historical figures on a different date can produce different converted estimates.",
+          "severity": "medium"
+        },
+        "evidence_kind": "community",
+        "source_url": "https://docs.d-portal.org/en/latest/technical_faq/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/datastore-csv-row-grain",
+        "kind": "pitfall",
+        "observation": "IATI Datastore offers three CSV row grains: activity, transaction and budget.",
+        "action": "Choose an export at the grain of the measure and check that activity counts use the activity identifier.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Counting transaction or budget rows as distinct activities can inflate activity counts.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://iatistandard.org/en/iati-tools-and-resources/iati-datastore/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/datastore-repeated-fields-query",
+        "kind": "pitfall",
+        "observation": "IATI Datastore advanced search cannot bind predicates on multivalued fields to the same repeated element. A country-code match and a percentage match can refer to different recipient-country elements.",
+        "action": "Check each country and its percentage together in the returned XML before accepting an activity-level query match.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "A false match can attribute a reported share to the wrong country.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://docs.datastore.iatistandard.org/en/latest/adv_search/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/recipient-geography-level",
+        "kind": "pitfall",
+        "observation": "In IATI 2.03, reporting any transaction-level recipient country or region requires a recipient country or region on every transaction and forbids activity-level recipient geography.",
+        "action": "Inspect transaction geography when activity-level recipient geography is absent.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "An activity-level-only country filter can omit transactions with explicit recipient geography.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/recipient-percentage-base",
+        "kind": "pitfall",
+        "observation": "IATI 2.03 defines the activity-level recipient percentage as the share of total commitments or total activity budget. Percentages must add to 100 within each vocabulary.",
+        "action": "Apply the reported shares to the specified commitment or budget base and check the total within each vocabulary.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Assigning the full commitment to each country or pooling overlapping vocabularies can overcount.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/recipient-country/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/stable-activity-id",
+        "kind": "pitfall",
+        "observation": "IATI 2.03 requires publishers to keep the activity identifier unchanged across subsequent updates.",
+        "action": "Keep the published identifier as the activity key when ingesting later files.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Keying on a mutable description can create duplicate activities.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/iati-identifier/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "iati-activities/value-date-is-conversion-date",
+        "kind": "pitfall",
+        "observation": "IATI 2.02 and 2.03 specify transaction value-date as the date used to determine the exchange rate.",
+        "action": "Use value-date to choose the rate and retain transaction-date separately.",
+        "consequence": {
+          "who": "An analyst using the stated dataset or loader",
+          "how_wrong": "Using transaction-date for currency conversion can select an exchange rate for the wrong day.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://reference.iatistandard.org/en/iati-standard/203/activity-standard/iati-activities/iati-activity/transaction/value/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      }
+    ]
+  },
+  {
+    "slug": "census-timeseries-intltrade-imports-hs",
+    "title": "US Census International Trade Imports (HS)",
+    "publisher": "U.S. Census Bureau",
+    "domain": "Trade & Tariffs",
+    "home_url": "https://www.census.gov/foreign-trade/data/index.html",
+    "count": 10,
+    "items": [
+      {
+        "id": "census-timeseries-intltrade-imports-hs-cumulative-value",
+        "kind": "pitfall",
+        "observation": "GEN_VAL_YR is a year-to-date measure.",
+        "action": "Use monthly GEN_VAL_MO or a single December GEN_VAL_YR for an annual total.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "Summing cumulative values counts earlier months repeatedly.",
+          "severity": "high"
+        },
+        "evidence_kind": "community",
+        "source_url": "https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-escape-partner-subcodes",
+        "kind": "pitfall",
+        "observation": "The trade guide warns that special characters in country subcode filters can be interpreted by the API and return unexpected results.",
+        "action": "URL-encode literal filter punctuation, for example encode a plus as %2B.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "A request can return a different set of trading partners than intended.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-general-vs-consumption",
+        "kind": "definition",
+        "observation": "General imports measure physical arrivals even when merchandise goes into bonded warehouses or foreign trade zones.",
+        "action": "Use general imports for arrivals and keep the reported measure distinct from imports for consumption.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "Arrival and consumption totals answer different questions and can differ in the same month.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/guide/sec2.html",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-key-required",
+        "kind": "pitfall",
+        "observation": "The Census international trade API guide requires an API key.",
+        "action": "Use an authorized key for observation requests and verify content type before decoding.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "An HTML Missing Key page can be mistaken for a malformed data response.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-partition-broad-pulls",
+        "kind": "tip",
+        "observation": "The guide warns that requesting all countries and all HS commodities in one download will almost always time out.",
+        "action": "Shard the request by time, commodity or country and reconcile the partitions after retrieval.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "Timeouts can silently reduce trade totals if failed partitions are skipped.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-publisher-bulk-layout",
+        "kind": "better-source",
+        "observation": "Census offers monthly merchandise import files with HTSUSA commodity, country of origin, and separate value and quantity measures.",
+        "action": "Use the merchandise ZIP and the matching fixed-width layout when API observation access is unavailable. Match grain and measures before substituting.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "The bulk product can provide detailed imports for a workflow blocked by API authentication.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/data/dataproducts.html",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-quantity-flag-doc-conflict",
+        "kind": "pitfall",
+        "observation": "The endpoint metadata labels GEN_QY1_MO_FLAG as a true-zero flag for quantity 2 despite the QY1 in its name.",
+        "action": "Confirm the flag’s semantics against actual observations or with Census before recoding zero or missing quantities.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "A pipeline can treat missing quantity as measured zero or apply a flag to the wrong quantity.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.json",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-quantity-strings",
+        "kind": "pitfall",
+        "observation": "The censusapi PR explains that UNIT_QY and _FLAG fields can have digits in their names without being numeric.",
+        "action": "Use declared types and preserve flags and quantity units as strings.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "A numeric conversion can erase flags or units and make a quantity hard to interpret.",
+          "severity": "medium"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://github.com/hrecht/censusapi/pull/77",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-response-header",
+        "kind": "implementation",
+        "observation": "The census-trade-warehouse client treats the first row of the Census response as a header and parses the remaining rows into typed dictionaries.",
+        "action": "Validate the returned header and construct columns from it before converting values.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "Positional parsing can mislabel columns or interpret the header as data.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://www.census.gov/foreign-trade/data/index.html",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "census-timeseries-intltrade-imports-hs-unpublished-corrections",
+        "kind": "better-source",
+        "observation": "The Census Bureau publishes a separate list of commodity-specific corrections arising from data-user investigations.",
+        "action": "Check the statistical corrections index for the commodity and period, especially when reproducing a previously downloaded total.",
+        "consequence": {
+          "who": "Analysts and data pipeline authors",
+          "how_wrong": "A cached observation can retain a discrepancy documented in a separate notice.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://www.census.gov/foreign-trade/statistics/corrections/index.html",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      }
+    ]
+  },
+  {
+    "slug": "social-capital-atlas",
+    "title": "Social Capital Atlas (Opportunity Insights)",
+    "publisher": "Opportunity Insights",
+    "domain": "Economic Mobility",
+    "home_url": "https://socialcapital.org/",
+    "count": 9,
+    "items": [
+      {
+        "id": "social-capital-atlas/analysis-population",
+        "kind": "definition",
+        "observation": "The primary sample includes active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022.",
+        "action": "Describe sample eligibility when generalizing about residents.",
+        "consequence": {
+          "who": "Policy analysts",
+          "how_wrong": "Inferred: The estimate could be described as representing all ages and social networks.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/city-crosswalk-vintage",
+        "kind": "implementation",
+        "observation": "The Urban Institute city workflow uses a crosswalk from 2010 ZCTAs to 2021 Census Places for the Atlas ZIP measures.",
+        "action": "Match the crosswalk to both geography vintages before deriving city estimates, and measure coverage of the join.",
+        "consequence": {
+          "who": "Local analysts",
+          "how_wrong": "Inferred: A newer ZCTA file or a postal ZIP crosswalk may shift or drop observations.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://socialcapital.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/crosswalk-date-is-not-measure-date",
+        "kind": "pitfall",
+        "observation": "Urban Institute issue 363 reports that its join replaced the metric year 2022 with the crosswalk year 2020.",
+        "action": "Keep the Atlas year and the crosswalk year in distinct fields. Check the output year after the join.",
+        "consequence": {
+          "who": "Data editors",
+          "how_wrong": "Inferred: A crosswalk date can become a false observation year in a longitudinal file.",
+          "severity": "high"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://api.github.com/repos/UI-Research/mobility-from-poverty/issues/363",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/ec-scale",
+        "kind": "definition",
+        "observation": "ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area.",
+        "action": "Use the published scale for comparisons. Divide by two if expressing the underlying share on a 0–1 scale, and retain the privacy-noise caveat.",
+        "consequence": {
+          "who": "Reporters",
+          "how_wrong": "Inferred: Reading the published number as an unscaled proportion doubles the implied share.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/ec-standard-error",
+        "kind": "tip",
+        "observation": "The Atlas defines the ZIP economic connectedness standard error to include sampling error and privacy-noise error.",
+        "action": "Use ec_se_zip for uncertainty on the published ec_zip estimate and keep both fields at their published scale.",
+        "consequence": {
+          "who": "Statistical analysts",
+          "how_wrong": "Inferred: A sampling-only uncertainty calculation can miss a component of uncertainty.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/standardize-location-keys",
+        "kind": "implementation",
+        "observation": "The Urban Institute implementation standardizes ZIP, county and state FIPS formats and removes missing economic connectedness values as part of its cleaning.",
+        "action": "Normalize geographic identifiers as text and measure missingness before filtering to rows usable for estimation.",
+        "consequence": {
+          "who": "Local analysts",
+          "how_wrong": "Inferred: An unnormalized key drops matches, while filtering missing measures changes coverage.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://socialcapital.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/thresholds-cohesion",
+        "kind": "pitfall",
+        "observation": "Volunteering rates, clustering and support ratios are released only for cells with at least 100 Facebook users.",
+        "action": "Check availability separately for volunteering and cohesion measures when building a multi-measure table.",
+        "consequence": {
+          "who": "Local analysts",
+          "how_wrong": "Inferred: A complete-case filter can narrow the effective geography without a clear reason in the output.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/thresholds-connectedness",
+        "kind": "pitfall",
+        "observation": "Economic connectedness, exposure and friending bias are released only for cells with at least 100 low-SES and at least 100 high-SES Facebook users.",
+        "action": "Keep missing measures separate from zero and avoid comparing coverage across measures without checking the privacy rules.",
+        "consequence": {
+          "who": "Local analysts",
+          "how_wrong": "Inferred: Filling gaps with zero can produce spurious low-connectedness areas.",
+          "severity": "high"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "social-capital-atlas/zcta-key",
+        "kind": "pitfall",
+        "observation": "The 2022 Atlas ZIP CSV includes identifiers shorter than five characters.",
+        "action": "Read the identifier as text, restore it to five characters and use a ZCTA-compatible join key.",
+        "consequence": {
+          "who": "Mapmakers",
+          "how_wrong": "Inferred: An unpadded key can silently drop areas from the join.",
+          "severity": "high"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://socialcapital.org/",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      }
+    ]
+  },
+  {
+    "slug": "our-world-in-data-co2",
+    "title": "Our World in Data CO₂ & Greenhouse Gas Emissions",
+    "publisher": "Our World in Data",
+    "domain": "Climate & Emissions",
+    "home_url": "https://github.com/owid/co2-data",
+    "count": 9,
+    "items": [
+      {
+        "id": "our-world-in-data-co2/aggregate-entities",
+        "kind": "pitfall",
+        "observation": "The legacy extraction contains aggregate emissions alongside entities for individual nations.",
+        "action": "Select the World series for a worldwide total, or explicitly define mutually exclusive entities before summing.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "Adding overlapping rows can produce several times the published world total.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/consumption-coverage-2023",
+        "kind": "pitfall",
+        "observation": "In 2023, 103 legacy CSV rows with territorial co2 have no consumption_co2 value.",
+        "action": "Compare territorial and consumption series on explicit matched coverage and report which entities were dropped.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "Filling blank consumption with zero creates false differences between accounting methods.",
+          "severity": "high"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      },
+      {
+        "id": "our-world-in-data-co2/consumption-revision-2023",
+        "kind": "release-note",
+        "observation": "The publisher’s update PR identifies a fix for African consumption-based emissions and emissions from Palau.",
+        "action": "Check the file revision before reproducing an analysis involving those series.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "An older extract may disagree with the revised series.",
+          "severity": "medium"
+        },
+        "evidence_kind": "issue",
+        "source_url": "https://github.com/owid/co2-data/pull/39",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/energy-measurement-break",
+        "kind": "definition-change",
+        "observation": "The new download measures energy as total energy supply. OWID says its energy columns are not directly comparable with those in the legacy substitution-method files.",
+        "action": "Keep the two energy measures separate or rebuild the comparison from a single consistent edition.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "A legacy-to-current splice can manufacture a trend in energy and distort derived ratios.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/etl-demography-only-rows",
+        "kind": "implementation",
+        "observation": "The current OWID ETL discards rows with all remaining measures missing even when country, year, ISO code, population or GDP are present.",
+        "action": "Use a population or GDP dataset for a complete denominator panel and join it to the emissions rows you need.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "Using the emissions extract as the sole population panel can leave gaps unrelated to the population source.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/hockeystick-cache",
+        "kind": "implementation",
+        "observation": "hockeystick get_emissions defaults to using cached data when available.",
+        "action": "Record the cache state and use the current catalog directly when you need a release newer than the frozen GitHub file.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "An existing cache can cause two analysts using the same package to see different snapshots.",
+          "severity": "medium"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/iso-code-coverage",
+        "kind": "pitfall",
+        "observation": "In the legacy CSV for 2023, 32 rows with nonblank co2 have a blank iso_code.",
+        "action": "Audit unmatched entities when joining on iso_code and retain country and year for reconciliation.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "Dropping blank ISO codes removes 32 qualifying rows from this slice.",
+          "severity": "medium"
+        },
+        "evidence_kind": "probe",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "yes"
+      },
+      {
+        "id": "our-world-in-data-co2/legacy-download-frozen",
+        "kind": "release-note",
+        "observation": "OWID says the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release.",
+        "action": "Use the OWID catalog files for current releases and keep the repository snapshot for reproductions.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "A working legacy URL can silently freeze an automated release workflow.",
+          "severity": "high"
+        },
+        "evidence_kind": "code",
+        "source_url": "https://github.com/owid/co2-data",
+        "retrieved": "2026-12-05",
+        "anchor": "resolved",
+        "support": "supported",
+        "reproduced": "not-tried"
+      },
+      {
+        "id": "our-world-in-data-co2/population-projections",
+        "kind": "pitfall",
+        "observation": "The active catalog uses UN population projections for 2024 onward.",
+        "action": "Identify the population input as a projection when interpreting per-capita estimates from 2024 onward.",
+        "consequence": {
+          "who": "Emissions analysts",
+          "how_wrong": "A per-capita estimate can be described as using an observed denominator when it uses a projection.",
+          "severity": "medium"
+        },
+        "evidence_kind": "publisher",
+        "source_url": "https://catalog.ourworldindata.org/emissions/owid_co2/readme.md",
         "retrieved": "2026-12-05",
         "anchor": "resolved",
         "support": "supported",

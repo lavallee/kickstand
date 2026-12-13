@@ -9,7 +9,7 @@
 - [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json), [24 open cases JSON](https://kickstand.fyi/evals/civic-suite-v0.json))
 - [Machine-readable Catalog (JSON)](https://kickstand.fyi/index.json)
 
-## Civic Dataset Case Studies (12 datasets, 325 verified items)
+## Civic Dataset Case Studies (18 datasets, 397 verified items)
 - [US Census American Community Survey (ACS 5-Year)](https://kickstand.fyi/datasets/acs-5year.md) (48 items, Demographics & Housing): Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error
 - [BLS Quarterly Census of Employment and Wages (QCEW)](https://kickstand.fyi/datasets/bls-qcew.md) (37 items, Jobs & Wages): Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up
 - [FEC Campaign Finance Bulk Data](https://kickstand.fyi/datasets/fec-bulk.md) (36 items, Campaign Finance): Why summing FEC bulk contribution rows double-counts donations and still misses total receipts
@@ -18,10 +18,16 @@
 - [FFIEC Home Mortgage Disclosure Act (HMDA)](https://kickstand.fyi/datasets/hmda.md) (31 items, Housing & Lending): Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis
 - [FBI Crime Data (UCR / NIBRS)](https://kickstand.fyi/datasets/fbi-ucr-nibrs.md) (31 items, Crime & Policing): Why you can't compare raw FBI crime totals across the 2021 NIBRS transition
 - [NYC 311 Service Requests](https://kickstand.fyi/datasets/nyc-311.md) (33 items, Municipal Services): Why NYC 311 request counts don't measure underlying neighborhood need
+- [NYPD Complaint Data Historic](https://kickstand.fyi/datasets/nyc-qgea-i56i.md) (20 items, Crime & Policing): Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics
 - [NOAA Global Historical Climatology Network (GHCN-Daily)](https://kickstand.fyi/datasets/noaa-ghcn-daily.md) (10 items, Climate & Weather): Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics
 - [IRS Statistics of Income (SOI) ZIP Code Data](https://kickstand.fyi/datasets/irs-zip-soi.md) (10 items, Tax & Income): Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns
 - [Chicago Crimes — 2001 to Present](https://kickstand.fyi/datasets/chi-ijzp-q8t2.md) (6 items, Crime & Policing): Why deduplicating Chicago Crimes by case number undercounts homicides
 - [UCDP Georeferenced Event Dataset (GED)](https://kickstand.fyi/datasets/ucdp-ged.md) (14 items, Global Conflict): Why UCDP GED point coordinates can't be mapped to exact towns without checking where_prec
+- [World Bank Logistics Performance Index (LPI)](https://kickstand.fyi/datasets/world-bank-source-66.md) (12 items, Global Trade): Why World Bank LPI API queries silently return the wrong database without source=66
+- [IATI International Aid Transparency Activities](https://kickstand.fyi/datasets/iati-activities.md) (12 items, Global Aid): Why Activity-Level Country Filters Miss Aid in IATI
+- [US Census International Trade Imports (HS)](https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs.md) (10 items, Trade & Tariffs): Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals
+- [Social Capital Atlas (Opportunity Insights)](https://kickstand.fyi/datasets/social-capital-atlas.md) (9 items, Economic Mobility): Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share
+- [Our World in Data CO₂ & Greenhouse Gas Emissions](https://kickstand.fyi/datasets/our-world-in-data-co2.md) (9 items, Climate & Emissions): Why summing Our World in Data CO₂ rows inflates global emissions totals
 
 ## Plain-Language Problem Guides
 - [Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error](https://kickstand.fyi/problems/acs-5year-overlapping-periods-margin-of-error.md)
@@ -32,7 +38,13 @@
 - [Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis](https://kickstand.fyi/problems/hmda-public-data-missing-credit-scores-underwriting.md)
 - [Why you can't compare raw FBI crime totals across the 2021 NIBRS transition](https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break.md)
 - [Why NYC 311 request counts don't measure underlying neighborhood need](https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need.md)
+- [Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics](https://kickstand.fyi/problems/nypd-complaint-data-fbi-ucr-mismatch.md)
 - [Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics](https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags.md)
 - [Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns](https://kickstand.fyi/problems/irs-soi-zip-00000-state-totals-99999-pooled-returns.md)
 - [Why deduplicating Chicago Crimes by case number undercounts homicides](https://kickstand.fyi/problems/chicago-crimes-homicide-deduplication-case-number.md)
 - [Why UCDP GED point coordinates can't be mapped to exact towns without checking where_prec](https://kickstand.fyi/problems/ucdp-ged-centroid-coordinates-where-prec.md)
+- [Why World Bank LPI API queries silently return the wrong database without source=66](https://kickstand.fyi/problems/explicit-source-66-required.md)
+- [Why Activity-Level Country Filters Miss Aid in IATI](https://kickstand.fyi/problems/iati-missing-transaction-level-country.md)
+- [Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals](https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting.md)
+- [Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share](https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale.md)
+- [Why summing Our World in Data CO₂ rows inflates global emissions totals](https://kickstand.fyi/problems/aggregate-rows-double-count-global-emissions.md)

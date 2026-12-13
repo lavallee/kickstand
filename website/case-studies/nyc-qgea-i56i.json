@@ -1,0 +1,90 @@
+{
+  "slug": "nyc-qgea-i56i",
+  "headline": "NYPD Complaint Data Historic: Six Traps That Distort Crime Totals, Maps, and Trends",
+  "problem_slug": "nypd-complaint-data-fbi-ucr-mismatch",
+  "problem_title": "Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics",
+  "direct_answer": "NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New York State Penal Law definitions rather than federal UCR definitions. Comparing the two series directly causes definition differences across sources to be mistaken for real shifts in crime rates. Before comparing NYPD complaint totals against UCR figures or other agencies, use a documented crosswalk or switch to a crime series built on matched definitions.",
+  "who_uses_it": "Civic journalists, criminology researchers, community nonprofits, and New York City residents rely on NYPD Complaint Data Historic to track long-term public safety patterns, verify neighborhood incident trends, and evaluate policing and policy outcomes across precincts.",
+  "top_traps": [
+    {
+      "id": "nyc-qgea-i56i-ucr-definitions",
+      "title": "Penal Law categories are not comparable to FBI UCR crime totals",
+      "what_happens": "Published NYC complaint categories follow New York State Penal Law definitions, which the NYPD states are not comparable to FBI UCR reported crime; comparing them directly makes definition differences look like changes in crime rates.",
+      "what_to_do": "Use a documented crosswalk or a crime series with matched definitions before comparing NYPD complaint totals to UCR figures.",
+      "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nyc-qgea-i56i-report-cutoff",
+      "title": "Rows are released by report date, not occurrence date",
+      "what_happens": "NYPD releases complaint records by report date, so a complaint can appear years after the incident occurred; filtering on report date can mislabel complaints filed in a year as crimes that occurred that year.",
+      "what_to_do": "Use report date only for reporting volume, and use occurrence fields for occurrence trends while checking how later reports alter earlier years.",
+      "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nyc-qgea-i56i-attempted-murder",
+      "title": "Attempted murder is classified under felony assault",
+      "what_happens": "NYPD classifies attempted murder as felony assault in this dataset, so a murder-category query omits attempted murders while felony assault totals include them.",
+      "what_to_do": "Inspect the detailed offense classification and explicitly document how attempted murder is handled in any murder or assault totals.",
+      "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nyc-qgea-i56i-sex-crime-location",
+      "title": "Rape and sex-crime coordinates are placed at precinct station houses",
+      "what_happens": "NYPD assigns rape and sex-crime complaints to the precinct station-house location, causing point maps to display artificial clusters around police stations unrelated to where offenses happened.",
+      "what_to_do": "Aggregate rape and sex-crime counts at the precinct level and label any displayed coordinates as location substitutions.",
+      "source_url": "https://data.cityofnewyork.us/api/views/qgea-i56i/files/b21ec89f-4d7b-494e-b2e9-f69ae7f4c228",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nyc-qgea-i56i-historic-ytd-overlap",
+      "title": "Combining historic and year-to-date feeds can double-count complaints",
+      "what_happens": "When historic and current complaint feeds overlap in the same year, summing both sources without reconciliation counts some complaints twice.",
+      "what_to_do": "Check product coverage and complaint ID overlap before combining feeds, and either pick one preferred source per year or reconcile individual complaint records before counting.",
+      "source_url": "https://crimepulse.ca/new-york/about/",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "community"
+    },
+    {
+      "id": "nyc-qgea-i56i-page-order",
+      "title": "Unordered API pagination can duplicate and drop rows silently",
+      "what_happens": "Unordered paged API requests can return overlapping pages, leaving a pipeline with the expected total row count while quietly containing both duplicated and missing complaints.",
+      "what_to_do": "Sort by an explicit unique row key when paginating and verify completeness against a single stable snapshot.",
+      "source_url": "https://github.com/afeld/sodapy/issues/85",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "issue"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many crimes occurred in New York City during a specific calendar year according to NYPD Complaint Data Historic?",
+    "naive_agent_mistake": "The agent filters rows by report date and presents the total as crimes that occurred that year (nyc-qgea-i56i-report-cutoff), sweeping in incidents that happened years earlier and were only reported during that window.",
+    "receipt_check": "Date-field audit: series filtered on occurrence date rather than report date, with a check documenting how late-reported complaints revise earlier occurrence years."
+  },
+  "agent_checklist": [
+    "Verify you are not comparing NYPD Penal Law complaint categories directly to FBI UCR totals without a documented crosswalk.",
+    "Separate report date from occurrence date, and verify actual report-date coverage in your extract rather than relying on stale dataset descriptions.",
+    "Inspect detailed offense classifications for attempted murder under felony assault and note that multi-offense complaints record only the most serious offense.",
+    "Aggregate rape, sex-crime, and uncoded complaints at the precinct level so station-house coordinate substitutions are not mapped as incident hotspots.",
+    "Order paged API pulls by an explicit unique row key, reconcile any overlap with year-to-date feeds by complaint ID, and record the extract snapshot date."
+  ],
+  "faqs": [
+    {
+      "q": "Why do NYPD Complaint Data Historic totals differ from FBI UCR crime numbers?",
+      "a": "The New York City Police Department publishes complaint categories based on New York State Penal Law definitions, which NYPD notes are not comparable to FBI UCR reported crime. Use a documented crosswalk or a matched-definition series before comparing totals."
+    },
+    {
+      "q": "Why do NYPD crime maps show heavy clusters at police precinct station houses?",
+      "a": "NYPD assigns rape and sex-crime complaints—as well as many complaints that could not be geocoded—to the precinct station-house location. Use precinct-level groupings instead of treating station-house coordinates as exact incident sites."
+    },
+    {
+      "q": "Can historical NYPD complaint counts change between downloads?",
+      "a": "Yes. NYPD treats each extract as an approximation of current records because complaints can be revised, and new complaints are released by report date even years after an incident occurred. Always record when and how you pulled your snapshot."
+    }
+  ]
+}

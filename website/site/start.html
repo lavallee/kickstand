@@ -3,227 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use Kickstand | Install, read and share</title>
-<meta name="description" content="Install Kickstand for Claude Code or Codex, look up your first public dataset, and decide what your agent may share.">
+<title>Install Kickstand &amp; Editor’s Receipt · Offline-First Civic Data Skills</title>
+<meta name="description" content="One-command install for Editor&#x27;s Receipt v2 and the offline Kickstand civic-data corpus for Claude Code, Codex, and any AI agent.">
+<link rel="canonical" href="https://kickstand.fyi/start.html">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/llms.txt">
+<meta property="og:title" content="Install Kickstand &amp; Editor’s Receipt · Offline-First Civic Data Skills">
+<meta property="og:description" content="One-command install for Editor&#x27;s Receipt v2 and the offline Kickstand civic-data corpus for Claude Code, Codex, and any AI agent.">
+<meta property="og:url" content="https://kickstand.fyi/start.html">
+<meta property="og:type" content="website">
 <link rel="icon" href="lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
 <link rel="stylesheet" href="lib/artoo-kit/article.css">
 <link rel="stylesheet" href="lib/artoo-kit/components.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="v2.css">
+
 </head>
 <body>
-
-<nav class="site-nav">
-  <a class="brand" href="index.html">Kickstand</a>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="walkthrough.html">Walkthrough</a>
-    <a href="format.html">Format</a>
-    <a href="page.html">Example page</a>
-    <a href="start.html">Start</a>
-    <a href="directory/">Directory</a>
-    <a href="review/">Background</a>
-    <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="datasets/">Datasets</a> <a href="problems/">Problems</a> <a href="receipt/">Editor’s Receipt</a> <a href="evals/">Open Evals</a> <a href="start.html" aria-current="page">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
-
-<main class="page page--narrow">
-
-  <header>
-    <h1>Use Kickstand with your agent</h1>
-    <p class="lede">Look up what others learned before you use a public dataset.
-      <a href="directory/index.html">Browse the reports</a> directly to try it.</p>
-    <p><a href="#install">Install the skill</a> · <a href="#sharing">Sharing and privacy</a> ·
-      <a href="#write">Write a data page</a></p>
-  </header>
-
-  <section class="prose" id="install">
-    <h2>Install the skill</h2>
-    <p>In Claude Code:</p>
-    <div class="cmd"><code>/plugin marketplace add lyra-forge/marketplace
-/plugin install kickstand@lyra-forge</code></div>
-    <p>In Codex:</p>
-    <div class="cmd"><code>codex plugin marketplace add lyra-forge/marketplace
-codex plugin add kickstand@lyra-forge</code></div>
-    <h3>Try a lookup</h3>
-    <p>Start a new session. Invoke the Kickstand skill and give it a question like this:</p>
-    <div class="record"><pre><code>Can I use the 2023 and 2024 American Community Survey five-year releases to
-compare household income for the same census tract? Use Kickstand to check.
-Link to the report and tell me what still needs verification.</code></pre></div>
-    <p>You should get an explanation of why the releases overlap, a better pair
-      to start with, and checks for geography and uncertainty.
-      <a href="directory/reports/acs-5year.html">Read the report yourself</a>.</p>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Install &amp; Privacy · Offline-first</p>
+  <h1>Use Kickstand inside the AI tool you already use.</h1>
+  <p class="v2-lead">Drop in the Editor’s Receipt skill, pull the offline civic-data digest, or install the Kickstand plugin for Claude Code and Codex. Nothing from your analysis leaves your machine.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="#receipt-skill">Install Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="#offline-corpus">Download offline corpus</a>
+    <a class="v2-link-quiet" href="#sharing">Sharing &amp; privacy</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section" id="receipt-skill">
+    <h2>1. Install Editor’s Receipt v2 (any agent)</h2>
+    <p style="margin:0.5rem 0 0.75rem;color:var(--muted);">Appends a plain, checkable one-page receipt to every civic-data analysis—verbatim source URLs, edition, calculation, margins/suppression, and exclusions—with no self-assigned “Pass” stamps.</p>
+    <pre class="v2-code">mkdir -p ~/.agents/skills/editors-receipt
+curl -fsSL https://kickstand.fyi/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
+    <p class="v2-inline-meta">Or inspect the skill directly: <a href="receipt/SKILL.md">https://kickstand.fyi/receipt/SKILL.md</a> · <a href="receipt/">Interactive examples</a>.</p>
   </section>
 
-  <section class="prose" id="sharing">
-    <h2>Sharing and privacy</h2>
-    <dl class="directory-facts">
-      <dt>When you look up a dataset</dt>
-      <dd>The skill checks local documentation and can download public indexes and reports.
-        It matches the downloaded index locally. Private or unidentified inputs stay local.</dd>
-      <dt>When you learn something new</dt>
-      <dd>The agent can offer a draft in the conversation if you confirmed a finding in
-        another release or found an evidence-backed correction. Ordinary lookups need no contribution.</dd>
-      <dt>Before anything is sent</dt>
-      <dd>Review the exact text or diff and where it would go. A public issue, comment, pull
-        request or upload requires your approval of that specific submission.
-        You can edit, decline or keep the draft local.</dd>
-    </dl>
-    <p>For a read-only session, ask: “Look up the report and cite it. Keep any findings in this session.”</p>
-    <p>A useful draft names the release, the finding, what was checked, a public evidence
-      link, and what the result covers. It leaves out private details, credentials,
-      unpublished results and raw rows. If the report has no public correction route,
-      keep the draft local.</p>
-    <p>The plugin provides instructions to your agent. The harness controls network
-      and publishing permissions. <a href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md#lookup-and-sharing-boundaries">Read the skill's instructions</a>.</p>
-  </section>
-
-  <h2 id="write">Write your first data page</h2>
-  <p>Start with one issue that cost you time. The validator needs Python 3.11 or newer.</p>
-  <ol class="steps">
-
-    <li>
-      <h3>Vendor the tool</h3>
-      <p>One file, no install, no dependencies. Commit it: the version it was vendored at
-        is recorded in its header, and a repository that carries its own validator can
-        still be checked in five years.</p>
-      <div class="cmd"><code>mkdir -p tools docs/data</code></div>
-      <div class="cmd"><code>curl -sSLo tools/ergo.py https://raw.githubusercontent.com/lavallee/kickstand/main/tools/ergo.py</code></div>
-    </li>
-
-    <li>
-      <h3>Scaffold a page</h3>
-      <p>One page per dataset, named after its slug. The template is a to-do list: it does
-        not validate until you have filled in who publishes the data, where it comes from,
-        and what the pitfall is.</p>
-      <div class="cmd"><code>python3 tools/ergo.py new my-dataset --dir docs/data</code></div>
-    </li>
-
-    <li>
-      <h3>Fill the manifest, and write the pitfall first</h3>
-      <p>Publisher, <code>source_urls</code>, <code>status</code> — and
-        <code>pitfall</code>: one sentence naming the single thing most likely to trip up
-        somebody who touches this data cold. It is required because it is the line that
-        travels furthest, into the index and into an agent's context, often without the
-        rest of the page.</p>
-      <p>Add <code>subject</code> too, if the dataset has a landing page. It is the
-        identity claim — what dataset this <em>is</em>, as opposed to where you fetch it —
-        and it is how anyone else's page about the same data can be found alongside yours.</p>
-      <div class="cmd"><code>python3 tools/ergo.py check docs/data</code></div>
-    </li>
-
-    <li>
-      <h3>Register the issue you already know about</h3>
-      <p>Title it by the symptom, not the diagnosis: "rate cells are strings", not
-        "inconsistent typing" — that is how the next person searches. Then the four
-        required judgments: what happens if you ignore it (<code>effect</code>), what kind
-        of problem it is (<code>type</code>), whether it is still true
-        (<code>status</code>), and where it applies (<code>[issue.scope]</code>).</p>
-      <p>If it is a <code>misleads</code> or a <code>context</code> issue, write the
-        <code>misuse</code>: the wrong conclusion a careless-but-reasonable reader would
-        publish. That sentence is usually the most valuable line on the page.</p>
-      <div class="cmd"><code>python3 tools/ergo.py check docs/data</code></div>
-    </li>
-
-    <li>
-      <h3>Link the issue to the code that handles it</h3>
-      <p>If you have already worked around it, set <code>status = "mitigated"</code> and
-        list the code in <code>handled_by</code>. Then put the anchor comment beside the
-        workaround. Add a few words about why the code looks odd if it helps; anything longer
-        belongs on the page, not in the comment.</p>
-      <div class="cmd"><code># ergo: my-dataset/my-issue-id — non-numeric rates parse to NULL</code></div>
-      <div class="cmd"><code>python3 tools/ergo.py check docs/data --repo .</code></div>
-      <p>Now <code>grep -rn "ergo: my-dataset"</code> finds every workaround in the
-        repository, and deleting either half fails the check instead of quietly changing a
-        number.</p>
-    </li>
-
-    <li>
-      <h3>Record how you checked it</h3>
-      <p>A <code>[validation]</code> block: the date, the method, and the result with numbers
-        in it. Write "7 of 7 spot figures match within rounding" rather than "we checked" —
-        a later reader can re-run the first one and see whether it still holds.</p>
-    </li>
-
-    <li>
-      <h3>Generate the index</h3>
-      <p>One row per dataset — status, issue counts by effect, core flagged, and the
-        pitfall. Regenerate it on commit; never hand-edit it.</p>
-      <div class="cmd"><code>python3 tools/ergo.py digest docs/data --write docs/data/INDEX.md</code></div>
-      <div id="start-index"></div>
-    </li>
-
-    <li>
-      <h3>Point your agents at it</h3>
-      <p>Agents do not discover documentation at well-known paths; they go where they are
-        pointed. Two or three lines in <code>CLAUDE.md</code> or <code>AGENTS.md</code> is
-        what makes the rest of this work — the digest and the pages carry the weight.</p>
-      <div class="record">
-        <div class="record__chip"><strong>CLAUDE.md</strong></div>
-        <pre><code>## Data documentation
-
-Every dataset we ingest has an ergo data page in `docs/data/`, indexed by
-`docs/data/INDEX.md`. Read the page before writing code against a dataset:
-issues carry stable ids, the ids are anchored in the code that works around
-them, and `python3 tools/ergo.py check docs/data --repo .` validates that
-contract.</code></pre>
+  <section class="v2-section" id="offline-corpus">
+    <h2>2. Pull the offline civic-data corpus</h2>
+    <div class="v2-compare" style="margin-top:0.85rem;">
+      <div class="v2-compare__col">
+        <h3>Plain Markdown digest (zero dependencies)</h3>
+        <pre class="v2-code">curl -fsSL https://kickstand.fyi/llms-full.txt -o KICKSTAND.md</pre>
+        <p>Contains all 18 verified civic dataset case studies (397 public items) in one readable file. Drop it into any project workspace or agent context.</p>
       </div>
-      <p>For agents that maintain the pages as well as read them, copy
-        <a href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md">the
-        skill</a> into your skills directory. It covers both roles: consulting the
-        registry before writing code, and registering an issue at the moment of
-        discovery.</p>
-    </li>
-
-    <li>
-      <h3>Put the check in CI</h3>
-      <p><code>--require-manifest</code> closes the directory, so a prose file that quietly
-        stops being a data page is an error rather than a page that silently disappears
-        from the check. Add <code>--strict</code> once you have cleaned the warnings, and
-        warnings fail too.</p>
-      <div class="cmd"><code>python3 tools/ergo.py check docs/data --repo . --require-manifest</code></div>
-    </li>
-
-  </ol>
-
-  <section class="prose">
-    <h2>When you're ready for more</h2>
-    <p><strong>Practices.</strong> When you catch yourself explaining <em>why</em> a number
-      is computed one way and not another, that is a <code>[practice]</code> rather than an
-      issue — see <a href="format.html">the format map</a>. It should name the plausible
-      wrong move it replaces; if nothing is being ruled out, you are writing documentation.</p>
-    <p><strong>Publish the bundle.</strong> If you want to share a report about public data, first review what the projection contains. <code>publish</code> writes a served directory: an
-      <code>index.json</code> plus each page's public projection, with your rebuild
-      runbooks and repo paths stripped out.</p>
-    <div class="cmd"><code>python3 tools/ergo.py publish docs/data --dir site/ergo --base-url https://example.org/ergo/</code></div>
-    <p><strong>Join a directory.</strong> If your repository is public and takes pull
-      requests, <code>directory --entries-only</code> emits your entries — subject, bundle
-      URL, recognition signatures — to open against someone else's directory file, and your
-      page stays yours.</p>
-    <p>If your repository is private, a bundle served out of it is readable by anyone and
-      fixable by nobody. If you choose to publish it, you can propose a reviewed report for the directory to host,
-      and <code>diverge</code> keeps your working copy and the public one in step.</p>
-    <p><a href="walkthrough.html">Watch all of this happen with real output →</a></p>
+      <div class="v2-compare__col">
+        <h3>Claude Code / Codex plugin</h3>
+        <pre class="v2-code">/plugin marketplace add lyra-forge/marketplace
+/plugin install kickstand</pre>
+        <p>Machine-readable JSON catalog also available at <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+      </div>
+    </div>
   </section>
 
+  <section class="v2-section" id="sharing">
+    <h2>3. Sharing and privacy (D5 boundary)</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Default guarantee</p>
+      <p><strong>Zero bytes of your project data leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+    </div>
+    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data trap, denominator shift, or records-request outcome you want the next reporter or resident to know, you contribute <strong>one small public item</strong> (publisher URL, edition, hash, and plain finding) via a pull request—with unpublished reporting, tips, and personal records left behind. See <a href="evals/CONTRIBUTING.md">how to contribute a failure case or steering skill</a>.</p>
+  </section>
 </main>
-
 <footer class="site-foot">
   <div class="site-foot__inner">
-    <p>Kickstand uses the Ergo data-page format. MIT licensed.</p>
-    <p>
-      <a href="https://github.com/lavallee/kickstand">Repository</a> ·
-      <a href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Spec</a> ·
-      <a href="https://github.com/lavallee/kickstand/blob/main/CONTRIBUTING.md">Contributing</a>
-    </p>
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      18 datasets · 397 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="llms.txt">llms.txt</a> ·
+      <a href="llms-full.txt">llms-full.txt</a> ·
+      <a href="index.json">index.json</a> ·
+      <a href="directory/index.html">Legacy directory</a> ·
+      <a href="format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
   </div>
 </footer>
-
-<script src="data/walkthrough.js"></script>
-<script src="site.js"></script>
-<script src="start.js"></script>
 <script src="lib/artoo-kit/kit.js"></script>
+<script src="site.js"></script>
+
 </body>
 </html>
