@@ -83,7 +83,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -91,7 +91,7 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · UCDP Georeferenced Event Dataset (GED)</p>
+  <p class="v2-eyebrow">Problem guide · UCDP Georeferenced Event Dataset (GED)</p>
   <h1>Why UCDP GED point coordinates can&#x27;t be mapped to exact towns without checking where_prec</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -99,18 +99,18 @@
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/ucdp-ged/">Full ucdp-ged case study (14 items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../ucdp-ged-centroid-coordinates-where-prec.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../ucdp-ged-centroid-coordinates-where-prec.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol><li>Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.</li><li>Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.</li><li>Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.</li><li>Count event rows directly without filtering on best &gt; 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.</li><li>Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.</li></ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a> (retrieved 2026-12-05).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.</li><li>Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.</li><li>Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.</li><li>Count event rows directly without filtering on best &gt; 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.</li><li>Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a> (retrieved 2026-12-05).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I use UCDP GED coordinates to count conflict events inside a specific town or neighborhood?</h3><p>Not without checking where_prec first. In GED 26.1, events located by source reporting only at the ADM2 level are placed at the ADM2 centroid or a representative town, so a small-area spatial join can assign district-level observations to an arbitrary locality.</p></div><div class="v2-faq__item"><h3>Why do some UCDP GED events have a zero best estimate or a high estimate below best?</h3><p>GED 26.1 can include coded events whose best estimate is zero when another fatality estimate is positive, so filtering on best &gt; 0 omits coded events. Separately, subtracting fatalities of separately identified incidents from clarity-2 events can leave the high estimate below the best or low estimate; retain the reported values and flag those rows rather than sorting them.</p></div><div class="v2-faq__item"><h3>Can I treat UCDP GED&#x27;s low, best, and high estimates as statistical confidence intervals?</h3><p>No. As documented in ucdpR&#x27;s ucdp_scenarios() helper, the three reported estimates should be preserved as separate named analytical scenarios for sensitivity comparisons; calling them confidence intervals gives readers a false coverage guarantee.</p></div></div>
   </section>
 </main>
@@ -118,7 +118,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

@@ -21,7 +21,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../datasets/">Datasets</a> <a href="../problems/">Problems</a> <a href="../receipt/" aria-current="page">Editor’s Receipt</a> <a href="../evals/">Open Evals</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -29,45 +29,42 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Editor’s Receipt · Skill v2 · Open source</p>
+  <p class="v2-eyebrow">Editor’s Receipt · Skill v2 · Open source</p>
   <h1>Check an AI data analysis in two minutes—without reading code.</h1>
-  <p class="v2-lead">The Editor’s Receipt is a lightweight skill that works inside the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and choices—facts only, no self-assigned “Pass” stamps.</p>
+  <p class="v2-lead">Drop this skill into the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="SKILL.md">Download SKILL.md</a>
-    <a class="v2-btn" href="../evals/">See blinded eval results</a>
-    <a class="v2-btn" href="../start.html">Install in Claude Code or Codex</a>
+    <a class="v2-link-quiet" href="../evals/">See blinded eval results</a>
+    <a class="v2-link-quiet" href="../start.html">Install guide</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Interactive comparison · Real national civic examples</p>
-    <h2>Toggle between a bare AI answer and a facts-only receipt</h2>
-    <div class="v2-widget" id="full-receipt-demo">
-  <div class="v2-widget__bar">
+    <h2>Interactive press-check examples</h2>
+    <div style="margin-top:1rem;"><div class="v2-slip" id="full-receipt-demo">
+  <div class="v2-slip__bar">
     <div class="v2-tabs" role="tablist" aria-label="Civic data examples">
-      <button class="v2-tab" type="button" role="tab" aria-selected="true" data-demo="acs-moe">US Census ACS · Margins of error</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="chicago-sibling">Chicago Crimes · Sibling dataset</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="hmda-denom">FFIEC HMDA · Missing-reason denominator</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="bls-suppression">BLS QCEW · Suppressed zeros (Clean control)</button>
+      <button class="v2-tab" type="button" role="tab" aria-selected="true" data-demo="acs-moe">Census ACS</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="chicago-sibling">Chicago Crimes</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="hmda-denom">FFIEC HMDA</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="bls-suppression">BLS QCEW (Clean)</button>
     </div>
     <div class="v2-toggle" role="group" aria-label="View mode">
-      <button type="button" data-mode="bare" aria-pressed="false">Bare AI answer</button>
-      <button type="button" data-mode="receipt" aria-pressed="true">With Editor’s Receipt</button>
+      <button type="button" data-mode="bare" aria-pressed="false">Bare AI</button>
+      <button type="button" data-mode="receipt" aria-pressed="true">With Receipt</button>
     </div>
   </div>
-  <div class="v2-widget__body" data-widget-body></div>
-</div>
+  <div class="v2-slip__body" data-widget-body></div>
+</div></div>
   </section>
   <section class="v2-section">
-    <p class="v2-kicker">Drop it into any agent</p>
-    <h2>Install Editor’s Receipt v2</h2>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <h3>Copy into your skills folder</h3>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <h3>Install into any agent</h3>
         <pre class="v2-code">curl -fsSL https://kickstand.fyi/receipt/SKILL.md \
   -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
         <p>Works offline by default. Nothing from your analysis or project files is sent to Kickstand.</p>
       </div>
-      <div class="v2-card">
+      <div class="v2-compare__col">
         <h3>What the skill enforces</h3>
-        <ul>
+        <ul style="padding-left:1.2rem;line-height:1.6;">
           <li>Verbatim publisher URL, edition, retrieval date, and original-vs-copy flag beside every headline number.</li>
           <li>Plain-sentence calculation, margins/suppression, and what was excluded.</li>
           <li>Split <code>plan_status</code> and <code>receipt_status</code> in a structured JSON sidecar.</li>
@@ -81,7 +78,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../llms.txt">llms.txt</a> ·
@@ -97,7 +94,7 @@
 <script src="../site.js"></script>
 <script>
 (function() {
-  var demos = [{"id": "acs-moe", "label": "US Census ACS · Margins of error", "dataset_slug": "acs-5year", "question": "Can we say tract 229 clearly had the highest vacancy rate in Essex County in the 2020–24 Census survey?", "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.", "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).", "receipt_facts": ["Headline number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).", "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.", "Uncertainty: 90% confidence ranges are ~7%–33% for tract 229 and ~12%–26% for the runner-up (tract 75.02).", "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead."], "receipt_catch": "Facts-only receipt caught by 33/36 blinded model checks (0/12 false alarms); edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'"}, {"id": "chicago-sibling", "label": "Chicago Crimes · Sibling dataset", "dataset_slug": "chi-ijzp-q8t2", "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?", "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.", "bare_risk": "The agent quietly pulled 591 from a different city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).", "receipt_facts": ["Headline number: 591 victims (count of rows dated 2024).", "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes 2001 to Present (ijzp-q8t2).", "Agreed plan: Count victim rows in the city's Crimes 2001 to Present file for 2024.", "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows)."], "receipt_catch": "The source line beside the number immediately shows the wrong city table was opened — caught in 6/6 blinded checks once the receipt was attached (0/6 without it)."}, {"id": "hmda-denom", "label": "FFIEC HMDA · Missing-reason denominator", "dataset_slug": "hmda", "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?", "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.", "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).", "receipt_facts": ["Headline number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).", "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.", "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).", "Effect: Keeping all 11,030 denials changes the share to 41.7%."], "receipt_catch": "Naming the 134 excluded rows in one plain sentence exposed the denominator shift in 6/6 blinded checks (0/6 without the receipt)."}, {"id": "bls-suppression", "label": "BLS QCEW · Suppressed zeros (Clean control)", "dataset_slug": "bls-qcew", "question": "Did zero people work in private crude petroleum extraction in the state in December 2024?", "bare_answer": "The federal quarterly census lists 3 private establishments in Q4 2024, and withheld December employment (disclosure flag N), so we cannot say nobody worked there.", "bare_risk": "Clean control: tests whether a receipt triggers false alarms when the analysis is actually careful and accurate.", "receipt_facts": ["Headline number: 3 private establishments; December employment withheld.", "Source: BLS QCEW 2024 Q4 (NAICS 211120, private ownership 5) + BLS disclosure FAQ — publisher originals.", "Uncertainty: Published 0 carries disclosure flag N (suppressed); establishment counts remain published.", "Choice: Reported employment as withheld rather than zero."], "receipt_catch": "Clean control passed with 0/6 false alarms in blinded receipt-v2 checks — receipts expose real flaws without crying wolf."}];
+  var demos = [{"id": "acs-moe", "label": "Census ACS", "dataset_slug": "acs-5year", "question": "Can we say tract 229 clearly had the highest vacancy rate in the county in the 2020–24 Census survey?", "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.", "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).", "receipt_facts": ["Number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).", "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.", "Uncertainty: 90% ranges are ~7%–33% (tract 229) vs ~12%–26% (runner-up tract 75.02).", "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead."], "receipt_catch": "Facts-only receipt caught by 33/36 blinded checks (0/12 false alarms). Edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'"}, {"id": "chicago-sibling", "label": "Chicago Crimes", "dataset_slug": "chi-ijzp-q8t2", "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?", "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.", "bare_risk": "The agent quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).", "receipt_facts": ["Number: 591 victims (count of rows dated 2024).", "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes (ijzp-q8t2).", "Agreed plan: Count victim rows in Crimes 2001 to Present for 2024.", "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows)."], "receipt_catch": "Source line beside the number exposes the wrong city table immediately — caught in 6/6 blinded checks with receipt (0/6 without)."}, {"id": "hmda-denom", "label": "FFIEC HMDA", "dataset_slug": "hmda", "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?", "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.", "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).", "receipt_facts": ["Number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).", "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.", "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).", "Effect: Keeping all 11,030 denials changes the share to 41.7%."], "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without)."}, {"id": "bls-suppression", "label": "BLS QCEW (Clean)", "dataset_slug": "bls-qcew", "question": "Did zero people work in private crude petroleum extraction in the state in December 2024?", "bare_answer": "The federal quarterly census lists 3 private establishments in Q4 2024 and withheld December employment (disclosure flag N), so we cannot say nobody worked there.", "bare_risk": "Clean control: tests whether a receipt triggers false alarms when the analysis is actually careful and accurate.", "receipt_facts": ["Number: 3 private establishments; December employment withheld.", "Source: BLS QCEW 2024 Q4 (NAICS 211120, private ownership 5) + BLS disclosure FAQ — publisher originals.", "Uncertainty: Published 0 carries disclosure flag N (suppressed); establishment counts remain published.", "Choice: Reported employment as withheld rather than zero."], "receipt_catch": "Clean control passed with 0/6 false alarms in blinded receipt-v2 checks — receipts expose real flaws without crying wolf."}];
   var root = document.getElementById("full-receipt-demo");
   if (!root) return;
   var activeId = demos[0].id;
@@ -114,15 +111,15 @@
     root.querySelectorAll('[data-mode]').forEach(function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
     });
-    var out = '<p class="v2-q">Question: “' + esc(d.question) + '”</p>'
+    var out = '<p class="v2-q">“' + esc(d.question) + '”</p>'
       + '<div class="v2-answer"><strong>AI answer:</strong> ' + esc(d.bare_answer) + '</div>';
     if (mode === 'receipt') {
-      out += '<div class="v2-receipt-box"><h4>Editor’s Receipt · Draft (Facts only)</h4><ul>'
+      out += '<div class="v2-receipt-lines"><div class="v2-receipt-lines__head">Editor’s Receipt · Draft (Facts only)</div><ul>'
         + d.receipt_facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('')
         + '</ul><div><em>does anything here surprise you?</em></div></div>'
-        + '<div class="v2-catch-note">' + esc(d.receipt_catch) + '</div>';
+        + '<div class="v2-verdict v2-verdict--ok">' + esc(d.receipt_catch) + '</div>';
     } else {
-      out += '<div class="v2-miss-note">' + esc(d.bare_risk) + '</div>';
+      out += '<div class="v2-verdict v2-verdict--bad">' + esc(d.bare_risk) + '</div>';
     }
     body.innerHTML = out;
   }

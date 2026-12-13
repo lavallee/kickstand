@@ -83,7 +83,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -91,7 +91,7 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · CDC PLACES: Local Data for Better Health</p>
+  <p class="v2-eyebrow">Problem guide · CDC PLACES: Local Data for Better Health</p>
   <h1>Why you can&#x27;t rank neighborhoods or track multi-year trends with CDC PLACES</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -99,18 +99,18 @@
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/cdc-places/">Full cdc-places case study (35 items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../cdc-places-modeled-estimates-trends-and-rankings.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../cdc-places-modeled-estimates-trends-and-rankings.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol><li>Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.</li><li>Do not compare across release years to claim a health trend; record each measure&#x27;s underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.</li><li>Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.</li><li>Match boundary shapefiles to the release&#x27;s geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.</li><li>When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.</li></ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a> (retrieved 2026-12-05).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.</li><li>Do not compare across release years to claim a health trend; record each measure&#x27;s underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.</li><li>Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.</li><li>Match boundary shapefiles to the release&#x27;s geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.</li><li>When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a> (retrieved 2026-12-05).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I use CDC PLACES to track health trends over time?</h3><p>No. The Centers for Disease Control and Prevention notes that time is not included as a variable in the county model described in its FAQ, so comparing releases can be mistaken for a modeled trend. Editions can also shift population vintages, carry over earlier BRFSS survey years for specific states, or revise and retire measures. Use a product designed for trend estimation instead.</p></div><div class="v2-faq__item"><h3>Why shouldn&#x27;t I rank neighborhoods or counties using CDC PLACES?</h3><p>CDC PLACES produces model-based small-area predictions with 95% intervals estimated from 1,000 Monte Carlo draws rather than direct local measurements. The CDC cautions against ranking areas with modeled estimates because small differences in point estimates can carry substantial uncertainty, so a league table can overstate precision.</p></div><div class="v2-faq__item"><h3>Why do some states or counties disappear when mapping 2024 CDC PLACES data?</h3><p>Starting with the 2024 release, CDC PLACES adopted 2020 Census population data and Connecticut planning regions as county equivalents. Joining post-2020 county releases to 2020 county shapes on locationid and GEOID drops all nine Connecticut planning regions; additionally, state coverage varies by underlying BRFSS survey year, such as missing 2021-BRFSS measures for Florida in the 2023 edition and missing 2019-BRFSS measures for New Jersey in the 2022 edition.</p></div></div>
   </section>
 </main>
@@ -118,7 +118,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

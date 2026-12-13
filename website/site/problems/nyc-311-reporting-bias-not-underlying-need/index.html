@@ -83,7 +83,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -91,7 +91,7 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · NYC 311 Service Requests</p>
+  <p class="v2-eyebrow">Problem guide · NYC 311 Service Requests</p>
   <h1>Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -99,18 +99,18 @@
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/nyc-311/">Full nyc-311 case study (33 items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../nyc-311-reporting-bias-not-underlying-need.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../nyc-311-reporting-bias-not-underlying-need.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data">https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data</a> (retrieved 2026-12-05).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data">https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data</a> (retrieved 2026-12-05).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Do NYC 311 service request counts measure underlying neighborhood need or all 311 calls?</h3><p>No. The City of New York&#x27;s open dataset contains only requests that can be directed to agencies, so counting rows cannot enumerate all NYC 311 inquiries or contacts. In addition, researchers estimate variation in the likelihood of reporting a heating issue to 311, meaning reported request volume can differ from underlying need unless qualified with independently measured reporting propensity.</p></div><div class="v2-faq__item"><h3>Does querying the live NYC 311 dataset cover records back to 2010?</h3><p>Not on its own. The live portal metadata links separately to the 2010–2019 archive, so a query against only the live dataset ID cannot cover the full historical span. Analysts need to fetch both views to assemble a complete series from 2010 onward.</p></div><div class="v2-faq__item"><h3>Why can an API extract of NYC 311 data silently miss or duplicate rows?</h3><p>Socrata clients such as Sodapy default to a 1,000-row return limit, so a single unpaginated call returns only the first slice of matching records. Paging through a large Socrata dataset without an explicit sort order can also duplicate and drop rows across page boundaries; queries should filter server-side, order by created_date and unique_key, and verify distinct unique_key values.</p></div></div>
   </section>
 </main>
@@ -118,7 +118,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

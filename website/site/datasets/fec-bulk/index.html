@@ -74,7 +74,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -83,34 +83,33 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">Campaign Finance · Federal Election Commission · 36 verified public items</p>
+    <p class="v2-eyebrow">Campaign Finance · Federal Election Commission · 36 verified items</p>
     <h1>FEC Campaign Finance Bulk Data: memo double-counts, amended filings, and missing small donors</h1>
     <p class="v2-lead">Campaign-finance journalists, political researchers, civic nonprofits, and voters rely on Federal Election Commission bulk data to trace who funds federal candidates, PACs, and party committees across election cycles. Because bulk downloads expose transaction-level records rather than pre-aggregated summaries, analysts use them to investigate donor patterns, earmarks, and committee spending where aggregation mistakes can distort reported totals.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary totals and double-count earmarked amounts if summed, amended reports repeat transaction identifiers across versions, and the file includes only a subset of itemized contributions. To fix this, exclude memo-code X amounts from sums while keeping those rows for context, resolve report amendment lineage before deduplicating, and use a Federal Election Commission product with unitemized aggregates for total individual receipts.</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/fec-bulk-memo-rows-amended-filings-double-counting/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="https://www.fec.gov/data/browse-data/?tab=bulk-data">Official publisher page ↗</a>
-      <a class="v2-btn" href="../fec-bulk.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/fec-bulk-memo-rows-amended-filings-double-counting/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.fec.gov/data/browse-data/?tab=bulk-data">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../fec-bulk.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “How much did individual donors contribute to our Ohio U.S. Senate candidate&#x27;s campaign committee in the last election cycle?”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How much did individual donors contribute to our Ohio U.S. Senate candidate&#x27;s campaign committee in the last election cycle?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>An unguided agent downloads the FEC individual contributions bulk file, filters to the campaign&#x27;s committee ID, and sums every transaction amount—including rows marked with memo code X (fec-bulk-11)—double-counting earmarked contributions that sit outside the detailed summary total.</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>Editor&#x27;s Receipt surfaces that memo-code X rows fall outside FEC detailed summary totals and must be excluded from sums while kept for context (fec-bulk-11), and that the bulk file covers only itemized individual contributions rather than all individual receipts (fec-bulk-01).</p>
       </div>
@@ -118,89 +117,61 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top 6 pitfalls in FEC Campaign Finance Bulk Data</h2>
+    <h2>Top 6 verified pitfalls</h2>
     <article class="v2-trap" id="fec-bulk-11">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-11</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-11</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Memo-code X rows double-count totals if summed</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Rows marked with memo code X represent amounts outside the detailed summary total and often carry earmark or reporting context. Summing every row unconditionally double-counts those amounts, while dropping memo rows altogether erases the underlying context.</div>
     <div><strong>What to do:</strong> Retain memo rows in your staging table for reporting context, but define amount aggregations separately so memo-code X values are excluded from dollar totals.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
 </article><article class="v2-trap" id="fec-bulk-07">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-07</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-07</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Amended reports repeat transaction IDs across versions</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The same transaction identifier can recur across amended versions of a single campaign finance report. Counting rows from multiple report versions without resolving amendments can double-count the same contribution.</div>
     <div><strong>What to do:</strong> Keep the report amendment indicator in staging data and resolve report lineage before deduplicating individual contribution events.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
 </article><article class="v2-trap" id="fec-bulk-01">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-01</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-01</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Bulk rows omit unitemized small-dollar individual receipts</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The individual contributions bulk file covers only a subset of itemized individual contributions disclosed to the Federal Election Commission. Summing rows in this file can understate a committee&#x27;s total individual receipts.</div>
     <div><strong>What to do:</strong> Use a Federal Election Commission data product that includes unitemized aggregates whenever you need total individual receipts rather than itemized-only figures.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
 </article><article class="v2-trap" id="fec-bulk-08">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-08</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-08</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Transaction IDs work only for electronic filings</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The Federal Election Commission marks transaction IDs as valid only for electronic filings. Applying an electronic deduplication key across the entire bulk table can collapse unrelated paper-filed contribution records.</div>
     <div><strong>What to do:</strong> Branch your deduplication logic by filing source and validate keys separately for electronic and paper filings.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
 </article><article class="v2-trap" id="fec-bulk-04">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-04</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-04</strong> · publisher · retrieved 2026-12-05</div>
   <h3>2015 threshold change breaks multi-cycle donor comparisons</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Historical eras used a reporting-period threshold of $200 or more, which differs from the current cumulative selection rules. Comparing contributor counts or totals across that boundary mixes inconsistent coverage definitions.</div>
     <div><strong>What to do:</strong> Mark the 2015 break explicitly in multi-cycle analyses and document the applicable itemization threshold for each era.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
 </article><article class="v2-trap" id="fec-bulk-impl-13">
-  <div class="v2-meta">
-    <span class="v2-pill">fec-bulk-impl-13</span>
-    <span class="v2-pill v2-pill--muted">issue</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>fec-bulk-impl-13</strong> · issue · retrieved 2026-12-05</div>
   <h3>Misclassified PAS2 loan repayments inflate party spending</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> An OpenFEC issue documented two 2024 Schedule B line-19A loan repayments appearing as transaction type 24C in the PAS2 bulk file. Aggregating those rows as-is can inflate coordinated party expenditure totals by $85,250.</div>
     <div><strong>What to do:</strong> Compare affected SUB_IDs against Schedule B filings and reconcile bulk transaction classifications before aggregating coordinated party expenditures.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://github.com/fecgov/openFEC/issues/6756">https://github.com/fecgov/openFEC/issues/6756</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/fecgov/openFEC/issues/6756">https://github.com/fecgov/openFEC/issues/6756</a></div>
 </article>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul><li>Exclude memo-code X amounts from numeric sums while keeping memo rows and memo text for earmark and reattribution context.</li><li>Resolve report amendment lineage using the amendment indicator and FILE_NUM before deduplicating, and branch deduplication keys by electronic versus paper filing source.</li><li>Use a Federal Election Commission summary product with unitemized aggregates whenever reporting total individual receipts rather than itemized-only bulk totals.</li><li>Join committees to candidates through the candidate-committee linkage file and confirm whether the question requires candidate election year or FEC election year.</li><li>Record the bulk acquisition cutoff date for recent filings and reconcile affected SUB_IDs against Schedule B before aggregating PAS2 coordinated party expenditures.</li></ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Exclude memo-code X amounts from numeric sums while keeping memo rows and memo text for earmark and reattribution context.</li><li>Resolve report amendment lineage using the amendment indicator and FILE_NUM before deduplicating, and branch deduplication keys by electronic versus paper filing source.</li><li>Use a Federal Election Commission summary product with unitemized aggregates whenever reporting total individual receipts rather than itemized-only bulk totals.</li><li>Join committees to candidates through the candidate-committee linkage file and confirm whether the question requires candidate election year or FEC election year.</li><li>Record the bulk acquisition cutoff date for recent filings and reconcile affected SUB_IDs against Schedule B before aggregating PAS2 coordinated party expenditures.</li></ul>
     <details class="v2-details">
       <summary>Browse all 36 verified public items for fec-bulk</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -213,8 +184,7 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about FEC Campaign Finance Bulk Data</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why don&#x27;t my sums from the FEC individual contributions bulk file match a campaign&#x27;s reported total individual receipts?</h3><p>The Federal Election Commission bulk file covers only a subset of itemized individual contributions, so summing its rows omits unitemized receipts and can understate total giving. At the same time, summing rows with memo code X or counting repeated transaction IDs across amended reports can double-count amounts. Use an FEC product with unitemized aggregates for total receipts, exclude memo-code X rows from sums, and resolve report amendments first.</p></div><div class="v2-faq__item"><h3>Can I deduplicate FEC bulk contribution rows using transaction ID or SUB_ID?</h3><p>No single identifier deduplicates all rows safely. SUB_ID identifies a delivered row rather than amended versions of the original transaction, FILE_NUM identifies the report rather than one contribution, and the FEC marks transaction IDs valid only for electronic filings—so applying them globally can collapse unrelated paper records. Resolve report lineage first, then branch deduplication by filing source.</p></div><div class="v2-faq__item"><h3>Can I compare FEC bulk individual donor counts consistently across decades?</h3><p>Not without marking historical threshold breaks. The Federal Election Commission changed bulk inclusion thresholds across eras, including a 1989 break involving a $500-or-more reporting-period threshold and a 2015 break separating the earlier $200-or-more reporting-period rule from current cumulative rules (election-cycle-to-date above $200 for candidate committees and calendar-year-to-date over $200 for PACs and party committees).</p></div></div>
   </section>
 </main>
@@ -222,7 +192,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

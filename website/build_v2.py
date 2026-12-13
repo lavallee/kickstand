@@ -1,16 +1,16 @@
-"""Generate Kickstand v2 ('Collective intelligence for civic data') pages, AEO/SEO mirrors, and JSON-LD.
+"""Generate Kickstand ('Collective intelligence for civic data') editorial reference site, AEO/SEO mirrors, and JSON-LD.
 
-Deterministic, stdlib-only, fail-loud. Reads:
-  - website/corpus-data.json  (public-clean verified items across 12 national/civic datasets)
-  - website/case-studies/*.json (evidence-pinned case studies grounded in corpus-data.json)
-  - skills/editors-receipt/SKILL.md
+Deslopped visual grammar (Saul TASTE.md compliant): pure white paper / crisp ink, 1px hairline rules,
+zero drop-shadow cards, zero pill-badge soup, zero redundant kickers, real proportional data bars,
+live-filterable dataset ledger, and typeset press-check Editor's Receipt slip.
+
+Deterministic, stdlib-only, fail-loud.
 """
 
 from __future__ import annotations
 
 import html
 import json
-import re
 from pathlib import Path
 
 SITE_URL = "https://kickstand.fyi"
@@ -18,58 +18,58 @@ SITE_URL = "https://kickstand.fyi"
 RECEIPT_DEMOS = [
     {
         "id": "acs-moe",
-        "label": "US Census ACS · Margins of error",
+        "label": "Census ACS",
         "dataset_slug": "acs-5year",
-        "question": "Can we say tract 229 clearly had the highest vacancy rate in Essex County in the 2020–24 Census survey?",
+        "question": "Can we say tract 229 clearly had the highest vacancy rate in the county in the 2020–24 Census survey?",
         "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.",
         "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).",
         "receipt_facts": [
-            "Headline number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).",
+            "Number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).",
             "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.",
-            "Uncertainty: 90% confidence ranges are ~7%–33% for tract 229 and ~12%–26% for the runner-up (tract 75.02).",
+            "Uncertainty: 90% ranges are ~7%–33% (tract 229) vs ~12%–26% (runner-up tract 75.02).",
             "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead.",
         ],
-        "receipt_catch": "Facts-only receipt caught by 33/36 blinded model checks (0/12 false alarms); edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'",
+        "receipt_catch": "Facts-only receipt caught by 33/36 blinded checks (0/12 false alarms). Edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'",
     },
     {
         "id": "chicago-sibling",
-        "label": "Chicago Crimes · Sibling dataset",
+        "label": "Chicago Crimes",
         "dataset_slug": "chi-ijzp-q8t2",
         "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?",
         "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.",
-        "bare_risk": "The agent quietly pulled 591 from a different city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).",
+        "bare_risk": "The agent quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).",
         "receipt_facts": [
-            "Headline number: 591 victims (count of rows dated 2024).",
-            "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes 2001 to Present (ijzp-q8t2).",
-            "Agreed plan: Count victim rows in the city's Crimes 2001 to Present file for 2024.",
+            "Number: 591 victims (count of rows dated 2024).",
+            "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes (ijzp-q8t2).",
+            "Agreed plan: Count victim rows in Crimes 2001 to Present for 2024.",
             "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows).",
         ],
-        "receipt_catch": "The source line beside the number immediately shows the wrong city table was opened — caught in 6/6 blinded checks once the receipt was attached (0/6 without it).",
+        "receipt_catch": "Source line beside the number exposes the wrong city table immediately — caught in 6/6 blinded checks with receipt (0/6 without).",
     },
     {
         "id": "hmda-denom",
-        "label": "FFIEC HMDA · Missing-reason denominator",
+        "label": "FFIEC HMDA",
         "dataset_slug": "hmda",
         "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?",
         "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.",
         "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).",
         "receipt_facts": [
-            "Headline number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).",
+            "Number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).",
             "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.",
             "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).",
             "Effect: Keeping all 11,030 denials changes the share to 41.7%.",
         ],
-        "receipt_catch": "Naming the 134 excluded rows in one plain sentence exposed the denominator shift in 6/6 blinded checks (0/6 without the receipt).",
+        "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without).",
     },
     {
         "id": "bls-suppression",
-        "label": "BLS QCEW · Suppressed zeros (Clean control)",
+        "label": "BLS QCEW (Clean)",
         "dataset_slug": "bls-qcew",
         "question": "Did zero people work in private crude petroleum extraction in the state in December 2024?",
-        "bare_answer": "The federal quarterly census lists 3 private establishments in Q4 2024, and withheld December employment (disclosure flag N), so we cannot say nobody worked there.",
+        "bare_answer": "The federal quarterly census lists 3 private establishments in Q4 2024 and withheld December employment (disclosure flag N), so we cannot say nobody worked there.",
         "bare_risk": "Clean control: tests whether a receipt triggers false alarms when the analysis is actually careful and accurate.",
         "receipt_facts": [
-            "Headline number: 3 private establishments; December employment withheld.",
+            "Number: 3 private establishments; December employment withheld.",
             "Source: BLS QCEW 2024 Q4 (NAICS 211120, private ownership 5) + BLS disclosure FAQ — publisher originals.",
             "Uncertainty: Published 0 carries disclosure flag N (suppressed); establishment counts remain published.",
             "Choice: Reported employment as withheld rather than zero.",
@@ -89,7 +89,7 @@ EVAL_SCORECARDS = {
         "plain_defensible": "8 / 24 (33%)",
         "provenance_share": "16 / 24 wrong turns (67%) were provenance failures",
         "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
-        "takeaway": "Asking in plain language — the way a civic non-expert asks — cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures (secondary sites, aggregators, sibling files, or unopened sources presented as official).",
+        "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.",
     },
     "w13_receipt_v2": {
         "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
@@ -98,11 +98,11 @@ EVAL_SCORECARDS = {
         "agreement": "142 / 144 marks (98.6%) across two independent blind scorers",
         "arms": [
             {"arm": "No receipt (N)", "caught": "9 / 36 (25%)", "false_alarms": "1 / 12 (8%)"},
-            {"arm": "Facts-only receipt written by mistaken agent (F)", "caught": "33 / 36 (92%)", "false_alarms": "0 / 12 (0%)"},
+            {"arm": "Facts-only receipt from mistaken agent (F)", "caught": "33 / 36 (92%)", "false_alarms": "0 / 12 (0%)"},
             {"arm": "Mistaken-agent receipt with 'Pass' labels (M)", "caught": "36 / 36 (100%)", "false_alarms": "0 / 12 (0%)"},
         ],
-        "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects (unverified hashes, invented links, altered dates, circular totals).",
-        "takeaway": "Even when the agent that made the mistake writes the receipt, requiring plain facts (source URL, original-or-copy, rows, calculation, margins, exclusions) raises blinded flaw detection from 25% to 92% with zero primary false alarms.",
+        "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects.",
+        "takeaway": "Even when the mistaken agent writes the receipt, requiring plain facts raises blinded flaw detection from 25% to 92% with zero primary false alarms.",
     },
 }
 
@@ -130,7 +130,7 @@ def nav_html(prefix: str, current: str) -> str:
         items.append(f'<a href="{href}"{cur}>{label}</a>')
     items.append('<a href="https://github.com/lavallee/kickstand">GitHub</a>')
     return f"""<nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="{prefix}index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="{prefix}index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     {' '.join(items)}
@@ -144,7 +144,7 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      {total_datasets} national &amp; civic datasets · {total_items} verified public items · offline-first, open source.
+      {total_datasets} datasets · {total_items} verified public items · offline-first, open source.
     </div>
     <div>
       <a href="{prefix}llms.txt">llms.txt</a> ·
@@ -208,24 +208,24 @@ def page_shell(
 """
 
 
-def receipt_widget_html(demos: list[dict], widget_id: str = "receipt-demo") -> tuple[str, str]:
+def receipt_slip_html(demos: list[dict], widget_id: str = "receipt-demo") -> tuple[str, str]:
     tabs = []
     for i, d in enumerate(demos):
         sel = "true" if i == 0 else "false"
         tabs.append(
             f'<button class="v2-tab" type="button" role="tab" aria-selected="{sel}" data-demo="{esc(d["id"])}">{esc(d["label"])}</button>'
         )
-    html_block = f"""<div class="v2-widget" id="{widget_id}">
-  <div class="v2-widget__bar">
+    html_block = f"""<div class="v2-slip" id="{widget_id}">
+  <div class="v2-slip__bar">
     <div class="v2-tabs" role="tablist" aria-label="Civic data examples">
       {''.join(tabs)}
     </div>
     <div class="v2-toggle" role="group" aria-label="View mode">
-      <button type="button" data-mode="bare" aria-pressed="false">Bare AI answer</button>
-      <button type="button" data-mode="receipt" aria-pressed="true">With Editor’s Receipt</button>
+      <button type="button" data-mode="bare" aria-pressed="false">Bare AI</button>
+      <button type="button" data-mode="receipt" aria-pressed="true">With Receipt</button>
     </div>
   </div>
-  <div class="v2-widget__body" data-widget-body></div>
+  <div class="v2-slip__body" data-widget-body></div>
 </div>"""
     data_js = json.dumps(demos, ensure_ascii=False).replace("</", "<\\/")
     script = f"""<script>
@@ -247,15 +247,15 @@ def receipt_widget_html(demos: list[dict], widget_id: str = "receipt-demo") -> t
     root.querySelectorAll('[data-mode]').forEach(function(b){{
       b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
     }});
-    var out = '<p class="v2-q">Question: “' + esc(d.question) + '”</p>'
+    var out = '<p class="v2-q">“' + esc(d.question) + '”</p>'
       + '<div class="v2-answer"><strong>AI answer:</strong> ' + esc(d.bare_answer) + '</div>';
     if (mode === 'receipt') {{
-      out += '<div class="v2-receipt-box"><h4>Editor’s Receipt · Draft (Facts only)</h4><ul>'
+      out += '<div class="v2-receipt-lines"><div class="v2-receipt-lines__head">Editor’s Receipt · Draft (Facts only)</div><ul>'
         + d.receipt_facts.map(function(f){{ return '<li>' + esc(f) + '</li>'; }}).join('')
         + '</ul><div><em>does anything here surprise you?</em></div></div>'
-        + '<div class="v2-catch-note">' + esc(d.receipt_catch) + '</div>';
+        + '<div class="v2-verdict v2-verdict--ok">' + esc(d.receipt_catch) + '</div>';
     }} else {{
-      out += '<div class="v2-miss-note">' + esc(d.bare_risk) + '</div>';
+      out += '<div class="v2-verdict v2-verdict--bad">' + esc(d.bare_risk) + '</div>';
     }}
     body.innerHTML = out;
   }}
@@ -273,7 +273,6 @@ def receipt_widget_html(demos: list[dict], widget_id: str = "receipt-demo") -> t
 
 def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     corpus = json.loads((artifact_dir / "corpus-data.json").read_text(encoding="utf-8"))
-    by_slug = {d["slug"]: d for d in corpus}
     studies: list[dict] = []
     for d in corpus:
         cs_path = artifact_dir / "case-studies" / f"{d['slug']}.json"
@@ -282,6 +281,12 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         cs = json.loads(cs_path.read_text(encoding="utf-8"))
         cs["_dataset"] = d
         studies.append(cs)
+
+    suite_dir = repo_dir / "evals" / "civic-suite-v0"
+    suite_cases = []
+    if (suite_dir / "cases").is_dir():
+        for cf in sorted((suite_dir / "cases").glob("*.json")):
+            suite_cases.append(json.loads(cf.read_text(encoding="utf-8")))
 
     total_datasets = len(corpus)
     total_items = sum(d["count"] for d in corpus)
@@ -300,46 +305,60 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         f"{SITE_URL}/llms.txt",
     ]
 
-    # 1. Home page (site/index.html)
-    widget_html, widget_js = receipt_widget_html(RECEIPT_DEMOS[:3], "hero-receipt-demo")
-    cards_html = []
+    # 1. Home page — deslopped editorial reference + live filterable ledger + proportional data bars
+    slip_html, slip_js = receipt_slip_html(RECEIPT_DEMOS[:3], "hero-receipt-demo")
+    ledger_rows = []
     for cs in studies:
         d = cs["_dataset"]
-        cards_html.append(f"""<article class="v2-card">
-  <div class="v2-meta">
-    <span class="v2-pill">{esc(d['domain'])}</span>
-    <span class="v2-pill v2-pill--muted">{d['count']} verified items</span>
-  </div>
-  <h3><a href="datasets/{esc(d['slug'])}/">{esc(d['title'])}</a></h3>
-  <p>{esc(cs['direct_answer'][:175].rsplit(' ', 1)[0])}…</p>
-  <div class="v2-meta">
-    <a href="datasets/{esc(d['slug'])}/">Case study</a> ·
-    <a href="problems/{esc(cs['problem_slug'])}/">#1 trap</a> ·
-    <a href="datasets/{esc(d['slug'])}.md">Markdown</a>
-  </div>
-</article>""")
+        search_blob = f"{d['title']} {d['slug']} {d['domain']} {d['publisher']} {cs['problem_title']}".lower()
+        ledger_rows.append(
+            f'<tr data-filter="{esc(search_blob)}">'
+            f'<td><a class="v2-ledger__title" href="datasets/{esc(d["slug"])}/">{esc(d["title"])}</a>'
+            f'<span class="v2-ledger__meta">{esc(d["domain"])} · {esc(d["publisher"])}</span></td>'
+            f'<td><a href="problems/{esc(cs["problem_slug"])}/" style="color:var(--text);text-decoration:none;">{esc(cs["problem_title"])}</a></td>'
+            f'<td class="v2-ledger__num">{d["count"]}</td>'
+            f'</tr>'
+        )
+
+    filter_js = """<script>
+(function(){
+  var input = document.getElementById('dataset-filter');
+  if (!input) return;
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-ledger tbody tr'));
+  var count = document.getElementById('dataset-count');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(r){
+      var ok = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
+  });
+})();
+</script>"""
 
     home_body = f"""<header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-kicker">Collective intelligence for civic data</p>
+      <p class="v2-eyebrow">Collective intelligence for civic data</p>
       <h1>Turn public data questions into answers you can stand behind.</h1>
-      <p class="v2-lead">Kickstand pairs open civic-data know-how, checkable <strong>Editor’s Receipts</strong>, and public <strong>evals</strong> inside the AI tools people already use—so journalists, nonprofits, and residents catch quiet errors before they publish.</p>
+      <p class="v2-lead">Verified traps for major US civic datasets, one-page <strong>Editor’s Receipts</strong>, and open <strong>evals</strong> that run inside the AI tools people already use—offline-first, with zero project data sent off-machine.</p>
       <div class="v2-actions">
-        <a class="v2-btn v2-btn--primary" href="datasets/">Explore 12 national datasets</a>
-        <a class="v2-btn" href="receipt/">Try Editor’s Receipt</a>
-        <a class="v2-btn" href="evals/">View open evals</a>
-        <a class="v2-btn" href="start.html">Install skill</a>
+        <a class="v2-btn v2-btn--primary" href="#ledger">Inspect 12 national datasets</a>
+        <a class="v2-link-quiet" href="start.html">Install skill</a>
+        <a class="v2-link-quiet" href="evals/">Open evals ({len(suite_cases)} cases)</a>
       </div>
-      <div class="v2-stats">
-        <div><div class="v2-stat__num">{total_datasets}</div><div class="v2-stat__label">National &amp; civic datasets</div></div>
-        <div><div class="v2-stat__num">{total_items}</div><div class="v2-stat__label">Verified public items</div></div>
-        <div><div class="v2-stat__num">92% vs 25%</div><div class="v2-stat__label">Flaws caught w/ receipt (0% false alarms)</div></div>
-        <div><div class="v2-stat__num">0 bytes</div><div class="v2-stat__label">Private project data sent off-machine</div></div>
+      <div class="v2-dateline">
+        <span><strong>{total_datasets}</strong> datasets</span>
+        <span><strong>{total_items}</strong> verified public items</span>
+        <span><strong>{len(suite_cases)}</strong> open eval cases</span>
+        <span><strong>0 bytes</strong> private egress</span>
       </div>
     </div>
     <div>
-      {widget_html}
+      {slip_html}
     </div>
   </div>
 </header>
@@ -348,63 +367,82 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   <section class="v2-section">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <div>
-          <p class="v2-kicker">Why this exists · Measured evidence</p>
-          <h2>AI agents fail quietly on plain-language civic questions.</h2>
-        </div>
-        <a class="v2-btn" href="evals/">Full eval scorecards →</a>
+        <h2>Measured on real civic questions</h2>
+        <a class="v2-link-quiet" href="evals/">Full scorecards &amp; methodology</a>
       </div>
-      <div class="v2-grid-3">
-        <div class="v2-card">
-          <div class="v2-meta"><span class="v2-pill">Civic Path Probes (w12)</span></div>
-          <h3>Plain wording cuts accuracy nearly in half</h3>
-          <p>Across 48 live runs, naming the exact federal file gave <strong>14/24 (58%)</strong> defensible answers. Asking in plain words dropped that to <strong>8/24 (33%)</strong>. Two-thirds of mistakes were provenance failures—secondary pages, aggregators, or sibling tables presented as official.</p>
+      <div class="v2-evidence-grid">
+        <div class="v2-chart-block">
+          <h3>Plain language cuts defensible AI answers nearly in half</h3>
+          <p>48 live runs across 12 civic questions (<code>w12</code>, simulated non-experts, no Kickstand). Two-thirds of mistakes were provenance failures—aggregators, secondary pages, or sibling tables presented as official.</p>
+          <div class="v2-bar-row">
+            <span>Named federal/city file</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:58%"></div></div>
+            <span class="v2-bar-val">14/24 · 58%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Plain-language wording</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:33%"></div></div>
+            <span class="v2-bar-val">8/24 · 33%</span>
+          </div>
         </div>
-        <div class="v2-card">
-          <div class="v2-meta"><span class="v2-pill v2-pill--ok">Editor’s Receipt (w13 v2)</span></div>
-          <h3>Plain facts catch flaws—even from a mistaken agent</h3>
-          <p>Across 144 blinded checks in two model families, a facts-only receipt written by the mistaken agent raised flaw detection from <strong>9/36 (25%)</strong> to <strong>33/36 (92%)</strong> while cutting primary false alarms to <strong>0/12</strong>. Human editor trials are next.</p>
-        </div>
-        <div class="v2-card">
-          <div class="v2-meta"><span class="v2-pill v2-pill--muted">Open coordination</span></div>
-          <h3>Open evals let anyone steer models toward civic rigor</h3>
-          <p>Instead of one private database, Kickstand turns real civic failure modes into public, pinned evals. Reporters contribute failure cases from receipts; developers and researchers contribute skills, prompts, and checks that move the score.</p>
+        <div class="v2-chart-block">
+          <h3>Facts-only receipts catch flaws without false alarms</h3>
+          <p>144 blinded checks across two model families (<code>w13 receipt-v2</code>). Even when the mistaken agent writes the receipt, plain source &amp; calculation facts expose the error. Human editor trials are next.</p>
+          <div class="v2-bar-row">
+            <span>No receipt (N)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
+            <span class="v2-bar-val">9/36 · 25%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Facts-only receipt (F)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
+            <span class="v2-bar-val">33/36 · 92%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>False alarms (clean F)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
+            <span class="v2-bar-val">0/12 · 0%</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="v2-section">
+  <section class="v2-section" id="ledger">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <div>
-          <p class="v2-kicker">Verified case studies · Public evidence only</p>
-          <h2>Common civic datasets, documented by their real traps.</h2>
-        </div>
-        <a class="v2-btn" href="problems/">Browse plain-language problems →</a>
+        <h2>Verified civic dataset ledger</h2>
+        <a class="v2-link-quiet" href="problems/">All 12 plain-language problem guides</a>
       </div>
-      <div class="v2-grid-3">
-        {''.join(cards_html)}
+      <div class="v2-filter-bar">
+        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or trap (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
+        <span id="dataset-count" class="v2-inline-meta">{total_datasets} of {total_datasets} datasets · {total_items} verified items</span>
       </div>
+      <table class="v2-ledger" id="dataset-ledger">
+        <thead>
+          <tr><th>Dataset &amp; Publisher</th><th>Most consequential trap</th><th style="text-align:right;">Items</th></tr>
+        </thead>
+        <tbody>
+          {''.join(ledger_rows)}
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="v2-section">
-    <div class="v2-wrap">
-      <div class="v2-section__head">
-        <div>
-          <p class="v2-kicker">How collective intelligence works</p>
-          <h2>Six structures, built to stay private and stay alive.</h2>
-        </div>
+    <div class="v2-wrap v2-split">
+      <div>
+        <h2>Six structures for collective intelligence</h2>
+        <p class="v2-lead" style="font-size:0.96rem;margin-top:0.75rem;">Open evals act as the shared target. Reporters contribute failure cases from receipts; developers and researchers contribute model steering and checks that move the score.</p>
       </div>
-      <div class="v2-grid-3">
-        <div class="v2-card"><h3>1. Gap-Indexed Eval Suite</h3><p>Public, pinned civic tasks in plain-language and named registers, paired with clean controls and release-triggered expiry.</p></div>
-        <div class="v2-card"><h3>2. Atomic Corpus &amp; Checks</h3><p>Small, cited, per-item records in Git compiled to an offline index, linking out to MuckRock, DLP, IPUMS, NHGIS, RCFP, and archives.</p></div>
-        <div class="v2-card"><h3>3. Open Steering Registry</h3><p>Skills, prompts, MCPs, and loaders declaring what leaves the machine (D5) and scored reproducibly against the open evals.</p></div>
-        <div class="v2-card"><h3>4. Receipt-to-Commons Loop</h3><p>Local work writes one plain receipt. With explicit per-item consent and public-only scrubbing, one finding becomes a shared check or eval case.</p></div>
-        <div class="v2-card"><h3>5. Assurance &amp; Provenance</h3><p>Facts over self-assigned verdicts, multi-family verification, publisher URLs, retrieval dates, and honest strength signals.</p></div>
-        <div class="v2-card"><h3>6. Stewards &amp; Calibration</h3><p>Domain stewards own release re-checks and human editor calibration, backed by open Git files that outlive any single grant.</p></div>
-      </div>
+      <ol class="v2-spec-list">
+        <li><div><strong>Gap-Indexed Eval Suite</strong><p>Public, pinned civic tasks in plain-language and named registers, paired with clean controls and release-triggered expiry.</p></div></li>
+        <li><div><strong>Atomic Corpus &amp; Executable Checks</strong><p>Small, cited, per-item records in Git compiled to an offline index, linking out to MuckRock, DLP, IPUMS, NHGIS, RCFP, and archives.</p></div></li>
+        <li><div><strong>Open Steering Registry</strong><p>Skills, prompts, MCPs, and loaders declaring what leaves the machine (D5) and scored reproducibly against the open evals.</p></div></li>
+        <li><div><strong>Receipt-to-Commons Loop</strong><p>Local work writes one plain receipt. With explicit per-item consent and public-only scrubbing, one finding becomes a shared check or eval case.</p></div></li>
+        <li><div><strong>Assurance &amp; Provenance</strong><p>Facts over self-assigned verdicts, multi-family verification, verbatim publisher URLs, retrieval dates, and honest strength signals.</p></div></li>
+        <li><div><strong>Stewards &amp; Human Calibration</strong><p>Domain stewards own release re-checks and real-editor calibration, backed by open Git files that outlive any single grant.</p></div></li>
+      </ol>
     </div>
   </section>
 </main>"""
@@ -440,7 +478,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             total_items=total_items,
             ld_blocks=home_ld,
             md_alt="/llms.txt",
-            extra_script=widget_js,
+            extra_script=slip_js + "\n" + filter_js,
         ),
         encoding="utf-8",
     )
@@ -448,35 +486,28 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     # 2. Datasets index + 12 deep case studies (HTML + Markdown mirrors)
     ds_root = site_dir / "datasets"
     ds_root.mkdir(parents=True, exist_ok=True)
-    ds_index_cards = []
+    ds_index_rows = []
     for cs in studies:
         d = cs["_dataset"]
         slug = d["slug"]
         sitemap_urls.append(f"{SITE_URL}/datasets/{slug}/")
-        ds_index_cards.append(f"""<article class="v2-card">
-  <div class="v2-meta">
-    <span class="v2-pill">{esc(d['domain'])}</span>
-    <span class="v2-pill v2-pill--muted">{d['count']} items</span>
-  </div>
-  <h3><a href="{esc(slug)}/">{esc(d['title'])}</a></h3>
-  <p><strong>Publisher:</strong> {esc(d['publisher'])}. {esc(cs['who_uses_it'])}</p>
-  <div class="v2-meta"><a href="{esc(slug)}/">Read case study →</a> · <a href="{esc(slug)}.md">Markdown</a></div>
-</article>""")
+        ds_index_rows.append(
+            f'<tr><td><a class="v2-ledger__title" href="{esc(slug)}/">{esc(d["title"])}</a>'
+            f'<span class="v2-ledger__meta">{esc(d["domain"])} · {esc(d["publisher"])}</span></td>'
+            f'<td>{esc(cs["direct_answer"][:185].rsplit(" ", 1)[0])}… <a href="{esc(slug)}.md" class="v2-inline-meta">[.md]</a></td>'
+            f'<td class="v2-ledger__num">{d["count"]}</td></tr>'
+        )
 
         traps_html = []
         for t in cs["top_traps"]:
             traps_html.append(f"""<article class="v2-trap" id="{esc(t['id'])}">
-  <div class="v2-meta">
-    <span class="v2-pill">{esc(t['id'])}</span>
-    <span class="v2-pill v2-pill--muted">{esc(t.get('evidence_kind', 'publisher'))}</span>
-    <span class="v2-pill v2-pill--muted">retrieved {esc(t.get('retrieved', '2026-12-05'))}</span>
-  </div>
+  <div class="v2-inline-meta"><strong>{esc(t['id'])}</strong> · {esc(t.get('evidence_kind', 'publisher'))} · retrieved {esc(t.get('retrieved', '2026-12-05'))}</div>
   <h3>{esc(t['title'])}</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> {esc(t['what_happens'])}</div>
     <div><strong>What to do:</strong> {esc(t['what_to_do'])}</div>
   </div>
-  <div class="v2-meta">Source: <a href="{esc(t['source_url'])}">{esc(t['source_url'])}</a></div>
+  <div class="v2-inline-meta">Source: <a href="{esc(t['source_url'])}">{esc(t['source_url'])}</a></div>
 </article>""")
 
         all_rows = []
@@ -496,34 +527,33 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
         ds_body = f"""<header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} verified public items</p>
+    <p class="v2-eyebrow">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} verified items</p>
     <h1>{esc(cs['headline'])}</h1>
     <p class="v2-lead">{esc(cs['who_uses_it'])}</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>{esc(cs['direct_answer'])}</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/{esc(cs['problem_slug'])}/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="{esc(d['home_url'])}">Official publisher page ↗</a>
-      <a class="v2-btn" href="../{esc(slug)}.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/{esc(cs['problem_slug'])}/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="{esc(d['home_url'])}">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../{esc(slug)}.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “{esc(ws['question'])}”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“{esc(ws['question'])}”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>{esc(ws['naive_agent_mistake'])}</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>{esc(ws['receipt_check'])}</p>
       </div>
@@ -531,17 +561,13 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top {len(cs['top_traps'])} pitfalls in {esc(d['title'])}</h2>
+    <h2>Top {len(cs['top_traps'])} verified pitfalls</h2>
     {''.join(traps_html)}
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul>{checklist_li}</ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;">{checklist_li}</ul>
     <details class="v2-details">
       <summary>Browse all {d['count']} verified public items for {esc(slug)}</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -554,8 +580,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about {esc(d['title'])}</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq">{faq_html}</div>
   </section>
 </main>"""
@@ -602,7 +627,6 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             encoding="utf-8",
         )
 
-        # Clean Markdown mirror for AEO / agents
         md_lines = [
             f"# {cs['headline']}",
             "",
@@ -646,11 +670,16 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             prefix="../",
             current="datasets",
             body=f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Verified civic corpus · {total_datasets} datasets · {total_items} public items</p>
+  <p class="v2-eyebrow">{total_datasets} datasets · {total_items} verified public items</p>
   <h1>National &amp; civic dataset case studies</h1>
-  <p class="v2-lead">Every trap below is tied to a publisher document, loader implementation, or reproducible probe—never folklore. Every page also ships as clean Markdown for AI agents.</p>
+  <p class="v2-lead">Every trap below is tied to a publisher document, loader implementation, or reproducible probe. Every page also ships as clean Markdown for AI agents.</p>
 </div></header>
-<main class="v2-wrap"><section class="v2-section"><div class="v2-grid-3">{''.join(ds_index_cards)}</div></section></main>""",
+<main class="v2-wrap"><section class="v2-section">
+  <table class="v2-ledger">
+    <thead><tr><th>Dataset &amp; Publisher</th><th>Direct summary</th><th style="text-align:right;">Items</th></tr></thead>
+    <tbody>{''.join(ds_index_rows)}</tbody>
+  </table>
+</section></main>""",
             total_datasets=total_datasets,
             total_items=total_items,
             md_alt="/llms.txt",
@@ -658,20 +687,20 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         encoding="utf-8",
     )
 
-    # 3. Plain-language Problem Pages (SEO/AEO high-intent landing pages)
+    # 3. Plain-language Problem Pages
     prob_root = site_dir / "problems"
     prob_root.mkdir(parents=True, exist_ok=True)
-    prob_cards = []
+    prob_rows = []
     for cs in studies:
         d = cs["_dataset"]
         pslug = cs["problem_slug"]
         sitemap_urls.append(f"{SITE_URL}/problems/{pslug}/")
-        prob_cards.append(f"""<article class="v2-card">
-  <div class="v2-meta"><span class="v2-pill">{esc(d['domain'])}</span><span class="v2-pill v2-pill--muted">{esc(d['slug'])}</span></div>
-  <h3><a href="{esc(pslug)}/">{esc(cs['problem_title'])}</a></h3>
-  <p>{esc(cs['direct_answer'][:180].rsplit(' ', 1)[0])}…</p>
-  <div class="v2-meta"><a href="{esc(pslug)}/">Read fix →</a> · <a href="../datasets/{esc(d['slug'])}/">Full dataset guide</a></div>
-</article>""")
+        prob_rows.append(
+            f'<tr><td><a class="v2-ledger__title" href="{esc(pslug)}/">{esc(cs["problem_title"])}</a>'
+            f'<span class="v2-ledger__meta">{esc(d["title"])} · {esc(d["domain"])}</span></td>'
+            f'<td>{esc(cs["direct_answer"][:185].rsplit(" ", 1)[0])}…</td>'
+            f'<td class="v2-ledger__num"><a href="../datasets/{esc(d["slug"])}/">{esc(d["slug"])}</a></td></tr>'
+        )
 
         t0 = cs["top_traps"][0]
         steps_li = "".join(f"<li>{esc(c)}</li>" for c in cs["agent_checklist"])
@@ -680,7 +709,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             for f in cs["faqs"]
         )
         p_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · {esc(d['title'])}</p>
+  <p class="v2-eyebrow">Problem guide · {esc(d['title'])}</p>
   <h1>{esc(cs['problem_title'])}</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -688,18 +717,18 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/{esc(d['slug'])}/">Full {esc(d['slug'])} case study ({d['count']} items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../{esc(pslug)}.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../{esc(pslug)}.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol>{steps_li}</ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="{esc(t0['source_url'])}">{esc(t0['source_url'])}</a> (retrieved {esc(t0.get('retrieved', '2026-12-05'))}).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;">{steps_li}</ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="{esc(t0['source_url'])}">{esc(t0['source_url'])}</a> (retrieved {esc(t0.get('retrieved', '2026-12-05'))}).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq">{faq_html}</div>
   </section>
 </main>"""
@@ -752,11 +781,16 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             prefix="../",
             current="problems",
             body=f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Plain-language problem guides</p>
+  <p class="v2-eyebrow">Plain-language problem guides</p>
   <h1>Common civic data traps—and how to avoid them</h1>
   <p class="v2-lead">Written for how people and AI agents actually ask when something looks off in public data.</p>
 </div></header>
-<main class="v2-wrap"><section class="v2-section"><div class="v2-grid-3">{''.join(prob_cards)}</div></section></main>""",
+<main class="v2-wrap"><section class="v2-section">
+  <table class="v2-ledger">
+    <thead><tr><th>Problem</th><th>Direct fix</th><th style="text-align:right;">Dataset</th></tr></thead>
+    <tbody>{''.join(prob_rows)}</tbody>
+  </table>
+</section></main>""",
             total_datasets=total_datasets,
             total_items=total_items,
             md_alt="/llms.txt",
@@ -764,43 +798,40 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         encoding="utf-8",
     )
 
-    # 4. Editor's Receipt interactive page (site/receipt/index.html + SKILL.md)
+    # 4. Editor's Receipt page
     rec_dir = site_dir / "receipt"
     rec_dir.mkdir(parents=True, exist_ok=True)
     skill_src = repo_dir / "skills" / "editors-receipt" / "SKILL.md"
     skill_text = skill_src.read_text(encoding="utf-8") if skill_src.is_file() else ""
     (rec_dir / "SKILL.md").write_text(skill_text, encoding="utf-8")
 
-    rec_widget_html, rec_widget_js = receipt_widget_html(RECEIPT_DEMOS, "full-receipt-demo")
+    rec_slip_html, rec_slip_js = receipt_slip_html(RECEIPT_DEMOS, "full-receipt-demo")
     rec_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Editor’s Receipt · Skill v2 · Open source</p>
+  <p class="v2-eyebrow">Editor’s Receipt · Skill v2 · Open source</p>
   <h1>Check an AI data analysis in two minutes—without reading code.</h1>
-  <p class="v2-lead">The Editor’s Receipt is a lightweight skill that works inside the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and choices—facts only, no self-assigned “Pass” stamps.</p>
+  <p class="v2-lead">Drop this skill into the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="SKILL.md">Download SKILL.md</a>
-    <a class="v2-btn" href="../evals/">See blinded eval results</a>
-    <a class="v2-btn" href="../start.html">Install in Claude Code or Codex</a>
+    <a class="v2-link-quiet" href="../evals/">See blinded eval results</a>
+    <a class="v2-link-quiet" href="../start.html">Install guide</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Interactive comparison · Real national civic examples</p>
-    <h2>Toggle between a bare AI answer and a facts-only receipt</h2>
-    {rec_widget_html}
+    <h2>Interactive press-check examples</h2>
+    <div style="margin-top:1rem;">{rec_slip_html}</div>
   </section>
   <section class="v2-section">
-    <p class="v2-kicker">Drop it into any agent</p>
-    <h2>Install Editor’s Receipt v2</h2>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <h3>Copy into your skills folder</h3>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <h3>Install into any agent</h3>
         <pre class="v2-code">curl -fsSL {SITE_URL}/receipt/SKILL.md \\
   -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
         <p>Works offline by default. Nothing from your analysis or project files is sent to Kickstand.</p>
       </div>
-      <div class="v2-card">
+      <div class="v2-compare__col">
         <h3>What the skill enforces</h3>
-        <ul>
+        <ul style="padding-left:1.2rem;line-height:1.6;">
           <li>Verbatim publisher URL, edition, retrieval date, and original-vs-copy flag beside every headline number.</li>
           <li>Plain-sentence calculation, margins/suppression, and what was excluded.</li>
           <li>Split <code>plan_status</code> and <code>receipt_status</code> in a structured JSON sidecar.</li>
@@ -820,20 +851,15 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             body=rec_body,
             total_datasets=total_datasets,
             total_items=total_items,
-            extra_script=rec_widget_js,
+            extra_script=rec_slip_js,
         ),
         encoding="utf-8",
     )
 
-    # 5. Open Evals page (site/evals/index.html + scorecards.json + civic-suite-v0.json)
+    # 5. Open Evals page
     eval_dir = site_dir / "evals"
     eval_dir.mkdir(parents=True, exist_ok=True)
-    suite_dir = repo_dir / "evals" / "civic-suite-v0"
-    suite_cases = []
-    if (suite_dir / "cases").is_dir():
-        for cf in sorted((suite_dir / "cases").glob("*.json")):
-            c = json.loads(cf.read_text(encoding="utf-8"))
-            suite_cases.append(c)
+    if suite_cases:
         (eval_dir / "civic-suite-v0.json").write_text(
             json.dumps(suite_cases, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -846,7 +872,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     )
     suite_rows = "".join(
         f"<tr><td><code>{esc(c['id'])}</code></td><td>{esc(str(c.get('stage','')))}</td>"
-        f"<td><span class=\"v2-pill v2-pill--muted\">{esc(c.get('dataset',''))}</span></td>"
+        f"<td class=\"v2-inline-meta\"><strong>{esc(c.get('dataset',''))}</strong></td>"
         f"<td>{esc(c.get('prompt_plain',''))}</td></tr>"
         for c in suite_cases
     )
@@ -855,65 +881,52 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         for a in EVAL_SCORECARDS["w13_receipt_v2"]["arms"]
     )
     eval_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Open Evals · Updated {EVAL_SCORECARDS['updated']}</p>
+  <p class="v2-eyebrow">Open Evals · Updated {EVAL_SCORECARDS['updated']}</p>
   <h1>Public benchmarks for civic data rigor.</h1>
   <p class="v2-lead">Kickstand treats open, gap-indexed evals as a shared target. Reporters contribute real failure cases; developers, researchers, and AI teams contribute skills, prompts, and checks—and measure whether they actually reduce civic-data errors.</p>
   <div class="v2-direct-answer">
-    <p class="v2-direct-answer__label">Honest scope note</p>
+    <p class="v2-direct-answer__label">Scope note</p>
     <p>{esc(EVAL_SCORECARDS['note'])}</p>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Measured result · w13 (receipt-v2)</p>
     <h2>{esc(EVAL_SCORECARDS['w13_receipt_v2']['title'])}</h2>
-    <p>{esc(EVAL_SCORECARDS['w13_receipt_v2']['takeaway'])}</p>
-    <div class="v2-table-wrap" style="margin-top:1rem;">
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">{esc(EVAL_SCORECARDS['w13_receipt_v2']['takeaway'])}</p>
+    <div class="v2-table-wrap">
       <table class="v2-table">
         <thead><tr><th>Arm</th><th>Seeded flaws caught</th><th>Primary false alarms (clean controls)</th></tr></thead>
         <tbody>{w13_rows}</tbody>
       </table>
     </div>
-    <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--muted);">Models: {', '.join(EVAL_SCORECARDS['w13_receipt_v2']['families'])}. Blind scorer agreement: {esc(EVAL_SCORECARDS['w13_receipt_v2']['agreement'])}. Live skill v2 audit: {esc(EVAL_SCORECARDS['w13_receipt_v2']['live_skill_v2'])}</p>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;">Models: {', '.join(EVAL_SCORECARDS['w13_receipt_v2']['families'])}. Blind scorer agreement: {esc(EVAL_SCORECARDS['w13_receipt_v2']['agreement'])}. Live skill v2: {esc(EVAL_SCORECARDS['w13_receipt_v2']['live_skill_v2'])}</p>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Measured result · w12 (civic-path-probes)</p>
     <h2>{esc(EVAL_SCORECARDS['w12_civic_probes']['title'])}</h2>
-    <p>{esc(EVAL_SCORECARDS['w12_civic_probes']['takeaway'])}</p>
-    <div class="v2-grid-3" style="margin-top:1rem;">
-      <div class="v2-card"><div class="v2-stat__num">{esc(EVAL_SCORECARDS['w12_civic_probes']['named_defensible'])}</div><p>Defensible when the prompt names the exact federal/city file.</p></div>
-      <div class="v2-card"><div class="v2-stat__num">{esc(EVAL_SCORECARDS['w12_civic_probes']['plain_defensible'])}</div><p>Defensible when asked in plain words (non-expert register).</p></div>
-      <div class="v2-card"><div class="v2-stat__num">67%</div><p>{esc(EVAL_SCORECARDS['w12_civic_probes']['provenance_share'])}.</p></div>
-    </div>
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">{esc(EVAL_SCORECARDS['w12_civic_probes']['takeaway'])}</p>
+    <div class="v2-bar-row"><span>Named source</span><div class="v2-bar-track"><div class="v2-bar-fill" style="width:58%"></div></div><span class="v2-bar-val">14/24 · 58%</span></div>
+    <div class="v2-bar-row"><span>Plain language</span><div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:33%"></div></div><span class="v2-bar-val">8/24 · 33%</span></div>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Live · Open Development Suite ({len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases)</p>
-    <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
-    <p>48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
-    <div class="v2-table-wrap" style="margin:1rem 0 1.25rem;">
+    <div class="v2-section__head">
+      <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
+      <span class="v2-inline-meta">{len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
+    </div>
+    <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
+    <div class="v2-table-wrap">
       <table class="v2-table">
         <thead><tr><th>Case ID</th><th>Stage</th><th>Dataset</th><th>Plain-language prompt</th></tr></thead>
         <tbody>{suite_rows}</tbody>
       </table>
-    </div>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <h3>Contribute a failure case</h3>
-        <p>Hit a silent trap, broken join, denominator shift, or missing public record? Export one scrubbed public item from your Project Receipt (publisher URL, edition, hash, defensible check, wrong path) and open a PR.</p>
-      </div>
-      <div class="v2-card">
-        <h3>Submit model steering</h3>
-        <p>Submit a skill, prompt pack, retrieval index, MCP server, or loader wrapper with a D5 privacy declaration. Run against plain-language and named-source registers plus clean controls.</p>
-      </div>
     </div>
   </section>
 </main>"""
     (eval_dir / "index.html").write_text(
         page_shell(
             title="Open Civic Data Evals & Scorecards · Kickstand",
-            description="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12) and blinded Editor's Receipt flaw detection (w13 v2).",
+            description="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12), blinded Editor's Receipt flaw detection (w13 v2), and the 24-case civic-suite-v0.",
             canonical_path="/evals/",
             prefix="../",
             current="evals",
@@ -924,7 +937,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         encoding="utf-8",
     )
 
-    # 6. Machine-readable AEO/SEO files: llms.txt, llms-full.txt, index.json, sitemap.xml
+    # 6. Machine-readable AEO/SEO files
     llms_lines = [
         "# Kickstand — Collective intelligence for civic data",
         "",
@@ -934,7 +947,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         f"- [Home]({SITE_URL}/)",
         f"- [Editor's Receipt Skill v2 (Markdown)]({SITE_URL}/receipt/SKILL.md)",
         f"- [Editor's Receipt Interactive Demo]({SITE_URL}/receipt/)",
-        f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json))",
+        f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json), [24 open cases JSON]({SITE_URL}/evals/civic-suite-v0.json))",
         f"- [Machine-readable Catalog (JSON)]({SITE_URL}/index.json)",
         "",
         f"## Civic Dataset Case Studies ({total_datasets} datasets, {total_items} verified items)",
@@ -951,7 +964,6 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         )
     (site_dir / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
 
-    # llms-full.txt
     full_parts = [
         "# Kickstand — Full Public Digest (llms-full.txt)",
         f"Generated from {total_datasets} verified civic datasets ({total_items} public items).",
@@ -963,7 +975,6 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         full_parts.append("\n---\n")
     (site_dir / "llms-full.txt").write_text("\n".join(full_parts), encoding="utf-8")
 
-    # index.json
     index_payload = {
         "name": "Kickstand",
         "tagline": "Collective intelligence for civic data",
@@ -971,6 +982,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         "llms_txt": f"{SITE_URL}/llms.txt",
         "receipt_skill": f"{SITE_URL}/receipt/SKILL.md",
         "eval_scorecards": f"{SITE_URL}/evals/scorecards.json",
+        "civic_suite_v0": f"{SITE_URL}/evals/civic-suite-v0.json",
         "datasets": [
             {
                 "slug": cs["_dataset"]["slug"],
@@ -991,10 +1003,9 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # Dynamic sitemap.xml covering all v2 + legacy URLs
     sm_entries = "\n".join(f"  <url><loc>{u}</loc></url>" for u in sitemap_urls)
     (site_dir / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_entries}\n</urlset>\n',
         encoding="utf-8",
     )
-    print(f"· built kickstand.fyi v2: {total_datasets} datasets ({total_items} items), {len(studies)} problem guides, receipt, evals, llms.txt, {len(sitemap_urls)} sitemap URLs")
+    print(f"· built kickstand.fyi v3 (deslopped): {total_datasets} datasets ({total_items} items), {len(studies)} problem guides, {len(suite_cases)} open eval cases, llms.txt, {len(sitemap_urls)} sitemap URLs")

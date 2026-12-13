@@ -5,6 +5,7 @@
   "llms_txt": "https://kickstand.fyi/llms.txt",
   "receipt_skill": "https://kickstand.fyi/receipt/SKILL.md",
   "eval_scorecards": "https://kickstand.fyi/evals/scorecards.json",
+  "civic_suite_v0": "https://kickstand.fyi/evals/civic-suite-v0.json",
   "datasets": [
     {
       "slug": "acs-5year",

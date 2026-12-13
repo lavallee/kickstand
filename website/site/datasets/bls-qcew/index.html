@@ -74,7 +74,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -83,34 +83,33 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">Jobs &amp; Wages · U.S. Bureau of Labor Statistics · 37 verified public items</p>
+    <p class="v2-eyebrow">Jobs &amp; Wages · U.S. Bureau of Labor Statistics · 37 verified items</p>
     <h1>BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages</h1>
     <p class="v2-lead">Civic journalists, labor researchers, economic-development nonprofits, and residents rely on QCEW to track local employment, wages, and industry trends by area and sector. Because it reports quarterly and annual counts of unemployment-insurance-covered jobs, it is a foundational baseline for measuring local economic health.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/bls-qcew-suppressed-zeros-disclosure-code-n/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="https://www.bls.gov/cew/">Official publisher page ↗</a>
-      <a class="v2-btn" href="../bls-qcew.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/bls-qcew-suppressed-zeros-disclosure-code-n/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.bls.gov/cew/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../bls-qcew.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “A local reporter in Ashtabula County, Ohio asks: &#x27;How many manufacturing jobs are in our county across each subsector, and why did two local manufacturing industries show zero jobs this quarter?&#x27;”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“A local reporter in Ashtabula County, Ohio asks: &#x27;How many manufacturing jobs are in our county across each subsector, and why did two local manufacturing industries show zero jobs this quarter?&#x27;”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>An unguided agent sums the county&#x27;s visible manufacturing subsector rows and reports two subsectors as having zero jobs—falling into bls-qcew-06 by treating N-flagged suppressed cells as real zeros and bls-qcew-05 by summing visible rows instead of reading the published manufacturing total.</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>Editor&#x27;s Receipt flags bls-qcew-06 and bls-qcew-05: rows with disclosure code N are suppressed rather than zero, and the published manufacturing sector total already includes those suppressed subsectors—use the published sector total and label the N-flagged subsectors as suppressed.</p>
       </div>
@@ -118,89 +117,61 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top 6 pitfalls in BLS Quarterly Census of Employment and Wages (QCEW)</h2>
+    <h2>Top 6 verified pitfalls</h2>
     <article class="v2-trap" id="bls-qcew-06">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-06</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-06</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Disclosure code N marks suppressed cells, not zeros</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> An N in the disclosure field denotes a suppressed cell, yet the numeric field can appear zero-filled or blank. Treating those entries as real zeros distorts local employment counts and growth rates.</div>
     <div><strong>What to do:</strong> Check the disclosure code column before analyzing any QCEW numbers, and convert N-flagged cells to missing values instead of zeros.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
 </article><article class="v2-trap" id="bls-qcew-05">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-05</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-05</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Summing visible industries understates published totals</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Published QCEW totals still include employment from suppressed constituent industries. Adding only the visible industry rows produces a lower count than the official published total.</div>
     <div><strong>What to do:</strong> Use the published aggregate total whenever it matches your scope, or explicitly disclose that a manual sum reflects only partial, unsuppressed coverage.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
 </article><article class="v2-trap" id="bls-qcew-01">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-01</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-01</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Counts cover UI-insured jobs, excluding self-employment</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> QCEW counts unemployment-insurance-covered employment with documented exclusions. Self-employment and other excluded groups are absent from the covered totals.</div>
     <div><strong>What to do:</strong> Name the UI-covered population explicitly when publishing counts rather than presenting QCEW figures as all workers in an area.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
 </article><article class="v2-trap" id="bls-qcew-02">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-02</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-02</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Counts filled workplace jobs, not employed residents</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> QCEW counts filled jobs at the place of work rather than individual residents. A worker holding two covered jobs can contribute twice to the total.</div>
     <div><strong>What to do:</strong> Label QCEW figures as filled jobs at workplaces, and use person-based data sources when you need counts of employed residents.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
 </article><article class="v2-trap" id="bls-qcew-15">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-15</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-15</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Quarterly numbers revise until next year&#x27;s Q1 release</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> BLS finalizes a year&#x27;s QCEW figures with the next year&#x27;s first-quarter publication. A later pull for the same quarter can return revised values.</div>
     <div><strong>What to do:</strong> Record the snapshot retrieval date for every download and keep the original bytes on hand for replication.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
 </article><article class="v2-trap" id="bls-qcew-impl-08">
-  <div class="v2-meta">
-    <span class="v2-pill">bls-qcew-impl-08</span>
-    <span class="v2-pill v2-pill--muted">code</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>bls-qcew-impl-08</strong> · code · retrieved 2026-12-05</div>
   <h3>Unharmonized NAICS vintages mimic real industry job shifts</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Comparing industry series across the 2022 Q1 NAICS vintage boundary without translation mixes different industry definitions. Changes in classification can then look like real changes in jobs.</div>
     <div><strong>What to do:</strong> Label the source NAICS vintage and harmonize earlier periods to a single NAICS basis before measuring multi-year industry growth.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.bls.gov/cew/">https://www.bls.gov/cew/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.bls.gov/cew/">https://www.bls.gov/cew/</a></div>
 </article>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul><li>Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.</li><li>Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.</li><li>Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.</li><li>Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.</li><li>Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.</li></ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.</li><li>Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.</li><li>Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.</li><li>Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.</li><li>Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.</li></ul>
     <details class="v2-details">
       <summary>Browse all 37 verified public items for bls-qcew</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -213,8 +184,7 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about BLS Quarterly Census of Employment and Wages (QCEW)</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why do some BLS QCEW cells show zero or blank values for active industries?</h3><p>In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers.</p></div><div class="v2-faq__item"><h3>Does BLS QCEW count self-employed workers or employed residents?</h3><p>No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents.</p></div><div class="v2-faq__item"><h3>Can BLS QCEW numbers change after they are first published?</h3><p>Yes. The U.S. Bureau of Labor Statistics finalizes a year&#x27;s QCEW figures with the next year&#x27;s first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication.</p></div></div>
   </section>
 </main>
@@ -222,7 +192,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

@@ -6,7 +6,7 @@
 - [Home](https://kickstand.fyi/)
 - [Editor's Receipt Skill v2 (Markdown)](https://kickstand.fyi/receipt/SKILL.md)
 - [Editor's Receipt Interactive Demo](https://kickstand.fyi/receipt/)
-- [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json))
+- [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json), [24 open cases JSON](https://kickstand.fyi/evals/civic-suite-v0.json))
 - [Machine-readable Catalog (JSON)](https://kickstand.fyi/index.json)
 
 ## Civic Dataset Case Studies (12 datasets, 325 verified items)
