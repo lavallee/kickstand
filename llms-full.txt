@@ -1,0 +1,866 @@
+# Kickstand — Full Public Digest (llms-full.txt)
+Generated from 12 verified civic datasets (325 public items).
+
+# US Census ACS 5-Year: overlapping periods, wide margins of error, and shifting tracts
+
+- **Dataset:** US Census American Community Survey (ACS 5-Year) (`acs-5year`)
+- **Publisher:** U.S. Census Bureau (https://www.census.gov/programs-surveys/acs)
+- **Domain:** Demographics & Housing
+- **Verified public items:** 48
+- **Canonical URL:** https://kickstand.fyi/datasets/acs-5year/
+
+## Direct answer
+
+The U.S. Census Bureau advises against comparing overlapping 5-year American Community Survey (ACS) periods because adjacent releases share sample years, which obscures real change and invalidates standard independence tests. To measure trends over time, compare nonoverlapping five-year windows—such as 2015–2019 against 2020–2024—and check release-specific guidance for boundary, definition, or pandemic shifts. Because tract and block-group estimates often carry wide 90% margins of error, always report the margin alongside the estimate and run a significance test before treating a ranking or difference as real.
+
+## Worked scenario
+
+- **Question:** Did median household income in downtown Tucson's census tracts rise from 2022 to 2023, and which tract had the biggest gain?
+- **Naive agent mistake:** An unguided agent pulls the 2018–2022 and 2019–2023 ACS 5-Year releases for B19013_001E, subtracts the two nominal point estimates for each tract, and ranks the tracts by raw dollar gain—violating acs-5year-moe-period-overlap by comparing windows that share four of five sample years, while also omitting 90% margins of error (acs-5year-moe-report) and inflation rebasing (acs-5year-11).
+- **Editor's Receipt check:** Editor's Receipt flag (acs-5year-moe-period-overlap): The 2018–2022 and 2019–2023 ACS 5-Year releases overlap on four sample years; switch to nonoverlapping 5-year windows (such as 2015–2019 vs. 2020–2024), rebase both editions to a common dollar year, and test tract differences against their 90% margins of error before ranking gains.
+
+## Top verified traps
+
+### Overlapping 5-year windows share sample years (`acs-5year-moe-period-overlap`)
+- **What happens:** Adjacent ACS 5-Year releases share sample years for the same geography, which obscures real change and invalidates the independence assumption behind a standard two-estimate significance test.
+- **What to do:** Compare nonoverlapping 5-year windows, such as 2015–2019 against 2020–2024, and check geography, definitions, and release-specific guidance before testing differences. If overlap is unavoidable, use a method that accounts for shared sample years and explain the comparison.
+- **Source:** https://www.census.gov/newsroom/blogs/random-samplings/2022/03/period-estimates-american-community-survey.html (publisher, retrieved 2026-12-05)
+
+### Wide margins of error invalidate neighborhood rankings (`acs-5year-moe-report`)
+- **What happens:** ACS publishes margins of error at 90% confidence, and tract or block-group estimates—especially for small subgroups—often have large margins relative to the estimate itself. Reporting point estimates alone can mislead readers into treating sampling noise as an established population difference.
+- **What to do:** Report every estimate alongside its 90% margin of error or confidence interval, and test differences statistically before treating a point-estimate ranking or comparison as a real population gap.
+- **Source:** https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020_ch07.pdf (publisher, retrieved 2026-12-05)
+
+### Averaging or summing tract medians produces invalid figures (`acs-5year-moe-median`)
+- **What happens:** The U.S. Census Bureau identifies medians as non-additive quantities that cannot be aggregated across geographies. A weighted average of component medians can yield the wrong middle value, and combining component median MOEs in quadrature produces no valid pooled margin of error.
+- **What to do:** Use a published median for the target area whenever available. Otherwise, pool compatible underlying distributions to estimate the combined median, recomputing across replicate distributions for uncertainty or disclosing interpolation and the absence of a pooled MOE.
+- **Source:** https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2016-01.html (publisher, retrieved 2026-12-05)
+
+### Matching tract GEOIDs can hide boundary changes (`acs-5year-25`)
+- **What happens:** A census tract can keep the same GEOID across decades even when its boundaries split or shift—for example, tract 34001001200 has positive 2010-to-2020 land area in two tracts, including the one with the same GEOID. Joining multi-decade releases solely on GEOID silently compares different physical areas.
+- **What to do:** Check the Census Bureau's tract relationship file before interpreting multi-decade change, and keep in mind that land-area intersections alone do not provide population weights.
+- **Source:** https://www.census.gov/programs-surveys/acs (probe, retrieved 2026-12-05)
+
+### Nominal income comparisons ignore release-year dollar adjustments (`acs-5year-11`)
+- **What happens:** Income variables such as B19013_001E (median household income) are published in each release's own inflation-adjusted dollars. Comparing nominal values across different five-year editions misstates real income change.
+- **What to do:** Rebase both ACS editions to a common dollar year before comparing income or other dollar-denominated estimates over time.
+- **Source:** https://api.census.gov/data/2024/acs/acs5/groups/B19013.html (publisher, retrieved 2026-12-05)
+
+### Negative sentinel codes distort sums and averages (`acs-5year-impl-11`)
+- **What happens:** Census API responses encode missing or unavailable values as repeated-digit negative sentinel codes in numeric and character columns. Treating those sentinel values as real estimates severely distorts sums, averages, and downstream summaries.
+- **What to do:** Map the exact repeated-digit negative sentinel codes to missing before computing summaries, and retain estimate and MOE annotation fields (such as EA and MA) when analyzing why values are unavailable.
+- **Source:** https://www.census.gov/programs-surveys/acs (code, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Compare only nonoverlapping 5-year ACS windows (such as 2015–2019 vs. 2020–2024), never mix 1-year and 5-year period lengths, and check release-specific guidance for windows that include 2020 or a change in Census population controls.
+- Retrieve estimate (E), 90% margin of error (M), and annotation (EA/MA) fields together, and run a 90% significance test (|z| > 1.645) before claiming a difference or ranking.
+- Convert repeated-digit negative sentinel codes to missing values before summarizing, and never sum or average medians across tracts.
+- Rebase dollar-denominated estimates (such as median household income in B19013_001E) to a common dollar year before comparing across editions.
+- Check tract relationship files before joining multi-decade releases on GEOID, and review the U.S. Census Bureau's ACS errata and user-notes indexes for the release year.
+
+## FAQs
+
+**Q: Can I compare adjacent ACS 5-Year releases like 2018–2022 and 2019–2023?**
+A: No. The U.S. Census Bureau advises against comparing overlapping 5-year ACS periods because adjacent releases share sample years, which obscures real change and invalidates the independence assumption of standard significance tests. Compare nonoverlapping windows—such as 2015–2019 and 2020–2024—and review release-specific guidance for boundary, control-vintage, or 2020 pandemic caveats.
+
+**Q: Should I use ACS 5-Year estimates for official city or county population totals?**
+A: Not when an official count or intercensal estimate is available. The U.S. Census Bureau recommends decennial census counts for population totals at census dates and the Population Estimates Program (PEP) between censuses for covered geographies, because survey estimates and official totals answer different questions.
+
+**Q: How do I combine ACS 5-Year median income estimates across multiple census tracts?**
+A: You cannot average or sum tract medians to obtain a combined area median, and combining component median MOEs in quadrature does not produce a valid pooled margin of error. Use a published median for the target area if available; otherwise, pool compatible underlying distributions to estimate the combined median and recompute across replicate distributions for uncertainty, or disclose interpolation and that a pooled MOE is unavailable.
+
+
+---
+
+# BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages
+
+- **Dataset:** BLS Quarterly Census of Employment and Wages (QCEW) (`bls-qcew`)
+- **Publisher:** U.S. Bureau of Labor Statistics (https://www.bls.gov/cew/)
+- **Domain:** Jobs & Wages
+- **Verified public items:** 37
+- **Canonical URL:** https://kickstand.fyi/datasets/bls-qcew/
+
+## Direct answer
+
+In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.
+
+## Worked scenario
+
+- **Question:** A local reporter in Ashtabula County, Ohio asks: 'How many manufacturing jobs are in our county across each subsector, and why did two local manufacturing industries show zero jobs this quarter?'
+- **Naive agent mistake:** An unguided agent sums the county's visible manufacturing subsector rows and reports two subsectors as having zero jobs—falling into bls-qcew-06 by treating N-flagged suppressed cells as real zeros and bls-qcew-05 by summing visible rows instead of reading the published manufacturing total.
+- **Editor's Receipt check:** Editor's Receipt flags bls-qcew-06 and bls-qcew-05: rows with disclosure code N are suppressed rather than zero, and the published manufacturing sector total already includes those suppressed subsectors—use the published sector total and label the N-flagged subsectors as suppressed.
+
+## Top verified traps
+
+### Disclosure code N marks suppressed cells, not zeros (`bls-qcew-06`)
+- **What happens:** An N in the disclosure field denotes a suppressed cell, yet the numeric field can appear zero-filled or blank. Treating those entries as real zeros distorts local employment counts and growth rates.
+- **What to do:** Check the disclosure code column before analyzing any QCEW numbers, and convert N-flagged cells to missing values instead of zeros.
+- **Source:** https://blsmon1.bls.gov/cew/questions-and-answers.htm (publisher, retrieved 2026-12-05)
+
+### Summing visible industries understates published totals (`bls-qcew-05`)
+- **What happens:** Published QCEW totals still include employment from suppressed constituent industries. Adding only the visible industry rows produces a lower count than the official published total.
+- **What to do:** Use the published aggregate total whenever it matches your scope, or explicitly disclose that a manual sum reflects only partial, unsuppressed coverage.
+- **Source:** https://blsmon1.bls.gov/cew/questions-and-answers.htm (publisher, retrieved 2026-12-05)
+
+### Counts cover UI-insured jobs, excluding self-employment (`bls-qcew-01`)
+- **What happens:** QCEW counts unemployment-insurance-covered employment with documented exclusions. Self-employment and other excluded groups are absent from the covered totals.
+- **What to do:** Name the UI-covered population explicitly when publishing counts rather than presenting QCEW figures as all workers in an area.
+- **Source:** https://blsmon1.bls.gov/cew/questions-and-answers.htm (publisher, retrieved 2026-12-05)
+
+### Counts filled workplace jobs, not employed residents (`bls-qcew-02`)
+- **What happens:** QCEW counts filled jobs at the place of work rather than individual residents. A worker holding two covered jobs can contribute twice to the total.
+- **What to do:** Label QCEW figures as filled jobs at workplaces, and use person-based data sources when you need counts of employed residents.
+- **Source:** https://blsmon1.bls.gov/cew/questions-and-answers.htm (publisher, retrieved 2026-12-05)
+
+### Quarterly numbers revise until next year's Q1 release (`bls-qcew-15`)
+- **What happens:** BLS finalizes a year's QCEW figures with the next year's first-quarter publication. A later pull for the same quarter can return revised values.
+- **What to do:** Record the snapshot retrieval date for every download and keep the original bytes on hand for replication.
+- **Source:** https://blsmon1.bls.gov/cew/questions-and-answers.htm (publisher, retrieved 2026-12-05)
+
+### Unharmonized NAICS vintages mimic real industry job shifts (`bls-qcew-impl-08`)
+- **What happens:** Comparing industry series across the 2022 Q1 NAICS vintage boundary without translation mixes different industry definitions. Changes in classification can then look like real changes in jobs.
+- **What to do:** Label the source NAICS vintage and harmonize earlier periods to a single NAICS basis before measuring multi-year industry growth.
+- **Source:** https://www.bls.gov/cew/ (code, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.
+- Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.
+- Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.
+- Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.
+- Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.
+
+## FAQs
+
+**Q: Why do some BLS QCEW cells show zero or blank values for active industries?**
+A: In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers.
+
+**Q: Does BLS QCEW count self-employed workers or employed residents?**
+A: No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents.
+
+**Q: Can BLS QCEW numbers change after they are first published?**
+A: Yes. The U.S. Bureau of Labor Statistics finalizes a year's QCEW figures with the next year's first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication.
+
+
+---
+
+# FEC Campaign Finance Bulk Data: memo double-counts, amended filings, and missing small donors
+
+- **Dataset:** FEC Campaign Finance Bulk Data (`fec-bulk`)
+- **Publisher:** Federal Election Commission (https://www.fec.gov/data/browse-data/?tab=bulk-data)
+- **Domain:** Campaign Finance
+- **Verified public items:** 36
+- **Canonical URL:** https://kickstand.fyi/datasets/fec-bulk/
+
+## Direct answer
+
+Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary totals and double-count earmarked amounts if summed, amended reports repeat transaction identifiers across versions, and the file includes only a subset of itemized contributions. To fix this, exclude memo-code X amounts from sums while keeping those rows for context, resolve report amendment lineage before deduplicating, and use a Federal Election Commission product with unitemized aggregates for total individual receipts.
+
+## Worked scenario
+
+- **Question:** How much did individual donors contribute to our Ohio U.S. Senate candidate's campaign committee in the last election cycle?
+- **Naive agent mistake:** An unguided agent downloads the FEC individual contributions bulk file, filters to the campaign's committee ID, and sums every transaction amount—including rows marked with memo code X (fec-bulk-11)—double-counting earmarked contributions that sit outside the detailed summary total.
+- **Editor's Receipt check:** Editor's Receipt surfaces that memo-code X rows fall outside FEC detailed summary totals and must be excluded from sums while kept for context (fec-bulk-11), and that the bulk file covers only itemized individual contributions rather than all individual receipts (fec-bulk-01).
+
+## Top verified traps
+
+### Memo-code X rows double-count totals if summed (`fec-bulk-11`)
+- **What happens:** Rows marked with memo code X represent amounts outside the detailed summary total and often carry earmark or reporting context. Summing every row unconditionally double-counts those amounts, while dropping memo rows altogether erases the underlying context.
+- **What to do:** Retain memo rows in your staging table for reporting context, but define amount aggregations separately so memo-code X values are excluded from dollar totals.
+- **Source:** https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ (publisher, retrieved 2026-12-05)
+
+### Amended reports repeat transaction IDs across versions (`fec-bulk-07`)
+- **What happens:** The same transaction identifier can recur across amended versions of a single campaign finance report. Counting rows from multiple report versions without resolving amendments can double-count the same contribution.
+- **What to do:** Keep the report amendment indicator in staging data and resolve report lineage before deduplicating individual contribution events.
+- **Source:** https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ (publisher, retrieved 2026-12-05)
+
+### Bulk rows omit unitemized small-dollar individual receipts (`fec-bulk-01`)
+- **What happens:** The individual contributions bulk file covers only a subset of itemized individual contributions disclosed to the Federal Election Commission. Summing rows in this file can understate a committee's total individual receipts.
+- **What to do:** Use a Federal Election Commission data product that includes unitemized aggregates whenever you need total individual receipts rather than itemized-only figures.
+- **Source:** https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ (publisher, retrieved 2026-12-05)
+
+### Transaction IDs work only for electronic filings (`fec-bulk-08`)
+- **What happens:** The Federal Election Commission marks transaction IDs as valid only for electronic filings. Applying an electronic deduplication key across the entire bulk table can collapse unrelated paper-filed contribution records.
+- **What to do:** Branch your deduplication logic by filing source and validate keys separately for electronic and paper filings.
+- **Source:** https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ (publisher, retrieved 2026-12-05)
+
+### 2015 threshold change breaks multi-cycle donor comparisons (`fec-bulk-04`)
+- **What happens:** Historical eras used a reporting-period threshold of $200 or more, which differs from the current cumulative selection rules. Comparing contributor counts or totals across that boundary mixes inconsistent coverage definitions.
+- **What to do:** Mark the 2015 break explicitly in multi-cycle analyses and document the applicable itemization threshold for each era.
+- **Source:** https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ (publisher, retrieved 2026-12-05)
+
+### Misclassified PAS2 loan repayments inflate party spending (`fec-bulk-impl-13`)
+- **What happens:** An OpenFEC issue documented two 2024 Schedule B line-19A loan repayments appearing as transaction type 24C in the PAS2 bulk file. Aggregating those rows as-is can inflate coordinated party expenditure totals by $85,250.
+- **What to do:** Compare affected SUB_IDs against Schedule B filings and reconcile bulk transaction classifications before aggregating coordinated party expenditures.
+- **Source:** https://github.com/fecgov/openFEC/issues/6756 (issue, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Exclude memo-code X amounts from numeric sums while keeping memo rows and memo text for earmark and reattribution context.
+- Resolve report amendment lineage using the amendment indicator and FILE_NUM before deduplicating, and branch deduplication keys by electronic versus paper filing source.
+- Use a Federal Election Commission summary product with unitemized aggregates whenever reporting total individual receipts rather than itemized-only bulk totals.
+- Join committees to candidates through the candidate-committee linkage file and confirm whether the question requires candidate election year or FEC election year.
+- Record the bulk acquisition cutoff date for recent filings and reconcile affected SUB_IDs against Schedule B before aggregating PAS2 coordinated party expenditures.
+
+## FAQs
+
+**Q: Why don't my sums from the FEC individual contributions bulk file match a campaign's reported total individual receipts?**
+A: The Federal Election Commission bulk file covers only a subset of itemized individual contributions, so summing its rows omits unitemized receipts and can understate total giving. At the same time, summing rows with memo code X or counting repeated transaction IDs across amended reports can double-count amounts. Use an FEC product with unitemized aggregates for total receipts, exclude memo-code X rows from sums, and resolve report amendments first.
+
+**Q: Can I deduplicate FEC bulk contribution rows using transaction ID or SUB_ID?**
+A: No single identifier deduplicates all rows safely. SUB_ID identifies a delivered row rather than amended versions of the original transaction, FILE_NUM identifies the report rather than one contribution, and the FEC marks transaction IDs valid only for electronic filings—so applying them globally can collapse unrelated paper records. Resolve report lineage first, then branch deduplication by filing source.
+
+**Q: Can I compare FEC bulk individual donor counts consistently across decades?**
+A: Not without marking historical threshold breaks. The Federal Election Commission changed bulk inclusion thresholds across eras, including a 1989 break involving a $500-or-more reporting-period threshold and a 2015 break separating the earlier $200-or-more reporting-period rule from current cumulative rules (election-cycle-to-date above $200 for candidate committees and calendar-year-to-date over $200 for PACs and party committees).
+
+
+---
+
+# CDC PLACES: modeled local health estimates, no trend model, and shifting boundaries
+
+- **Dataset:** CDC PLACES: Local Data for Better Health (`cdc-places`)
+- **Publisher:** Centers for Disease Control and Prevention (https://www.cdc.gov/places/)
+- **Domain:** Public Health
+- **Verified public items:** 35
+- **Canonical URL:** https://kickstand.fyi/datasets/cdc-places/
+
+## Direct answer
+
+CDC PLACES, published by the Centers for Disease Control and Prevention, generates model-based small-area predictions rather than direct local measurements. Because time is not included as a variable in the county model and estimates carry 95% intervals from 1,000 Monte Carlo draws, comparing releases can be mistaken for a modeled trend and ranking areas overstates precision. Always keep the lower and upper bounds, avoid unsupported league tables, and use a product designed for trend estimation or an existing local estimate as primary data.
+
+## Worked scenario
+
+- **Question:** Did local chronic disease prevalence improve in our county between the 2021 and 2024 CDC PLACES releases?
+- **Naive agent mistake:** An unguided agent downloads both releases, subtracts the 2021 county point estimate from the 2024 figure, and reports a multi-year trend—falling into cdc-places-09, because time is not included as a variable in the county model and release-to-release differences cannot be interpreted as a modeled trend.
+- **Editor's Receipt check:** CDC PLACES county estimates are model-based predictions whose model does not include time as a variable (cdc-places-09); comparing releases can be mistaken for a modeled trend, and the 2024 release also switched to 2020 Census population data (cdc-places-11). Use a product designed for trend estimation instead.
+
+## Top verified traps
+
+### Comparing releases creates false health trends (`cdc-places-09`)
+- **What happens:** Time is not included as a variable in the county model described in the CDC FAQ. Comparing figures across release editions can therefore be mistaken for a modeled trend.
+- **What to do:** Do not treat year-to-year release differences as trends. Use a data product specifically designed for trend estimation.
+- **Source:** https://www.cdc.gov/places/faqs/using-data/index.html (publisher, retrieved 2026-12-05)
+
+### Ranking areas overstates modeled estimate precision (`cdc-places-08`)
+- **What happens:** The CDC cautions against ranking geographic areas using modeled PLACES estimates. Turning modeled point estimates into a league table overstates precision when intervals overlap.
+- **What to do:** Present measures alongside their uncertainty intervals and avoid publishing unsupported rankings.
+- **Source:** https://www.cdc.gov/places/faqs/using-data/index.html (publisher, retrieved 2026-12-05)
+
+### Regressing on demographics or poverty is circular (`cdc-places-10`)
+- **What happens:** The PLACES predictor model already incorporates demographic and poverty inputs to generate small-area estimates. Downstream regressions against those same covariates can partly reflect model construction rather than independent local relationships.
+- **What to do:** Inspect the PLACES model covariates before fitting downstream statistical models against demographic or poverty variables.
+- **Source:** https://www.cdc.gov/places/faqs/using-data/index.html (publisher, retrieved 2026-12-05)
+
+### Multiplying rates by total population overstates counts (`cdc-places-06`)
+- **What happens:** Some PLACES measures apply only to specific age or sex groups rather than all residents. Multiplying a measure's prevalence by total population can overstate the number of affected people.
+- **What to do:** Always check the measure definition and multiply by the eligible population denominator for that specific measure.
+- **Source:** https://www.cdc.gov/places/faqs/using-data/index.html (publisher, retrieved 2026-12-05)
+
+### 2020 county joins drop Connecticut planning regions (`cdc-places-impl-11`)
+- **What happens:** Joining post-2020 county releases to 2020 county boundary shapes via an inner join on locationid and GEOID fails to match Connecticut's new county equivalents. A reproduced key join drops all nine Connecticut planning regions from the 2024 county map.
+- **What to do:** Select a county boundary vintage that includes Connecticut planning-region IDs and verify row counts before and after every spatial join.
+- **Source:** https://www.cdc.gov/places/ (code, retrieved 2026-12-05)
+
+### Unordered API pagination duplicates and hides rows (`cdc-places-impl-12`)
+- **What happens:** Paging through a large Socrata dataset with Sodapy without an explicit sort order can return duplicated rows across pages. A matching total row count can silently conceal both duplicate and missing records.
+- **What to do:** Order API queries by a stable unique key when available and verify distinct record IDs after downloading.
+- **Source:** https://github.com/afeld/sodapy/issues/85 (issue, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.
+- Do not compare across release years to claim a health trend; record each measure's underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.
+- Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.
+- Match boundary shapefiles to the release's geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.
+- When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.
+
+## FAQs
+
+**Q: Can I use CDC PLACES to track health trends over time?**
+A: No. The Centers for Disease Control and Prevention notes that time is not included as a variable in the county model described in its FAQ, so comparing releases can be mistaken for a modeled trend. Editions can also shift population vintages, carry over earlier BRFSS survey years for specific states, or revise and retire measures. Use a product designed for trend estimation instead.
+
+**Q: Why shouldn't I rank neighborhoods or counties using CDC PLACES?**
+A: CDC PLACES produces model-based small-area predictions with 95% intervals estimated from 1,000 Monte Carlo draws rather than direct local measurements. The CDC cautions against ranking areas with modeled estimates because small differences in point estimates can carry substantial uncertainty, so a league table can overstate precision.
+
+**Q: Why do some states or counties disappear when mapping 2024 CDC PLACES data?**
+A: Starting with the 2024 release, CDC PLACES adopted 2020 Census population data and Connecticut planning regions as county equivalents. Joining post-2020 county releases to 2020 county shapes on locationid and GEOID drops all nine Connecticut planning regions; additionally, state coverage varies by underlying BRFSS survey year, such as missing 2021-BRFSS measures for Florida in the 2023 edition and missing 2019-BRFSS measures for New Jersey in the 2022 edition.
+
+
+---
+
+# NCES Common Core of Data: mismatched rollups, negative codes, and stripped school IDs
+
+- **Dataset:** NCES Common Core of Data (CCD) (`nces-ccd`)
+- **Publisher:** National Center for Education Statistics (https://nces.ed.gov/ccd/)
+- **Domain:** Education (National)
+- **Verified public items:** 34
+- **Canonical URL:** https://kickstand.fyi/datasets/nces-ccd/
+
+## Direct answer
+
+In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.
+
+## Worked scenario
+
+- **Question:** How many public school students were enrolled in our local school district this year?
+- **Naive agent mistake:** An unguided agent downloads the CCD school-level membership file, filters to the district, and sums enrollment across all school rows (trap nces-ccd-05). That rollup omits students served by the district who are not assigned to any school in the school universe, understating total district enrollment.
+- **Editor's Receipt check:** An Editor's Receipt checks the CCD source level and flags that district enrollment was rolled up from the school universe instead of read from the district membership file (nces-ccd-05), prompting the analyst to switch to the LEA-level membership product before publication.
+
+## Top verified traps
+
+### District enrollment can exceed summed school totals (`nces-ccd-05`)
+- **What happens:** Some students served by a school district are not assigned to any school in the CCD school universe. Summing school-level enrollment rows therefore produces a figure that can legitimately differ from the district's actual enrollment count.
+- **What to do:** Use the CCD district membership file for district totals instead of rolling up school-level rows.
+- **Source:** https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp (publisher, retrieved 2026-12-05)
+
+### Official state totals require the State Nonfiscal Survey (`nces-ccd-07`)
+- **What happens:** Aggregating micro-level school or district directory files to build statewide enrollment can diverge from official figures published by NCES.
+- **What to do:** Use the CCD State Nonfiscal Survey product whenever reporting official state-level totals.
+- **Source:** https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp (publisher, retrieved 2026-12-05)
+
+### Long-form membership files repeat school and district IDs (`nces-ccd-03`)
+- **What happens:** CCD membership tables are distributed in long form broken out by grade, sex, and race, so the same school or district identifier recurs across many rows. Joining or summing without filtering duplicates enrollment counts.
+- **What to do:** Filter to the exact membership dimensions you need before joining tables or computing totals.
+- **Source:** https://nces.ed.gov/ccd/quickfacts.asp (publisher, retrieved 2026-12-05)
+
+### Suppressed values coded as -9 distort totals (`nces-ccd-11`)
+- **What happens:** In historical CCD files, suppressed cells are replaced with the sentinel code -9. Summing those cells raw drags totals downward, while replacing them with zeros silently understates true counts.
+- **What to do:** Decode and mark suppressed cells separately before aggregation, and report how much of the universe is suppressed.
+- **Source:** https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf (publisher, retrieved 2026-12-05)
+
+### Numeric parsing strips leading zeros from school IDs (`nces-ccd-24`)
+- **What happens:** Twelve-character NCESSCH school identifiers frequently begin with leading zeros—for example, 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 directory slice. Parsing IDs as numbers drops the leading zero and breaks fixed-width joins.
+- **What to do:** Read school and district identifiers as fixed-width text strings, and distinguish 12-character NCESSCH from the shorter school_id field.
+- **Source:** https://nces.ed.gov/ccd/ (probe, retrieved 2026-12-05)
+
+### School-year labels do not pin provisional file revisions (`nces-ccd-02`)
+- **What happens:** Provisional CCD releases advance through naming versions such as 1a, 1b, and later revisions under the same school-year label, so citing only a school year does not identify the exact bytes used.
+- **What to do:** Record the exact filename, revision version, and file hash alongside the school year whenever pulling CCD files.
+- **Source:** https://nces.ed.gov/ccd/quickfacts.asp (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Match the CCD product level to your question: use district membership files for district totals, the State Nonfiscal Survey for official state totals, and check agency type for state-operated schools.
+- Record the exact filename, release stage (preliminary versus reviewed), provisional version (such as 1a or 1b), and file hash rather than citing only the school year.
+- Filter long-form membership files to the exact grade, sex, and race dimensions required before joining or summing so recurring school and district IDs do not duplicate counts.
+- Decode negative sentinel codes (-1 missing, -2 not applicable, -9 suppressed) before aggregation, and retain imputation and membership flags through every join.
+- Load CCD files with a database or dataframe reader rather than Excel, and keep 12-character NCESSCH school IDs and 7-character district IDs as text strings so leading zeros are preserved.
+
+## FAQs
+
+**Q: Why do summed NCES CCD school enrollment counts differ from district or state totals?**
+A: Some students served by a district are not assigned to any school in the CCD school universe, and some schools are operated by a state board instead of a local agency. In addition, the National Center for Education Statistics does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.
+
+**Q: What do negative numbers like -1, -2, and -9 mean in NCES CCD files?**
+A: In historical CCD documentation from the National Center for Education Statistics, -1 marks an expected value that is missing, -2 means not applicable, and -9 marks a suppressed value. Never sum these codes raw or convert them blindly to zero; decode them before aggregation, keep the reason codes alongside parsed values, and report suppression coverage separately.
+
+**Q: Why do NCES CCD totals get cut off or joins fail when loaded into spreadsheets or numeric columns?**
+A: NCES warns that raw CCD files exceed Excel's sheet row limit, which can produce incomplete totals on import. Separately, 12-character NCESSCH school IDs and 7-character district IDs contain leading zeros—such as 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 slice—so numeric parsing strips the leading zero and breaks fixed-width joins. Use a database or dataframe reader (or ElSi for subtotals) and keep all identifiers as text.
+
+
+---
+
+# FFIEC HMDA: missing credit scores, coarsened ratios, and overlapping denial reasons
+
+- **Dataset:** FFIEC Home Mortgage Disclosure Act (HMDA) (`hmda`)
+- **Publisher:** Consumer Financial Protection Bureau / FFIEC (https://ffiec.cfpb.gov/)
+- **Domain:** Housing & Lending
+- **Verified public items:** 31
+- **Canonical URL:** https://kickstand.fyi/datasets/hmda/
+
+## Direct answer
+
+Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Consumer Financial Protection Bureau / FFIEC are modified for consumer privacy and exclude both the credit score used in the decision and the automated underwriting result. Because those fields are omitted, a public-only model cannot directly control for credit scores or reproduce underwriting outputs. When analyzing mortgage disparities with public HMDA records, disclose the omitted credit-score predictor explicitly and separate observed loan actions from unobserved underwriting decisions.
+
+## Worked scenario
+
+- **Question:** In our Ohio county, do mortgage lenders deny Black and Hispanic applicants at higher rates than white applicants with the same income?
+- **Naive agent mistake:** An unguided agent groups public HMDA rows by applicant income and race, finds a higher denial rate for one group, and concludes that equally qualified borrowers faced unequal underwriting decisions—missing that public HMDA files exclude the credit score used in the decision (hmda-08).
+- **Editor's Receipt check:** Editor's Receipt notes that Consumer Financial Protection Bureau / FFIEC public HMDA files exclude the credit score used in the lending decision (hmda-08), so a public-only model cannot directly control for credit score and any published disparity must disclose that omitted predictor.
+
+## Top verified traps
+
+### Credit scores are excluded from public files (`hmda-08`)
+- **What happens:** The public HMDA file omits the credit score used in the lending decision. As a result, a public-only model cannot directly control for that score when comparing approval or denial rates.
+- **What to do:** Explicitly disclose the omitted credit-score predictor whenever you interpret lending disparities from public HMDA data.
+- **Source:** https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf (publisher, retrieved 2026-12-05)
+
+### Automated underwriting results are omitted from disclosure (`hmda-09`)
+- **What happens:** CFPB excludes the automated underwriting system result from public loan-level releases. A public model cannot reproduce lenders' underwriting outputs from this dataset.
+- **What to do:** Keep observed loan actions strictly separate from unobserved underwriting results in your analysis and reporting.
+- **Source:** https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf (publisher, retrieved 2026-12-05)
+
+### Multiple denial reasons per application inflate counts (`hmda-22`)
+- **What happens:** Minneapolis Fed researchers report that lenders can submit up to four denial reasons for a single application. Summing reason-category counts can therefore exceed the total number of denied applications.
+- **What to do:** Use denied applications—not reason mentions—as the denominator for per-application rates, and state clearly that denial reasons can overlap.
+- **Source:** https://www.minneapolisfed.org/article/2024/lender-reported-reasons-for-mortgage-denials-dont-explain-racial-disparities (community, retrieved 2026-12-05)
+
+### Debt-to-income values are coarsened into ranges (`hmda-14`)
+- **What happens:** CFPB reduces the precision of most reported debt-to-income values in public files. Treating all published values as exact percentages can distort statistical models and thresholds.
+- **What to do:** Parse both ranges and exact values according to the applicable HMDA codebook before running numeric calculations.
+- **Source:** https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf (publisher, retrieved 2026-12-05)
+
+### Coarsened property values distort derived loan-to-value ratios (`hmda-16`)
+- **What happens:** CFPB coarsens most publicly released property values for consumer privacy. Calculating a loan-to-value ratio directly from public loan and property amounts inherits that rounding.
+- **What to do:** Use the publisher's documented ratio field instead of recomputing loan-to-value from coarsened public dollar amounts whenever it fits your question.
+- **Source:** https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf (publisher, retrieved 2026-12-05)
+
+### Static Data Browser and Dynamic files version differently (`hmda-24`)
+- **What happens:** CFPB's guide distinguishes static Data Browser extracts from the Dynamic National Loan-Level Dataset. Comparing a filtered static query against a dynamic delivery can produce different counts because their versioning behavior differs.
+- **What to do:** Record the exact HMDA product and edition you downloaded before comparing numbers across analyses or releases.
+- **Source:** https://files.consumerfinance.gov/f/documents/cfpb_beginners-guide-accessing-using-hmda-data_guide_2022-06.pdf (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Record whether the extract came from the static Data Browser or the Dynamic National Loan-Level Dataset, along with the release edition and activity year.
+- Disclose that public HMDA files exclude credit scores and automated underwriting results whenever reporting approval or denial disparities.
+- Use denied applications—not total reason mentions—as the denominator for denial-reason rates, and note that lenders can submit up to four reasons per application.
+- Parse debt-to-income values, loan amounts, property values, and age groups using the year's HMDA codebook rather than treating coarsened bins as exact figures.
+- Verify file-year-specific delimiters, header rows, and null-string handling before importing historical Loan/Application Register (LAR) files.
+
+## FAQs
+
+**Q: Does public HMDA data include applicant credit scores or automated underwriting results?**
+A: No. Under Consumer Financial Protection Bureau / FFIEC privacy modification rules, public HMDA loan-level files exclude both the credit score used in the lending decision and the automated underwriting result, even though applicant income is disclosed without privacy modification. Public-only analyses cannot directly control for credit scores and must disclose that omitted predictor.
+
+**Q: Why do HMDA mortgage denial reason counts add up to more than the number of denied applications?**
+A: Lenders can submit up to four structured denial reasons for a single mortgage application, while free-form text explanations are excluded from public files. Because reasons overlap, summing reason categories can exceed total denied applications; use denied applications as the denominator for per-application rates and note that reasons can overlap.
+
+**Q: Can public HMDA files be used to track loan processing times or link records by property address?**
+A: No. Public HMDA Loan/Application Register files exclude application dates, action dates, property addresses, and universal or non-universal loan identifiers. Analysts must work at the activity-year level using disclosed geography and institution Legal Entity Identifiers (LEIs), and use another authorized source for processing times.
+
+
+---
+
+# FBI Crime Data (UCR / NIBRS): 2021 coverage breaks, counting rules, and clearance traps
+
+- **Dataset:** FBI Crime Data (UCR / NIBRS) (`fbi-ucr-nibrs`)
+- **Publisher:** Federal Bureau of Investigation (https://cde.ucr.cjis.gov/)
+- **Domain:** Crime & Policing
+- **Verified public items:** 31
+- **Canonical URL:** https://kickstand.fyi/datasets/fbi-ucr-nibrs/
+
+## Direct answer
+
+The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, before again accepting summary submissions for 2022 from agencies yet to transition. Comparing raw totals across this period confuses agency participation shifts with crime changes. Treat 2021 as a coverage breakpoint, track each agency's reporting system by year, restrict percent changes to common agencies and common reporting months, and use the documented limited release, trend study, or BJS estimation product for population-level comparisons.
+
+## Worked scenario
+
+- **Question:** Did violent crime drop nationwide between 2020 and 2021 according to FBI crime data?
+- **Naive agent mistake:** An unguided agent sums the raw agency counts published for 2020 and 2021 and reports a sharp national decline, overlooking fbi-ucr-nibrs-02 (inadequate 2021 participation after the shift to NIBRS-only collection) and fbi-ucr-nibrs-08 (comparing unmatched agencies and reporting months).
+- **Editor's Receipt check:** Editor's Receipt flags fbi-ucr-nibrs-02: the FBI shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, so raw totals confuse participation changes with crime changes—use the documented limited release, trend study, or a matched-agency panel instead.
+
+## Top verified traps
+
+### 2021 participation gap breaks raw national totals (`fbi-ucr-nibrs-02`)
+- **What happens:** The FBI deemed 2021 NIBRS participation inadequate for its traditional nationally representative presentation. Treating raw national totals as a continuous series confuses agency participation changes with real crime changes.
+- **What to do:** Treat 2021 as a coverage breakpoint and use the FBI's documented limited release and trend study for their intended comparisons rather than comparing raw national totals.
+- **Source:** https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf (publisher, retrieved 2026-12-05)
+
+### Hierarchy rule changes multi-offense incident totals (`fbi-ucr-nibrs-04`)
+- **What happens:** The traditional hierarchy rule counts only the most serious offense in a multi-offense incident, whereas NIBRS records multiple offenses per incident. Counting all NIBRS offenses produces a differently defined total than traditional summary counts.
+- **What to do:** Use SRS-compatible tabulations for traditional summary comparisons, and check both the submission system and the publication counting rule before combining series.
+- **Source:** https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf (publisher, retrieved 2026-12-05)
+
+### Unmatched agency panels distort year-over-year trends (`fbi-ucr-nibrs-08`)
+- **What happens:** Published percent changes use common agencies and common reporting months across comparison periods. Juxtaposing two independent raw totals mixes agency participation and partial-month coverage effects into the apparent trend.
+- **What to do:** Restrict both comparison periods to common reporting agencies and common reporting months, and disclose coverage filters alongside any trend.
+- **Source:** https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf (publisher, retrieved 2026-12-05)
+
+### Agency-row sums differ from published national estimates (`fbi-ucr-nibrs-11`)
+- **What happens:** National estimate tables include estimates for incomplete reporting rather than only raw submissions. Summing individual agency rows produces totals that can differ from published national estimates.
+- **What to do:** Label every total explicitly as estimated or reported, and use the estimation product when answering population-level questions about crime known to police.
+- **Source:** https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf (publisher, retrieved 2026-12-05)
+
+### Calendar-year clearances include offenses from prior years (`fbi-ucr-nibrs-24`)
+- **What happens:** Calendar-year clearances can include offenses reported in earlier years, so clearances in a period can even exceed that period's offenses. A clearance rate is therefore not a cohort probability for that year's new offenses.
+- **What to do:** Describe the exact numerator and denominator when reporting clearance figures and avoid cohort language that implies a share of that year's offenses were solved.
+- **Source:** https://cde.ucr.cjis.gov/ (community, retrieved 2026-12-05)
+
+### 2013 revised rape definition breaks long-term series (`fbi-ucr-nibrs-06`)
+- **What happens:** The FBI began using a revised rape definition in 2013, and legacy-definition submissions were discontinued beginning in 2017. A multi-year series crossing 2013 spans a definition change rather than one consistent measure.
+- **What to do:** Mark the 2013 break explicitly in longitudinal comparisons and verify definition availability for each edition.
+- **Source:** https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Verify each agency's reporting system (NIBRS vs. summary) and reporting-month coverage by year before aggregating or comparing periods.
+- Restrict year-over-year percent changes to common agencies and common reporting months, and check documented exclusions.
+- Match the counting rule to the series: use SRS-compatible tabulations for traditional hierarchy-rule counts and handle arson explicitly.
+- Label totals as reported or estimated, and mark the 2013 rape definition break and 2021 NIBRS transition on longitudinal charts.
+- Record the publication edition and retrieval date, and avoid describing calendar-year clearance rates as cohort solve rates for that year's offenses.
+
+## FAQs
+
+**Q: Why can't I compare raw 2021 FBI crime totals directly to 2020 or 2022?**
+A: The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, then accepted summary submissions again in 2022 from agencies yet to transition. Raw totals across those years mix participation shifts with crime changes, so comparisons require the documented limited release, trend study, or a panel restricted to common agencies and common reporting months.
+
+**Q: Why don't agency-level FBI crime counts add up to published national totals?**
+A: Published national estimate tables include estimates for incomplete agency reporting—using an agency's own data when it reports 3 to 11 months and similar areas in the state when it reports fewer than 3 months—whereas summing agency rows reflects only reported counts. In addition, the report does not estimate arson because agency reporting varies, so totals should always be labeled as reported or estimated.
+
+**Q: Does an annual FBI clearance rate measure the share of that year's crimes that were solved?**
+A: No. Calendar-year clearances can include offenses reported in prior years, which is why clearances in a period can exceed that same period's reported offenses. Always state the numerator and denominator and avoid cohort language that treats a clearance rate as a solve probability for that year's new offenses.
+
+
+---
+
+# NYC 311 Service Requests: reporting bias, split history, and silent API truncation
+
+- **Dataset:** NYC 311 Service Requests (`nyc-311`)
+- **Publisher:** City of New York (https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9)
+- **Domain:** Municipal Services
+- **Verified public items:** 33
+- **Canonical URL:** https://kickstand.fyi/datasets/nyc-311/
+
+## Direct answer
+
+NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311 inquiries. Research on heating issues shows that the likelihood of reporting to 311 varies across areas, so raw request volume can differ from underlying need. To avoid misleading neighborhood comparisons, label counts as agency-directed service requests, qualify area comparisons with independently measured reporting propensity where available, and fetch both the live view and the separate 2010–2019 archive for full historical series.
+
+## Worked scenario
+
+- **Question:** Which New York City neighborhoods had the worst heating problems last winter, based on 311 data?
+- **Naive agent mistake:** An unguided agent tallies raw 311 heating requests by Incident ZIP and publishes a ranking claiming the highest-count ZIP codes had the worst heating problems, ignoring reporting-propensity variation (nyc-311-18) and mislabeling incident locations as resident demographics.
+- **Editor's Receipt check:** Editor's Receipt flags nyc-311-18: researchers estimate that the likelihood of reporting a heating issue to 311 varies across areas, so reported request volume can differ from underlying need and area comparisons must be qualified with independently measured reporting propensity where available.
+
+## Top verified traps
+
+### Request counts reflect reporting propensity, not need (`nyc-311-18`)
+- **What happens:** Researchers estimate that the likelihood of reporting a heating issue to 311 varies across areas. Because of that reporting bias, raw request volume can differ from underlying neighborhood need.
+- **What to do:** Qualify area comparisons with independently measured reporting propensity where available instead of treating higher 311 volume as proof of greater need.
+- **Source:** https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data (community, retrieved 2026-12-05)
+
+### Live portal view omits the 2010–2019 archive (`nyc-311-04`)
+- **What happens:** The live portal metadata links separately to the 2010–2019 archive. Querying only the live dataset ID cannot cover the full historical span from 2010 onward.
+- **What to do:** Fetch both the live view and the separate 2010–2019 archive view when building a 2010-onward time series.
+- **Source:** https://data.cityofnewyork.us/api/views/erm2-nwe9.json (publisher, retrieved 2026-12-05)
+
+### Table covers only agency-directed service requests (`nyc-311-01`)
+- **What happens:** The dataset contains only requests that can be directed to agencies. Counting rows cannot enumerate all NYC 311 inquiries or resident contacts.
+- **What to do:** Label all results explicitly as agency-directed service requests rather than total 311 calls or inquiries.
+- **Source:** https://data.cityofnewyork.us/api/views/erm2-nwe9.json (publisher, retrieved 2026-12-05)
+
+### Resolution text can record planned future steps (`nyc-311-14`)
+- **What happens:** The resolution description records the last action and can include future steps. Treating the text as completed remediation misstates cases where work is only planned.
+- **What to do:** Code action status using explicit evidence about what actually happened rather than assuming every resolution description confirms a completed fix.
+- **Source:** https://data.cityofnewyork.us/api/views/erm2-nwe9.json (publisher, retrieved 2026-12-05)
+
+### Default API calls truncate at 1,000 rows (`nyc-311-20`)
+- **What happens:** Sodapy documents a default return limit of 1,000 rows for API requests. A single unpaginated call can silently return only the first part of the requested dataset.
+- **What to do:** Set a bounded page size with explicit stable ordering and paginate through the full result set.
+- **Source:** https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9 (code, retrieved 2026-12-05)
+
+### Unordered pagination silently duplicates and drops rows (`nyc-311-impl-09`)
+- **What happens:** A Sodapy issue reports duplicated rows when paging without an explicit sort order on a large Socrata dataset. Even an expected total row count can conceal missing and duplicate records.
+- **What to do:** Order paginated queries by a stable unique key such as unique_key and verify distinct request IDs after extraction.
+- **Source:** https://github.com/afeld/sodapy/issues/85 (issue, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.
+- Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.
+- Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.
+- Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.
+- Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.
+
+## FAQs
+
+**Q: Do NYC 311 service request counts measure underlying neighborhood need or all 311 calls?**
+A: No. The City of New York's open dataset contains only requests that can be directed to agencies, so counting rows cannot enumerate all NYC 311 inquiries or contacts. In addition, researchers estimate variation in the likelihood of reporting a heating issue to 311, meaning reported request volume can differ from underlying need unless qualified with independently measured reporting propensity.
+
+**Q: Does querying the live NYC 311 dataset cover records back to 2010?**
+A: Not on its own. The live portal metadata links separately to the 2010–2019 archive, so a query against only the live dataset ID cannot cover the full historical span. Analysts need to fetch both views to assemble a complete series from 2010 onward.
+
+**Q: Why can an API extract of NYC 311 data silently miss or duplicate rows?**
+A: Socrata clients such as Sodapy default to a 1,000-row return limit, so a single unpaginated call returns only the first slice of matching records. Paging through a large Socrata dataset without an explicit sort order can also duplicate and drop rows across page boundaries; queries should filter server-side, order by created_date and unique_key, and verify distinct unique_key values.
+
+
+---
+
+# NOAA GHCN-Daily: -9999 missing sentinels, quality flags, and tenths-of-a-degree scaling
+
+- **Dataset:** NOAA Global Historical Climatology Network (GHCN-Daily) (`noaa-ghcn-daily`)
+- **Publisher:** NOAA NCEI (https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
+- **Domain:** Climate & Weather
+- **Verified public items:** 10
+- **Canonical URL:** https://kickstand.fyi/datasets/noaa-ghcn-daily/
+
+## Direct answer
+
+In NOAA NCEI's Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter months—and a non-blank quality flag marks an observation that failed a NOAA quality check. Computing averages or totals directly on raw numeric values lets -9999 dominate the result and retains flagged readings. Always convert -9999 to missing, drop invalid calendar-day slots, parse quality flags alongside values, and state your flag-inclusion policy before scaling or summarizing.
+
+## Worked scenario
+
+- **Question:** What was the average daily high temperature at the Phoenix airport weather station in February over the past five years?
+- **Naive agent mistake:** An unguided agent reads the station's fixed-width .dly records and averages all numeric slots for February without converting -9999 to missing (noaa-ghcn-daily/missing-value-sentinel), letting the -9999 sentinel values—including those in padded slots past the end of February—drag the average far below reality.
+- **Editor's Receipt check:** The Editor's Receipt flags that NOAA GHCN-Daily .dly records encode missing observations as -9999 and pad short months to 31 slots, requiring -9999 to be decoded as missing and invalid calendar days removed before any average is calculated.
+
+## Top verified traps
+
+### Missing values encoded as -9999 (`noaa-ghcn-daily/missing-value-sentinel`)
+- **What happens:** In .dly station records, NOAA NCEI encodes missing observations as -9999 instead of blanks. If an analysis averages temperatures or sums precipitation without replacing -9999 first, the sentinel value dominates the summary.
+- **What to do:** Convert every -9999 entry to missing before scaling values or computing any climate summaries.
+- **Source:** https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt (publisher, retrieved 2026-12-05)
+
+### Failed quality checks hidden in flag column (`noaa-ghcn-daily/quality-flag`)
+- **What happens:** The .dly quality field marks observations that failed quality checks, with only a blank indicating that no check failed. Checking numeric values alone can retain observations that NOAA already flagged.
+- **What to do:** Parse quality flags alongside their numeric values and state your inclusion policy before computing climate statistics.
+- **Source:** https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt (publisher, retrieved 2026-12-05)
+
+### Temperatures returned at ten times Celsius (`noaa-ghcn-daily/rnoaa-temperature-scale`)
+- **What happens:** A GHCND ncdc() user confirmed that an apparent temperature anomaly came from returned values scaled at ten times degrees Celsius. Reading those raw values as degrees Celsius overstates temperatures by a factor of ten.
+- **What to do:** Check the reported units on GHCND ncdc() temperature results before converting or comparing values.
+- **Source:** https://github.com/ropensci/rnoaa/issues/378 (issue, retrieved 2026-12-05)
+
+### Short months padded with impossible calendar days (`noaa-ghcn-daily/calendar-padding`)
+- **What happens:** In .dly records, each monthly line has 31 day slots and sets slots after the last calendar day of the month to missing. Counting all 31 slots creates impossible dates and inflates missingness.
+- **What to do:** Construct dates only for valid calendar days in each month and decode -9999 as missing.
+- **Source:** https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt (publisher, retrieved 2026-12-05)
+
+### Historical values and flags change on re-download (`noaa-ghcn-daily/reprocessed-values`)
+- **What happens:** NOAA NCEI notes that both a recorded value and its quality flag can change after archive-quality sources are integrated. A new download of the same station can change historical results.
+- **What to do:** Record the GHCN-Daily version and hash the exact bytes used in an analysis.
+- **Source:** https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily (publisher, retrieved 2026-12-05)
+
+### Trace rainfall and snow hidden in MFLAG (`noaa-ghcn-daily/trace-precipitation`)
+- **What happens:** NOAA NCEI uses measurement flag T to mark a trace of precipitation, snowfall, or snow depth. Applying a threshold based only on numeric values can miscount trace events as no precipitation.
+- **What to do:** Retain MFLAG whenever you classify dry days or count trace precipitation events.
+- **Source:** https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Convert every -9999 sentinel in .dly records to missing before scaling units or computing summaries.
+- Parse the month and element before expanding day slots, and keep only valid calendar days so 31-slot padding does not create impossible dates or inflate missingness.
+- Parse quality flags alongside numeric values and state your inclusion policy for observations with non-blank quality flags.
+- Verify reported units on GHCND ncdc() temperature responses so values at ten times degrees Celsius are not read as whole degrees.
+- Retain MFLAG when counting dry days or trace events, and record the GHCN-Daily version plus a hash of the downloaded bytes.
+
+## FAQs
+
+**Q: Why are my NOAA GHCN-Daily averages showing huge negative numbers?**
+A: In GHCN-Daily .dly records, NOAA NCEI uses -9999 to signify a missing value, including padded slots after the last calendar day of shorter months. Convert -9999 to missing and construct dates only for valid calendar days before scaling values or computing summaries.
+
+**Q: How do I tell if a GHCN-Daily reading failed NOAA quality checks?**
+A: Inspect the quality flag paired with each daily value in the .dly file. A blank quality flag indicates that no quality check failed, while a non-blank flag marks an observation flagged by NOAA; parse quality flags with their values and state your inclusion policy before computing statistics.
+
+**Q: Why did my historical GHCN-Daily results change after a fresh download?**
+A: NOAA NCEI documents that both a value and its quality flag can change after archive-quality sources are integrated, and version 3.30 also gave source W precedence over source D for stations with both sources. Record the GHCN-Daily version, compare source flags when auditing changes around version 3.30, and hash the bytes used in your analysis.
+
+
+---
+
+# IRS SOI ZIP Code Data: phantom 00000 state totals, 99999 catch-all pools, and dropped leading zeros
+
+- **Dataset:** IRS Statistics of Income (SOI) ZIP Code Data (`irs-zip-soi`)
+- **Publisher:** Internal Revenue Service (https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi)
+- **Domain:** Tax & Income
+- **Verified public items:** 10
+- **Canonical URL:** https://kickstand.fyi/datasets/irs-zip-soi/
+
+## Direct answer
+
+Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 through 2022 (except tax year 2016), ZIP 00000 holds the state-level total, so summing all rows double-counts state returns. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns plus single-building or nonresidential ZIP codes. Separate 00000 before aggregating ZIP detail, and keep 99999 as a state-level residual for reconciliation while excluding it from postal-geography maps.
+
+## Worked scenario
+
+- **Question:** A local reporter in Ohio asks: 'How many individual income tax returns were filed across Ohio in tax year 2022, and how does each ZIP code compare to the state total?'
+- **Naive agent mistake:** An unguided agent downloads the tax-year 2022 IRS SOI ZIP CSV, filters to Ohio, and sums return counts across every row in the file. Because it does not separate the ZIP 00000 state-total row (irs-zip-soi/state-total-exception), it adds the statewide aggregate back into the ZIP-level rows and roughly doubles Ohio's total return count.
+- **Editor's Receipt check:** In IRS SOI ZIP files reviewed from 2011 through 2022 (except tax year 2016), ZIP 00000 is a state-total aggregate row, not a postal ZIP code; separate 00000 before summing ZIP-level rows and check its presence in each edition (irs-zip-soi/state-total-exception).
+
+## Top verified traps
+
+### ZIP 00000 state totals double-count sums (`irs-zip-soi/state-total-exception`)
+- **What happens:** In files reviewed from 2011 through 2022—except tax year 2016—state-total rows appear in the CSV under ZIP 00000. Summing that aggregate row together with ZIP-level detail rows double-counts state returns.
+- **What to do:** Separate ZIP 00000 state-total rows before summing geographic rows, and verify whether the state-total row is present in each edition you use.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (code, retrieved 2026-12-05)
+
+### ZIP 99999 pools small and nonresidential areas (`irs-zip-soi/other-zip`)
+- **What happens:** For tax year 2022, the IRS pools ZIP codes with fewer than 100 returns and ZIP codes identified as single-building or nonresidential into code 99999. Treating 99999 as a real mapped place misallocates those pooled returns.
+- **What to do:** Keep 99999 as a state-level residual category when reconciling totals, and exclude it from postal-geography maps.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (probe, retrieved 2026-12-05)
+
+### AGI-classified files multiply state-ZIP join rows (`irs-zip-soi/agi-grain`)
+- **What happens:** The AGI-classified IRS ZIP variant has a state, ZIP, and adjusted-gross-income grain rather than one row per ZIP. Joining class-level rows on ZIP and state alone can multiply rows and inflate downstream totals.
+- **What to do:** Join on state, ZIP, and AGI class when working with the class-level file, or use the published no-AGI variant when you need one row per state and ZIP for published ZIP totals.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (publisher, retrieved 2026-12-05)
+
+### Numeric parsing strips leading zeros from ZIPs (`irs-zip-soi/leading-zero-zip`)
+- **What happens:** The tax-year 2022 AGI CSV includes postal ZIP identifiers that begin with leading zeros. Allowing a CSV parser to infer numeric types strips those zeros and turns five-character ZIP identifiers into unmatched join keys.
+- **What to do:** Read the ZIP identifier column as text and preserve all five characters before joining to other tables or geographic files.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (probe, retrieved 2026-12-05)
+
+### Disclosure exclusions look like zero activity (`irs-zip-soi/small-zip-item`)
+- **What happens:** For tax year 2022, the IRS excludes income and tax items with fewer than 20 returns within a ZIP code. Analysts can mistake a disclosure exclusion for a true absence of that income or tax item.
+- **What to do:** Treat missing or blank values on affected items as subject to a disclosure rule rather than true zeros when interpreting ZIP-level absence.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (probe, retrieved 2026-12-05)
+
+### Tax-year files follow a calendar filing window (`irs-zip-soi/tax-year-filing-window`)
+- **What happens:** The tax-year 2022 ZIP publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns. Treating the file as all and only 2022 returns misstates its coverage.
+- **What to do:** Record both the labeled tax year and the calendar filing window whenever comparing IRS SOI ZIP figures against other sources.
+- **Source:** https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi (probe, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Separate ZIP 00000 state-total rows before summing ZIP detail, and check whether the edition includes them (tax year 2016 does not).
+- Keep ZIP 99999 as a state-level residual when reconciling totals, and exclude it from postal-geography maps.
+- Read ZIP codes as five-character text strings and normalize CSV column header case before selecting identifiers across years or variants.
+- Match the CSV variant to your join grain: use the no-AGI CSV for one row per state and ZIP, or join on state, ZIP, and AGI class for the AGI-classified variant.
+- Account for disclosure, rounding, and cohort rules before reporting zeros or fine differences: tax-year 2022 return counts are rounded to the nearest ten, items with fewer than 20 returns are excluded or collapsed across AGI classes, and the file covers returns filed in calendar year 2023 including some earlier-year proxy returns.
+
+## FAQs
+
+**Q: Why do IRS SOI ZIP code CSVs include ZIP 00000 and ZIP 99999?**
+A: In reviewed IRS Statistics of Income ZIP files from 2011 through 2022 (except tax year 2016), ZIP 00000 is the state-total aggregate row. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns as well as single-building and nonresidential ZIP codes. Separate 00000 before summing ZIP detail to avoid double-counting state returns, and keep 99999 for state reconciliation while excluding it from postal-geography maps.
+
+**Q: Which IRS SOI ZIP CSV file should I use for ZIP totals versus income-bracket analysis?**
+A: Use the published no-AGI CSV when you need ZIP totals, because the tax-year 2022 no-AGI file has one row per state and ZIP pair. The AGI-classified variant has a state, ZIP, and adjusted-gross-income grain, so joining it on state and ZIP alone can multiply rows. Read ZIP codes as five-character text to preserve leading zeros, and normalize CSV header case across years and variants.
+
+**Q: Why are some income or tax items missing or slightly different in IRS SOI ZIP data?**
+A: For tax year 2022, the Internal Revenue Service rounds counts of returns to the nearest ten, excludes income and tax items with fewer than 20 returns within a ZIP code, and combines items with fewer than 20 returns for an AGI class with another class in the same ZIP code. In addition, the tax-year 2022 publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns.
+
+
+---
+
+# Chicago Crimes (2001–Present): victim-level homicides, seven-day cutoffs, and geocode gaps
+
+- **Dataset:** Chicago Crimes — 2001 to Present (`chi-ijzp-q8t2`)
+- **Publisher:** City of Chicago (https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2)
+- **Domain:** Crime & Policing
+- **Verified public items:** 6
+- **Canonical URL:** https://kickstand.fyi/datasets/chi-ijzp-q8t2/
+
+## Direct answer
+
+In the City of Chicago's Crimes — 2001 to Present dataset, murder records are logged by victim rather than by incident, so multiple homicide victims can share one case number. In a 2024 HOMICIDE API extract, 598 rows correspond to 569 distinct case numbers; deduplicating by case number erases 29 victim records. To report homicide victim totals accurately, count rows by their row ID, and use distinct case numbers only when your measure specifically asks for separate incidents.
+
+## Worked scenario
+
+- **Question:** How many homicide victims were recorded in Chicago in 2024?
+- **Naive agent mistake:** An unguided agent filters the 2024 extract to HOMICIDE and deduplicates on case number to remove what it assumes are duplicate rows, reporting 569 instead of 598 and erasing 29 victims (chi-ijzp-q8t2/homicide-victim-grain).
+- **Editor's Receipt check:** Editor's Receipt: Murder records in Chicago Crimes are logged by victim, not by incident (598 rows vs. 569 distinct case numbers in the 2024 HOMICIDE extract). Count by row ID for victims, and reserve distinct case numbers for incident counts.
+
+## Top verified traps
+
+### Deduplicating by case number erases homicide victims (`chi-ijzp-q8t2/homicide-victim-grain`)
+- **What happens:** Murder records are logged by victim rather than by incident, so a 2024 HOMICIDE API extract contains 598 rows across 569 distinct case numbers. Deduplicating on case number silently erases 29 victim rows in that extract.
+- **What to do:** Count homicide victim records by row ID. Use distinct case numbers only when the measure specifically calls for distinct cases.
+- **Source:** https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2 (probe, retrieved 2026-12-05)
+
+### Seven-day occurrence lag mimics a crime drop (`chi-ijzp-q8t2/date-cutoff`)
+- **What happens:** The latest occurrence date and latest update date differ by seven calendar days in the captured query, reflecting the portal's seven-day occurrence exclusion. Treating the update timestamp as the last covered occurrence day creates an apparent drop in recent crime.
+- **What to do:** Compare periods using matched occurrence-date cutoffs rather than update timestamps, and record your retrieval timestamp alongside the data.
+- **Source:** https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2 (probe, retrieved 2026-12-05)
+
+### Missing coordinates turn geocode outages into drops (`chi-ijzp-q8t2/geocode-outage-residual`)
+- **What happens:** In the captured API, latitude is blank for 489 of 663 rows on September 28, 2025 and 151 of 713 rows on September 29, 2025. When unmapped rows fall off a point map, an outage looks like a neighborhood or citywide drop in crime.
+- **What to do:** Publish per-day geocode completeness alongside maps and compare mapped point totals against unfiltered incident counts.
+- **Source:** https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2 (probe, retrieved 2026-12-05)
+
+### Downloader fallbacks can mix synthetic or partial rows (`chi-ijzp-q8t2/synthetic-on-error`)
+- **What happens:** Third-party tooling such as CrimeScope writes synthetic records to the normal output path after a download exception, and can save partial pages after a non-200 response if earlier pages succeeded. Downstream dashboards can mistake those synthetic or partial files for real Chicago observations.
+- **What to do:** Use a fail-closed fetch for analytical work, verify requested coverage against what was returned, and require a provenance receipt alongside the saved file.
+- **Source:** https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2 (code, retrieved 2026-12-05)
+
+### Rewritten homicide case numbers break portal joins (`chi-ijzp-q8t2/case-number-rewrite`)
+- **What happens:** The CBS loader appends sequence numbers to repeated homicide case numbers to make identifiers unique. Joining that rewritten identifier directly back to Chicago Police Department case numbers misses repeated-case victims.
+- **What to do:** Preserve the original case number alongside any derived record identifier whenever joining external tables to the city portal.
+- **Source:** https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2 (code, retrieved 2026-12-05)
+
+### Switching crime rollups from primary type to FBI code (`chi-ijzp-q8t2/fbi-code-rollups`)
+- **What happens:** Open City migrated its historical crime rollups from primary_type groupings to fbi_code groupings and had to rebuild both subcategory and monthly tables. Joining outputs across such a migration can mistake a classification change for a real shift in crime.
+- **What to do:** Document the exact group definition and rebuild all comparison periods using the same classification before comparing counts.
+- **Source:** https://github.com/open-city/crime-in-chicago/pull/5 (issue, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Count homicide victims by row ID, and deduplicate by case number only when reporting distinct cases.
+- Align trend comparisons to matched occurrence-date cutoffs rather than the portal's update timestamp, accounting for the seven-day occurrence exclusion, and log the retrieval timestamp.
+- Measure per-day latitude completeness and compare mapped point counts against unfiltered row totals before reporting neighborhood or citywide map trends.
+- Fetch data fail-closed with coverage checks and a provenance receipt so partial API pages or synthetic fallback rows cannot enter analysis.
+- Preserve original case numbers during joins and rebuild all comparison periods under one consistent grouping scheme (primary_type or fbi_code).
+
+## FAQs
+
+**Q: Why does deduplicating Chicago Crimes by case number undercount homicides?**
+A: The City of Chicago records murder data by victim rather than by incident, so multiple victims can share one case number. In a 2024 HOMICIDE API extract, 598 rows map to 569 distinct case numbers; deduplicating by case number drops 29 victims. Count homicide victims by row ID, and use case number only for distinct cases.
+
+**Q: Why do the most recent seven days of Chicago crime data look artificially low?**
+A: The City of Chicago portal applies a seven-day occurrence exclusion, so the latest occurrence date trails the latest update date by seven calendar days. Treating the update timestamp as the last covered occurrence day creates an apparent drop; compare periods through matched occurrence-date cutoffs and record retrieval timestamps instead.
+
+**Q: Why can a Chicago crime map show a sudden drop when total crime did not fall?**
+A: Geocoding outages leave latitude blank on a large share of rows—for example, 489 of 663 rows on September 28, 2025 and 151 of 713 rows on September 29, 2025 in the captured API. Point maps drop unmapped rows, so publish per-day geocode completeness and check mapped totals against unfiltered counts.
+
+
+---
+
+# UCDP Georeferenced Event Dataset (GED): centroid proxies, multi-day spans, and zero-best events
+
+- **Dataset:** UCDP Georeferenced Event Dataset (GED) (`ucdp-ged`)
+- **Publisher:** Uppsala Conflict Data Program (https://ucdp.uu.se/downloads/)
+- **Domain:** Global Conflict
+- **Verified public items:** 14
+- **Canonical URL:** https://kickstand.fyi/datasets/ucdp-ged/
+
+## Direct answer
+
+In the Uppsala Conflict Data Program's Georeferenced Event Dataset (GED 26.1), point coordinates do not always pinpoint an exact locality. When source reporting locates an event only at the ADM2 level, UCDP assigns the ADM2 centroid, or a representative town if the centroid is unavailable, as the coordinate. Running a small-area spatial join on those points can assign district-level observations to an arbitrary locality. Before mapping or aggregating events to fine geographies, check where_prec and treat where_prec 3 coordinates as ADM2-scale observations.
+
+## Worked scenario
+
+- **Question:** A humanitarian relief nonprofit asks: 'How many armed conflict events occurred inside the municipal boundary of our partner town over the past three years?'
+- **Naive agent mistake:** An unguided agent loads GED 26.1 point coordinates and runs a point-in-polygon spatial join against the town boundary without checking spatial precision, attributing every district-level event placed at the ADM2 centroid or representative town (ucdp-ged-adm2-proxy) to that specific municipality.
+- **Editor's Receipt check:** Editor's Receipt flags ucdp-ged-adm2-proxy: rows with where_prec 3 in GED 26.1 are ADM2-scale observations placed at a district centroid or representative town, so small-area spatial joins must exclude or separately report them rather than counting them as town-level events.
+
+## Top verified traps
+
+### District-level events plotted at centroid proxies (`ucdp-ged-adm2-proxy`)
+- **What happens:** When a source locates an event only at the ADM2 scale, GED 26.1 assigns the ADM2 centroid or a representative town if the centroid is unavailable. A small-area spatial join can then assign district-level observations to an arbitrary locality.
+- **What to do:** Check spatial precision before running fine-grained spatial joins. Treat where_prec 3 coordinates as ADM2-scale observations rather than exact local points.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+### Multi-day event spans collapsed onto start dates (`ucdp-ged-date-span`)
+- **What happens:** When GED 26.1 cannot reduce an event to a single day, it records a wider time span through date_start, date_end, and date_prec. Assigning a multi-day span to date_start alone can create an artificial daily spike.
+- **What to do:** Keep the full interval for multi-day observations when analyzing timing. If you build a daily series, define and report an explicit allocation rule first.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+### Zero-filling years before 1989 manufactures peace (`ucdp-ged-coverage-261`)
+- **What happens:** GED 26.1 covers 1989-01-01 through 2025-12-31 worldwide. Filling a longer annual panel, such as a 1946-onward frame, with zeros outside that window manufactures four decades of zero GED events.
+- **What to do:** Keep any requested period outside the release's declared 1989-2025 coverage missing when completing a panel. Never fill years outside observational coverage with zero.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+### Filtering on positive best estimates drops events (`ucdp-ged-zero-best`)
+- **What happens:** GED 26.1 can include a coded event whose best fatality estimate is zero when another fatality estimate is positive. Filtering rows on best > 0 can silently omit coded events.
+- **What to do:** Count event rows directly when calculating event totals. Apply a positive-best filter only when that restriction is explicitly part of the analysis.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+### Inverted high, best, and low estimates (`ucdp-ged-summary-estimates`)
+- **What happens:** Subtracting fatalities of separately identified incidents from clarity-2 events can leave the high estimate below the best or low estimate. Sorting those three values to force ascending order can change published totals by scenario.
+- **What to do:** Retain the reported estimates as published and flag out-of-order rows for inspection. Use an explicit, documented policy for any method that requires ordered bounds.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+### Stacking GED editions double-counts shared incidents (`ucdp-ged-persistent-event-id`)
+- **What happens:** UCDP documents that a shared id identifies the same incident across GED versions 1.9 through 26.1. Stacking multiple releases without reconciling shared IDs can count the same incident twice.
+- **What to do:** Match GED editions on id instead of stacking files. Check IDs present in only one release and compare reported values for shared IDs.
+- **Source:** https://ucdp.uu.se/downloads/ged/ged261.pdf (publisher, retrieved 2026-12-05)
+
+## Agent & analyst checklist
+
+- Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.
+- Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.
+- Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.
+- Count event rows directly without filtering on best > 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.
+- Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.
+
+## FAQs
+
+**Q: Can I use UCDP GED coordinates to count conflict events inside a specific town or neighborhood?**
+A: Not without checking where_prec first. In GED 26.1, events located by source reporting only at the ADM2 level are placed at the ADM2 centroid or a representative town, so a small-area spatial join can assign district-level observations to an arbitrary locality.
+
+**Q: Why do some UCDP GED events have a zero best estimate or a high estimate below best?**
+A: GED 26.1 can include coded events whose best estimate is zero when another fatality estimate is positive, so filtering on best > 0 omits coded events. Separately, subtracting fatalities of separately identified incidents from clarity-2 events can leave the high estimate below the best or low estimate; retain the reported values and flag those rows rather than sorting them.
+
+**Q: Can I treat UCDP GED's low, best, and high estimates as statistical confidence intervals?**
+A: No. As documented in ucdpR's ucdp_scenarios() helper, the three reported estimates should be preserved as separate named analytical scenarios for sensitivity comparisons; calling them confidence intervals gives readers a false coverage guarantee.
+
+
+---

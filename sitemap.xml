@@ -1,23 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kickstand.fyi/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/</loc></url>
+  <url><loc>https://kickstand.fyi/receipt/</loc></url>
+  <url><loc>https://kickstand.fyi/evals/</loc></url>
+  <url><loc>https://kickstand.fyi/start.html</loc></url>
   <url><loc>https://kickstand.fyi/walkthrough.html</loc></url>
   <url><loc>https://kickstand.fyi/format.html</loc></url>
   <url><loc>https://kickstand.fyi/page.html</loc></url>
-  <url><loc>https://kickstand.fyi/start.html</loc></url>
   <url><loc>https://kickstand.fyi/directory/</loc></url>
   <url><loc>https://kickstand.fyi/review/</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/acs-5year.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/auditor-management-reports.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/certificated-staff.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/district-source-notes.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/essa-accountability-workbooks.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/fall-enrollment.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/idea-classification-rates.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/noncertificated-staff.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/spr.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/spr-discipline-safety.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/state-aid.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/tges-fund-balance.html</loc></url>
-  <url><loc>https://kickstand.fyi/directory/reports/ufb.html</loc></url>
+  <url><loc>https://kickstand.fyi/llms.txt</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/acs-5year/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/bls-qcew/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/fec-bulk/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/cdc-places/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/nces-ccd/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/hmda/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/fbi-ucr-nibrs/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/nyc-311/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/noaa-ghcn-daily/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/irs-zip-soi/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/chi-ijzp-q8t2/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/ucdp-ged/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/acs-5year-overlapping-periods-margin-of-error/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/bls-qcew-suppressed-zeros-disclosure-code-n/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/fec-bulk-memo-rows-amended-filings-double-counting/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/cdc-places-modeled-estimates-trends-and-rankings/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/nces-ccd-summing-schools-for-district-state-totals/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/hmda-public-data-missing-credit-scores-underwriting/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/chicago-crimes-homicide-deduplication-case-number/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/ucdp-ged-centroid-coordinates-where-prec/</loc></url>
 </urlset>

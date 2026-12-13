@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition · Kickstand</title>
+<meta name="description" content="The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representa">
+<link rel="canonical" href="https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break.md">
+<meta property="og:title" content="Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition · Kickstand">
+<meta property="og:description" content="The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representa">
+<meta property="og:url" content="https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why you can't compare raw FBI crime totals across the 2021 NIBRS transition",
+  "description": "The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, before again accepting summary submissions for 2022 from agencies yet to transition. Comparing raw totals across this period confuses agency participation shifts with crime changes. Treat 2021 as a coverage breakpoint, track each agency's reporting system by year, restrict percent changes to common agencies and common reporting months, and use the documented limited release, trend study, or BJS estimation product for population-level comparisons.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Verify each agency's reporting system (NIBRS vs. summary) and reporting-month coverage by year before aggregating or comparing periods."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Restrict year-over-year percent changes to common agencies and common reporting months, and check documented exclusions."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Match the counting rule to the series: use SRS-compatible tabulations for traditional hierarchy-rule counts and handle arson explicitly."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Label totals as reported or estimated, and mark the 2013 rape definition break and 2021 NIBRS transition on longitudinal charts."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Record the publication edition and retrieval date, and avoid describing calendar-year clearance rates as cohort solve rates for that year's offenses."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why can't I compare raw 2021 FBI crime totals directly to 2020 or 2022?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, then accepted summary submissions again in 2022 from agencies yet to transition. Raw totals across those years mix participation shifts with crime changes, so comparisons require the documented limited release, trend study, or a panel restricted to common agencies and common reporting months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don't agency-level FBI crime counts add up to published national totals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published national estimate tables include estimates for incomplete agency reporting—using an agency's own data when it reports 3 to 11 months and similar areas in the state when it reports fewer than 3 months—whereas summing agency rows reflects only reported counts. In addition, the report does not estimate arson because agency reporting varies, so totals should always be labeled as reported or estimated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an annual FBI clearance rate measure the share of that year's crimes that were solved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calendar-year clearances can include offenses reported in prior years, which is why clearances in a period can exceed that same period's reported offenses. Always state the numerator and denominator and avoid cohort language that treats a clearance rate as a solve probability for that year's new offenses."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-kicker">Civic data problem guide · FBI Crime Data (UCR / NIBRS)</p>
+  <h1>Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, before again accepting summary submissions for 2022 from agencies yet to transition. Comparing raw totals across this period confuses agency participation shifts with crime changes. Treat 2021 as a coverage breakpoint, track each agency&#x27;s reporting system by year, restrict percent changes to common agencies and common reporting months, and use the documented limited release, trend study, or BJS estimation product for population-level comparisons.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/fbi-ucr-nibrs/">Full fbi-ucr-nibrs case study (31 items)</a>
+    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
+    <a class="v2-btn" href="../fbi-nibrs-2021-transition-coverage-break.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <div class="v2-card"><ol><li>Verify each agency&#x27;s reporting system (NIBRS vs. summary) and reporting-month coverage by year before aggregating or comparing periods.</li><li>Restrict year-over-year percent changes to common agencies and common reporting months, and check documented exclusions.</li><li>Match the counting rule to the series: use SRS-compatible tabulations for traditional hierarchy-rule counts and handle arson explicitly.</li><li>Label totals as reported or estimated, and mark the 2013 rape definition break and 2021 NIBRS transition on longitudinal charts.</li><li>Record the publication edition and retrieval date, and avoid describing calendar-year clearance rates as cohort solve rates for that year&#x27;s offenses.</li></ol></div>
+    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Frequently asked questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why can&#x27;t I compare raw 2021 FBI crime totals directly to 2020 or 2022?</h3><p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, then accepted summary submissions again in 2022 from agencies yet to transition. Raw totals across those years mix participation shifts with crime changes, so comparisons require the documented limited release, trend study, or a panel restricted to common agencies and common reporting months.</p></div><div class="v2-faq__item"><h3>Why don&#x27;t agency-level FBI crime counts add up to published national totals?</h3><p>Published national estimate tables include estimates for incomplete agency reporting—using an agency&#x27;s own data when it reports 3 to 11 months and similar areas in the state when it reports fewer than 3 months—whereas summing agency rows reflects only reported counts. In addition, the report does not estimate arson because agency reporting varies, so totals should always be labeled as reported or estimated.</p></div><div class="v2-faq__item"><h3>Does an annual FBI clearance rate measure the share of that year&#x27;s crimes that were solved?</h3><p>No. Calendar-year clearances can include offenses reported in prior years, which is why clearances in a period can exceed that same period&#x27;s reported offenses. Always state the numerator and denominator and avoid cohort language that treats a clearance rate as a solve probability for that year&#x27;s new offenses.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

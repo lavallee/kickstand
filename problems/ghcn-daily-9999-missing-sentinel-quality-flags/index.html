@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics · Kickstand</title>
+<meta name="description" content="In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last cale">
+<link rel="canonical" href="https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags.md">
+<meta property="og:title" content="Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics · Kickstand">
+<meta property="og:description" content="In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last cale">
+<meta property="og:url" content="https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics",
+  "description": "In NOAA NCEI's Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter months—and a non-blank quality flag marks an observation that failed a NOAA quality check. Computing averages or totals directly on raw numeric values lets -9999 dominate the result and retains flagged readings. Always convert -9999 to missing, drop invalid calendar-day slots, parse quality flags alongside values, and state your flag-inclusion policy before scaling or summarizing.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Convert every -9999 sentinel in .dly records to missing before scaling units or computing summaries."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Parse the month and element before expanding day slots, and keep only valid calendar days so 31-slot padding does not create impossible dates or inflate missingness."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Parse quality flags alongside numeric values and state your inclusion policy for observations with non-blank quality flags."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Verify reported units on GHCND ncdc() temperature responses so values at ten times degrees Celsius are not read as whole degrees."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Retain MFLAG when counting dry days or trace events, and record the GHCN-Daily version plus a hash of the downloaded bytes."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are my NOAA GHCN-Daily averages showing huge negative numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In GHCN-Daily .dly records, NOAA NCEI uses -9999 to signify a missing value, including padded slots after the last calendar day of shorter months. Convert -9999 to missing and construct dates only for valid calendar days before scaling values or computing summaries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I tell if a GHCN-Daily reading failed NOAA quality checks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inspect the quality flag paired with each daily value in the .dly file. A blank quality flag indicates that no quality check failed, while a non-blank flag marks an observation flagged by NOAA; parse quality flags with their values and state your inclusion policy before computing statistics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my historical GHCN-Daily results change after a fresh download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NOAA NCEI documents that both a value and its quality flag can change after archive-quality sources are integrated, and version 3.30 also gave source W precedence over source D for stations with both sources. Record the GHCN-Daily version, compare source flags when auditing changes around version 3.30, and hash the bytes used in your analysis."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-kicker">Civic data problem guide · NOAA Global Historical Climatology Network (GHCN-Daily)</p>
+  <h1>Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter months—and a non-blank quality flag marks an observation that failed a NOAA quality check. Computing averages or totals directly on raw numeric values lets -9999 dominate the result and retains flagged readings. Always convert -9999 to missing, drop invalid calendar-day slots, parse quality flags alongside values, and state your flag-inclusion policy before scaling or summarizing.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/noaa-ghcn-daily/">Full noaa-ghcn-daily case study (10 items)</a>
+    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
+    <a class="v2-btn" href="../ghcn-daily-9999-missing-sentinel-quality-flags.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <div class="v2-card"><ol><li>Convert every -9999 sentinel in .dly records to missing before scaling units or computing summaries.</li><li>Parse the month and element before expanding day slots, and keep only valid calendar days so 31-slot padding does not create impossible dates or inflate missingness.</li><li>Parse quality flags alongside numeric values and state your inclusion policy for observations with non-blank quality flags.</li><li>Verify reported units on GHCND ncdc() temperature responses so values at ten times degrees Celsius are not read as whole degrees.</li><li>Retain MFLAG when counting dry days or trace events, and record the GHCN-Daily version plus a hash of the downloaded bytes.</li></ol></div>
+    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Frequently asked questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why are my NOAA GHCN-Daily averages showing huge negative numbers?</h3><p>In GHCN-Daily .dly records, NOAA NCEI uses -9999 to signify a missing value, including padded slots after the last calendar day of shorter months. Convert -9999 to missing and construct dates only for valid calendar days before scaling values or computing summaries.</p></div><div class="v2-faq__item"><h3>How do I tell if a GHCN-Daily reading failed NOAA quality checks?</h3><p>Inspect the quality flag paired with each daily value in the .dly file. A blank quality flag indicates that no quality check failed, while a non-blank flag marks an observation flagged by NOAA; parse quality flags with their values and state your inclusion policy before computing statistics.</p></div><div class="v2-faq__item"><h3>Why did my historical GHCN-Daily results change after a fresh download?</h3><p>NOAA NCEI documents that both a value and its quality flag can change after archive-quality sources are integrated, and version 3.30 also gave source W precedence over source D for stations with both sources. Record the GHCN-Daily version, compare source flags when auditing changes around version 3.30, and hash the bytes used in your analysis.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

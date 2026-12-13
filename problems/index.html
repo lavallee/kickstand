@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common Civic Data Problems &amp; Fixes · Kickstand</title>
+<meta name="description" content="Plain-language guides to the most common public-data traps across US Census, BLS, FEC, CDC, HMDA, FBI, NCES, NOAA, IRS, and municipal data.">
+<link rel="canonical" href="https://kickstand.fyi/problems/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/llms.txt">
+<meta property="og:title" content="Common Civic Data Problems &amp; Fixes · Kickstand">
+<meta property="og:description" content="Plain-language guides to the most common public-data traps across US Census, BLS, FEC, CDC, HMDA, FBI, NCES, NOAA, IRS, and municipal data.">
+<meta property="og:url" content="https://kickstand.fyi/problems/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../v2.css">
+
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../datasets/">Datasets</a> <a href="../problems/" aria-current="page">Problems</a> <a href="../receipt/">Editor’s Receipt</a> <a href="../evals/">Open Evals</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-kicker">Plain-language problem guides</p>
+  <h1>Common civic data traps—and how to avoid them</h1>
+  <p class="v2-lead">Written for how people and AI agents actually ask when something looks off in public data.</p>
+</div></header>
+<main class="v2-wrap"><section class="v2-section"><div class="v2-grid-3"><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Demographics &amp; Housing</span><span class="v2-pill v2-pill--muted">acs-5year</span></div>
+  <h3><a href="acs-5year-overlapping-periods-margin-of-error/">Why you can&#x27;t compare overlapping 5-year ACS periods or rank tracts without margins of error</a></h3>
+  <p>The U.S. Census Bureau advises against comparing overlapping 5-year American Community Survey (ACS) periods because adjacent releases share sample years, which obscures real…</p>
+  <div class="v2-meta"><a href="acs-5year-overlapping-periods-margin-of-error/">Read fix →</a> · <a href="../datasets/acs-5year/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Jobs &amp; Wages</span><span class="v2-pill v2-pill--muted">bls-qcew</span></div>
+  <h3><a href="bls-qcew-suppressed-zeros-disclosure-code-n/">Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up</a></h3>
+  <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An…</p>
+  <div class="v2-meta"><a href="bls-qcew-suppressed-zeros-disclosure-code-n/">Read fix →</a> · <a href="../datasets/bls-qcew/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Campaign Finance</span><span class="v2-pill v2-pill--muted">fec-bulk</span></div>
+  <h3><a href="fec-bulk-memo-rows-amended-filings-double-counting/">Why summing FEC bulk contribution rows double-counts donations and still misses total receipts</a></h3>
+  <p>Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary…</p>
+  <div class="v2-meta"><a href="fec-bulk-memo-rows-amended-filings-double-counting/">Read fix →</a> · <a href="../datasets/fec-bulk/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Public Health</span><span class="v2-pill v2-pill--muted">cdc-places</span></div>
+  <h3><a href="cdc-places-modeled-estimates-trends-and-rankings/">Why you can&#x27;t rank neighborhoods or track multi-year trends with CDC PLACES</a></h3>
+  <p>CDC PLACES, published by the Centers for Disease Control and Prevention, generates model-based small-area predictions rather than direct local measurements. Because time is not…</p>
+  <div class="v2-meta"><a href="cdc-places-modeled-estimates-trends-and-rankings/">Read fix →</a> · <a href="../datasets/cdc-places/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Education (National)</span><span class="v2-pill v2-pill--muted">nces-ccd</span></div>
+  <h3><a href="nces-ccd-summing-schools-for-district-state-totals/">Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals</a></h3>
+  <p>In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a…</p>
+  <div class="v2-meta"><a href="nces-ccd-summing-schools-for-district-state-totals/">Read fix →</a> · <a href="../datasets/nces-ccd/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Housing &amp; Lending</span><span class="v2-pill v2-pill--muted">hmda</span></div>
+  <h3><a href="hmda-public-data-missing-credit-scores-underwriting/">Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis</a></h3>
+  <p>Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Consumer Financial Protection Bureau / FFIEC are modified for consumer privacy and exclude both the…</p>
+  <div class="v2-meta"><a href="hmda-public-data-missing-credit-scores-underwriting/">Read fix →</a> · <a href="../datasets/hmda/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Crime &amp; Policing</span><span class="v2-pill v2-pill--muted">fbi-ucr-nibrs</span></div>
+  <h3><a href="fbi-nibrs-2021-transition-coverage-break/">Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition</a></h3>
+  <p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation,…</p>
+  <div class="v2-meta"><a href="fbi-nibrs-2021-transition-coverage-break/">Read fix →</a> · <a href="../datasets/fbi-ucr-nibrs/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Municipal Services</span><span class="v2-pill v2-pill--muted">nyc-311</span></div>
+  <h3><a href="nyc-311-reporting-bias-not-underlying-need/">Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</a></h3>
+  <p>NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311…</p>
+  <div class="v2-meta"><a href="nyc-311-reporting-bias-not-underlying-need/">Read fix →</a> · <a href="../datasets/nyc-311/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Climate &amp; Weather</span><span class="v2-pill v2-pill--muted">noaa-ghcn-daily</span></div>
+  <h3><a href="ghcn-daily-9999-missing-sentinel-quality-flags/">Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics</a></h3>
+  <p>In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter…</p>
+  <div class="v2-meta"><a href="ghcn-daily-9999-missing-sentinel-quality-flags/">Read fix →</a> · <a href="../datasets/noaa-ghcn-daily/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Tax &amp; Income</span><span class="v2-pill v2-pill--muted">irs-zip-soi</span></div>
+  <h3><a href="irs-soi-zip-00000-state-totals-99999-pooled-returns/">Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns</a></h3>
+  <p>Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 through 2022 (except…</p>
+  <div class="v2-meta"><a href="irs-soi-zip-00000-state-totals-99999-pooled-returns/">Read fix →</a> · <a href="../datasets/irs-zip-soi/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Crime &amp; Policing</span><span class="v2-pill v2-pill--muted">chi-ijzp-q8t2</span></div>
+  <h3><a href="chicago-crimes-homicide-deduplication-case-number/">Why deduplicating Chicago Crimes by case number undercounts homicides</a></h3>
+  <p>In the City of Chicago&#x27;s Crimes — 2001 to Present dataset, murder records are logged by victim rather than by incident, so multiple homicide victims can share one case number. In…</p>
+  <div class="v2-meta"><a href="chicago-crimes-homicide-deduplication-case-number/">Read fix →</a> · <a href="../datasets/chi-ijzp-q8t2/">Full dataset guide</a></div>
+</article><article class="v2-card">
+  <div class="v2-meta"><span class="v2-pill">Global Conflict</span><span class="v2-pill v2-pill--muted">ucdp-ged</span></div>
+  <h3><a href="ucdp-ged-centroid-coordinates-where-prec/">Why UCDP GED point coordinates can&#x27;t be mapped to exact towns without checking where_prec</a></h3>
+  <p>In the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED 26.1), point coordinates do not always pinpoint an exact locality. When source reporting locates an event…</p>
+  <div class="v2-meta"><a href="ucdp-ged-centroid-coordinates-where-prec/">Read fix →</a> · <a href="../datasets/ucdp-ged/">Full dataset guide</a></div>
+</article></div></section></main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../llms-full.txt">llms-full.txt</a> ·
+      <a href="../index.json">index.json</a> ·
+      <a href="../directory/index.html">Legacy directory</a> ·
+      <a href="../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../site.js"></script>
+
+</body>
+</html>

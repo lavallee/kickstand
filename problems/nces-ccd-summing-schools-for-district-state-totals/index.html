@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals · Kickstand</title>
+<meta name="description" content="In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some stud">
+<link rel="canonical" href="https://kickstand.fyi/problems/nces-ccd-summing-schools-for-district-state-totals/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/nces-ccd-summing-schools-for-district-state-totals.md">
+<meta property="og:title" content="Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals · Kickstand">
+<meta property="og:description" content="In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some stud">
+<meta property="og:url" content="https://kickstand.fyi/problems/nces-ccd-summing-schools-for-district-state-totals/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why summing NCES CCD school enrollment doesn't match district or state totals",
+  "description": "In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Match the CCD product level to your question: use district membership files for district totals, the State Nonfiscal Survey for official state totals, and check agency type for state-operated schools."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Record the exact filename, release stage (preliminary versus reviewed), provisional version (such as 1a or 1b), and file hash rather than citing only the school year."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter long-form membership files to the exact grade, sex, and race dimensions required before joining or summing so recurring school and district IDs do not duplicate counts."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Decode negative sentinel codes (-1 missing, -2 not applicable, -9 suppressed) before aggregation, and retain imputation and membership flags through every join."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Load CCD files with a database or dataframe reader rather than Excel, and keep 12-character NCESSCH school IDs and 7-character district IDs as text strings so leading zeros are preserved."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do summed NCES CCD school enrollment counts differ from district or state totals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some students served by a district are not assigned to any school in the CCD school universe, and some schools are operated by a state board instead of a local agency. In addition, the National Center for Education Statistics does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do negative numbers like -1, -2, and -9 mean in NCES CCD files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In historical CCD documentation from the National Center for Education Statistics, -1 marks an expected value that is missing, -2 means not applicable, and -9 marks a suppressed value. Never sum these codes raw or convert them blindly to zero; decode them before aggregation, keep the reason codes alongside parsed values, and report suppression coverage separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do NCES CCD totals get cut off or joins fail when loaded into spreadsheets or numeric columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NCES warns that raw CCD files exceed Excel's sheet row limit, which can produce incomplete totals on import. Separately, 12-character NCESSCH school IDs and 7-character district IDs contain leading zeros—such as 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 slice—so numeric parsing strips the leading zero and breaks fixed-width joins. Use a database or dataframe reader (or ElSi for subtotals) and keep all identifiers as text."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-kicker">Civic data problem guide · NCES Common Core of Data (CCD)</p>
+  <h1>Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/nces-ccd/">Full nces-ccd case study (34 items)</a>
+    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
+    <a class="v2-btn" href="../nces-ccd-summing-schools-for-district-state-totals.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <div class="v2-card"><ol><li>Match the CCD product level to your question: use district membership files for district totals, the State Nonfiscal Survey for official state totals, and check agency type for state-operated schools.</li><li>Record the exact filename, release stage (preliminary versus reviewed), provisional version (such as 1a or 1b), and file hash rather than citing only the school year.</li><li>Filter long-form membership files to the exact grade, sex, and race dimensions required before joining or summing so recurring school and district IDs do not duplicate counts.</li><li>Decode negative sentinel codes (-1 missing, -2 not applicable, -9 suppressed) before aggregation, and retain imputation and membership flags through every join.</li><li>Load CCD files with a database or dataframe reader rather than Excel, and keep 12-character NCESSCH school IDs and 7-character district IDs as text strings so leading zeros are preserved.</li></ol></div>
+    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Frequently asked questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do summed NCES CCD school enrollment counts differ from district or state totals?</h3><p>Some students served by a district are not assigned to any school in the CCD school universe, and some schools are operated by a state board instead of a local agency. In addition, the National Center for Education Statistics does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.</p></div><div class="v2-faq__item"><h3>What do negative numbers like -1, -2, and -9 mean in NCES CCD files?</h3><p>In historical CCD documentation from the National Center for Education Statistics, -1 marks an expected value that is missing, -2 means not applicable, and -9 marks a suppressed value. Never sum these codes raw or convert them blindly to zero; decode them before aggregation, keep the reason codes alongside parsed values, and report suppression coverage separately.</p></div><div class="v2-faq__item"><h3>Why do NCES CCD totals get cut off or joins fail when loaded into spreadsheets or numeric columns?</h3><p>NCES warns that raw CCD files exceed Excel&#x27;s sheet row limit, which can produce incomplete totals on import. Separately, 12-character NCESSCH school IDs and 7-character district IDs contain leading zeros—such as 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 slice—so numeric parsing strips the leading zero and breaks fixed-width joins. Use a database or dataframe reader (or ElSi for subtotals) and keep all identifiers as text.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>
