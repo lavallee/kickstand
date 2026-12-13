@@ -9,7 +9,7 @@
     "plain_defensible": "8 / 24 (33%)",
     "provenance_share": "16 / 24 wrong turns (67%) were provenance failures",
     "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
-    "takeaway": "Asking in plain language — the way a civic non-expert asks — cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures (secondary sites, aggregators, sibling files, or unopened sources presented as official)."
+    "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official."
   },
   "w13_receipt_v2": {
     "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
@@ -26,7 +26,7 @@
         "false_alarms": "1 / 12 (8%)"
       },
       {
-        "arm": "Facts-only receipt written by mistaken agent (F)",
+        "arm": "Facts-only receipt from mistaken agent (F)",
         "caught": "33 / 36 (92%)",
         "false_alarms": "0 / 12 (0%)"
       },
@@ -36,7 +36,7 @@
         "false_alarms": "0 / 12 (0%)"
       }
     ],
-    "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects (unverified hashes, invented links, altered dates, circular totals).",
-    "takeaway": "Even when the agent that made the mistake writes the receipt, requiring plain facts (source URL, original-or-copy, rows, calculation, margins, exclusions) raises blinded flaw detection from 25% to 92% with zero primary false alarms."
+    "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects.",
+    "takeaway": "Even when the mistaken agent writes the receipt, requiring plain facts raises blinded flaw detection from 25% to 92% with zero primary false alarms."
   }
 }

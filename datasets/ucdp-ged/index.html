@@ -74,7 +74,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -83,34 +83,33 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">Global Conflict · Uppsala Conflict Data Program · 14 verified public items</p>
+    <p class="v2-eyebrow">Global Conflict · Uppsala Conflict Data Program · 14 verified items</p>
     <h1>UCDP Georeferenced Event Dataset (GED): centroid proxies, multi-day spans, and zero-best events</h1>
     <p class="v2-lead">Journalists, humanitarian nonprofits, conflict researchers, and affected communities rely on the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED) to track organized violence worldwide from 1989 through 2025. Because each row records coordinates, date windows, and fatality estimates, analysts use it for regional reporting, risk briefings, and longitudinal studies of armed conflict.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>In the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED 26.1), point coordinates do not always pinpoint an exact locality. When source reporting locates an event only at the ADM2 level, UCDP assigns the ADM2 centroid, or a representative town if the centroid is unavailable, as the coordinate. Running a small-area spatial join on those points can assign district-level observations to an arbitrary locality. Before mapping or aggregating events to fine geographies, check where_prec and treat where_prec 3 coordinates as ADM2-scale observations.</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/ucdp-ged-centroid-coordinates-where-prec/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="https://ucdp.uu.se/downloads/">Official publisher page ↗</a>
-      <a class="v2-btn" href="../ucdp-ged.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/ucdp-ged-centroid-coordinates-where-prec/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://ucdp.uu.se/downloads/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../ucdp-ged.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “A humanitarian relief nonprofit asks: &#x27;How many armed conflict events occurred inside the municipal boundary of our partner town over the past three years?&#x27;”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“A humanitarian relief nonprofit asks: &#x27;How many armed conflict events occurred inside the municipal boundary of our partner town over the past three years?&#x27;”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>An unguided agent loads GED 26.1 point coordinates and runs a point-in-polygon spatial join against the town boundary without checking spatial precision, attributing every district-level event placed at the ADM2 centroid or representative town (ucdp-ged-adm2-proxy) to that specific municipality.</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>Editor&#x27;s Receipt flags ucdp-ged-adm2-proxy: rows with where_prec 3 in GED 26.1 are ADM2-scale observations placed at a district centroid or representative town, so small-area spatial joins must exclude or separately report them rather than counting them as town-level events.</p>
       </div>
@@ -118,89 +117,61 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top 6 pitfalls in UCDP Georeferenced Event Dataset (GED)</h2>
+    <h2>Top 6 verified pitfalls</h2>
     <article class="v2-trap" id="ucdp-ged-adm2-proxy">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-adm2-proxy</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-adm2-proxy</strong> · publisher · retrieved 2026-12-05</div>
   <h3>District-level events plotted at centroid proxies</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> When a source locates an event only at the ADM2 scale, GED 26.1 assigns the ADM2 centroid or a representative town if the centroid is unavailable. A small-area spatial join can then assign district-level observations to an arbitrary locality.</div>
     <div><strong>What to do:</strong> Check spatial precision before running fine-grained spatial joins. Treat where_prec 3 coordinates as ADM2-scale observations rather than exact local points.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article><article class="v2-trap" id="ucdp-ged-date-span">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-date-span</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-date-span</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Multi-day event spans collapsed onto start dates</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> When GED 26.1 cannot reduce an event to a single day, it records a wider time span through date_start, date_end, and date_prec. Assigning a multi-day span to date_start alone can create an artificial daily spike.</div>
     <div><strong>What to do:</strong> Keep the full interval for multi-day observations when analyzing timing. If you build a daily series, define and report an explicit allocation rule first.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article><article class="v2-trap" id="ucdp-ged-coverage-261">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-coverage-261</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-coverage-261</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Zero-filling years before 1989 manufactures peace</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> GED 26.1 covers 1989-01-01 through 2025-12-31 worldwide. Filling a longer annual panel, such as a 1946-onward frame, with zeros outside that window manufactures four decades of zero GED events.</div>
     <div><strong>What to do:</strong> Keep any requested period outside the release&#x27;s declared 1989-2025 coverage missing when completing a panel. Never fill years outside observational coverage with zero.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article><article class="v2-trap" id="ucdp-ged-zero-best">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-zero-best</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-zero-best</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Filtering on positive best estimates drops events</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> GED 26.1 can include a coded event whose best fatality estimate is zero when another fatality estimate is positive. Filtering rows on best &gt; 0 can silently omit coded events.</div>
     <div><strong>What to do:</strong> Count event rows directly when calculating event totals. Apply a positive-best filter only when that restriction is explicitly part of the analysis.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article><article class="v2-trap" id="ucdp-ged-summary-estimates">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-summary-estimates</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-summary-estimates</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Inverted high, best, and low estimates</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Subtracting fatalities of separately identified incidents from clarity-2 events can leave the high estimate below the best or low estimate. Sorting those three values to force ascending order can change published totals by scenario.</div>
     <div><strong>What to do:</strong> Retain the reported estimates as published and flag out-of-order rows for inspection. Use an explicit, documented policy for any method that requires ordered bounds.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article><article class="v2-trap" id="ucdp-ged-persistent-event-id">
-  <div class="v2-meta">
-    <span class="v2-pill">ucdp-ged-persistent-event-id</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>ucdp-ged-persistent-event-id</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Stacking GED editions double-counts shared incidents</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> UCDP documents that a shared id identifies the same incident across GED versions 1.9 through 26.1. Stacking multiple releases without reconciling shared IDs can count the same incident twice.</div>
     <div><strong>What to do:</strong> Match GED editions on id instead of stacking files. Check IDs present in only one release and compare reported values for shared IDs.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://ucdp.uu.se/downloads/ged/ged261.pdf">https://ucdp.uu.se/downloads/ged/ged261.pdf</a></div>
 </article>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul><li>Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.</li><li>Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.</li><li>Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.</li><li>Count event rows directly without filtering on best &gt; 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.</li><li>Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.</li></ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.</li><li>Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.</li><li>Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.</li><li>Count event rows directly without filtering on best &gt; 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.</li><li>Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.</li></ul>
     <details class="v2-details">
       <summary>Browse all 14 verified public items for ucdp-ged</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -213,8 +184,7 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about UCDP Georeferenced Event Dataset (GED)</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I use UCDP GED coordinates to count conflict events inside a specific town or neighborhood?</h3><p>Not without checking where_prec first. In GED 26.1, events located by source reporting only at the ADM2 level are placed at the ADM2 centroid or a representative town, so a small-area spatial join can assign district-level observations to an arbitrary locality.</p></div><div class="v2-faq__item"><h3>Why do some UCDP GED events have a zero best estimate or a high estimate below best?</h3><p>GED 26.1 can include coded events whose best estimate is zero when another fatality estimate is positive, so filtering on best &gt; 0 omits coded events. Separately, subtracting fatalities of separately identified incidents from clarity-2 events can leave the high estimate below the best or low estimate; retain the reported values and flag those rows rather than sorting them.</p></div><div class="v2-faq__item"><h3>Can I treat UCDP GED&#x27;s low, best, and high estimates as statistical confidence intervals?</h3><p>No. As documented in ucdpR&#x27;s ucdp_scenarios() helper, the three reported estimates should be preserved as separate named analytical scenarios for sensitivity comparisons; calling them confidence intervals gives readers a false coverage guarantee.</p></div></div>
   </section>
 </main>
@@ -222,7 +192,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

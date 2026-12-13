@@ -74,7 +74,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -83,34 +83,33 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">Municipal Services · City of New York · 33 verified public items</p>
+    <p class="v2-eyebrow">Municipal Services · City of New York · 33 verified items</p>
     <h1>NYC 311 Service Requests: reporting bias, split history, and silent API truncation</h1>
     <p class="v2-lead">Civic journalists, urban researchers, nonprofits, and residents rely on NYC 311 Service Requests to track neighborhood service demand, heating and housing complaints, and city agency workflows. Because the City of New York updates the dataset daily with request timestamps, complaint categories, responding agency acronyms, and geovalidated locations, it serves as a core public record for local oversight.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311 inquiries. Research on heating issues shows that the likelihood of reporting to 311 varies across areas, so raw request volume can differ from underlying need. To avoid misleading neighborhood comparisons, label counts as agency-directed service requests, qualify area comparisons with independently measured reporting propensity where available, and fetch both the live view and the separate 2010–2019 archive for full historical series.</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/nyc-311-reporting-bias-not-underlying-need/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9">Official publisher page ↗</a>
-      <a class="v2-btn" href="../nyc-311.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/nyc-311-reporting-bias-not-underlying-need/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../nyc-311.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “Which New York City neighborhoods had the worst heating problems last winter, based on 311 data?”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Which New York City neighborhoods had the worst heating problems last winter, based on 311 data?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>An unguided agent tallies raw 311 heating requests by Incident ZIP and publishes a ranking claiming the highest-count ZIP codes had the worst heating problems, ignoring reporting-propensity variation (nyc-311-18) and mislabeling incident locations as resident demographics.</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>Editor&#x27;s Receipt flags nyc-311-18: researchers estimate that the likelihood of reporting a heating issue to 311 varies across areas, so reported request volume can differ from underlying need and area comparisons must be qualified with independently measured reporting propensity where available.</p>
       </div>
@@ -118,89 +117,61 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top 6 pitfalls in NYC 311 Service Requests</h2>
+    <h2>Top 6 verified pitfalls</h2>
     <article class="v2-trap" id="nyc-311-18">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-18</span>
-    <span class="v2-pill v2-pill--muted">community</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-18</strong> · community · retrieved 2026-12-05</div>
   <h3>Request counts reflect reporting propensity, not need</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Researchers estimate that the likelihood of reporting a heating issue to 311 varies across areas. Because of that reporting bias, raw request volume can differ from underlying neighborhood need.</div>
     <div><strong>What to do:</strong> Qualify area comparisons with independently measured reporting propensity where available instead of treating higher 311 volume as proof of greater need.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data">https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data">https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data</a></div>
 </article><article class="v2-trap" id="nyc-311-04">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-04</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-04</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Live portal view omits the 2010–2019 archive</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The live portal metadata links separately to the 2010–2019 archive. Querying only the live dataset ID cannot cover the full historical span from 2010 onward.</div>
     <div><strong>What to do:</strong> Fetch both the live view and the separate 2010–2019 archive view when building a 2010-onward time series.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
 </article><article class="v2-trap" id="nyc-311-01">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-01</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-01</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Table covers only agency-directed service requests</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The dataset contains only requests that can be directed to agencies. Counting rows cannot enumerate all NYC 311 inquiries or resident contacts.</div>
     <div><strong>What to do:</strong> Label all results explicitly as agency-directed service requests rather than total 311 calls or inquiries.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
 </article><article class="v2-trap" id="nyc-311-14">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-14</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-14</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Resolution text can record planned future steps</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The resolution description records the last action and can include future steps. Treating the text as completed remediation misstates cases where work is only planned.</div>
     <div><strong>What to do:</strong> Code action status using explicit evidence about what actually happened rather than assuming every resolution description confirms a completed fix.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://data.cityofnewyork.us/api/views/erm2-nwe9.json">https://data.cityofnewyork.us/api/views/erm2-nwe9.json</a></div>
 </article><article class="v2-trap" id="nyc-311-20">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-20</span>
-    <span class="v2-pill v2-pill--muted">code</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-20</strong> · code · retrieved 2026-12-05</div>
   <h3>Default API calls truncate at 1,000 rows</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Sodapy documents a default return limit of 1,000 rows for API requests. A single unpaginated call can silently return only the first part of the requested dataset.</div>
     <div><strong>What to do:</strong> Set a bounded page size with explicit stable ordering and paginate through the full result set.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9">https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9">https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9</a></div>
 </article><article class="v2-trap" id="nyc-311-impl-09">
-  <div class="v2-meta">
-    <span class="v2-pill">nyc-311-impl-09</span>
-    <span class="v2-pill v2-pill--muted">issue</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>nyc-311-impl-09</strong> · issue · retrieved 2026-12-05</div>
   <h3>Unordered pagination silently duplicates and drops rows</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> A Sodapy issue reports duplicated rows when paging without an explicit sort order on a large Socrata dataset. Even an expected total row count can conceal missing and duplicate records.</div>
     <div><strong>What to do:</strong> Order paginated queries by a stable unique key such as unique_key and verify distinct request IDs after extraction.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://github.com/afeld/sodapy/issues/85">https://github.com/afeld/sodapy/issues/85</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/afeld/sodapy/issues/85">https://github.com/afeld/sodapy/issues/85</a></div>
 </article>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ul>
     <details class="v2-details">
       <summary>Browse all 33 verified public items for nyc-311</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -213,8 +184,7 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about NYC 311 Service Requests</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Do NYC 311 service request counts measure underlying neighborhood need or all 311 calls?</h3><p>No. The City of New York&#x27;s open dataset contains only requests that can be directed to agencies, so counting rows cannot enumerate all NYC 311 inquiries or contacts. In addition, researchers estimate variation in the likelihood of reporting a heating issue to 311, meaning reported request volume can differ from underlying need unless qualified with independently measured reporting propensity.</p></div><div class="v2-faq__item"><h3>Does querying the live NYC 311 dataset cover records back to 2010?</h3><p>Not on its own. The live portal metadata links separately to the 2010–2019 archive, so a query against only the live dataset ID cannot cover the full historical span. Analysts need to fetch both views to assemble a complete series from 2010 onward.</p></div><div class="v2-faq__item"><h3>Why can an API extract of NYC 311 data silently miss or duplicate rows?</h3><p>Socrata clients such as Sodapy default to a 1,000-row return limit, so a single unpaginated call returns only the first slice of matching records. Paging through a large Socrata dataset without an explicit sort order can also duplicate and drop rows across page boundaries; queries should filter server-side, order by created_date and unique_key, and verify distinct unique_key values.</p></div></div>
   </section>
 </main>
@@ -222,7 +192,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

@@ -83,7 +83,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -91,7 +91,7 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · Chicago Crimes — 2001 to Present</p>
+  <p class="v2-eyebrow">Problem guide · Chicago Crimes — 2001 to Present</p>
   <h1>Why deduplicating Chicago Crimes by case number undercounts homicides</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -99,18 +99,18 @@
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/chi-ijzp-q8t2/">Full chi-ijzp-q8t2 case study (6 items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../chicago-crimes-homicide-deduplication-case-number.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../chicago-crimes-homicide-deduplication-case-number.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol><li>Count homicide victims by row ID, and deduplicate by case number only when reporting distinct cases.</li><li>Align trend comparisons to matched occurrence-date cutoffs rather than the portal&#x27;s update timestamp, accounting for the seven-day occurrence exclusion, and log the retrieval timestamp.</li><li>Measure per-day latitude completeness and compare mapped point counts against unfiltered row totals before reporting neighborhood or citywide map trends.</li><li>Fetch data fail-closed with coverage checks and a provenance receipt so partial API pages or synthetic fallback rows cannot enter analysis.</li><li>Preserve original case numbers during joins and rebuild all comparison periods under one consistent grouping scheme (primary_type or fbi_code).</li></ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2">https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2</a> (retrieved 2026-12-05).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Count homicide victims by row ID, and deduplicate by case number only when reporting distinct cases.</li><li>Align trend comparisons to matched occurrence-date cutoffs rather than the portal&#x27;s update timestamp, accounting for the seven-day occurrence exclusion, and log the retrieval timestamp.</li><li>Measure per-day latitude completeness and compare mapped point counts against unfiltered row totals before reporting neighborhood or citywide map trends.</li><li>Fetch data fail-closed with coverage checks and a provenance receipt so partial API pages or synthetic fallback rows cannot enter analysis.</li><li>Preserve original case numbers during joins and rebuild all comparison periods under one consistent grouping scheme (primary_type or fbi_code).</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2">https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2</a> (retrieved 2026-12-05).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why does deduplicating Chicago Crimes by case number undercount homicides?</h3><p>The City of Chicago records murder data by victim rather than by incident, so multiple victims can share one case number. In a 2024 HOMICIDE API extract, 598 rows map to 569 distinct case numbers; deduplicating by case number drops 29 victims. Count homicide victims by row ID, and use case number only for distinct cases.</p></div><div class="v2-faq__item"><h3>Why do the most recent seven days of Chicago crime data look artificially low?</h3><p>The City of Chicago portal applies a seven-day occurrence exclusion, so the latest occurrence date trails the latest update date by seven calendar days. Treating the update timestamp as the last covered occurrence day creates an apparent drop; compare periods through matched occurrence-date cutoffs and record retrieval timestamps instead.</p></div><div class="v2-faq__item"><h3>Why can a Chicago crime map show a sudden drop when total crime did not fall?</h3><p>Geocoding outages leave latitude blank on a large share of rows—for example, 489 of 663 rows on September 28, 2025 and 151 of 713 rows on September 29, 2025 in the captured API. Point maps drop unmapped rows, so publish per-day geocode completeness and check mapped totals against unfiltered counts.</p></div></div>
   </section>
 </main>
@@ -118,7 +118,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

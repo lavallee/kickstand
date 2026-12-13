@@ -83,7 +83,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -91,7 +91,7 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-kicker">Civic data problem guide · FFIEC Home Mortgage Disclosure Act (HMDA)</p>
+  <p class="v2-eyebrow">Problem guide · FFIEC Home Mortgage Disclosure Act (HMDA)</p>
   <h1>Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis</h1>
   <div class="v2-direct-answer">
     <p class="v2-direct-answer__label">Short answer</p>
@@ -99,18 +99,18 @@
   </div>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../../datasets/hmda/">Full hmda case study (31 items)</a>
-    <a class="v2-btn" href="../../receipt/">Check your analysis with Editor’s Receipt</a>
-    <a class="v2-btn" href="../hmda-public-data-missing-credit-scores-underwriting.md">Markdown (.md)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../hmda-public-data-missing-credit-scores-underwriting.md">Markdown (.md)</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
     <h2>How to verify before publishing</h2>
-    <div class="v2-card"><ol><li>Record whether the extract came from the static Data Browser or the Dynamic National Loan-Level Dataset, along with the release edition and activity year.</li><li>Disclose that public HMDA files exclude credit scores and automated underwriting results whenever reporting approval or denial disparities.</li><li>Use denied applications—not total reason mentions—as the denominator for denial-reason rates, and note that lenders can submit up to four reasons per application.</li><li>Parse debt-to-income values, loan amounts, property values, and age groups using the year&#x27;s HMDA codebook rather than treating coarsened bins as exact figures.</li><li>Verify file-year-specific delimiters, header rows, and null-string handling before importing historical Loan/Application Register (LAR) files.</li></ol></div>
-    <p style="margin-top:0.85rem;font-size:0.9rem;color:var(--muted);">Primary source: <a href="https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf">https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf</a> (retrieved 2026-12-05).</p>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Record whether the extract came from the static Data Browser or the Dynamic National Loan-Level Dataset, along with the release edition and activity year.</li><li>Disclose that public HMDA files exclude credit scores and automated underwriting results whenever reporting approval or denial disparities.</li><li>Use denied applications—not total reason mentions—as the denominator for denial-reason rates, and note that lenders can submit up to four reasons per application.</li><li>Parse debt-to-income values, loan amounts, property values, and age groups using the year&#x27;s HMDA codebook rather than treating coarsened bins as exact figures.</li><li>Verify file-year-specific delimiters, header rows, and null-string handling before importing historical Loan/Application Register (LAR) files.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf">https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf</a> (retrieved 2026-12-05).</p>
   </section>
   <section class="v2-section">
-    <h2>Frequently asked questions</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Does public HMDA data include applicant credit scores or automated underwriting results?</h3><p>No. Under Consumer Financial Protection Bureau / FFIEC privacy modification rules, public HMDA loan-level files exclude both the credit score used in the lending decision and the automated underwriting result, even though applicant income is disclosed without privacy modification. Public-only analyses cannot directly control for credit scores and must disclose that omitted predictor.</p></div><div class="v2-faq__item"><h3>Why do HMDA mortgage denial reason counts add up to more than the number of denied applications?</h3><p>Lenders can submit up to four structured denial reasons for a single mortgage application, while free-form text explanations are excluded from public files. Because reasons overlap, summing reason categories can exceed total denied applications; use denied applications as the denominator for per-application rates and note that reasons can overlap.</p></div><div class="v2-faq__item"><h3>Can public HMDA files be used to track loan processing times or link records by property address?</h3><p>No. Public HMDA Loan/Application Register files exclude application dates, action dates, property addresses, and universal or non-universal loan identifiers. Analysts must work at the activity-year level using disclosed geography and institution Legal Entity Identifiers (LEIs), and use another authorized source for processing times.</p></div></div>
   </section>
 </main>
@@ -118,7 +118,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·

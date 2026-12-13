@@ -74,7 +74,7 @@
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
-  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
     <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -83,34 +83,33 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-kicker">Public Health · Centers for Disease Control and Prevention · 35 verified public items</p>
+    <p class="v2-eyebrow">Public Health · Centers for Disease Control and Prevention · 35 verified items</p>
     <h1>CDC PLACES: modeled local health estimates, no trend model, and shifting boundaries</h1>
     <p class="v2-lead">Civic journalists, public health researchers, community nonprofits, and residents rely on CDC PLACES for consistent, model-based health estimates across counties, places, census tracts, and ZCTAs nationwide. It offers neighborhood-level context when direct local health estimates are not available.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p class="v2-direct-answer__label">Direct answer</p>
       <p>CDC PLACES, published by the Centers for Disease Control and Prevention, generates model-based small-area predictions rather than direct local measurements. Because time is not included as a variable in the county model and estimates carry 95% intervals from 1,000 Monte Carlo draws, comparing releases can be mistaken for a modeled trend and ranking areas overstates precision. Always keep the lower and upper bounds, avoid unsupported league tables, and use a product designed for trend estimation or an existing local estimate as primary data.</p>
     </div>
     <div class="v2-actions">
-      <a class="v2-btn v2-btn--primary" href="../../problems/cdc-places-modeled-estimates-trends-and-rankings/">Read the #1 problem guide</a>
-      <a class="v2-btn" href="https://www.cdc.gov/places/">Official publisher page ↗</a>
-      <a class="v2-btn" href="../cdc-places.md">Plain Markdown (.md)</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/cdc-places-modeled-estimates-trends-and-rankings/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.cdc.gov/places/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../cdc-places.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <p class="v2-kicker">Worked civic scenario</p>
-    <h2>Naive AI answer vs. Editor’s Receipt</h2>
-    <p class="v2-q">Question: “Did local chronic disease prevalence improve in our county between the 2021 and 2024 CDC PLACES releases?”</p>
-    <div class="v2-grid-2">
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+    <h2>Worked civic scenario</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Did local chronic disease prevalence improve in our county between the 2021 and 2024 CDC PLACES releases?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
         <h3>What an unguided agent gets wrong</h3>
         <p>An unguided agent downloads both releases, subtracts the 2021 county point estimate from the 2024 figure, and reports a multi-year trend—falling into cdc-places-09, because time is not included as a variable in the county model and release-to-release differences cannot be interpreted as a modeled trend.</p>
       </div>
-      <div class="v2-card">
-        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
         <h3>The fact that catches it before publication</h3>
         <p>CDC PLACES county estimates are model-based predictions whose model does not include time as a variable (cdc-places-09); comparing releases can be mistaken for a modeled trend, and the 2024 release also switched to 2020 Census population data (cdc-places-11). Use a product designed for trend estimation instead.</p>
       </div>
@@ -118,89 +117,61 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
-    <h2>Top 6 pitfalls in CDC PLACES: Local Data for Better Health</h2>
+    <h2>Top 6 verified pitfalls</h2>
     <article class="v2-trap" id="cdc-places-09">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-09</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-09</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Comparing releases creates false health trends</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Time is not included as a variable in the county model described in the CDC FAQ. Comparing figures across release editions can therefore be mistaken for a modeled trend.</div>
     <div><strong>What to do:</strong> Do not treat year-to-year release differences as trends. Use a data product specifically designed for trend estimation.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
 </article><article class="v2-trap" id="cdc-places-08">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-08</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-08</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Ranking areas overstates modeled estimate precision</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The CDC cautions against ranking geographic areas using modeled PLACES estimates. Turning modeled point estimates into a league table overstates precision when intervals overlap.</div>
     <div><strong>What to do:</strong> Present measures alongside their uncertainty intervals and avoid publishing unsupported rankings.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
 </article><article class="v2-trap" id="cdc-places-10">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-10</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-10</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Regressing on demographics or poverty is circular</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> The PLACES predictor model already incorporates demographic and poverty inputs to generate small-area estimates. Downstream regressions against those same covariates can partly reflect model construction rather than independent local relationships.</div>
     <div><strong>What to do:</strong> Inspect the PLACES model covariates before fitting downstream statistical models against demographic or poverty variables.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
 </article><article class="v2-trap" id="cdc-places-06">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-06</span>
-    <span class="v2-pill v2-pill--muted">publisher</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-06</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Multiplying rates by total population overstates counts</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Some PLACES measures apply only to specific age or sex groups rather than all residents. Multiplying a measure&#x27;s prevalence by total population can overstate the number of affected people.</div>
     <div><strong>What to do:</strong> Always check the measure definition and multiply by the eligible population denominator for that specific measure.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cdc.gov/places/faqs/using-data/index.html">https://www.cdc.gov/places/faqs/using-data/index.html</a></div>
 </article><article class="v2-trap" id="cdc-places-impl-11">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-impl-11</span>
-    <span class="v2-pill v2-pill--muted">code</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-impl-11</strong> · code · retrieved 2026-12-05</div>
   <h3>2020 county joins drop Connecticut planning regions</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Joining post-2020 county releases to 2020 county boundary shapes via an inner join on locationid and GEOID fails to match Connecticut&#x27;s new county equivalents. A reproduced key join drops all nine Connecticut planning regions from the 2024 county map.</div>
     <div><strong>What to do:</strong> Select a county boundary vintage that includes Connecticut planning-region IDs and verify row counts before and after every spatial join.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://www.cdc.gov/places/">https://www.cdc.gov/places/</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cdc.gov/places/">https://www.cdc.gov/places/</a></div>
 </article><article class="v2-trap" id="cdc-places-impl-12">
-  <div class="v2-meta">
-    <span class="v2-pill">cdc-places-impl-12</span>
-    <span class="v2-pill v2-pill--muted">issue</span>
-    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
-  </div>
+  <div class="v2-inline-meta"><strong>cdc-places-impl-12</strong> · issue · retrieved 2026-12-05</div>
   <h3>Unordered API pagination duplicates and hides rows</h3>
   <div class="v2-trap__row">
     <div><strong>What happens:</strong> Paging through a large Socrata dataset with Sodapy without an explicit sort order can return duplicated rows across pages. A matching total row count can silently conceal both duplicate and missing records.</div>
     <div><strong>What to do:</strong> Order API queries by a stable unique key when available and verify distinct record IDs after downloading.</div>
   </div>
-  <div class="v2-meta">Source: <a href="https://github.com/afeld/sodapy/issues/85">https://github.com/afeld/sodapy/issues/85</a></div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/afeld/sodapy/issues/85">https://github.com/afeld/sodapy/issues/85</a></div>
 </article>
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">For analysts and AI agents</p>
     <h2>Pre-publication checklist</h2>
-    <div class="v2-card">
-      <ul><li>Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.</li><li>Do not compare across release years to claim a health trend; record each measure&#x27;s underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.</li><li>Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.</li><li>Match boundary shapefiles to the release&#x27;s geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.</li><li>When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.</li></ul>
-    </div>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.</li><li>Do not compare across release years to claim a health trend; record each measure&#x27;s underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.</li><li>Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.</li><li>Match boundary shapefiles to the release&#x27;s geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.</li><li>When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.</li></ul>
     <details class="v2-details">
       <summary>Browse all 35 verified public items for cdc-places</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
@@ -213,8 +184,7 @@
   </section>
 
   <section class="v2-section">
-    <p class="v2-kicker">Frequently asked questions</p>
-    <h2>Common questions about CDC PLACES: Local Data for Better Health</h2>
+    <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I use CDC PLACES to track health trends over time?</h3><p>No. The Centers for Disease Control and Prevention notes that time is not included as a variable in the county model described in its FAQ, so comparing releases can be mistaken for a modeled trend. Editions can also shift population vintages, carry over earlier BRFSS survey years for specific states, or revise and retire measures. Use a product designed for trend estimation instead.</p></div><div class="v2-faq__item"><h3>Why shouldn&#x27;t I rank neighborhoods or counties using CDC PLACES?</h3><p>CDC PLACES produces model-based small-area predictions with 95% intervals estimated from 1,000 Monte Carlo draws rather than direct local measurements. The CDC cautions against ranking areas with modeled estimates because small differences in point estimates can carry substantial uncertainty, so a league table can overstate precision.</p></div><div class="v2-faq__item"><h3>Why do some states or counties disappear when mapping 2024 CDC PLACES data?</h3><p>Starting with the 2024 release, CDC PLACES adopted 2020 Census population data and Connecticut planning regions as county equivalents. Joining post-2020 county releases to 2020 county shapes on locationid and GEOID drops all nine Connecticut planning regions; additionally, state coverage varies by underlying BRFSS survey year, such as missing 2021-BRFSS measures for Florida in the 2023 edition and missing 2019-BRFSS measures for New Jersey in the 2022 edition.</p></div></div>
   </section>
 </main>
@@ -222,7 +192,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+      12 datasets · 325 verified public items · offline-first, open source.
     </div>
     <div>
       <a href="../../llms.txt">llms.txt</a> ·
