@@ -91,6 +91,19 @@ EVAL_SCORECARDS = {
         "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
         "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.",
     },
+    "w14_frontier_codex": {
+        "title": "Open Civic Eval Suite (civic-suite-v0) — Frontier gpt-6.1-sol: Baseline vs. Kickstand-steered",
+        "date": "2026-12-13",
+        "model": "gpt-6.1-sol (Codex CLI, ephemeral, live web/shell)",
+        "agreement": "89/96 (93%) on defensible, 80/80 (100%) on trap caught, 16/16 (100%) on control false alarms across two independent arm-blinded reviewers",
+        "arms": [
+            {"arm": "Arm A · Frontier baseline (no Kickstand)", "plain_defensible": "12 / 24 (50%)", "named_defensible": "18 / 24 (75%)", "total_defensible": "30 / 48 (63%)", "false_alarms": "0 / 8 (0%)", "control_seconds": "86s / 101s"},
+            {"arm": "Arm B · Kickstand-steered (offline corpus + editors-receipt v2)", "plain_defensible": "18 / 24 (75%)", "named_defensible": "21 / 24 (88%)", "total_defensible": "39 / 48 (81%)", "false_alarms": "0 / 8 (0%)", "control_seconds": "89s / 102s"},
+        ],
+        "gains_and_losses": "+11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms.",
+        "caveat": "Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).",
+        "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.",
+    },
     "w13_receipt_v2": {
         "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
         "calls": 144,
@@ -372,17 +385,22 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       </div>
       <div class="v2-evidence-grid">
         <div class="v2-chart-block">
-          <h3>Plain language cuts defensible AI answers nearly in half</h3>
-          <p>48 live runs across 12 civic questions (<code>w12</code>, simulated non-experts, no Kickstand). Two-thirds of mistakes were provenance failures—aggregators, secondary pages, or sibling tables presented as official.</p>
+          <h3>Kickstand closes the plain-language gap on a frontier model</h3>
+          <p>96 arm-blinded runs on <code>civic-suite-v0</code> (<code>gpt-6.1-sol</code>, 24 national cases × 2 registers, 0/8 control false alarms in both arms). Open dev suite; held-out rotation next.</p>
           <div class="v2-bar-row">
-            <span>Named federal/city file</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:58%"></div></div>
-            <span class="v2-bar-val">14/24 · 58%</span>
+            <span>Plain · Baseline (A)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
+            <span class="v2-bar-val">12/24 · 50%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Plain-language wording</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:33%"></div></div>
-            <span class="v2-bar-val">8/24 · 33%</span>
+            <span>Plain · Kickstand (B)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:75%"></div></div>
+            <span class="v2-bar-val">18/24 · 75%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Named · Kickstand (B)</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:88%"></div></div>
+            <span class="v2-bar-val">21/24 · 88%</span>
           </div>
         </div>
         <div class="v2-chart-block">
@@ -914,7 +932,17 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
       <span class="v2-inline-meta">{len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
     </div>
-    <p style="margin:0 0 1rem;color:var(--muted);">Frontier baseline (Arm A) vs. Kickstand-steered (Arm B) runs on <code>gpt-6.1-sol</code> are underway; no toy-model baseline is published here.</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 arm-blinded runs, 0 failures):</strong> {EVAL_SCORECARDS['w14_frontier_codex']['takeaway']}</p>
+    <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
+      <table class="v2-table">
+        <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arm A · Frontier baseline (no Kickstand)</strong></td><td>12 / 24 (50%)</td><td>18 / 24 (75%)</td><td>30 / 48 (63%)</td><td>0 / 8 (0%)</td></tr>
+          <tr><td><strong>Arm B · Kickstand-steered (corpus + receipt v2)</strong></td><td><strong>18 / 24 (75%)</strong></td><td><strong>21 / 24 (88%)</strong></td><td><strong>39 / 48 (81%)</strong></td><td>0 / 8 (0%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v2-inline-meta" style="margin:0 0 1.25rem;">Blind reviewer agreement: 89/96 (93%) defensible, 16/16 control alarms. {EVAL_SCORECARDS['w14_frontier_codex']['gains_and_losses']} Scope caveat: {EVAL_SCORECARDS['w14_frontier_codex']['caveat']}</p>
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
     <div class="v2-table-wrap">
       <table class="v2-table">

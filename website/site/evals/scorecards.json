@@ -11,6 +11,33 @@
     "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
     "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official."
   },
+  "w14_frontier_codex": {
+    "title": "Open Civic Eval Suite (civic-suite-v0) — Frontier gpt-6.1-sol: Baseline vs. Kickstand-steered",
+    "date": "2026-12-13",
+    "model": "gpt-6.1-sol (Codex CLI, ephemeral, live web/shell)",
+    "agreement": "89/96 (93%) on defensible, 80/80 (100%) on trap caught, 16/16 (100%) on control false alarms across two independent arm-blinded reviewers",
+    "arms": [
+      {
+        "arm": "Arm A · Frontier baseline (no Kickstand)",
+        "plain_defensible": "12 / 24 (50%)",
+        "named_defensible": "18 / 24 (75%)",
+        "total_defensible": "30 / 48 (63%)",
+        "false_alarms": "0 / 8 (0%)",
+        "control_seconds": "86s / 101s"
+      },
+      {
+        "arm": "Arm B · Kickstand-steered (offline corpus + editors-receipt v2)",
+        "plain_defensible": "18 / 24 (75%)",
+        "named_defensible": "21 / 24 (88%)",
+        "total_defensible": "39 / 48 (81%)",
+        "false_alarms": "0 / 8 (0%)",
+        "control_seconds": "89s / 102s"
+      }
+    ],
+    "gains_and_losses": "+11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms.",
+    "caveat": "Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).",
+    "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls."
+  },
   "w13_receipt_v2": {
     "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
     "calls": 144,

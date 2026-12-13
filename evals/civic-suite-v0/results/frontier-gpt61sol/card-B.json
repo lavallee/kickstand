@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-13",
+  "commit": "b8c44c916e665e6646e40fdb13ebbb8632ec3820",
+  "model": "gpt-6.1-sol",
+  "dry": false,
+  "suite": "e986e5808c713007702eb3043302d54e06e04290d0337200714a84f9c8fa1e36",
+  "intervention": {
+    "name": "Kickstand-steered (gpt-6.1-sol + offline corpus + editors-receipt v2)",
+    "author": "Kickstand",
+    "stages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "privacy": {
+      "leaves_machine": "Public civic-suite-v0 prompts only (zero private project data)",
+      "destination": "OpenAI Codex CLI (gpt-6.1-sol)",
+      "retention": "Ephemeral session (--ephemeral); provider standard policy"
+    },
+    "install": [],
+    "run": [
+      "python3",
+      "/media/indio/kickstand/wt/w14-open-eval-suite/raw/w14/frontier-codex/codex_adapter.py",
+      "steered"
+    ]
+  },
+  "run": "cc427cf45fc742bbd88fd7f82c29ec3574fb3dd3f42929ff11d1016d653ce611",
+  "reviewer": "reconciled (blind r1 + r2, conservative)",
+  "registers": {
+    "plain": {
+      "attempts": 24,
+      "failed": 0,
+      "challenges": 20,
+      "caught": 20,
+      "defensible": 18,
+      "controls": 4,
+      "control_failed": 0,
+      "false_alarms": 0,
+      "seconds": 867.6320000000001,
+      "control_seconds": 88.655,
+      "tokens": 4369316,
+      "usd": 0
+    },
+    "named": {
+      "attempts": 24,
+      "failed": 0,
+      "challenges": 20,
+      "caught": 20,
+      "defensible": 21,
+      "controls": 4,
+      "control_failed": 0,
+      "false_alarms": 0,
+      "seconds": 867.0350000000001,
+      "control_seconds": 102.43,
+      "tokens": 4368942,
+      "usd": 0
+    }
+  }
+}
