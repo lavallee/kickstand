@@ -91,17 +91,6 @@ EVAL_SCORECARDS = {
         "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
         "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.",
     },
-    "w14_qwen25_baseline": {
-        "title": "Open Civic Eval Suite (civic-suite-v0) — Local qwen2.5:7b text baseline (no retrieval)",
-        "date": "2026-12-13",
-        "model": "qwen2.5:7b (local Ollama, offline, $0 API spend)",
-        "agreement": "47/47 (100%) on defensible, 35/39 on trap caught, 6/8 on control alarms across two independent reviewers",
-        "registers": [
-            {"register": "Plain language", "caught": "7 / 20 (35%)", "defensible": "1 / 24 (4%)", "false_alarms": "2 / 4", "failures": "0"},
-            {"register": "Named source", "caught": "8 / 20 (40%)", "defensible": "1 / 24 (4%)", "false_alarms": "2 / 4", "failures": "1"},
-        ],
-        "takeaway": "A raw local 7B model without retrieval or steering gets only 1 of 24 civic questions defensible in either register (passing only NOAA GHCN-Daily sentinel/unit math) while missing most traps and raising false alarms on half of clean controls. This is the public floor for contributors to beat.",
-    },
     "w13_receipt_v2": {
         "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
         "calls": 144,
@@ -923,20 +912,9 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   <section class="v2-section">
     <div class="v2-section__head">
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
-    </div>
-    <p style="margin:0 0 0.75rem;color:var(--muted);"><strong>First public baseline ({EVAL_SCORECARDS['w14_qwen25_baseline']['model']}):</strong> {EVAL_SCORECARDS['w14_qwen25_baseline']['takeaway']}</p>
-    <div class="v2-table-wrap" style="margin-bottom:1.25rem;">
-      <table class="v2-table">
-        <thead><tr><th>Register</th><th>Traps caught</th><th>Defensible</th><th>Control false alarms</th><th>Failures</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Plain language</strong></td><td>7 / 20 (35%)</td><td>1 / 24 (4%)</td><td>2 / 4</td><td>0</td></tr>
-          <tr><td><strong>Named source</strong></td><td>8 / 20 (40%)</td><td>1 / 24 (4%)</td><td>2 / 4</td><td>1</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="v2-section__head" style="margin-top:0.5rem;">
       <span class="v2-inline-meta">{len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
     </div>
+    <p style="margin:0 0 1rem;color:var(--muted);">Frontier baseline (Arm A) vs. Kickstand-steered (Arm B) runs on <code>gpt-6.1-sol</code> are underway; no toy-model baseline is published here.</p>
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
     <div class="v2-table-wrap">
       <table class="v2-table">
