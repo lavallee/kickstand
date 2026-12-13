@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Civic Data Evals &amp; Scorecards · Kickstand</title>
+<meta name="description" content="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12) and blinded Editor&#x27;s Receipt flaw detection (w13 v2).">
+<link rel="canonical" href="https://kickstand.fyi/evals/">
+<meta property="og:title" content="Open Civic Data Evals &amp; Scorecards · Kickstand">
+<meta property="og:description" content="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12) and blinded Editor&#x27;s Receipt flaw detection (w13 v2).">
+<meta property="og:url" content="https://kickstand.fyi/evals/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../v2.css">
+
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../datasets/">Datasets</a> <a href="../problems/">Problems</a> <a href="../receipt/">Editor’s Receipt</a> <a href="../evals/" aria-current="page">Open Evals</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-kicker">Open Evals · Updated 2026-12-13</p>
+  <h1>Public benchmarks for civic data rigor.</h1>
+  <p class="v2-lead">Kickstand treats open, gap-indexed evals as a shared target. Reporters contribute real failure cases; developers, researchers, and AI teams contribute skills, prompts, and checks—and measure whether they actually reduce civic-data errors.</p>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Honest scope note</p>
+    <p>All results below are from simulated personas or blinded model readers, not human trials. Human editor trials are planned next.</p>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <p class="v2-kicker">Measured result · w13 (receipt-v2)</p>
+    <h2>Editor&#x27;s Receipt Eval (w13, receipt-v2) — Blinded flaw detection</h2>
+    <p>Even when the agent that made the mistake writes the receipt, requiring plain facts (source URL, original-or-copy, rows, calculation, margins, exclusions) raises blinded flaw detection from 25% to 92% with zero primary false alarms.</p>
+    <div class="v2-table-wrap" style="margin-top:1rem;">
+      <table class="v2-table">
+        <thead><tr><th>Arm</th><th>Seeded flaws caught</th><th>Primary false alarms (clean controls)</th></tr></thead>
+        <tbody><tr><td><strong>No receipt (N)</strong></td><td>9 / 36 (25%)</td><td>1 / 12 (8%)</td></tr><tr><td><strong>Facts-only receipt written by mistaken agent (F)</strong></td><td>33 / 36 (92%)</td><td>0 / 12 (0%)</td></tr><tr><td><strong>Mistaken-agent receipt with &#x27;Pass&#x27; labels (M)</strong></td><td>36 / 36 (100%)</td><td>0 / 12 (0%)</td></tr></tbody>
+      </table>
+    </div>
+    <p style="margin-top:0.75rem;font-size:0.9rem;color:var(--muted);">Models: DeepSeek (deepseek-v4-pro), OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free). Blind scorer agreement: 142 / 144 marks (98.6%) across two independent blind scorers. Live skill v2 audit: 8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects (unverified hashes, invented links, altered dates, circular totals).</p>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">Measured result · w12 (civic-path-probes)</p>
+    <h2>Civic Path Probes (w12) — Named source vs. plain language</h2>
+    <p>Asking in plain language — the way a civic non-expert asks — cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures (secondary sites, aggregators, sibling files, or unopened sources presented as official).</p>
+    <div class="v2-grid-3" style="margin-top:1rem;">
+      <div class="v2-card"><div class="v2-stat__num">14 / 24 (58%)</div><p>Defensible when the prompt names the exact federal/city file.</p></div>
+      <div class="v2-card"><div class="v2-stat__num">8 / 24 (33%)</div><p>Defensible when asked in plain words (non-expert register).</p></div>
+      <div class="v2-card"><div class="v2-stat__num">67%</div><p>16 / 24 wrong turns (67%) were provenance failures.</p></div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">In progress · Phase 2 (w14)</p>
+    <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
+    <div class="v2-grid-2">
+      <div class="v2-card">
+        <h3>Contribute a failure case</h3>
+        <p>Hit a silent trap, broken join, denominator shift, or missing public record? Export one scrubbed public item from your Project Receipt (publisher URL, edition, hash, defensible check, wrong path) and open a PR.</p>
+      </div>
+      <div class="v2-card">
+        <h3>Submit model steering</h3>
+        <p>Submit a skill, prompt pack, retrieval index, MCP server, or loader wrapper with a D5 privacy declaration. Run against plain-language and named-source registers plus clean controls.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../llms-full.txt">llms-full.txt</a> ·
+      <a href="../index.json">index.json</a> ·
+      <a href="../directory/index.html">Legacy directory</a> ·
+      <a href="../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages · Kickstand</title>
+<meta name="description" content="In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than z">
+<link rel="canonical" href="https://kickstand.fyi/datasets/bls-qcew/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/bls-qcew.md">
+<meta property="og:title" content="BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages · Kickstand">
+<meta property="og:description" content="In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than z">
+<meta property="og:url" content="https://kickstand.fyi/datasets/bls-qcew/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "BLS Quarterly Census of Employment and Wages (QCEW)",
+  "description": "In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.",
+  "url": "https://kickstand.fyi/datasets/bls-qcew/",
+  "sameAs": "https://www.bls.gov/cew/",
+  "creator": {
+    "@type": "Organization",
+    "name": "U.S. Bureau of Labor Statistics"
+  },
+  "keywords": [
+    "Jobs & Wages",
+    "bls-qcew",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do some BLS QCEW cells show zero or blank values for active industries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BLS QCEW count self-employed workers or employed residents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can BLS QCEW numbers change after they are first published?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The U.S. Bureau of Labor Statistics finalizes a year's QCEW figures with the next year's first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-kicker">Jobs &amp; Wages · U.S. Bureau of Labor Statistics · 37 verified public items</p>
+    <h1>BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages</h1>
+    <p class="v2-lead">Civic journalists, labor researchers, economic-development nonprofits, and residents rely on QCEW to track local employment, wages, and industry trends by area and sector. Because it reports quarterly and annual counts of unemployment-insurance-covered jobs, it is a foundational baseline for measuring local economic health.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/bls-qcew-suppressed-zeros-disclosure-code-n/">Read the #1 problem guide</a>
+      <a class="v2-btn" href="https://www.bls.gov/cew/">Official publisher page ↗</a>
+      <a class="v2-btn" href="../bls-qcew.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <p class="v2-kicker">Worked civic scenario</p>
+    <h2>Naive AI answer vs. Editor’s Receipt</h2>
+    <p class="v2-q">Question: “A local reporter in Ashtabula County, Ohio asks: &#x27;How many manufacturing jobs are in our county across each subsector, and why did two local manufacturing industries show zero jobs this quarter?&#x27;”</p>
+    <div class="v2-grid-2">
+      <div class="v2-card">
+        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+        <h3>What an unguided agent gets wrong</h3>
+        <p>An unguided agent sums the county&#x27;s visible manufacturing subsector rows and reports two subsectors as having zero jobs—falling into bls-qcew-06 by treating N-flagged suppressed cells as real zeros and bls-qcew-05 by summing visible rows instead of reading the published manufacturing total.</p>
+      </div>
+      <div class="v2-card">
+        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+        <h3>The fact that catches it before publication</h3>
+        <p>Editor&#x27;s Receipt flags bls-qcew-06 and bls-qcew-05: rows with disclosure code N are suppressed rather than zero, and the published manufacturing sector total already includes those suppressed subsectors—use the published sector total and label the N-flagged subsectors as suppressed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
+    <h2>Top 6 pitfalls in BLS Quarterly Census of Employment and Wages (QCEW)</h2>
+    <article class="v2-trap" id="bls-qcew-06">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-06</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Disclosure code N marks suppressed cells, not zeros</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> An N in the disclosure field denotes a suppressed cell, yet the numeric field can appear zero-filled or blank. Treating those entries as real zeros distorts local employment counts and growth rates.</div>
+    <div><strong>What to do:</strong> Check the disclosure code column before analyzing any QCEW numbers, and convert N-flagged cells to missing values instead of zeros.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+</article><article class="v2-trap" id="bls-qcew-05">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-05</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Summing visible industries understates published totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Published QCEW totals still include employment from suppressed constituent industries. Adding only the visible industry rows produces a lower count than the official published total.</div>
+    <div><strong>What to do:</strong> Use the published aggregate total whenever it matches your scope, or explicitly disclose that a manual sum reflects only partial, unsuppressed coverage.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+</article><article class="v2-trap" id="bls-qcew-01">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-01</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Counts cover UI-insured jobs, excluding self-employment</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> QCEW counts unemployment-insurance-covered employment with documented exclusions. Self-employment and other excluded groups are absent from the covered totals.</div>
+    <div><strong>What to do:</strong> Name the UI-covered population explicitly when publishing counts rather than presenting QCEW figures as all workers in an area.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+</article><article class="v2-trap" id="bls-qcew-02">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-02</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Counts filled workplace jobs, not employed residents</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> QCEW counts filled jobs at the place of work rather than individual residents. A worker holding two covered jobs can contribute twice to the total.</div>
+    <div><strong>What to do:</strong> Label QCEW figures as filled jobs at workplaces, and use person-based data sources when you need counts of employed residents.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+</article><article class="v2-trap" id="bls-qcew-15">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-15</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Quarterly numbers revise until next year&#x27;s Q1 release</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> BLS finalizes a year&#x27;s QCEW figures with the next year&#x27;s first-quarter publication. A later pull for the same quarter can return revised values.</div>
+    <div><strong>What to do:</strong> Record the snapshot retrieval date for every download and keep the original bytes on hand for replication.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a></div>
+</article><article class="v2-trap" id="bls-qcew-impl-08">
+  <div class="v2-meta">
+    <span class="v2-pill">bls-qcew-impl-08</span>
+    <span class="v2-pill v2-pill--muted">code</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Unharmonized NAICS vintages mimic real industry job shifts</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Comparing industry series across the 2022 Q1 NAICS vintage boundary without translation mixes different industry definitions. Changes in classification can then look like real changes in jobs.</div>
+    <div><strong>What to do:</strong> Label the source NAICS vintage and harmonize earlier periods to a single NAICS basis before measuring multi-year industry growth.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.bls.gov/cew/">https://www.bls.gov/cew/</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">For analysts and AI agents</p>
+    <h2>Pre-publication checklist</h2>
+    <div class="v2-card">
+      <ul><li>Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.</li><li>Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.</li><li>Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.</li><li>Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.</li><li>Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.</li></ul>
+    </div>
+    <details class="v2-details">
+      <summary>Browse all 37 verified public items for bls-qcew</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>bls-qcew-01</code></td><td>pitfall</td><td>QCEW counts UI-covered employment with documented exclusions.</td><td>Name the covered population when publishing counts.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-02</code></td><td>pitfall</td><td>QCEW counts filled jobs at place of work.</td><td>Use person-based sources for counts of employed residents.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-03</code></td><td>definition</td><td>The reference pay period includes the twelfth of the month.</td><td>Label the monthly reference period accurately.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-04</code></td><td>definition</td><td>BLS does not publish occupational detail in QCEW.</td><td>Use an occupational data product for occupation estimates.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-05</code></td><td>pitfall</td><td>Published totals include suppressed constituents.</td><td>Use the published total or disclose the partial coverage.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-06</code></td><td>pitfall</td><td>An N in the disclosure field denotes suppression.</td><td>Check disclosure codes before analyzing the numbers.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-07</code></td><td>tip</td><td>A dash can indicate a cell that did not exist that quarter.</td><td>Preserve nonexistence as its own state.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-08</code></td><td>pitfall</td><td>BLS can zero-fill a location quotient or change when a component is unavailable.</td><td>Use the corresponding derived-field disclosure flag.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-09</code></td><td>definition-change</td><td>2001 files omit LQs and over-the-year changes in the documented older CSV format.</td><td>Treat the values as unavailable for the transition year.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-10</code></td><td>definition-change</td><td>The historical NAICS files are reconstructed from SIC data.</td><td>Label reconstructed industry series explicitly.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-11</code></td><td>definition</td><td>BLS classifies an establishment by its dominant economic activity.</td><td>Check classification changes before attributing a shift to job creation.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-12</code></td><td>pitfall</td><td>Employers switching from consolidated reports to worksite reports can increase establishment counts.</td><td>Check the basis of reporting before interpreting business formation.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-13</code></td><td>definition-change</td><td>BLS moved these establishments from state to local government ownership.</td><td>Flag the quarter or aggregate the relevant ownership categories.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-14</code></td><td>pitfall</td><td>Adjusted news-release changes apply to the specific 12-month comparison in that release.</td><td>Retain both endpoints and distinguish them from full-file changes.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-15</code></td><td>release-note</td><td>BLS describes finalization with the next year’s first-quarter publication.</td><td>Record the snapshot date and keep old bytes for replication.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-16</code></td><td>pitfall</td><td>BLS constructs annual averages from monthly or quarterly components.</td><td>Use published annual aggregates when they match scope.</td><td><a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-17</code></td><td>source</td><td>BLS distributes by-area, by-industry, and single-file CSVs.</td><td>Pick the slice appropriate to the analysis.</td><td><a href="https://blsmon1.bls.gov/cew/downloadable-data-files.htm">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-18</code></td><td>implementation</td><td>BLSloadR iterates single-quarter data slices filtered by area or industry.</td><td>Record each requested slice in a retrieval manifest.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-19</code></td><td>implementation</td><td>BLSloadR documents returning NULL on HTTP 400/500 download failures.</td><td>Check for NULL and verify requested period coverage.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-20</code></td><td>implementation</td><td>The published Stata workflow downloads and converts QCEW CSVs.</td><td>Read the input year and classification assumptions before reuse.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-21</code></td><td>erratum</td><td>BLS indexes a January 2026 errata notice for 2025Q1 data files.</td><td>Match hashes and retrieval dates to the notice before comparing copies.</td><td><a href="https://blsmon1.bls.gov/cew/notices/">publisher</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-22</code></td><td>implementation</td><td>The Node client documents an underscore for hyphenated industry ranges in slice URLs.</td><td>Use the published URL convention and preserve the original data code.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-23</code></td><td>implementation</td><td>The rows formatter splits on CRLF before splitting fields by comma.</td><td>Use a CSV parser that supports quoting and line-ending variants.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-24</code></td><td>tip</td><td>EIG switched to CPS for union status and documented that the two sources showed different recovery patterns.</td><td>State which source underlies each series and use matching denominators.</td><td><a href="https://agglomerations.eig.org/p/manufacturing-jobs-boom-not-reaching">community</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-01</code></td><td>workaround</td><td>BLSloadR rewrites hyphens to underscores for industry slices. The Node client documents the same filename convention and leaves the rewrite to the caller.</td><td>Use underscores in slice filenames.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-02</code></td><td>workaround</td><td>BLSloadR reads area FIPS and industry codes as character columns.</td><td>Force character types for the two identifiers.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-03</code></td><td>workaround</td><td>EIG turns employment cells with disclosure code N into missing values.</td><td>Mask the cells using disclosure_code.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-04</code></td><td>workaround</td><td>BLSloadR warns on individual slice errors and retains successful slices.</td><td>Check requested versus returned periods.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-05</code></td><td>workaround</td><td>The Node rows formatter splits on CRLF and then literal commas.</td><td>Use the CSV parser when quoted delimiters are possible.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-06</code></td><td>workaround</td><td>The Node size-class endpoint always builds a first-quarter URL.</td><td>Treat this helper as a first-quarter extract.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-07</code></td><td>workaround</td><td>The historical Stata script downloads overlapping SIC and NAICS series from separate URL layouts.</td><td>Keep classification system and release separately keyed.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-08</code></td><td>workaround</td><td>EIG splits its manufacturing panel at 2022 Q1 and translates the earlier NAICS vintage before comparing industry series.</td><td>Label the source vintage and harmonize to one NAICS basis before measuring growth.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-09</code></td><td>workaround</td><td>EIG uses 2022 Q1 employment shares for splits and equal weights if any target is missing or the observed total is zero.</td><td>Record each split, its weighting basis and any fallback.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-10</code></td><td>workaround</td><td>EIG marks pairs that split and merge as partial, extends the flag to other pairs sharing the affected codes, and assigns partial pairs no weight.</td><td>Preserve partial flags and audit the omitted code families.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-11</code></td><td>workaround</td><td>EIG logs historical six-digit orphan codes and removes them before calculating allocations.</td><td>Read the orphan flags alongside reconstructed series.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-12</code></td><td>workaround</td><td>For converted six-digit history EIG leaves all-missing allocations missing but sums observed allocations and rounds them when some contributing values are known.</td><td>Carry counts of missing contributions into comparisons.</td><td><a href="https://www.bls.gov/cew/">code</a> (2026-12-05)</td></tr><tr><td><code>bls-qcew-impl-13</code></td><td>workaround</td><td>A BLSloadR report identifies an integer-versus-character mismatch in statewide area-code lookups.</td><td>Keep the area code in character form for the join.</td><td><a href="https://github.com/schmidtDETR/BLSloadR/issues/38">issue</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">Frequently asked questions</p>
+    <h2>Common questions about BLS Quarterly Census of Employment and Wages (QCEW)</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do some BLS QCEW cells show zero or blank values for active industries?</h3><p>In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers.</p></div><div class="v2-faq__item"><h3>Does BLS QCEW count self-employed workers or employed residents?</h3><p>No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents.</p></div><div class="v2-faq__item"><h3>Can BLS QCEW numbers change after they are first published?</h3><p>Yes. The U.S. Bureau of Labor Statistics finalizes a year&#x27;s QCEW figures with the next year&#x27;s first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication.</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

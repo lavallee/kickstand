@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEC Campaign Finance Bulk Data: memo double-counts, amended filings, and missing small donors · Kickstand</title>
+<meta name="description" content="Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside det">
+<link rel="canonical" href="https://kickstand.fyi/datasets/fec-bulk/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/fec-bulk.md">
+<meta property="og:title" content="FEC Campaign Finance Bulk Data: memo double-counts, amended filings, and missing small donors · Kickstand">
+<meta property="og:description" content="Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside det">
+<meta property="og:url" content="https://kickstand.fyi/datasets/fec-bulk/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "FEC Campaign Finance Bulk Data",
+  "description": "Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary totals and double-count earmarked amounts if summed, amended reports repeat transaction identifiers across versions, and the file includes only a subset of itemized contributions. To fix this, exclude memo-code X amounts from sums while keeping those rows for context, resolve report amendment lineage before deduplicating, and use a Federal Election Commission product with unitemized aggregates for total individual receipts.",
+  "url": "https://kickstand.fyi/datasets/fec-bulk/",
+  "sameAs": "https://www.fec.gov/data/browse-data/?tab=bulk-data",
+  "creator": {
+    "@type": "Organization",
+    "name": "Federal Election Commission"
+  },
+  "keywords": [
+    "Campaign Finance",
+    "fec-bulk",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why don't my sums from the FEC individual contributions bulk file match a campaign's reported total individual receipts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Federal Election Commission bulk file covers only a subset of itemized individual contributions, so summing its rows omits unitemized receipts and can understate total giving. At the same time, summing rows with memo code X or counting repeated transaction IDs across amended reports can double-count amounts. Use an FEC product with unitemized aggregates for total receipts, exclude memo-code X rows from sums, and resolve report amendments first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I deduplicate FEC bulk contribution rows using transaction ID or SUB_ID?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No single identifier deduplicates all rows safely. SUB_ID identifies a delivered row rather than amended versions of the original transaction, FILE_NUM identifies the report rather than one contribution, and the FEC marks transaction IDs valid only for electronic filings—so applying them globally can collapse unrelated paper records. Resolve report lineage first, then branch deduplication by filing source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I compare FEC bulk individual donor counts consistently across decades?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not without marking historical threshold breaks. The Federal Election Commission changed bulk inclusion thresholds across eras, including a 1989 break involving a $500-or-more reporting-period threshold and a 2015 break separating the earlier $200-or-more reporting-period rule from current cumulative rules (election-cycle-to-date above $200 for candidate committees and calendar-year-to-date over $200 for PACs and party committees)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-kicker">Campaign Finance · Federal Election Commission · 36 verified public items</p>
+    <h1>FEC Campaign Finance Bulk Data: memo double-counts, amended filings, and missing small donors</h1>
+    <p class="v2-lead">Campaign-finance journalists, political researchers, civic nonprofits, and voters rely on Federal Election Commission bulk data to trace who funds federal candidates, PACs, and party committees across election cycles. Because bulk downloads expose transaction-level records rather than pre-aggregated summaries, analysts use them to investigate donor patterns, earmarks, and committee spending where aggregation mistakes can distort reported totals.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Direct answer · Most consequential trap</p>
+      <p>Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary totals and double-count earmarked amounts if summed, amended reports repeat transaction identifiers across versions, and the file includes only a subset of itemized contributions. To fix this, exclude memo-code X amounts from sums while keeping those rows for context, resolve report amendment lineage before deduplicating, and use a Federal Election Commission product with unitemized aggregates for total individual receipts.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/fec-bulk-memo-rows-amended-filings-double-counting/">Read the #1 problem guide</a>
+      <a class="v2-btn" href="https://www.fec.gov/data/browse-data/?tab=bulk-data">Official publisher page ↗</a>
+      <a class="v2-btn" href="../fec-bulk.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <p class="v2-kicker">Worked civic scenario</p>
+    <h2>Naive AI answer vs. Editor’s Receipt</h2>
+    <p class="v2-q">Question: “How much did individual donors contribute to our Ohio U.S. Senate candidate&#x27;s campaign committee in the last election cycle?”</p>
+    <div class="v2-grid-2">
+      <div class="v2-card">
+        <div class="v2-meta"><span class="v2-pill" style="background:var(--bad-soft);color:var(--bad);">Without Kickstand / Receipt</span></div>
+        <h3>What an unguided agent gets wrong</h3>
+        <p>An unguided agent downloads the FEC individual contributions bulk file, filters to the campaign&#x27;s committee ID, and sums every transaction amount—including rows marked with memo code X (fec-bulk-11)—double-counting earmarked contributions that sit outside the detailed summary total.</p>
+      </div>
+      <div class="v2-card">
+        <div class="v2-meta"><span class="v2-pill v2-pill--ok">With Editor’s Receipt</span></div>
+        <h3>The fact that catches it before publication</h3>
+        <p>Editor&#x27;s Receipt surfaces that memo-code X rows fall outside FEC detailed summary totals and must be excluded from sums while kept for context (fec-bulk-11), and that the bulk file covers only itemized individual contributions rather than all individual receipts (fec-bulk-01).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">Verified traps · Cited to primary sources</p>
+    <h2>Top 6 pitfalls in FEC Campaign Finance Bulk Data</h2>
+    <article class="v2-trap" id="fec-bulk-11">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-11</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Memo-code X rows double-count totals if summed</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Rows marked with memo code X represent amounts outside the detailed summary total and often carry earmark or reporting context. Summing every row unconditionally double-counts those amounts, while dropping memo rows altogether erases the underlying context.</div>
+    <div><strong>What to do:</strong> Retain memo rows in your staging table for reporting context, but define amount aggregations separately so memo-code X values are excluded from dollar totals.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+</article><article class="v2-trap" id="fec-bulk-07">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-07</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Amended reports repeat transaction IDs across versions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The same transaction identifier can recur across amended versions of a single campaign finance report. Counting rows from multiple report versions without resolving amendments can double-count the same contribution.</div>
+    <div><strong>What to do:</strong> Keep the report amendment indicator in staging data and resolve report lineage before deduplicating individual contribution events.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+</article><article class="v2-trap" id="fec-bulk-01">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-01</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Bulk rows omit unitemized small-dollar individual receipts</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The individual contributions bulk file covers only a subset of itemized individual contributions disclosed to the Federal Election Commission. Summing rows in this file can understate a committee&#x27;s total individual receipts.</div>
+    <div><strong>What to do:</strong> Use a Federal Election Commission data product that includes unitemized aggregates whenever you need total individual receipts rather than itemized-only figures.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+</article><article class="v2-trap" id="fec-bulk-08">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-08</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Transaction IDs work only for electronic filings</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The Federal Election Commission marks transaction IDs as valid only for electronic filings. Applying an electronic deduplication key across the entire bulk table can collapse unrelated paper-filed contribution records.</div>
+    <div><strong>What to do:</strong> Branch your deduplication logic by filing source and validate keys separately for electronic and paper filings.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+</article><article class="v2-trap" id="fec-bulk-04">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-04</span>
+    <span class="v2-pill v2-pill--muted">publisher</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>2015 threshold change breaks multi-cycle donor comparisons</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Historical eras used a reporting-period threshold of $200 or more, which differs from the current cumulative selection rules. Comparing contributor counts or totals across that boundary mixes inconsistent coverage definitions.</div>
+    <div><strong>What to do:</strong> Mark the 2015 break explicitly in multi-cycle analyses and document the applicable itemization threshold for each era.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/</a></div>
+</article><article class="v2-trap" id="fec-bulk-impl-13">
+  <div class="v2-meta">
+    <span class="v2-pill">fec-bulk-impl-13</span>
+    <span class="v2-pill v2-pill--muted">issue</span>
+    <span class="v2-pill v2-pill--muted">retrieved 2026-12-05</span>
+  </div>
+  <h3>Misclassified PAS2 loan repayments inflate party spending</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> An OpenFEC issue documented two 2024 Schedule B line-19A loan repayments appearing as transaction type 24C in the PAS2 bulk file. Aggregating those rows as-is can inflate coordinated party expenditure totals by $85,250.</div>
+    <div><strong>What to do:</strong> Compare affected SUB_IDs against Schedule B filings and reconcile bulk transaction classifications before aggregating coordinated party expenditures.</div>
+  </div>
+  <div class="v2-meta">Source: <a href="https://github.com/fecgov/openFEC/issues/6756">https://github.com/fecgov/openFEC/issues/6756</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">For analysts and AI agents</p>
+    <h2>Pre-publication checklist</h2>
+    <div class="v2-card">
+      <ul><li>Exclude memo-code X amounts from numeric sums while keeping memo rows and memo text for earmark and reattribution context.</li><li>Resolve report amendment lineage using the amendment indicator and FILE_NUM before deduplicating, and branch deduplication keys by electronic versus paper filing source.</li><li>Use a Federal Election Commission summary product with unitemized aggregates whenever reporting total individual receipts rather than itemized-only bulk totals.</li><li>Join committees to candidates through the candidate-committee linkage file and confirm whether the question requires candidate election year or FEC election year.</li><li>Record the bulk acquisition cutoff date for recent filings and reconcile affected SUB_IDs against Schedule B before aggregating PAS2 coordinated party expenditures.</li></ul>
+    </div>
+    <details class="v2-details">
+      <summary>Browse all 36 verified public items for fec-bulk</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>fec-bulk-01</code></td><td>pitfall</td><td>The file covers a subset of itemized individual contributions disclosed to FEC.</td><td>Use a product with unitemized aggregates for all receipts.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-02</code></td><td>definition</td><td>Bulk inclusion uses an election-cycle-to-date amount above $200.</td><td>Apply the published cycle and committee rules.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-03</code></td><td>definition</td><td>Bulk inclusion uses a calendar-year-to-date amount over $200.</td><td>Scope the test to committee type.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-04</code></td><td>definition-change</td><td>FEC lists a reporting-period threshold of $200 or more for this era.</td><td>Mark the 2015 break in series analyses.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-05</code></td><td>definition-change</td><td>FEC lists a reporting-period threshold of $500 or more.</td><td>Document the threshold by era.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-06</code></td><td>definition</td><td>The amendment field distinguishes new, amended, and termination reports.</td><td>Keep the amendment indicator in the staging data.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-07</code></td><td>pitfall</td><td>A transaction identifier can recur across amendments of the same report.</td><td>Resolve report lineage before event deduplication.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-08</code></td><td>pitfall</td><td>FEC marks transaction IDs valid only for electronic filings.</td><td>Branch by filing source and validate keys.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-09</code></td><td>definition</td><td>FILE_NUM identifies the report.</td><td>Use it as an attribute of filing provenance.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-10</code></td><td>definition</td><td>SUB_ID identifies a delivered row.</td><td>Keep the row identifier separate from the event key.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-11</code></td><td>pitfall</td><td>X marks amounts outside the detailed summary total and can carry earmark or reporting context.</td><td>Retain memo rows and define the amount aggregation separately.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-12</code></td><td>tip</td><td>Memo text can describe the action associated with an itemized row.</td><td>Retain memo text in the source snapshot.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-13</code></td><td>tip</td><td>The field may identify a candidate or committee contributor and is null for individuals.</td><td>Read contributor identifiers as nullable text.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-14</code></td><td>implementation</td><td>FEC documents LF line terminators.</td><td>Use a record reader supporting LF.</td><td><a href="https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-15</code></td><td>source</td><td>The master file supplies committee information by FEC filer number.</td><td>Join on the receiving committee ID and retain cycle.</td><td><a href="https://www.fec.gov/campaign-finance-data/committee-master-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-16</code></td><td>source</td><td>The candidate master provides office and election attributes keyed by candidate.</td><td>Use candidate-committee linkage where appropriate.</td><td><a href="https://www.fec.gov/campaign-finance-data/candidate-master-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-17</code></td><td>source</td><td>FEC publishes a distinct candidate-to-committee linkage file.</td><td>Use the bridge with the relevant election and cycle fields.</td><td><a href="https://www.fec.gov/campaign-finance-data/candidate-committee-linkage-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-18</code></td><td>pitfall</td><td>The standard aggregates use itemized contributions, with documented by-size endpoint exceptions.</td><td>Read the endpoint methodology before reconciling figures.</td><td><a href="https://www.fec.gov/campaign-finance-data/about-campaign-finance-data/methodology/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-19</code></td><td>implementation</td><td>OpenFEC uses transaction conditions and a small-amount memo-code condition.</td><td>Use the published transaction and memo logic for reconciliation.</td><td><a href="https://www.fec.gov/campaign-finance-data/about-campaign-finance-data/methodology/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-20</code></td><td>implementation</td><td>fecfile provides an iterator interface that avoids loading an entire filing into memory.</td><td>Choose it for electronic filing text and a separate parser for bulk deliveries.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-21</code></td><td>implementation</td><td>A historic fecfile issue reported missing mappings for some 8.4 independent-expenditure filings.</td><td>Select form and version, and check the pinned loader before reuse.</td><td><a href="https://github.com/esonderegger/fecfile/issues/31">issue</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-22</code></td><td>tip</td><td>The candidate election year and FEC election year are separate fields.</td><td>Retain both year fields and choose by the question.</td><td><a href="https://www.fec.gov/campaign-finance-data/candidate-committee-linkage-file-description/">publisher</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-23</code></td><td>tip</td><td>Code for Democracy documents a lag between filing and availability in bulk data.</td><td>Use an acquisition cutoff and distinguish bulk availability from filing receipt.</td><td><a href="https://docs.codefordemocracy.org/data/methodology">community</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-01</code></td><td>workaround</td><td>Hardmoney tries UTF-8 and falls back to Windows-1252 for a line that fails UTF-8 decoding.</td><td>Apply the fallback per line.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-02</code></td><td>workaround</td><td>Hardmoney accepts compact and slash-delimited dates and emits missing parsed dates for blanks or invalid values.</td><td>Keep raw and parsed date columns and track failed parses.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-03</code></td><td>workaround</td><td>Hardmoney truncates trailing extra fields for sources that explicitly allow them and rejects other overlong rows.</td><td>Allow extra trailing fields only on declared source layouts.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-04</code></td><td>workaround</td><td>Hardmoney strips CR or LF at line end and skips whitespace-only bulk lines.</td><td>Skip blank lines before splitting the pipe fields.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-05</code></td><td>workaround</td><td>The FEC Postgres shell loader inserts distinct full staging rows into the destination.</td><td>Audit exact duplicates separately from transaction IDs and amendments.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-06</code></td><td>workaround</td><td>fecfile selects comma parsing for unknown and listed comma versions and ASCII 28 otherwise.</td><td>Select the filing separator by spec version.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-07</code></td><td>workaround</td><td>fecfile substitutes an empty string for a field missing from the end of a mapped row.</td><td>Audit short rows separately when validating filings.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-08</code></td><td>workaround</td><td>An OpenFEC state-recipient migration restricts totals to state abbreviations represented in the ZIP-to-district reference.</td><td>Check the join scope when reconciling to source rows.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-09</code></td><td>workaround</td><td>Hardmoney deletes existing rows for the cycle in the same transaction as COPY and rolls back if COPY fails.</td><td>Use transactional cycle replacement for full snapshots.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-10</code></td><td>workaround</td><td>Hardmoney compares ETags when both are available, falls back to Last-Modified, and treats missing validators as changed.</td><td>Require matching validators before skipping a refresh.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">code</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-11</code></td><td>workaround</td><td>Hardmoney&#x27;s tests expect blank, all-zero, malformed and invalid calendar dates to produce no parsed date.</td><td>Retain the raw input and verify that invalid dates become null.</td><td><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data">test</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-12</code></td><td>workaround</td><td>A fecfile report identifies a missing version 8.4 F3PZ1 mapping in fecfile 0.9.0.</td><td>Use a version verified to include the F3PZ1 mapping.</td><td><a href="https://github.com/esonderegger/fecfile/issues/44">issue</a> (2026-12-05)</td></tr><tr><td><code>fec-bulk-impl-13</code></td><td>workaround</td><td>An OpenFEC issue reports two 2024 Schedule B line-19A loan repayments appearing as 24C in the PAS2 bulk file.</td><td>Compare the affected SUB_IDs to Schedule B and reconcile bulk classifications before aggregation.</td><td><a href="https://github.com/fecgov/openFEC/issues/6756">issue</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <p class="v2-kicker">Frequently asked questions</p>
+    <h2>Common questions about FEC Campaign Finance Bulk Data</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why don&#x27;t my sums from the FEC individual contributions bulk file match a campaign&#x27;s reported total individual receipts?</h3><p>The Federal Election Commission bulk file covers only a subset of itemized individual contributions, so summing its rows omits unitemized receipts and can understate total giving. At the same time, summing rows with memo code X or counting repeated transaction IDs across amended reports can double-count amounts. Use an FEC product with unitemized aggregates for total receipts, exclude memo-code X rows from sums, and resolve report amendments first.</p></div><div class="v2-faq__item"><h3>Can I deduplicate FEC bulk contribution rows using transaction ID or SUB_ID?</h3><p>No single identifier deduplicates all rows safely. SUB_ID identifies a delivered row rather than amended versions of the original transaction, FILE_NUM identifies the report rather than one contribution, and the FEC marks transaction IDs valid only for electronic filings—so applying them globally can collapse unrelated paper records. Resolve report lineage first, then branch deduplication by filing source.</p></div><div class="v2-faq__item"><h3>Can I compare FEC bulk individual donor counts consistently across decades?</h3><p>Not without marking historical threshold breaks. The Federal Election Commission changed bulk inclusion thresholds across eras, including a 1989 break involving a $500-or-more reporting-period threshold and a 2015 break separating the earlier $200-or-more reporting-period rule from current cumulative rules (election-cycle-to-date above $200 for candidate committees and calendar-year-to-date over $200 for PACs and party committees).</p></div></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../llms-full.txt">llms-full.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../directory/index.html">Legacy directory</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

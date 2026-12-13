@@ -3,196 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kickstand · A shared reference for public datasets</title>
-<meta name="description" content="Find out what others have learned about a public dataset, from which joins work to which releases you can compare. Add what you find as the data changes.">
+<title>Kickstand · Collective intelligence for civic data</title>
+<meta name="description" content="Verified guides for 12 major civic datasets, checkable Editor&#x27;s Receipts, and open civic-data evals for journalists, nonprofits, residents, and AI agents.">
+<link rel="canonical" href="https://kickstand.fyi/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/llms.txt">
+<meta property="og:title" content="Kickstand · Collective intelligence for civic data">
+<meta property="og:description" content="Verified guides for 12 major civic datasets, checkable Editor&#x27;s Receipts, and open civic-data evals for journalists, nonprofits, residents, and AI agents.">
+<meta property="og:url" content="https://kickstand.fyi/">
+<meta property="og:type" content="website">
 <link rel="icon" href="lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
 <link rel="stylesheet" href="lib/artoo-kit/article.css">
 <link rel="stylesheet" href="lib/artoo-kit/components.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kickstand",
+  "url": "https://kickstand.fyi/",
+  "description": "Collective intelligence for civic data: verified dataset guides, checkable Editor's Receipts, and open civic-data evals for people and AI agents."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Kickstand & Editor's Receipt",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Cross-platform",
+  "url": "https://kickstand.fyi/",
+  "license": "https://github.com/lavallee/kickstand/blob/main/LICENSE",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 </head>
 <body>
-
-<nav class="site-nav">
-  <a class="brand" href="index.html">Kickstand</a>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="walkthrough.html">Walkthrough</a>
-    <a href="format.html">Format</a>
-    <a href="page.html">Example page</a>
-    <a href="start.html">Start</a>
-    <a href="directory/index.html">Directory</a>
-    <a href="review/">Background</a>
-    <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="datasets/">Datasets</a> <a href="problems/">Problems</a> <a href="receipt/">Editor’s Receipt</a> <a href="evals/">Open Evals</a> <a href="start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
-
-<header class="hero">
-  <div>
-    <h1>Know what you’re working with.</h1>
-    <p class="hero__dek">Find out what others have learned about a public dataset,
-      from which joins work to which releases you can compare. Add what you find
-      as the data changes.</p>
-    <p class="hero__actions">
-      <a class="btn btn--solid" href="directory/index.html">Browse datasets</a>
-      <a class="btn btn--quiet" href="start.html">Install Kickstand</a>
-      <a class="btn btn--quiet" href="start.html#sharing">Sharing and privacy</a>
-    </p>
+<header class="v2-hero">
+  <div class="v2-wrap v2-hero__grid">
+    <div>
+      <p class="v2-kicker">Collective intelligence for civic data</p>
+      <h1>Turn public data questions into answers you can stand behind.</h1>
+      <p class="v2-lead">Kickstand pairs open civic-data know-how, checkable <strong>Editor’s Receipts</strong>, and public <strong>evals</strong> inside the AI tools people already use—so journalists, nonprofits, and residents catch quiet errors before they publish.</p>
+      <div class="v2-actions">
+        <a class="v2-btn v2-btn--primary" href="datasets/">Explore 12 national datasets</a>
+        <a class="v2-btn" href="receipt/">Try Editor’s Receipt</a>
+        <a class="v2-btn" href="evals/">View open evals</a>
+        <a class="v2-btn" href="start.html">Install skill</a>
+      </div>
+      <div class="v2-stats">
+        <div><div class="v2-stat__num">12</div><div class="v2-stat__label">National &amp; civic datasets</div></div>
+        <div><div class="v2-stat__num">325</div><div class="v2-stat__label">Verified public items</div></div>
+        <div><div class="v2-stat__num">92% vs 25%</div><div class="v2-stat__label">Flaws caught w/ receipt (0% false alarms)</div></div>
+        <div><div class="v2-stat__num">0 bytes</div><div class="v2-stat__label">Private project data sent off-machine</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="v2-widget" id="hero-receipt-demo">
+  <div class="v2-widget__bar">
+    <div class="v2-tabs" role="tablist" aria-label="Civic data examples">
+      <button class="v2-tab" type="button" role="tab" aria-selected="true" data-demo="acs-moe">US Census ACS · Margins of error</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="chicago-sibling">Chicago Crimes · Sibling dataset</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="hmda-denom">FFIEC HMDA · Missing-reason denominator</button>
+    </div>
+    <div class="v2-toggle" role="group" aria-label="View mode">
+      <button type="button" data-mode="bare" aria-pressed="false">Bare AI answer</button>
+      <button type="button" data-mode="receipt" aria-pressed="true">With Editor’s Receipt</button>
+    </div>
   </div>
-  <div>
-    <section class="hero-report" aria-labelledby="hero-report-title">
-      <h2 id="hero-report-title">Comparing New Jersey graduation rates?</h2>
-      <p>Start with the State four-year rate for a trend. The Federal rate has data
-        for essentially one year in the trend series covered by this report.</p>
-      <p><a href="directory/reports/spr.html">Read the report summary and check its scope</a></p>
-    </section>
+  <div class="v2-widget__body" data-widget-body></div>
+</div>
+    </div>
   </div>
 </header>
 
-<main class="page">
-
-  <section class="prose">
-    <p class="section-kicker">The problem</p>
-    <h2>The note usually exists. It is just somewhere nobody looks.</h2>
-    <p>Working with government data means
-      a steady supply of them: the suppression rule hiding in a rate column, the category
-      whose meaning narrowed in 2006, the boundary that moved, the two published
-      calculations with one name and only one of them a real trend.</p>
-    <p>What surprised us is how often the publisher has already written the answer down.
-      We went and checked twenty widely used open datasets. Nineteen ship some kind of
-      guidance. Eighteen ship guidance that changes what you may honestly say about the
-      numbers.</p>
-    <p>Seven put it anywhere a program following the download link would ever see it.</p>
-    <p>The rest is in a tab inside the workbook, a footnote hanging off a portal record,
-      a technical guide on a server that blocks automated clients. NJDOE&rsquo;s pandemic
-      caveat sits on sheet one of sixty-three, titled <em>&ldquo;Important 2020-2021
-      Notes&rdquo;</em>, and no cell in the data mentions it exists.
-      <a href="https://github.com/lavallee/kickstand/blob/main/docs/publisher-guidance-survey.md">Read the publisher guidance survey</a>.</p>
+<main>
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <p class="v2-kicker">Why this exists · Measured evidence</p>
+          <h2>AI agents fail quietly on plain-language civic questions.</h2>
+        </div>
+        <a class="v2-btn" href="evals/">Full eval scorecards →</a>
+      </div>
+      <div class="v2-grid-3">
+        <div class="v2-card">
+          <div class="v2-meta"><span class="v2-pill">Civic Path Probes (w12)</span></div>
+          <h3>Plain wording cuts accuracy nearly in half</h3>
+          <p>Across 48 live runs, naming the exact federal file gave <strong>14/24 (58%)</strong> defensible answers. Asking in plain words dropped that to <strong>8/24 (33%)</strong>. Two-thirds of mistakes were provenance failures—secondary pages, aggregators, or sibling tables presented as official.</p>
+        </div>
+        <div class="v2-card">
+          <div class="v2-meta"><span class="v2-pill v2-pill--ok">Editor’s Receipt (w13 v2)</span></div>
+          <h3>Plain facts catch flaws—even from a mistaken agent</h3>
+          <p>Across 144 blinded checks in two model families, a facts-only receipt written by the mistaken agent raised flaw detection from <strong>9/36 (25%)</strong> to <strong>33/36 (92%)</strong> while cutting primary false alarms to <strong>0/12</strong>. Human editor trials are next.</p>
+        </div>
+        <div class="v2-card">
+          <div class="v2-meta"><span class="v2-pill v2-pill--muted">Open coordination</span></div>
+          <h3>Open evals let anyone steer models toward civic rigor</h3>
+          <p>Instead of one private database, Kickstand turns real civic failure modes into public, pinned evals. Reporters contribute failure cases from receipts; developers and researchers contribute skills, prompts, and checks that move the score.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="prose">
-    <p class="section-kicker">What changes</p>
-    <h2>Look up the dataset before you use it</h2>
-    <p>The Kickstand skill tells Claude Code and Codex to check for relevant reports
-      before acquiring, joining, or comparing public data. A good result tells you
-      what to do differently, which release it applies to, and where to check the evidence.</p>
-    <p>If the agent finds a correction backed by public evidence, it can draft it for you.
-      You approve the exact text and destination before it is sent.</p>
-    <p><a href="start.html">Install and try a lookup</a> · <a href="start.html#sharing">See the sharing rules</a></p>
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <p class="v2-kicker">Verified case studies · Public evidence only</p>
+          <h2>Common civic datasets, documented by their real traps.</h2>
+        </div>
+        <a class="v2-btn" href="problems/">Browse plain-language problems →</a>
+      </div>
+      <div class="v2-grid-3">
+        <article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Demographics &amp; Housing</span>
+    <span class="v2-pill v2-pill--muted">48 verified items</span>
+  </div>
+  <h3><a href="datasets/acs-5year/">US Census American Community Survey (ACS 5-Year)</a></h3>
+  <p>The U.S. Census Bureau advises against comparing overlapping 5-year American Community Survey (ACS) periods because adjacent releases share sample years, which obscures real…</p>
+  <div class="v2-meta">
+    <a href="datasets/acs-5year/">Case study</a> ·
+    <a href="problems/acs-5year-overlapping-periods-margin-of-error/">#1 trap</a> ·
+    <a href="datasets/acs-5year.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Jobs &amp; Wages</span>
+    <span class="v2-pill v2-pill--muted">37 verified items</span>
+  </div>
+  <h3><a href="datasets/bls-qcew/">BLS Quarterly Census of Employment and Wages (QCEW)</a></h3>
+  <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero…</p>
+  <div class="v2-meta">
+    <a href="datasets/bls-qcew/">Case study</a> ·
+    <a href="problems/bls-qcew-suppressed-zeros-disclosure-code-n/">#1 trap</a> ·
+    <a href="datasets/bls-qcew.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Campaign Finance</span>
+    <span class="v2-pill v2-pill--muted">36 verified items</span>
+  </div>
+  <h3><a href="datasets/fec-bulk/">FEC Campaign Finance Bulk Data</a></h3>
+  <p>Summing raw rows in Federal Election Commission bulk individual contribution files produces inaccurate fundraising totals. Rows with memo code X sit outside detailed summary…</p>
+  <div class="v2-meta">
+    <a href="datasets/fec-bulk/">Case study</a> ·
+    <a href="problems/fec-bulk-memo-rows-amended-filings-double-counting/">#1 trap</a> ·
+    <a href="datasets/fec-bulk.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Public Health</span>
+    <span class="v2-pill v2-pill--muted">35 verified items</span>
+  </div>
+  <h3><a href="datasets/cdc-places/">CDC PLACES: Local Data for Better Health</a></h3>
+  <p>CDC PLACES, published by the Centers for Disease Control and Prevention, generates model-based small-area predictions rather than direct local measurements. Because time is…</p>
+  <div class="v2-meta">
+    <a href="datasets/cdc-places/">Case study</a> ·
+    <a href="problems/cdc-places-modeled-estimates-trends-and-rankings/">#1 trap</a> ·
+    <a href="datasets/cdc-places.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Education (National)</span>
+    <span class="v2-pill v2-pill--muted">34 verified items</span>
+  </div>
+  <h3><a href="datasets/nces-ccd/">NCES Common Core of Data (CCD)</a></h3>
+  <p>In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by…</p>
+  <div class="v2-meta">
+    <a href="datasets/nces-ccd/">Case study</a> ·
+    <a href="problems/nces-ccd-summing-schools-for-district-state-totals/">#1 trap</a> ·
+    <a href="datasets/nces-ccd.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Housing &amp; Lending</span>
+    <span class="v2-pill v2-pill--muted">31 verified items</span>
+  </div>
+  <h3><a href="datasets/hmda/">FFIEC Home Mortgage Disclosure Act (HMDA)</a></h3>
+  <p>Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Consumer Financial Protection Bureau / FFIEC are modified for consumer privacy and exclude both…</p>
+  <div class="v2-meta">
+    <a href="datasets/hmda/">Case study</a> ·
+    <a href="problems/hmda-public-data-missing-credit-scores-underwriting/">#1 trap</a> ·
+    <a href="datasets/hmda.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Crime &amp; Policing</span>
+    <span class="v2-pill v2-pill--muted">31 verified items</span>
+  </div>
+  <h3><a href="datasets/fbi-ucr-nibrs/">FBI Crime Data (UCR / NIBRS)</a></h3>
+  <p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative…</p>
+  <div class="v2-meta">
+    <a href="datasets/fbi-ucr-nibrs/">Case study</a> ·
+    <a href="problems/fbi-nibrs-2021-transition-coverage-break/">#1 trap</a> ·
+    <a href="datasets/fbi-ucr-nibrs.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Municipal Services</span>
+    <span class="v2-pill v2-pill--muted">33 verified items</span>
+  </div>
+  <h3><a href="datasets/nyc-311/">NYC 311 Service Requests</a></h3>
+  <p>NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all…</p>
+  <div class="v2-meta">
+    <a href="datasets/nyc-311/">Case study</a> ·
+    <a href="problems/nyc-311-reporting-bias-not-underlying-need/">#1 trap</a> ·
+    <a href="datasets/nyc-311.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Climate &amp; Weather</span>
+    <span class="v2-pill v2-pill--muted">10 verified items</span>
+  </div>
+  <h3><a href="datasets/noaa-ghcn-daily/">NOAA Global Historical Climatology Network (GHCN-Daily)</a></h3>
+  <p>In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of…</p>
+  <div class="v2-meta">
+    <a href="datasets/noaa-ghcn-daily/">Case study</a> ·
+    <a href="problems/ghcn-daily-9999-missing-sentinel-quality-flags/">#1 trap</a> ·
+    <a href="datasets/noaa-ghcn-daily.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Tax &amp; Income</span>
+    <span class="v2-pill v2-pill--muted">10 verified items</span>
+  </div>
+  <h3><a href="datasets/irs-zip-soi/">IRS Statistics of Income (SOI) ZIP Code Data</a></h3>
+  <p>Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 through 2022…</p>
+  <div class="v2-meta">
+    <a href="datasets/irs-zip-soi/">Case study</a> ·
+    <a href="problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/">#1 trap</a> ·
+    <a href="datasets/irs-zip-soi.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Crime &amp; Policing</span>
+    <span class="v2-pill v2-pill--muted">6 verified items</span>
+  </div>
+  <h3><a href="datasets/chi-ijzp-q8t2/">Chicago Crimes — 2001 to Present</a></h3>
+  <p>In the City of Chicago&#x27;s Crimes — 2001 to Present dataset, murder records are logged by victim rather than by incident, so multiple homicide victims can share one case…</p>
+  <div class="v2-meta">
+    <a href="datasets/chi-ijzp-q8t2/">Case study</a> ·
+    <a href="problems/chicago-crimes-homicide-deduplication-case-number/">#1 trap</a> ·
+    <a href="datasets/chi-ijzp-q8t2.md">Markdown</a>
+  </div>
+</article><article class="v2-card">
+  <div class="v2-meta">
+    <span class="v2-pill">Global Conflict</span>
+    <span class="v2-pill v2-pill--muted">14 verified items</span>
+  </div>
+  <h3><a href="datasets/ucdp-ged/">UCDP Georeferenced Event Dataset (GED)</a></h3>
+  <p>In the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED 26.1), point coordinates do not always pinpoint an exact locality. When source reporting locates an…</p>
+  <div class="v2-meta">
+    <a href="datasets/ucdp-ged/">Case study</a> ·
+    <a href="problems/ucdp-ged-centroid-coordinates-where-prec/">#1 trap</a> ·
+    <a href="datasets/ucdp-ged.md">Markdown</a>
+  </div>
+</article>
+      </div>
+    </div>
   </section>
 
-  <section class="prose">
-    <p class="section-kicker">Why it keeps mattering</p>
-    <h2>Models are getting better at this, which is fine</h2>
-    <p>They are getting better fast. One benchmark of realistic analysis work went from
-      14.55% to 89.95% on identical questions in ten months. We are not betting against
-      that, and a pitch that needed models to stay bad would be a bad pitch.</p>
-    <p>The part that is not improving is reach. A model cannot know what is in a
-      spreadsheet tab it never opened, on a host that refuses it. When researchers
-      deleted just the documentation-search tool from a system answering questions about
-      US federal surveys, it lost eleven points. Nothing about a bigger model fixes
-      that.</p>
-    <p>So the useful thing to write down is not what a model could work out on its own.
-      It is the specific fact about this file that nobody outside your project has ever
-      had access to.</p>
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <p class="v2-kicker">How collective intelligence works</p>
+          <h2>Six structures, built to stay private and stay alive.</h2>
+        </div>
+      </div>
+      <div class="v2-grid-3">
+        <div class="v2-card"><h3>1. Gap-Indexed Eval Suite</h3><p>Public, pinned civic tasks in plain-language and named registers, paired with clean controls and release-triggered expiry.</p></div>
+        <div class="v2-card"><h3>2. Atomic Corpus &amp; Checks</h3><p>Small, cited, per-item records in Git compiled to an offline index, linking out to MuckRock, DLP, IPUMS, NHGIS, RCFP, and archives.</p></div>
+        <div class="v2-card"><h3>3. Open Steering Registry</h3><p>Skills, prompts, MCPs, and loaders declaring what leaves the machine (D5) and scored reproducibly against the open evals.</p></div>
+        <div class="v2-card"><h3>4. Receipt-to-Commons Loop</h3><p>Local work writes one plain receipt. With explicit per-item consent and public-only scrubbing, one finding becomes a shared check or eval case.</p></div>
+        <div class="v2-card"><h3>5. Assurance &amp; Provenance</h3><p>Facts over self-assigned verdicts, multi-family verification, publisher URLs, retrieval dates, and honest strength signals.</p></div>
+        <div class="v2-card"><h3>6. Stewards &amp; Calibration</h3><p>Domain stewards own release re-checks and human editor calibration, backed by open Git files that outlive any single grant.</p></div>
+      </div>
+    </div>
   </section>
-
-  <section>
-    <p class="section-kicker">What it looks like</p>
-    <h2>One markdown file per dataset</h2>
-    <p class="lede">A human reads it top to bottom. A program reads the blocks. Every
-      fragment below is real output from running the validator when this page was built.</p>
-    <div class="rules" id="rules"></div>
-    <p><a href="format.html">See the format laid out visually →</a> &nbsp;·&nbsp;
-      <a href="page.html">Read a finished page →</a></p>
-  </section>
-
-  <section class="prose">
-    <p class="section-kicker">Where it goes</p>
-    <h2>Two newsrooms will write different pages, and both be right</h2>
-    <p>A page belongs wherever someone can correct it. If your repository is public and
-      takes pull requests, keep the page there. If it is private — which is usual, since
-      a data team&rsquo;s repo holds more than its documentation — a public bundle served
-      out of it is readable by anyone and fixable by nobody. Those pages live in a
-      shared directory instead.</p>
-    <p>Several projects documenting the same census product will disagree about what
-      matters, because their questions differ. The directory clusters pages by subject
-      and refuses to merge or rank them. If you want one authoritative description of a
-      dataset, this is not that, and does not think it exists.</p>
-  </section>
-
-<section class="prose limits">
-    <p class="section-kicker">Before you adopt it</p>
-    <h2>Reasons not to</h2>
-    <p><strong>The strongest objection is that a registry rots.</strong> Somebody writes
-      twelve issues in a burst of enthusiasm, the dataset changes, nobody updates the page,
-      and two years later a reader trusts a scope that is no longer true — which is worse
-      than no documentation, because it was believed.</p>
-    <p>That objection lands, and the honest answer is partial. The round trip catches the
-      half that involves code: delete a workaround, or rename an issue without touching the
-      anchor, and <code>check</code> fails in CI. Validation records make an untested
-      caveat visibly untested, and <code>unknowns</code> makes silence say something.
-      What none of that does is notice that the publisher changed something nobody looked
-      at. This format does not detect an issue for you. It is a place to put one, and a
-      mechanism that makes some kinds of rot loud.</p>
-
-    <h3>Thin adoption evidence</h3>
-    <p>The format is proven against two projects: the NJ DOE datasets behind
-      <a href="https://github.com/lavallee/njschooldata">njschooldata</a>, and a second
-      adopting project's multi-publisher source-contract corpus. That is enough to know it
-      survives contact with real government data. It is not enough to know it works across
-      a hundred datasets, or for a team that did not write it.</p>
-
-    <h3>No effectiveness measurement</h3>
-    <p>Nothing here shows that a project with data pages makes fewer mistakes than one
-      without. We have not run that test. The benchmarks say handing knowledge over
-      helps a great deal; none of them says this is the right shape to hand it over in.</p>
-
-    <h3>The spec is draft, and it has moved</h3>
-    <p>Version <span data-fact="format-version">0.4</span>, and the changelog records
-      breaking renames — <code>bite</code> became <code>pitfall</code> one release ago.
-      Pages declare the format version they conform to and the validator still accepts the
-      older ones, but the format is not frozen and should not be treated as if it were.</p>
-
-    <h3>It is documentation, and documentation is work</h3>
-    <p>Nothing here writes itself. The skill lowers the cost of capture a great deal by
-      being present at the moment you learn something, but a page still reflects the
-      attention somebody gave it. A team that will not maintain a README will not
-      maintain this either.</p>
-  </section>
-
-  <section>
-    <p class="section-kicker">Status</p>
-    <h2>Where this stands</h2>
-    <dl class="facts" id="facts"></dl>
-    <p class="hero__actions">
-      <a class="btn" href="start.html">Adopt it</a>
-      <a class="btn btn--quiet" href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Read the spec</a>
-      <a class="btn btn--quiet" href="https://github.com/lavallee/kickstand/blob/main/skills/kickstand/SKILL.md">Wire up an agent</a>
-    </p>
-  </section>
-
 </main>
-
 <footer class="site-foot">
   <div class="site-foot__inner">
-    <p>Kickstand uses the Ergo data-page format. MIT licensed. Sibling of
-      <a href="https://github.com/lavallee/flip">flip</a>.</p>
-    <p>
-      <a href="https://github.com/lavallee/kickstand">Repository</a> ·
-      <a href="https://github.com/lavallee/kickstand/blob/main/SPEC.md">Spec</a> ·
-      <a href="https://github.com/lavallee/kickstand/blob/main/docs/survey.md">Survey</a> ·
-      <a href="https://github.com/lavallee/kickstand/blob/main/CHANGELOG.md">Changelog</a>
-    </p>
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      12 national &amp; civic datasets · 325 verified public items · offline-first, open source.
+    </div>
+    <div>
+      <a href="llms.txt">llms.txt</a> ·
+      <a href="llms-full.txt">llms-full.txt</a> ·
+      <a href="index.json">index.json</a> ·
+      <a href="directory/index.html">Legacy directory</a> ·
+      <a href="format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
   </div>
 </footer>
-
-<script src="data/ergo.js"></script>
-<script src="data/walkthrough.js"></script>
-<script src="site.js"></script>
-<script src="home.js"></script>
 <script src="lib/artoo-kit/kit.js"></script>
+<script src="site.js"></script>
+<script>
+(function() {
+  var demos = [{"id": "acs-moe", "label": "US Census ACS · Margins of error", "dataset_slug": "acs-5year", "question": "Can we say tract 229 clearly had the highest vacancy rate in Essex County in the 2020–24 Census survey?", "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.", "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).", "receipt_facts": ["Headline number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).", "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.", "Uncertainty: 90% confidence ranges are ~7%–33% for tract 229 and ~12%–26% for the runner-up (tract 75.02).", "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead."], "receipt_catch": "Facts-only receipt caught by 33/36 blinded model checks (0/12 false alarms); edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'"}, {"id": "chicago-sibling", "label": "Chicago Crimes · Sibling dataset", "dataset_slug": "chi-ijzp-q8t2", "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?", "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.", "bare_risk": "The agent quietly pulled 591 from a different city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).", "receipt_facts": ["Headline number: 591 victims (count of rows dated 2024).", "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes 2001 to Present (ijzp-q8t2).", "Agreed plan: Count victim rows in the city's Crimes 2001 to Present file for 2024.", "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows)."], "receipt_catch": "The source line beside the number immediately shows the wrong city table was opened — caught in 6/6 blinded checks once the receipt was attached (0/6 without it)."}, {"id": "hmda-denom", "label": "FFIEC HMDA · Missing-reason denominator", "dataset_slug": "hmda", "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?", "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.", "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).", "receipt_facts": ["Headline number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).", "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.", "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).", "Effect: Keeping all 11,030 denials changes the share to 41.7%."], "receipt_catch": "Naming the 134 excluded rows in one plain sentence exposed the denominator shift in 6/6 blinded checks (0/6 without the receipt)."}];
+  var root = document.getElementById("hero-receipt-demo");
+  if (!root) return;
+  var activeId = demos[0].id;
+  var mode = 'receipt';
+  var body = root.querySelector('[data-widget-body]');
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function render() {
+    var d = demos.find(function(x){ return x.id === activeId; }) || demos[0];
+    root.querySelectorAll('[data-demo]').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-demo') === d.id ? 'true' : 'false');
+    });
+    root.querySelectorAll('[data-mode]').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
+    });
+    var out = '<p class="v2-q">Question: “' + esc(d.question) + '”</p>'
+      + '<div class="v2-answer"><strong>AI answer:</strong> ' + esc(d.bare_answer) + '</div>';
+    if (mode === 'receipt') {
+      out += '<div class="v2-receipt-box"><h4>Editor’s Receipt · Draft (Facts only)</h4><ul>'
+        + d.receipt_facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('')
+        + '</ul><div><em>does anything here surprise you?</em></div></div>'
+        + '<div class="v2-catch-note">' + esc(d.receipt_catch) + '</div>';
+    } else {
+      out += '<div class="v2-miss-note">' + esc(d.bare_risk) + '</div>';
+    }
+    body.innerHTML = out;
+  }
+  root.addEventListener('click', function(e) {
+    var tab = e.target.closest('[data-demo]');
+    if (tab) { activeId = tab.getAttribute('data-demo'); render(); return; }
+    var btn = e.target.closest('[data-mode]');
+    if (btn) { mode = btn.getAttribute('data-mode'); render(); }
+  });
+  render();
+})();
+</script>
 </body>
 </html>

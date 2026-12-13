@@ -1,0 +1,38 @@
+# Kickstand — Collective intelligence for civic data
+
+> Verified public-data guides, plain-language problem fixes, checkable Editor's Receipts, and open civic-data evals for people and AI agents. Offline-first; zero private project data leaves your machine.
+
+## Core pages
+- [Home](https://kickstand.fyi/)
+- [Editor's Receipt Skill v2 (Markdown)](https://kickstand.fyi/receipt/SKILL.md)
+- [Editor's Receipt Interactive Demo](https://kickstand.fyi/receipt/)
+- [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json))
+- [Machine-readable Catalog (JSON)](https://kickstand.fyi/index.json)
+
+## Civic Dataset Case Studies (12 datasets, 325 verified items)
+- [US Census American Community Survey (ACS 5-Year)](https://kickstand.fyi/datasets/acs-5year.md) (48 items, Demographics & Housing): Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error
+- [BLS Quarterly Census of Employment and Wages (QCEW)](https://kickstand.fyi/datasets/bls-qcew.md) (37 items, Jobs & Wages): Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up
+- [FEC Campaign Finance Bulk Data](https://kickstand.fyi/datasets/fec-bulk.md) (36 items, Campaign Finance): Why summing FEC bulk contribution rows double-counts donations and still misses total receipts
+- [CDC PLACES: Local Data for Better Health](https://kickstand.fyi/datasets/cdc-places.md) (35 items, Public Health): Why you can't rank neighborhoods or track multi-year trends with CDC PLACES
+- [NCES Common Core of Data (CCD)](https://kickstand.fyi/datasets/nces-ccd.md) (34 items, Education (National)): Why summing NCES CCD school enrollment doesn't match district or state totals
+- [FFIEC Home Mortgage Disclosure Act (HMDA)](https://kickstand.fyi/datasets/hmda.md) (31 items, Housing & Lending): Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis
+- [FBI Crime Data (UCR / NIBRS)](https://kickstand.fyi/datasets/fbi-ucr-nibrs.md) (31 items, Crime & Policing): Why you can't compare raw FBI crime totals across the 2021 NIBRS transition
+- [NYC 311 Service Requests](https://kickstand.fyi/datasets/nyc-311.md) (33 items, Municipal Services): Why NYC 311 request counts don't measure underlying neighborhood need
+- [NOAA Global Historical Climatology Network (GHCN-Daily)](https://kickstand.fyi/datasets/noaa-ghcn-daily.md) (10 items, Climate & Weather): Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics
+- [IRS Statistics of Income (SOI) ZIP Code Data](https://kickstand.fyi/datasets/irs-zip-soi.md) (10 items, Tax & Income): Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns
+- [Chicago Crimes — 2001 to Present](https://kickstand.fyi/datasets/chi-ijzp-q8t2.md) (6 items, Crime & Policing): Why deduplicating Chicago Crimes by case number undercounts homicides
+- [UCDP Georeferenced Event Dataset (GED)](https://kickstand.fyi/datasets/ucdp-ged.md) (14 items, Global Conflict): Why UCDP GED point coordinates can't be mapped to exact towns without checking where_prec
+
+## Plain-Language Problem Guides
+- [Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error](https://kickstand.fyi/problems/acs-5year-overlapping-periods-margin-of-error.md)
+- [Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up](https://kickstand.fyi/problems/bls-qcew-suppressed-zeros-disclosure-code-n.md)
+- [Why summing FEC bulk contribution rows double-counts donations and still misses total receipts](https://kickstand.fyi/problems/fec-bulk-memo-rows-amended-filings-double-counting.md)
+- [Why you can't rank neighborhoods or track multi-year trends with CDC PLACES](https://kickstand.fyi/problems/cdc-places-modeled-estimates-trends-and-rankings.md)
+- [Why summing NCES CCD school enrollment doesn't match district or state totals](https://kickstand.fyi/problems/nces-ccd-summing-schools-for-district-state-totals.md)
+- [Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis](https://kickstand.fyi/problems/hmda-public-data-missing-credit-scores-underwriting.md)
+- [Why you can't compare raw FBI crime totals across the 2021 NIBRS transition](https://kickstand.fyi/problems/fbi-nibrs-2021-transition-coverage-break.md)
+- [Why NYC 311 request counts don't measure underlying neighborhood need](https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need.md)
+- [Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics](https://kickstand.fyi/problems/ghcn-daily-9999-missing-sentinel-quality-flags.md)
+- [Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns](https://kickstand.fyi/problems/irs-soi-zip-00000-state-totals-99999-pooled-returns.md)
+- [Why deduplicating Chicago Crimes by case number undercounts homicides](https://kickstand.fyi/problems/chicago-crimes-homicide-deduplication-case-number.md)
+- [Why UCDP GED point coordinates can't be mapped to exact towns without checking where_prec](https://kickstand.fyi/problems/ucdp-ged-centroid-coordinates-where-prec.md)
