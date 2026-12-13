@@ -60,6 +60,18 @@
   <section class="v2-section">
     <div class="v2-section__head">
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
+    </div>
+    <p style="margin:0 0 0.75rem;color:var(--muted);"><strong>First public baseline (qwen2.5:7b (local Ollama, offline, $0 API spend)):</strong> A raw local 7B model without retrieval or steering gets only 1 of 24 civic questions defensible in either register (passing only NOAA GHCN-Daily sentinel/unit math) while missing most traps and raising false alarms on half of clean controls. This is the public floor for contributors to beat.</p>
+    <div class="v2-table-wrap" style="margin-bottom:1.25rem;">
+      <table class="v2-table">
+        <thead><tr><th>Register</th><th>Traps caught</th><th>Defensible</th><th>Control false alarms</th><th>Failures</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Plain language</strong></td><td>7 / 20 (35%)</td><td>1 / 24 (4%)</td><td>2 / 4</td><td>0</td></tr>
+          <tr><td><strong>Named source</strong></td><td>8 / 20 (40%)</td><td>1 / 24 (4%)</td><td>2 / 4</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="v2-section__head" style="margin-top:0.5rem;">
       <span class="v2-inline-meta">24 cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
     </div>
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
