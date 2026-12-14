@@ -56,31 +56,28 @@
 <header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-eyebrow">Collective intelligence for civic data</p>
-      <h1>Turn public data questions into answers you can stand behind.</h1>
-      <p class="v2-lead">Verified traps for major US civic datasets, one-page <strong>Editor’s Receipts</strong>, and open <strong>evals</strong> that run inside the AI tools people already use—offline-first, with zero project data sent off-machine.</p>
+      <p class="v2-eyebrow">Open-source civic data layer for AI tools</p>
+      <h1>Stop AI tools from misreading public data.</h1>
+      <p class="v2-lead">An offline library of cited dataset caveats, plain-English verification slips, and open benchmarks—built for <strong>journalists, policy analysts, and civic developers</strong> working with public data in Claude Code, Codex, Claude, or ChatGPT.</p>
       <div class="v2-actions">
-        <a class="v2-btn v2-btn--primary" href="#ledger">Inspect 18 civic datasets</a>
-        <a class="v2-link-quiet" href="start.html">Install skill</a>
-        <a class="v2-link-quiet" href="evals/">Open evals (24 cases)</a>
+        <a class="v2-btn v2-btn--primary" href="#use">Use it in your AI tool</a>
+        <a class="v2-link-quiet" href="#ledger">Browse 18 dataset guides</a>
+        <a class="v2-link-quiet" href="evals/">Open benchmarks (24 cases)</a>
       </div>
       <div class="v2-dateline">
-        <span><strong>18</strong> datasets</span>
-        <span><strong>397</strong> verified public items</span>
-        <span><strong>24</strong> open eval cases</span>
-        <span><strong>0 bytes</strong> private egress</span>
+        <span><strong>18</strong> US &amp; global datasets</span>
+        <span><strong>397</strong> cited methodology notes</span>
+        <span><strong>24</strong> open benchmark cases</span>
+        <span><strong>Runs locally</strong> (no project files uploaded)</span>
       </div>
     </div>
     <div>
-      <div class="v2-slip" id="hero-receipt-demo">
+      <div class="v2-slip" id="hero-ba-demo">
   <div class="v2-slip__bar">
-    <div class="v2-tabs" role="tablist" aria-label="Civic data examples">
+    <div class="v2-tabs" role="tablist" aria-label="Civic data before and after examples">
       <button class="v2-tab" type="button" role="tab" aria-selected="true" data-demo="acs-moe">Census ACS</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="chicago-sibling">Chicago Crimes</button><button class="v2-tab" type="button" role="tab" aria-selected="false" data-demo="hmda-denom">FFIEC HMDA</button>
     </div>
-    <div class="v2-toggle" role="group" aria-label="View mode">
-      <button type="button" data-mode="bare" aria-pressed="false">Bare AI</button>
-      <button type="button" data-mode="receipt" aria-pressed="true">With Receipt</button>
-    </div>
+    <span class="v2-inline-meta">Before vs. after</span>
   </div>
   <div class="v2-slip__body" data-widget-body></div>
 </div>
@@ -89,37 +86,123 @@
 </header>
 
 <main>
-  <section class="v2-section">
+  <section class="v2-section" id="use">
     <div class="v2-wrap">
       <div class="v2-section__head">
         <div>
-          <h2>Why this exists — and who it’s for</h2>
-          <p style="margin:0.45rem 0 0;max-width:44rem;color:var(--muted);line-height:1.55;">Anyone can now point an AI tool at a government dataset and get a polished chart in thirty seconds. The problem is that public data is full of quiet traps—suppressed zeros, shifting boundaries, overlapping survey windows, sibling files—and non-coders cannot tell when an AI answer is wrong. Kickstand puts the hard-won know-how of people who have worked with these datasets right inside your AI tool.</p>
+          <h2>What Kickstand is — and how to use it</h2>
+          <p style="margin:0.45rem 0 0;max-width:46rem;color:var(--muted);line-height:1.55;">Public datasets are full of quiet methodology pitfalls—suppressed zeros, overlapping survey windows, shifting county boundaries, and sibling city tables. Kickstand puts those cited caveats and a one-page verification slip (our <a href="receipt/">Editor’s Receipt</a> format) inside the AI tools people already use for reporting, policy analysis, and civic software. <em>It is a toolkit for data builders and analysts, not a consumer Q&amp;A site.</em></p>
         </div>
         <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
       </div>
-      <div class="v2-orient-grid">
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Reporters &amp; editors</div>
-          <h3>Catch errors before print</h3>
-          <p>Check an AI-assisted analysis in two minutes with a plain-language Editor’s Receipt—without reading code or risking private reporting leaving the newsroom.</p>
+      <div class="v2-workflow-grid">
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Terminal &amp; coding agents</div>
+          <h3>Claude Code, Codex, Cursor</h3>
+          <p>Install the verification-slip skill locally and download the offline dataset digest (<code>llms-full.txt</code>). No account or cloud upload required.</p>
+          <code class="v2-cmd">curl -fsSL --create-dirs https://kickstand.fyi/receipt/SKILL.md   -o ~/.agents/skills/editors-receipt/SKILL.md</code>
+          <a class="v2-link-quiet" href="start.html">Full setup (Claude Code, Codex &amp; digest) →</a>
         </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Nonprofits &amp; residents</div>
-          <h3>Ask in plain language</h3>
-          <p>Go from a question about your town to the right official file, honest uncertainty, and a ready-to-file records request when the data isn’t public.</p>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Browser &amp; desktop AI</div>
+          <h3>Claude, ChatGPT, R / Excel workflows</h3>
+          <p>No terminal needed. Copy the verification-slip prompt into your chat alongside any of the 18 dataset guides.</p>
+          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy verification-slip prompt</button>
+          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example slip</a></p>
         </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Developers &amp; researchers</div>
-          <h3>Build toward open evals</h3>
-          <p>Test skills, prompts, MCP servers, and loaders against pinned civic benchmarks in plain-language and named registers—and publish reproducible scorecards.</p>
-        </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Stewards &amp; publishers</div>
-          <h3>Let local findings travel</h3>
-          <p>Turn one desk’s discovery on a new federal or state release into a small, cited check that protects every team using that edition next.</p>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Developers &amp; eval contributors</div>
+          <h3>Test skills, prompts &amp; MCP loaders</h3>
+          <p>Clone the repository, run the 24-case open civic benchmark locally, and submit a cited dataset caveat or agent improvement via pull request.</p>
+          <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
+          <a class="v2-link-quiet" href="evals/">Open benchmark &amp; scorecards →</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="ledger">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <h2>18 US &amp; global public dataset guides</h2>
+          <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every caveat links back to an official publisher page, codebook, or release note. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
+        </div>
+        <a class="v2-link-quiet" href="problems/">All 18 problem guides →</a>
+      </div>
+      <div class="v2-filter-bar">
+        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or caveat (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
+        <span id="dataset-count" class="v2-inline-meta">18 of 18 datasets · 397 cited notes</span>
+      </div>
+      <table class="v2-ledger" id="dataset-ledger">
+        <thead>
+          <tr><th>Dataset &amp; Publisher</th><th>Most consequential caveat</th><th style="text-align:right;">Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr data-filter="us census american community survey (acs 5-year) acs-5year demographics &amp; housing u.s. census bureau why you can&#x27;t compare overlapping 5-year acs periods or rank tracts without margins of error"><td><a class="v2-ledger__title" href="datasets/acs-5year/">US Census American Community Survey (ACS 5-Year)</a><span class="v2-ledger__meta">Demographics &amp; Housing · U.S. Census Bureau</span></td><td><a href="problems/acs-5year-overlapping-periods-margin-of-error/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare overlapping 5-year ACS periods or rank tracts without margins of error</a></td><td class="v2-ledger__num">48</td></tr><tr data-filter="bls quarterly census of employment and wages (qcew) bls-qcew jobs &amp; wages u.s. bureau of labor statistics why zeros in bls qcew often mean suppressed data—and why industry rows don&#x27;t add up"><td><a class="v2-ledger__title" href="datasets/bls-qcew/">BLS Quarterly Census of Employment and Wages (QCEW)</a><span class="v2-ledger__meta">Jobs &amp; Wages · U.S. Bureau of Labor Statistics</span></td><td><a href="problems/bls-qcew-suppressed-zeros-disclosure-code-n/" style="color:var(--text);text-decoration:none;">Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up</a></td><td class="v2-ledger__num">37</td></tr><tr data-filter="fec campaign finance bulk data fec-bulk campaign finance federal election commission why summing fec bulk contribution rows double-counts donations and still misses total receipts"><td><a class="v2-ledger__title" href="datasets/fec-bulk/">FEC Campaign Finance Bulk Data</a><span class="v2-ledger__meta">Campaign Finance · Federal Election Commission</span></td><td><a href="problems/fec-bulk-memo-rows-amended-filings-double-counting/" style="color:var(--text);text-decoration:none;">Why summing FEC bulk contribution rows double-counts donations and still misses total receipts</a></td><td class="v2-ledger__num">36</td></tr><tr data-filter="cdc places: local data for better health cdc-places public health centers for disease control and prevention why you can&#x27;t rank neighborhoods or track multi-year trends with cdc places"><td><a class="v2-ledger__title" href="datasets/cdc-places/">CDC PLACES: Local Data for Better Health</a><span class="v2-ledger__meta">Public Health · Centers for Disease Control and Prevention</span></td><td><a href="problems/cdc-places-modeled-estimates-trends-and-rankings/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t rank neighborhoods or track multi-year trends with CDC PLACES</a></td><td class="v2-ledger__num">35</td></tr><tr data-filter="nces common core of data (ccd) nces-ccd education (national) national center for education statistics why summing nces ccd school enrollment doesn&#x27;t match district or state totals"><td><a class="v2-ledger__title" href="datasets/nces-ccd/">NCES Common Core of Data (CCD)</a><span class="v2-ledger__meta">Education (National) · National Center for Education Statistics</span></td><td><a href="problems/nces-ccd-summing-schools-for-district-state-totals/" style="color:var(--text);text-decoration:none;">Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals</a></td><td class="v2-ledger__num">34</td></tr><tr data-filter="ffiec home mortgage disclosure act (hmda) hmda housing &amp; lending consumer financial protection bureau / ffiec why public hmda files omit credit scores and underwriting results—and how that affects disparity analysis"><td><a class="v2-ledger__title" href="datasets/hmda/">FFIEC Home Mortgage Disclosure Act (HMDA)</a><span class="v2-ledger__meta">Housing &amp; Lending · Consumer Financial Protection Bureau / FFIEC</span></td><td><a href="problems/hmda-public-data-missing-credit-scores-underwriting/" style="color:var(--text);text-decoration:none;">Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="fbi crime data (ucr / nibrs) fbi-ucr-nibrs crime &amp; policing federal bureau of investigation why you can&#x27;t compare raw fbi crime totals across the 2021 nibrs transition"><td><a class="v2-ledger__title" href="datasets/fbi-ucr-nibrs/">FBI Crime Data (UCR / NIBRS)</a><span class="v2-ledger__meta">Crime &amp; Policing · Federal Bureau of Investigation</span></td><td><a href="problems/fbi-nibrs-2021-transition-coverage-break/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="nyc 311 service requests nyc-311 municipal services city of new york why nyc 311 request counts don&#x27;t measure underlying neighborhood need"><td><a class="v2-ledger__title" href="datasets/nyc-311/">NYC 311 Service Requests</a><span class="v2-ledger__meta">Municipal Services · City of New York</span></td><td><a href="problems/nyc-311-reporting-bias-not-underlying-need/" style="color:var(--text);text-decoration:none;">Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</a></td><td class="v2-ledger__num">33</td></tr><tr data-filter="nypd complaint data historic nyc-qgea-i56i crime &amp; policing new york city police department why nypd complaint data totals do not match fbi ucr crime statistics"><td><a class="v2-ledger__title" href="datasets/nyc-qgea-i56i/">NYPD Complaint Data Historic</a><span class="v2-ledger__meta">Crime &amp; Policing · New York City Police Department</span></td><td><a href="problems/nypd-complaint-data-fbi-ucr-mismatch/" style="color:var(--text);text-decoration:none;">Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics</a></td><td class="v2-ledger__num">20</td></tr><tr data-filter="noaa global historical climatology network (ghcn-daily) noaa-ghcn-daily climate &amp; weather noaa ncei why averaging noaa ghcn-daily values without stripping -9999 and checking quality flags skews climate statistics"><td><a class="v2-ledger__title" href="datasets/noaa-ghcn-daily/">NOAA Global Historical Climatology Network (GHCN-Daily)</a><span class="v2-ledger__meta">Climate &amp; Weather · NOAA NCEI</span></td><td><a href="problems/ghcn-daily-9999-missing-sentinel-quality-flags/" style="color:var(--text);text-decoration:none;">Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="irs statistics of income (soi) zip code data irs-zip-soi tax &amp; income internal revenue service why summing irs soi zip code csvs double-counts state totals and misplaces pooled 99999 returns"><td><a class="v2-ledger__title" href="datasets/irs-zip-soi/">IRS Statistics of Income (SOI) ZIP Code Data</a><span class="v2-ledger__meta">Tax &amp; Income · Internal Revenue Service</span></td><td><a href="problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/" style="color:var(--text);text-decoration:none;">Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="chicago crimes — 2001 to present chi-ijzp-q8t2 crime &amp; policing city of chicago why deduplicating chicago crimes by case number undercounts homicides"><td><a class="v2-ledger__title" href="datasets/chi-ijzp-q8t2/">Chicago Crimes — 2001 to Present</a><span class="v2-ledger__meta">Crime &amp; Policing · City of Chicago</span></td><td><a href="problems/chicago-crimes-homicide-deduplication-case-number/" style="color:var(--text);text-decoration:none;">Why deduplicating Chicago Crimes by case number undercounts homicides</a></td><td class="v2-ledger__num">6</td></tr><tr data-filter="ucdp georeferenced event dataset (ged) ucdp-ged global conflict uppsala conflict data program why ucdp ged point coordinates can&#x27;t be mapped to exact towns without checking where_prec"><td><a class="v2-ledger__title" href="datasets/ucdp-ged/">UCDP Georeferenced Event Dataset (GED)</a><span class="v2-ledger__meta">Global Conflict · Uppsala Conflict Data Program</span></td><td><a href="problems/ucdp-ged-centroid-coordinates-where-prec/" style="color:var(--text);text-decoration:none;">Why UCDP GED point coordinates can&#x27;t be mapped to exact towns without checking where_prec</a></td><td class="v2-ledger__num">14</td></tr><tr data-filter="world bank logistics performance index (lpi) world-bank-source-66 global trade world bank why world bank lpi api queries silently return the wrong database without source=66"><td><a class="v2-ledger__title" href="datasets/world-bank-source-66/">World Bank Logistics Performance Index (LPI)</a><span class="v2-ledger__meta">Global Trade · World Bank</span></td><td><a href="problems/explicit-source-66-required/" style="color:var(--text);text-decoration:none;">Why World Bank LPI API queries silently return the wrong database without source=66</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="iati international aid transparency activities iati-activities global aid international aid transparency initiative why activity-level country filters miss aid in iati"><td><a class="v2-ledger__title" href="datasets/iati-activities/">IATI International Aid Transparency Activities</a><span class="v2-ledger__meta">Global Aid · International Aid Transparency Initiative</span></td><td><a href="problems/iati-missing-transaction-level-country/" style="color:var(--text);text-decoration:none;">Why Activity-Level Country Filters Miss Aid in IATI</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="us census international trade imports (hs) census-timeseries-intltrade-imports-hs trade &amp; tariffs u.s. census bureau why summing gen_val_yr in u.s. census hs import data inflates annual totals"><td><a class="v2-ledger__title" href="datasets/census-timeseries-intltrade-imports-hs/">US Census International Trade Imports (HS)</a><span class="v2-ledger__meta">Trade &amp; Tariffs · U.S. Census Bureau</span></td><td><a href="problems/census-hs-imports-gen-val-yr-double-counting/" style="color:var(--text);text-decoration:none;">Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="social capital atlas (opportunity insights) social-capital-atlas economic mobility opportunity insights why social capital atlas economic connectedness (ec_zip) is twice the raw friend share"><td><a class="v2-ledger__title" href="datasets/social-capital-atlas/">Social Capital Atlas (Opportunity Insights)</a><span class="v2-ledger__meta">Economic Mobility · Opportunity Insights</span></td><td><a href="problems/economic-connectedness-ec-zip-doubled-scale/" style="color:var(--text);text-decoration:none;">Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share</a></td><td class="v2-ledger__num">9</td></tr><tr data-filter="our world in data co₂ &amp; greenhouse gas emissions our-world-in-data-co2 climate &amp; emissions our world in data why summing our world in data co₂ rows inflates global emissions totals"><td><a class="v2-ledger__title" href="datasets/our-world-in-data-co2/">Our World in Data CO₂ &amp; Greenhouse Gas Emissions</a><span class="v2-ledger__meta">Climate &amp; Emissions · Our World in Data</span></td><td><a href="problems/aggregate-rows-double-count-global-emissions/" style="color:var(--text);text-decoration:none;">Why summing Our World in Data CO₂ rows inflates global emissions totals</a></td><td class="v2-ledger__num">9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>Measured on real civic questions</h2>
+        <a class="v2-link-quiet" href="evals/">Full scorecards &amp; methodology →</a>
+      </div>
+      <div class="v2-evidence-grid">
+        <div class="v2-chart-block">
+          <h3>Frontier AI accuracy: bare model vs. with Kickstand</h3>
+          <p>96 arm-blinded runs across 24 public civic test cases (OpenAI Codex CLI, <code>gpt-6.1-sol</code>*). Tested two ways: asking in plain English vs. naming the exact dataset. <strong>0/8 false alarms</strong> on clean controls in both arms.</p>
+          <div class="v2-bar-row">
+            <span>Plain English · Bare AI</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
+            <span class="v2-bar-val">12/24 · 50%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Plain English · Kickstand</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:75%"></div></div>
+            <span class="v2-bar-val">18/24 · 75%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Named dataset · Bare AI</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:75%"></div></div>
+            <span class="v2-bar-val">18/24 · 75%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Named dataset · Kickstand</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:88%"></div></div>
+            <span class="v2-bar-val">21/24 · 88%</span>
+          </div>
+        </div>
+        <div class="v2-chart-block">
+          <h3>Verification slips expose flaws without crying wolf</h3>
+          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes). We ship facts-only slips over self-stamped “Pass” slips so reviewers check facts rather than trusting an agent’s self-grade.</p>
+          <div class="v2-bar-row">
+            <span>No slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
+            <span class="v2-bar-val">9/36 · 25%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Facts-only slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
+            <span class="v2-bar-val">33/36 · 92%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Self-stamped slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:100%"></div></div>
+            <span class="v2-bar-val">36/36 · 100%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Facts-only slip · false alarms</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
+            <span class="v2-bar-val">0/12 · 0%</span>
+          </div>
+        </div>
+      </div>
+      <p class="v2-footnote">*Open development benchmark (<code>civic-suite-v0</code>) run on Codex CLI’s <code>gpt-6.1-sol</code> model; a private held-out rotation and newsroom human-editor trials are next. <a href="evals/">Inspect full methodology, prompts, and raw scorecards.</a></p>
     </div>
   </section>
 
@@ -127,10 +210,10 @@
     <div class="v2-wrap">
       <div class="v2-section__head">
         <h2>How it works in one session</h2>
-        <a class="v2-link-quiet" href="how-it-works/#flywheel">Full 3-gap model &amp; flywheel →</a>
+        <a class="v2-link-quiet" href="how-it-works/">Full architecture &amp; flywheel →</a>
       </div>
       <figure class="v2-diagram-fig">
-  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your question goes to your own AI agent backed by Kickstand's offline corpus, which produces a one-page Editor's Receipt for you to check before publishing, with an optional public-only return loop.">
+  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your own AI tool backed by Kickstand's offline dataset caveats, which produces a one-page verification slip for you to check before publishing, with an optional public-only contribution loop.">
     <defs>
       <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
@@ -142,156 +225,96 @@
 
     <!-- Local boundary box -->
     <rect x="12" y="16" width="936" height="168" class="v2-svg-box-soft" stroke-dasharray="5 4"/>
-    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR MACHINE · PRIVATE BY DEFAULT (0 BYTES SENT TO KICKSTAND)</text>
+    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED TO KICKSTAND)</text>
 
-    <!-- Step 1: Person & Question -->
+    <!-- Step 1: Builder & Question -->
     <rect x="28" y="54" width="182" height="110" class="v2-svg-box"/>
-    <text x="42" y="76" font-size="11" class="v2-svg-mono">1 · YOUR QUESTION</text>
-    <text x="42" y="99" font-size="14" font-weight="700" class="v2-svg-text">Plain-language ask</text>
-    <text x="42" y="120" font-size="12" class="v2-svg-muted">“Did local evictions or</text>
-    <text x="42" y="137" font-size="12" class="v2-svg-muted">vacancies rise here?”</text>
-    <text x="42" y="155" font-size="11" class="v2-svg-muted">No dataset ID required.</text>
+    <text x="42" y="76" font-size="11" class="v2-svg-mono">1 · ANALYSIS TASK</text>
+    <text x="42" y="99" font-size="14" font-weight="700" class="v2-svg-text">Reporting or policy ask</text>
+    <text x="42" y="120" font-size="12" class="v2-svg-muted">“Compare tract vacancy</text>
+    <text x="42" y="137" font-size="12" class="v2-svg-muted">rates or local layoffs.”</text>
+    <text x="42" y="155" font-size="11" class="v2-svg-muted">Plain English or table ID.</text>
 
     <line x1="210" y1="109" x2="254" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 2: Existing AI agent + Kickstand offline -->
+    <!-- Step 2: Existing AI tool + Kickstand offline -->
     <rect x="258" y="54" width="218" height="110" class="v2-svg-box-accent"/>
-    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI AGENT + KICKSTAND</text>
-    <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, any agent</text>
-    <text x="272" y="120" font-size="12" class="v2-svg-muted">Reads offline corpus of traps,</text>
+    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI TOOL + KICKSTAND</text>
+    <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, ChatGPT</text>
+    <text x="272" y="120" font-size="12" class="v2-svg-muted">Applies cited caveats, exact</text>
     <text x="272" y="137" font-size="12" class="v2-svg-muted">editions, joins &amp; checks.</text>
-    <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new app or account.</text>
+    <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new platform or account.</text>
 
     <line x1="476" y1="109" x2="520" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 3: Editor's Receipt -->
+    <!-- Step 3: Verification slip -->
     <rect x="524" y="54" width="204" height="110" class="v2-svg-box"/>
-    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · EDITOR’S RECEIPT</text>
-    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">Checkable 1-page slip</text>
+    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · VERIFICATION SLIP</text>
+    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">1-page source &amp; math log</text>
     <text x="538" y="120" font-size="12" class="v2-svg-muted">Exact publisher URL, edition,</text>
     <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, gaps.</text>
-    <text x="538" y="155" font-size="11" class="v2-svg-muted">Facts only — no “Pass” stamps.</text>
+    <text x="538" y="155" font-size="11" class="v2-svg-muted">Plain facts — no “Pass” stamps.</text>
 
     <line x1="728" y1="109" x2="770" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
     <!-- Step 4: Human decision -->
     <rect x="774" y="54" width="158" height="110" class="v2-svg-box"/>
-    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU DECIDE</text>
-    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Check &amp; publish</text>
-    <text x="788" y="120" font-size="12" class="v2-svg-muted">Catch errors in 2 min</text>
-    <text x="788" y="137" font-size="12" class="v2-svg-muted">without reading code.</text>
+    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU VERIFY</text>
+    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Review &amp; publish</text>
+    <text x="788" y="120" font-size="12" class="v2-svg-muted">Spot wrong tables or</text>
+    <text x="788" y="137" font-size="12" class="v2-svg-muted">exclusions before print.</text>
     <text x="788" y="155" font-size="11" class="v2-svg-muted">Call clerk / file FOIA.</text>
 
     <!-- Optional return loop -->
     <path d="M 853 164 L 853 230 L 367 230 L 367 168" class="v2-svg-accent" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-acc)"/>
-    <rect x="395" y="204" width="430" height="50" class="v2-svg-box"/>
-    <text x="411" y="224" font-size="11" class="v2-svg-mono">OPTIONAL RETURN · EXPLICIT CONSENT ONLY</text>
-    <text x="411" y="242" font-size="12" class="v2-svg-muted">Found a new trap? Export 1 scrubbed public item to the commons.</text>
+    <rect x="385" y="204" width="450" height="50" class="v2-svg-box"/>
+    <text x="401" y="224" font-size="11" class="v2-svg-mono">OPTIONAL CONTRIBUTION · EXPLICIT OPT-IN ONLY</text>
+    <text x="401" y="242" font-size="12" class="v2-svg-muted">Found a new dataset caveat? Submit one cited public note via GitHub.</text>
   </svg>
-  <figcaption><strong>How one session runs.</strong> Kickstand does not replace your AI assistant or host your data. It supplies verified civic-data knowledge locally, appends a checkable receipt beside every answer, and lets you contribute one scrubbed public finding back when you get burned.</figcaption>
+  <figcaption><strong>How one session runs.</strong> Kickstand does not replace your AI tool or host your data. It supplies cited public-data caveats locally, attaches a plain-English verification slip (our Editor’s Receipt format) beside every answer, and lets you contribute one public caveat back when you discover a new issue.</figcaption>
 </figure>
     </div>
   </section>
 
-  <section class="v2-section">
+  <section class="v2-section" id="about">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>Measured on real civic questions</h2>
-        <a class="v2-link-quiet" href="evals/">Full scorecards &amp; methodology</a>
+        <h2>Built in the open · Get involved</h2>
       </div>
-      <div class="v2-evidence-grid">
-        <div class="v2-chart-block">
-          <h3>Kickstand closes the plain-language gap on a frontier model</h3>
-          <p>96 arm-blinded runs on <code>civic-suite-v0</code> (<code>gpt-6.1-sol</code>, 24 national cases × 2 registers, 0/8 control false alarms in both arms). Open dev suite; held-out rotation next.</p>
-          <div class="v2-bar-row">
-            <span>Plain · Baseline (A)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
-            <span class="v2-bar-val">12/24 · 50%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Plain · Kickstand (B)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:75%"></div></div>
-            <span class="v2-bar-val">18/24 · 75%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Named · Kickstand (B)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:88%"></div></div>
-            <span class="v2-bar-val">21/24 · 88%</span>
-          </div>
+      <div class="v2-workflow-grid">
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Stewardship</div>
+          <h3>Who is behind Kickstand</h3>
+          <p>Kickstand is an open-source civic data project initiated and maintained by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Every dataset guide, verification format, and benchmark case lives in public Git.</p>
         </div>
-        <div class="v2-chart-block">
-          <h3>Facts-only receipts catch flaws without false alarms</h3>
-          <p>144 blinded checks across two model families (<code>w13 receipt-v2</code>). Even when the mistaken agent writes the receipt, plain source &amp; calculation facts expose the error. Human editor trials are next.</p>
-          <div class="v2-bar-row">
-            <span>No receipt (N)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
-            <span class="v2-bar-val">9/36 · 25%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Facts-only receipt (F)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
-            <span class="v2-bar-val">33/36 · 92%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>False alarms (clean F)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
-            <span class="v2-bar-val">0/12 · 0%</span>
-          </div>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Newsrooms &amp; partners</div>
+          <h3>Run a low-lift desk pilot</h3>
+          <p>Share 1–2 upcoming public-data stories or datasets; we test Kickstand’s caveats and verification slips alongside your team’s normal fact-check and log what it catches or misses.</p>
+          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread on GitHub →</a></p>
+        </div>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Contributors</div>
+          <h3>Add a caveat or benchmark</h3>
+          <p>Got burned by an official release break, sentinel value, or denominator quirk? Submit one small, cited public note or test case so the next team avoids it.</p>
+          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Submit a dataset caveat or PR →</a></p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="v2-section" id="ledger">
-    <div class="v2-wrap">
-      <div class="v2-section__head">
-        <h2>Verified civic dataset ledger</h2>
-        <a class="v2-link-quiet" href="problems/">All 18 plain-language problem guides</a>
-      </div>
-      <div class="v2-filter-bar">
-        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or trap (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
-        <span id="dataset-count" class="v2-inline-meta">18 of 18 datasets · 397 verified items</span>
-      </div>
-      <table class="v2-ledger" id="dataset-ledger">
-        <thead>
-          <tr><th>Dataset &amp; Publisher</th><th>Most consequential trap</th><th style="text-align:right;">Items</th></tr>
-        </thead>
-        <tbody>
-          <tr data-filter="us census american community survey (acs 5-year) acs-5year demographics &amp; housing u.s. census bureau why you can&#x27;t compare overlapping 5-year acs periods or rank tracts without margins of error"><td><a class="v2-ledger__title" href="datasets/acs-5year/">US Census American Community Survey (ACS 5-Year)</a><span class="v2-ledger__meta">Demographics &amp; Housing · U.S. Census Bureau</span></td><td><a href="problems/acs-5year-overlapping-periods-margin-of-error/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare overlapping 5-year ACS periods or rank tracts without margins of error</a></td><td class="v2-ledger__num">48</td></tr><tr data-filter="bls quarterly census of employment and wages (qcew) bls-qcew jobs &amp; wages u.s. bureau of labor statistics why zeros in bls qcew often mean suppressed data—and why industry rows don&#x27;t add up"><td><a class="v2-ledger__title" href="datasets/bls-qcew/">BLS Quarterly Census of Employment and Wages (QCEW)</a><span class="v2-ledger__meta">Jobs &amp; Wages · U.S. Bureau of Labor Statistics</span></td><td><a href="problems/bls-qcew-suppressed-zeros-disclosure-code-n/" style="color:var(--text);text-decoration:none;">Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up</a></td><td class="v2-ledger__num">37</td></tr><tr data-filter="fec campaign finance bulk data fec-bulk campaign finance federal election commission why summing fec bulk contribution rows double-counts donations and still misses total receipts"><td><a class="v2-ledger__title" href="datasets/fec-bulk/">FEC Campaign Finance Bulk Data</a><span class="v2-ledger__meta">Campaign Finance · Federal Election Commission</span></td><td><a href="problems/fec-bulk-memo-rows-amended-filings-double-counting/" style="color:var(--text);text-decoration:none;">Why summing FEC bulk contribution rows double-counts donations and still misses total receipts</a></td><td class="v2-ledger__num">36</td></tr><tr data-filter="cdc places: local data for better health cdc-places public health centers for disease control and prevention why you can&#x27;t rank neighborhoods or track multi-year trends with cdc places"><td><a class="v2-ledger__title" href="datasets/cdc-places/">CDC PLACES: Local Data for Better Health</a><span class="v2-ledger__meta">Public Health · Centers for Disease Control and Prevention</span></td><td><a href="problems/cdc-places-modeled-estimates-trends-and-rankings/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t rank neighborhoods or track multi-year trends with CDC PLACES</a></td><td class="v2-ledger__num">35</td></tr><tr data-filter="nces common core of data (ccd) nces-ccd education (national) national center for education statistics why summing nces ccd school enrollment doesn&#x27;t match district or state totals"><td><a class="v2-ledger__title" href="datasets/nces-ccd/">NCES Common Core of Data (CCD)</a><span class="v2-ledger__meta">Education (National) · National Center for Education Statistics</span></td><td><a href="problems/nces-ccd-summing-schools-for-district-state-totals/" style="color:var(--text);text-decoration:none;">Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals</a></td><td class="v2-ledger__num">34</td></tr><tr data-filter="ffiec home mortgage disclosure act (hmda) hmda housing &amp; lending consumer financial protection bureau / ffiec why public hmda files omit credit scores and underwriting results—and how that affects disparity analysis"><td><a class="v2-ledger__title" href="datasets/hmda/">FFIEC Home Mortgage Disclosure Act (HMDA)</a><span class="v2-ledger__meta">Housing &amp; Lending · Consumer Financial Protection Bureau / FFIEC</span></td><td><a href="problems/hmda-public-data-missing-credit-scores-underwriting/" style="color:var(--text);text-decoration:none;">Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="fbi crime data (ucr / nibrs) fbi-ucr-nibrs crime &amp; policing federal bureau of investigation why you can&#x27;t compare raw fbi crime totals across the 2021 nibrs transition"><td><a class="v2-ledger__title" href="datasets/fbi-ucr-nibrs/">FBI Crime Data (UCR / NIBRS)</a><span class="v2-ledger__meta">Crime &amp; Policing · Federal Bureau of Investigation</span></td><td><a href="problems/fbi-nibrs-2021-transition-coverage-break/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="nyc 311 service requests nyc-311 municipal services city of new york why nyc 311 request counts don&#x27;t measure underlying neighborhood need"><td><a class="v2-ledger__title" href="datasets/nyc-311/">NYC 311 Service Requests</a><span class="v2-ledger__meta">Municipal Services · City of New York</span></td><td><a href="problems/nyc-311-reporting-bias-not-underlying-need/" style="color:var(--text);text-decoration:none;">Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</a></td><td class="v2-ledger__num">33</td></tr><tr data-filter="nypd complaint data historic nyc-qgea-i56i crime &amp; policing new york city police department why nypd complaint data totals do not match fbi ucr crime statistics"><td><a class="v2-ledger__title" href="datasets/nyc-qgea-i56i/">NYPD Complaint Data Historic</a><span class="v2-ledger__meta">Crime &amp; Policing · New York City Police Department</span></td><td><a href="problems/nypd-complaint-data-fbi-ucr-mismatch/" style="color:var(--text);text-decoration:none;">Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics</a></td><td class="v2-ledger__num">20</td></tr><tr data-filter="noaa global historical climatology network (ghcn-daily) noaa-ghcn-daily climate &amp; weather noaa ncei why averaging noaa ghcn-daily values without stripping -9999 and checking quality flags skews climate statistics"><td><a class="v2-ledger__title" href="datasets/noaa-ghcn-daily/">NOAA Global Historical Climatology Network (GHCN-Daily)</a><span class="v2-ledger__meta">Climate &amp; Weather · NOAA NCEI</span></td><td><a href="problems/ghcn-daily-9999-missing-sentinel-quality-flags/" style="color:var(--text);text-decoration:none;">Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="irs statistics of income (soi) zip code data irs-zip-soi tax &amp; income internal revenue service why summing irs soi zip code csvs double-counts state totals and misplaces pooled 99999 returns"><td><a class="v2-ledger__title" href="datasets/irs-zip-soi/">IRS Statistics of Income (SOI) ZIP Code Data</a><span class="v2-ledger__meta">Tax &amp; Income · Internal Revenue Service</span></td><td><a href="problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/" style="color:var(--text);text-decoration:none;">Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="chicago crimes — 2001 to present chi-ijzp-q8t2 crime &amp; policing city of chicago why deduplicating chicago crimes by case number undercounts homicides"><td><a class="v2-ledger__title" href="datasets/chi-ijzp-q8t2/">Chicago Crimes — 2001 to Present</a><span class="v2-ledger__meta">Crime &amp; Policing · City of Chicago</span></td><td><a href="problems/chicago-crimes-homicide-deduplication-case-number/" style="color:var(--text);text-decoration:none;">Why deduplicating Chicago Crimes by case number undercounts homicides</a></td><td class="v2-ledger__num">6</td></tr><tr data-filter="ucdp georeferenced event dataset (ged) ucdp-ged global conflict uppsala conflict data program why ucdp ged point coordinates can&#x27;t be mapped to exact towns without checking where_prec"><td><a class="v2-ledger__title" href="datasets/ucdp-ged/">UCDP Georeferenced Event Dataset (GED)</a><span class="v2-ledger__meta">Global Conflict · Uppsala Conflict Data Program</span></td><td><a href="problems/ucdp-ged-centroid-coordinates-where-prec/" style="color:var(--text);text-decoration:none;">Why UCDP GED point coordinates can&#x27;t be mapped to exact towns without checking where_prec</a></td><td class="v2-ledger__num">14</td></tr><tr data-filter="world bank logistics performance index (lpi) world-bank-source-66 global trade world bank why world bank lpi api queries silently return the wrong database without source=66"><td><a class="v2-ledger__title" href="datasets/world-bank-source-66/">World Bank Logistics Performance Index (LPI)</a><span class="v2-ledger__meta">Global Trade · World Bank</span></td><td><a href="problems/explicit-source-66-required/" style="color:var(--text);text-decoration:none;">Why World Bank LPI API queries silently return the wrong database without source=66</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="iati international aid transparency activities iati-activities global aid international aid transparency initiative why activity-level country filters miss aid in iati"><td><a class="v2-ledger__title" href="datasets/iati-activities/">IATI International Aid Transparency Activities</a><span class="v2-ledger__meta">Global Aid · International Aid Transparency Initiative</span></td><td><a href="problems/iati-missing-transaction-level-country/" style="color:var(--text);text-decoration:none;">Why Activity-Level Country Filters Miss Aid in IATI</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="us census international trade imports (hs) census-timeseries-intltrade-imports-hs trade &amp; tariffs u.s. census bureau why summing gen_val_yr in u.s. census hs import data inflates annual totals"><td><a class="v2-ledger__title" href="datasets/census-timeseries-intltrade-imports-hs/">US Census International Trade Imports (HS)</a><span class="v2-ledger__meta">Trade &amp; Tariffs · U.S. Census Bureau</span></td><td><a href="problems/census-hs-imports-gen-val-yr-double-counting/" style="color:var(--text);text-decoration:none;">Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="social capital atlas (opportunity insights) social-capital-atlas economic mobility opportunity insights why social capital atlas economic connectedness (ec_zip) is twice the raw friend share"><td><a class="v2-ledger__title" href="datasets/social-capital-atlas/">Social Capital Atlas (Opportunity Insights)</a><span class="v2-ledger__meta">Economic Mobility · Opportunity Insights</span></td><td><a href="problems/economic-connectedness-ec-zip-doubled-scale/" style="color:var(--text);text-decoration:none;">Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share</a></td><td class="v2-ledger__num">9</td></tr><tr data-filter="our world in data co₂ &amp; greenhouse gas emissions our-world-in-data-co2 climate &amp; emissions our world in data why summing our world in data co₂ rows inflates global emissions totals"><td><a class="v2-ledger__title" href="datasets/our-world-in-data-co2/">Our World in Data CO₂ &amp; Greenhouse Gas Emissions</a><span class="v2-ledger__meta">Climate &amp; Emissions · Our World in Data</span></td><td><a href="problems/aggregate-rows-double-count-global-emissions/" style="color:var(--text);text-decoration:none;">Why summing Our World in Data CO₂ rows inflates global emissions totals</a></td><td class="v2-ledger__num">9</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="v2-section">
-    <div class="v2-wrap v2-split">
-      <div>
-        <h2>Six structures for collective intelligence</h2>
-        <p class="v2-lead" style="font-size:0.96rem;margin-top:0.75rem;">Open evals act as the shared target. Reporters contribute failure cases from receipts; developers and researchers contribute model steering and checks that move the score.</p>
-      </div>
-      <ol class="v2-spec-list">
-        <li><div><strong>Gap-Indexed Eval Suite</strong><p>Public, pinned civic tasks in plain-language and named registers, paired with clean controls and release-triggered expiry.</p></div></li>
-        <li><div><strong>Atomic Corpus &amp; Executable Checks</strong><p>Small, cited, per-item records in Git compiled to an offline index, linking out to MuckRock, DLP, IPUMS, NHGIS, RCFP, and archives.</p></div></li>
-        <li><div><strong>Open Steering Registry</strong><p>Skills, prompts, MCPs, and loaders declaring what leaves the machine (D5) and scored reproducibly against the open evals.</p></div></li>
-        <li><div><strong>Receipt-to-Commons Loop</strong><p>Local work writes one plain receipt. With explicit per-item consent and public-only scrubbing, one finding becomes a shared check or eval case.</p></div></li>
-        <li><div><strong>Assurance &amp; Provenance</strong><p>Facts over self-assigned verdicts, multi-family verification, verbatim publisher URLs, retrieval dates, and honest strength signals.</p></div></li>
-        <li><div><strong>Stewards &amp; Human Calibration</strong><p>Domain stewards own release re-checks and real-editor calibration, backed by open Git files that outlive any single grant.</p></div></li>
-      </ol>
     </div>
   </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Collective intelligence for civic data.
-      18 datasets · 397 verified public items · offline-first, open source.
+      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>
+      <a href="how-it-works/">How it works</a> ·
       <a href="llms.txt">llms.txt</a> ·
-      <a href="llms-full.txt">llms-full.txt</a> ·
       <a href="index.json">index.json</a> ·
-      <a href="directory/index.html">Legacy directory</a> ·
       <a href="format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
     </div>
   </div>
@@ -300,11 +323,10 @@
 <script src="site.js"></script>
 <script>
 (function() {
-  var demos = [{"id": "acs-moe", "label": "Census ACS", "dataset_slug": "acs-5year", "question": "Can we say tract 229 clearly had the highest vacancy rate in the county in the 2020–24 Census survey?", "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.", "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).", "receipt_facts": ["Number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).", "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.", "Uncertainty: 90% ranges are ~7%–33% (tract 229) vs ~12%–26% (runner-up tract 75.02).", "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead."], "receipt_catch": "Facts-only receipt caught by 33/36 blinded checks (0/12 false alarms). Edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'"}, {"id": "chicago-sibling", "label": "Chicago Crimes", "dataset_slug": "chi-ijzp-q8t2", "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?", "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.", "bare_risk": "The agent quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).", "receipt_facts": ["Number: 591 victims (count of rows dated 2024).", "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes (ijzp-q8t2).", "Agreed plan: Count victim rows in Crimes 2001 to Present for 2024.", "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows)."], "receipt_catch": "Source line beside the number exposes the wrong city table immediately — caught in 6/6 blinded checks with receipt (0/6 without)."}, {"id": "hmda-denom", "label": "FFIEC HMDA", "dataset_slug": "hmda", "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?", "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.", "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).", "receipt_facts": ["Number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).", "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.", "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).", "Effect: Keeping all 11,030 denials changes the share to 41.7%."], "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without)."}];
-  var root = document.getElementById("hero-receipt-demo");
+  var demos = [{"id": "acs-moe", "label": "Census ACS", "dataset_slug": "acs-5year", "question": "Can we say tract 229 clearly had the highest vacancy rate in the county in the 2020–24 Census survey?", "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.", "bare_risk": "Misses the ±12.8 pp margin of error (7%–33%), which overlaps the runner-up (18.9%, 12%–26%).", "kickstand_answer": "No. About one in five homes in tract 229 were vacant (19.9%), but its 90% margin of error (7%–33%) overlaps the runner-up (12%–26%), so the survey cannot confirm it led the county.", "receipt_facts": ["Number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).", "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.", "Uncertainty: 90% ranges are ~7%–33% (tract 229) vs ~12%–26% (runner-up tract 75.02).", "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead."], "receipt_catch": "Blinded checks caught the hidden flaw in 33 of 36 flawed drafts when this facts-only slip was attached (0 of 12 false alarms on clean drafts)."}, {"id": "chicago-sibling", "label": "Chicago Crimes", "dataset_slug": "chi-ijzp-q8t2", "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?", "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.", "bare_risk": "Quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).", "kickstand_answer": "Chicago's Crimes 2001 to Present file (table ijzp-q8t2) records 598 homicide victim rows in 2024—not 591 from the separate Violence Reduction table (gumc-mgzr).", "receipt_facts": ["Number: 591 victims (count of rows dated 2024).", "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes (ijzp-q8t2).", "Agreed plan: Count victim rows in Crimes 2001 to Present for 2024.", "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows)."], "receipt_catch": "Printing the exact source table ID beside the number exposed the wrong-table swap in 6/6 blinded checks (0/6 without a slip)."}, {"id": "hmda-denom", "label": "FFIEC HMDA", "dataset_slug": "hmda", "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?", "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.", "bare_risk": "Silently dropped 134 exempt denials (code 1111) from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).", "kickstand_answer": "41.7% of all 11,030 denied home-purchase applications cited debt-to-income ratio (4,598 mentions)—or 42.2% if 134 exempt filings without reported reasons (code 1111) are excluded.", "receipt_facts": ["Number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).", "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.", "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).", "Effect: Keeping all 11,030 denials changes the share to 41.7%."], "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without a slip)."}];
+  var root = document.getElementById("hero-ba-demo");
   if (!root) return;
   var activeId = demos[0].id;
-  var mode = 'receipt';
   var body = root.querySelector('[data-widget-body]');
   function esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -314,26 +336,22 @@
     root.querySelectorAll('[data-demo]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-demo') === d.id ? 'true' : 'false');
     });
-    root.querySelectorAll('[data-mode]').forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-mode') === mode ? 'true' : 'false');
-    });
     var out = '<p class="v2-q">“' + esc(d.question) + '”</p>'
-      + '<div class="v2-answer"><strong>AI answer:</strong> ' + esc(d.bare_answer) + '</div>';
-    if (mode === 'receipt') {
-      out += '<div class="v2-receipt-lines"><div class="v2-receipt-lines__head">Editor’s Receipt · Draft (Facts only)</div><ul>'
-        + d.receipt_facts.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('')
-        + '</ul><div><em>does anything here surprise you?</em></div></div>'
-        + '<div class="v2-verdict v2-verdict--ok">' + esc(d.receipt_catch) + '</div>';
-    } else {
-      out += '<div class="v2-verdict v2-verdict--bad">' + esc(d.bare_risk) + '</div>';
-    }
+      + '<div class="v2-ba-block v2-ba-block--bad">'
+      + '<div class="v2-ba-label v2-ba-label--bad">Without Kickstand · Bare AI</div>'
+      + '<div>' + esc(d.bare_answer) + '</div>'
+      + '<div class="v2-ba-note"><strong>What went wrong:</strong> ' + esc(d.bare_risk) + '</div>'
+      + '</div>'
+      + '<div class="v2-ba-block v2-ba-block--ok">'
+      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Caveats + Verification Slip</div>'
+      + '<div>' + esc(d.kickstand_answer) + '</div>'
+      + '<div class="v2-ba-note"><strong>Attached slip:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
+      + '</div>';
     body.innerHTML = out;
   }
   root.addEventListener('click', function(e) {
     var tab = e.target.closest('[data-demo]');
-    if (tab) { activeId = tab.getAttribute('data-demo'); render(); return; }
-    var btn = e.target.closest('[data-mode]');
-    if (btn) { mode = btn.getAttribute('data-mode'); render(); }
+    if (tab) { activeId = tab.getAttribute('data-demo'); render(); }
   });
   render();
 })();
@@ -341,19 +359,31 @@
 <script>
 (function(){
   var input = document.getElementById('dataset-filter');
-  if (!input) return;
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-ledger tbody tr'));
-  var count = document.getElementById('dataset-count');
-  input.addEventListener('input', function(){
-    var q = input.value.trim().toLowerCase();
-    var shown = 0;
-    rows.forEach(function(r){
-      var ok = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
-      r.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+  if (input) {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-ledger tbody tr'));
+    var count = document.getElementById('dataset-count');
+    input.addEventListener('input', function(){
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function(r){
+        var ok = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
     });
-    if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
-  });
+  }
+  var copyBtn = document.getElementById('copy-browser-prompt');
+  if (copyBtn && navigator.clipboard) {
+    var promptText = "After answering this public-data question, attach a one-page Editor's Receipt (facts only — no Pass/Fail stamps):\n1. Headline number & exact formula (numerator / denominator).\n2. Exact official publisher URL, table ID, and release edition opened.\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\n5. End with: Does anything here surprise you?";
+    copyBtn.addEventListener('click', function(){
+      navigator.clipboard.writeText(promptText).then(function(){
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied verification prompt ✓';
+        setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
+      });
+    });
+  }
 })();
 </script>
 </body>
