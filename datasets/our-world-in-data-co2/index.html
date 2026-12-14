@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Climate &amp; Emissions · Our World in Data · 9 verified items</p>
+    <p class="v2-eyebrow">Climate &amp; Emissions · Our World in Data · 9 cited notes</p>
     <h1>Our World in Data CO₂ &amp; Greenhouse Gas Emissions: Six Data Traps That Distort Climate Totals</h1>
     <p class="v2-lead">Civic journalists, climate researchers, nonprofits, and residents rely on the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset as a consolidated, long-run reference for national and global emissions, consumption-based footprints, and energy-linked carbon trends. Its single-table layout makes it a frequent backbone for newsroom graphics, policy briefs, and automated climate reporting.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>Summing all rows in the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the legacy extraction includes aggregate emissions alongside entities for individual nations. To report a global total accurately, select the published World series directly rather than summing rows. When building a custom group total, explicitly define a set of mutually exclusive entities before summing so overlapping aggregate rows cannot inflate the result.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“What were total global CO₂ emissions in 2023 according to the Our World in Data CO₂ dataset?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>The agent filters the legacy CSV to year 2023 and sums the co2 column across every row, triggering trap our-world-in-data-co2/aggregate-entities: because aggregate rows sit alongside individual nations, the summed figure comes out several times higher than the published World total.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Confirm that the Editor&#x27;s Receipt reads the published World series directly (or documents an explicit, mutually exclusive entity list) and shows row count = 1 for the global total rather than an unfiltered sum across all entities.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="our-world-in-data-co2/aggregate-entities">
   <div class="v2-inline-meta"><strong>our-world-in-data-co2/aggregate-entities</strong> · code · retrieved 2026-12-05</div>
   <h3>Aggregate entities sit alongside individual nations</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Select the published World series for global totals, or explicitly define mutually exclusive entities before summing.</li><li>Fetch current releases from the Our World in Data catalog instead of the legacy GitHub files frozen at the Global Carbon Budget 2026 release.</li><li>Match entity coverage explicitly before comparing territorial co2 with consumption_co2, and never replace blank consumption values with zero.</li><li>Keep legacy substitution-method energy columns separate from the current catalog&#x27;s total energy supply series instead of splicing them.</li><li>Audit entities with blank iso_code before joining on ISO codes, and label per-capita denominators from 2024 onward as UN population projections.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 9 verified public items for our-world-in-data-co2</summary>
+      <summary>Browse all 9 cited notes for our-world-in-data-co2</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

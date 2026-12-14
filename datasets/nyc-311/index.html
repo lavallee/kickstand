@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Municipal Services · City of New York · 33 verified items</p>
+    <p class="v2-eyebrow">Municipal Services · City of New York · 33 cited notes</p>
     <h1>NYC 311 Service Requests: reporting bias, split history, and silent API truncation</h1>
     <p class="v2-lead">Civic journalists, urban researchers, nonprofits, and residents rely on NYC 311 Service Requests to track neighborhood service demand, heating and housing complaints, and city agency workflows. Because the City of New York updates the dataset daily with request timestamps, complaint categories, responding agency acronyms, and geovalidated locations, it serves as a core public record for local oversight.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311 inquiries. Research on heating issues shows that the likelihood of reporting to 311 varies across areas, so raw request volume can differ from underlying need. To avoid misleading neighborhood comparisons, label counts as agency-directed service requests, qualify area comparisons with independently measured reporting propensity where available, and fetch both the live view and the separate 2010–2019 archive for full historical series.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“Which New York City neighborhoods had the worst heating problems last winter, based on 311 data?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent tallies raw 311 heating requests by Incident ZIP and publishes a ranking claiming the highest-count ZIP codes had the worst heating problems, ignoring reporting-propensity variation (nyc-311-18) and mislabeling incident locations as resident demographics.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt flags nyc-311-18: researchers estimate that the likelihood of reporting a heating issue to 311 varies across areas, so reported request volume can differ from underlying need and area comparisons must be qualified with independently measured reporting propensity where available.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="nyc-311-18">
   <div class="v2-inline-meta"><strong>nyc-311-18</strong> · community · retrieved 2026-12-05</div>
   <h3>Request counts reflect reporting propensity, not need</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 33 verified public items for nyc-311</summary>
+      <summary>Browse all 33 cited notes for nyc-311</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Housing &amp; Lending · Consumer Financial Protection Bureau / FFIEC · 31 verified items</p>
+    <p class="v2-eyebrow">Housing &amp; Lending · Consumer Financial Protection Bureau / FFIEC · 31 cited notes</p>
     <h1>FFIEC HMDA: missing credit scores, coarsened ratios, and overlapping denial reasons</h1>
     <p class="v2-lead">Civic journalists, housing researchers, fair-lending nonprofits, and residents rely on FFIEC HMDA loan-level data to examine mortgage approvals, denials, and lending patterns across institutions and neighborhoods. It is the primary public record of U.S. mortgage applications, supporting local reporting and community oversight of housing credit.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Consumer Financial Protection Bureau / FFIEC are modified for consumer privacy and exclude both the credit score used in the decision and the automated underwriting result. Because those fields are omitted, a public-only model cannot directly control for credit scores or reproduce underwriting outputs. When analyzing mortgage disparities with public HMDA records, disclose the omitted credit-score predictor explicitly and separate observed loan actions from unobserved underwriting decisions.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“In our Ohio county, do mortgage lenders deny Black and Hispanic applicants at higher rates than white applicants with the same income?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent groups public HMDA rows by applicant income and race, finds a higher denial rate for one group, and concludes that equally qualified borrowers faced unequal underwriting decisions—missing that public HMDA files exclude the credit score used in the decision (hmda-08).</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt notes that Consumer Financial Protection Bureau / FFIEC public HMDA files exclude the credit score used in the lending decision (hmda-08), so a public-only model cannot directly control for credit score and any published disparity must disclose that omitted predictor.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="hmda-08">
   <div class="v2-inline-meta"><strong>hmda-08</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Credit scores are excluded from public files</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Record whether the extract came from the static Data Browser or the Dynamic National Loan-Level Dataset, along with the release edition and activity year.</li><li>Disclose that public HMDA files exclude credit scores and automated underwriting results whenever reporting approval or denial disparities.</li><li>Use denied applications—not total reason mentions—as the denominator for denial-reason rates, and note that lenders can submit up to four reasons per application.</li><li>Parse debt-to-income values, loan amounts, property values, and age groups using the year&#x27;s HMDA codebook rather than treating coarsened bins as exact figures.</li><li>Verify file-year-specific delimiters, header rows, and null-string handling before importing historical Loan/Application Register (LAR) files.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 31 verified public items for hmda</summary>
+      <summary>Browse all 31 cited notes for hmda</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

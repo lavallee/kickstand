@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Economic Mobility · Opportunity Insights · 9 verified items</p>
+    <p class="v2-eyebrow">Economic Mobility · Opportunity Insights · 9 cited notes</p>
     <h1>Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures</h1>
     <p class="v2-lead">Civic journalists, researchers, nonprofits, and residents rely on Opportunity Insights&#x27; Social Capital Atlas to examine economic mobility, economic connectedness, exposure, friending bias, volunteering rates, and community cohesion across U.S. ZIP areas, counties, and cities. Because these figures inform local reporting and policy analysis, misreading the metric scale, sample eligibility, privacy thresholds, or geographic crosswalks can distort neighborhood comparisons.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“What share of friends of low-SES residents in a ZIP area are high-SES, and how does economic connectedness compare across neighboring ZIP areas?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>Reads ec_zip directly as a 0–1 proportion, doubling the implied high-SES friend share (social-capital-atlas/ec-scale), while joining unpadded ZIP codes that drop areas with leading zeros (social-capital-atlas/zcta-key) and describing the result as all residents rather than the May 28, 2022 Facebook user sample (social-capital-atlas/analysis-population).</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt confirms ec_zip is either kept on its published 2x scale alongside ec_se_zip or divided by two with the privacy-noise caveat noted, reports five-character text ZIP/ZCTA join coverage, and states the May 28, 2022 Facebook user sample eligibility.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="social-capital-atlas/ec-scale">
   <div class="v2-inline-meta"><strong>social-capital-atlas/ec-scale</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Economic connectedness (ec_zip) is scaled to twice the underlying friend share</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Keep ec_zip on its published scale for comparisons and with ec_se_zip, or divide by two when expressing the underlying high-SES friend share on a 0–1 scale while retaining the privacy-noise caveat.</li><li>Read ZIP, county, and state identifiers as text, pad ZIP keys shorter than five characters to five digits, and verify join coverage against a 2010 ZCTA-compatible crosswalk.</li><li>Preserve suppressed cells as missing rather than zero, and check availability separately for connectedness metrics (at least 100 low-SES and 100 high-SES users) versus volunteering and cohesion metrics (at least 100 users).</li><li>Keep the 2022 Atlas measure year separate from any crosswalk vintage year and verify the output year after every geographic join.</li><li>State the primary sample definition (active U.S. Facebook users aged 25–44 with at least 100 U.S.-based friends and a residential ZIP as of May 28, 2022) when generalizing about residents.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 9 verified public items for social-capital-atlas</summary>
+      <summary>Browse all 9 cited notes for social-capital-atlas</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

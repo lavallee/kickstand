@@ -29,18 +29,18 @@
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">Editor’s Receipt · Skill v2 · Open source</p>
+  <p class="v2-eyebrow">Show-your-work check · Editor’s Receipt format · Open source</p>
   <h1>Check an AI data analysis in two minutes—without reading code.</h1>
-  <p class="v2-lead">Drop this skill into the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
+  <p class="v2-lead">Add this skill (our Editor’s Receipt format) to the AI tool you already use. Beside every answer, it prints a plain, under-300-word summary of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="SKILL.md">Download SKILL.md</a>
     <a class="v2-link-quiet" href="../evals/">See blinded eval results</a>
-    <a class="v2-link-quiet" href="../start.html">Install guide</a>
+    <a class="v2-link-quiet" href="../start.html">Setup guide</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Interactive press-check examples</h2>
+    <h2>Interactive before-and-after examples</h2>
     <div style="margin-top:1rem;"><div class="v2-slip" id="full-receipt-demo">
   <div class="v2-slip__bar">
     <div class="v2-tabs" role="tablist" aria-label="Civic data examples">
@@ -58,17 +58,17 @@
     <div class="v2-compare">
       <div class="v2-compare__col">
         <h3>Install into any agent</h3>
-        <pre class="v2-code">curl -fsSL https://kickstand.fyi/receipt/SKILL.md \
+        <pre class="v2-code">curl -fsSL --create-dirs https://kickstand.fyi/receipt/SKILL.md \
   -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
-        <p>Works offline by default. Nothing from your analysis or project files is sent to Kickstand.</p>
+        <p>Works locally by default. Nothing from your analysis or project files is sent to Kickstand.</p>
       </div>
       <div class="v2-compare__col">
         <h3>What the skill enforces</h3>
         <ul style="padding-left:1.2rem;line-height:1.6;">
           <li>Verbatim publisher URL, edition, retrieval date, and original-vs-copy flag beside every headline number.</li>
           <li>Plain-sentence calculation, margins/suppression, and what was excluded.</li>
-          <li>Split <code>plan_status</code> and <code>receipt_status</code> in a structured JSON sidecar.</li>
-          <li>Ends with one question for the human editor: <em>“does anything here surprise you?”</em></li>
+          <li>Records whether the source opened matched what was asked, in a structured JSON log alongside the summary.</li>
+          <li>Ends with one question for the human reviewer: <em>“does anything here surprise you?”</em></li>
         </ul>
       </div>
     </div>

@@ -39,20 +39,20 @@
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Editor&#x27;s Receipt Eval (w13, receipt-v2) — Blinded flaw detection</h2>
-    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Even when the mistaken agent writes the receipt, requiring plain facts raises blinded flaw detection from 25% to 92% with zero primary false alarms.</p>
+    <h2>Show-your-work summary evaluation — Blinded flaw detection</h2>
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Even when the mistaken AI writes the summary, requiring plain source and calculation facts raises blinded flaw detection from 25% to 92% with zero false alarms.</p>
     <div class="v2-table-wrap">
       <table class="v2-table">
         <thead><tr><th>Arm</th><th>Seeded flaws caught</th><th>Primary false alarms (clean controls)</th></tr></thead>
-        <tbody><tr><td><strong>No receipt (N)</strong></td><td>9 / 36 (25%)</td><td>1 / 12 (8%)</td></tr><tr><td><strong>Facts-only receipt from mistaken agent (F)</strong></td><td>33 / 36 (92%)</td><td>0 / 12 (0%)</td></tr><tr><td><strong>Mistaken-agent receipt with &#x27;Pass&#x27; labels (M)</strong></td><td>36 / 36 (100%)</td><td>0 / 12 (0%)</td></tr></tbody>
+        <tbody><tr><td><strong>Answer only (no summary)</strong></td><td>9 / 36 (25%)</td><td>1 / 12 (8%)</td></tr><tr><td><strong>Facts-only summary written by mistaken agent</strong></td><td>33 / 36 (92%)</td><td>0 / 12 (0%)</td></tr><tr><td><strong>Self-graded summary with &#x27;Pass&#x27; labels</strong></td><td>36 / 36 (100%)</td><td>0 / 12 (0%)</td></tr></tbody>
       </table>
     </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;">Models: DeepSeek (deepseek-v4-pro), OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free). Blind scorer agreement: 142 / 144 marks (98.6%) across two independent blind scorers. Live skill v2: 8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects.</p>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;">Models: DeepSeek (deepseek-v4-pro), OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free). Blind scorer agreement: 142 / 144 marks (98.6%) across two independent blind scorers. Live skill v2: 8 / 8 substantively correct answers; 8 / 8 valid structured JSON logs; 0 / 8 severe defects.</p>
   </section>
 
   <section class="v2-section">
-    <h2>Civic Path Probes (w12) — Named source vs. plain language</h2>
-    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.</p>
+    <h2>Plain-English vs. named-dataset prompts (48 live runs)</h2>
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Asking in plain English cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.</p>
     <div class="v2-bar-row"><span>Named source</span><div class="v2-bar-track"><div class="v2-bar-fill" style="width:58%"></div></div><span class="v2-bar-val">14/24 · 58%</span></div>
     <div class="v2-bar-row"><span>Plain language</span><div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:33%"></div></div><span class="v2-bar-val">8/24 · 33%</span></div>
   </section>
@@ -60,9 +60,9 @@
   <section class="v2-section">
     <div class="v2-section__head">
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
-      <span class="v2-inline-meta">24 cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
+      <span class="v2-inline-meta">24 cases · 16 public sources · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 arm-blinded runs, 0 failures):</strong> On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
         <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>

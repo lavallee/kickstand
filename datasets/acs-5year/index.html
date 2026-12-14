@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Demographics &amp; Housing · U.S. Census Bureau · 48 verified items</p>
+    <p class="v2-eyebrow">Demographics &amp; Housing · U.S. Census Bureau · 48 cited notes</p>
     <h1>US Census ACS 5-Year: overlapping periods, wide margins of error, and shifting tracts</h1>
     <p class="v2-lead">Civic journalists, researchers, nonprofits, and local residents rely on the U.S. Census Bureau&#x27;s ACS 5-Year estimates to examine neighborhood-level demographics, household income, and housing conditions down to census tracts and block groups. Because it covers small geographies between decennial censuses, it underpins local reporting, grant proposals, and community planning.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>The U.S. Census Bureau advises against comparing overlapping 5-year American Community Survey (ACS) periods because adjacent releases share sample years, which obscures real change and invalidates standard independence tests. To measure trends over time, compare nonoverlapping five-year windows—such as 2015–2019 against 2020–2024—and check release-specific guidance for boundary, definition, or pandemic shifts. Because tract and block-group estimates often carry wide 90% margins of error, always report the margin alongside the estimate and run a significance test before treating a ranking or difference as real.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“Did median household income in downtown Tucson&#x27;s census tracts rise from 2022 to 2023, and which tract had the biggest gain?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent pulls the 2018–2022 and 2019–2023 ACS 5-Year releases for B19013_001E, subtracts the two nominal point estimates for each tract, and ranks the tracts by raw dollar gain—violating acs-5year-moe-period-overlap by comparing windows that share four of five sample years, while also omitting 90% margins of error (acs-5year-moe-report) and inflation rebasing (acs-5year-11).</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt flag (acs-5year-moe-period-overlap): The 2018–2022 and 2019–2023 ACS 5-Year releases overlap on four sample years; switch to nonoverlapping 5-year windows (such as 2015–2019 vs. 2020–2024), rebase both editions to a common dollar year, and test tract differences against their 90% margins of error before ranking gains.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="acs-5year-moe-period-overlap">
   <div class="v2-inline-meta"><strong>acs-5year-moe-period-overlap</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Overlapping 5-year windows share sample years</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare only nonoverlapping 5-year ACS windows (such as 2015–2019 vs. 2020–2024), never mix 1-year and 5-year period lengths, and check release-specific guidance for windows that include 2020 or a change in Census population controls.</li><li>Retrieve estimate (E), 90% margin of error (M), and annotation (EA/MA) fields together, and run a 90% significance test (|z| &gt; 1.645) before claiming a difference or ranking.</li><li>Convert repeated-digit negative sentinel codes to missing values before summarizing, and never sum or average medians across tracts.</li><li>Rebase dollar-denominated estimates (such as median household income in B19013_001E) to a common dollar year before comparing across editions.</li><li>Check tract relationship files before joining multi-decade releases on GEOID, and review the U.S. Census Bureau&#x27;s ACS errata and user-notes indexes for the release year.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 48 verified public items for acs-5year</summary>
+      <summary>Browse all 48 cited notes for acs-5year</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

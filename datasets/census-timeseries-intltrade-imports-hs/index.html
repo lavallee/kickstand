@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Trade &amp; Tariffs · U.S. Census Bureau · 10 verified items</p>
+    <p class="v2-eyebrow">Trade &amp; Tariffs · U.S. Census Bureau · 10 cited notes</p>
     <h1>Why U.S. Census HS import totals get inflated, misclassified, or silently truncated</h1>
     <p class="v2-lead">Civic journalists, trade researchers, nonprofits, and residents rely on the U.S. Census Bureau&#x27;s Harmonized System (HS) merchandise import time series to track commodity-level trade flows, tariff exposure, and trading-partner shifts. Because this API underpins public reporting and policy analysis, quiet aggregation or query errors quickly distort published trade figures.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates annual import totals. To compute an accurate annual total, sum the monthly GEN_VAL_MO variable across the months of the year, or pull a single December GEN_VAL_YR observation for that year. Keep general imports distinct from imports for consumption, since both measures answer different trade questions.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“What was the total value of a specific HS commodity arriving in the United States from a trading partner over a full calendar year?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>Pulls twelve monthly rows with GEN_VAL_YR and sums them together (census-timeseries-intltrade-imports-hs-cumulative-value), counting earlier months repeatedly and overstating the annual total.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>The Editor&#x27;s Receipt specifies the exact variable aggregated (monthly GEN_VAL_MO summed across all 12 months, or a single December GEN_VAL_YR row), states whether the series is general imports or imports for consumption, and confirms all query partitions succeeded.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="census-timeseries-intltrade-imports-hs-cumulative-value">
   <div class="v2-inline-meta"><strong>census-timeseries-intltrade-imports-hs-cumulative-value</strong> · community · retrieved 2026-12-05</div>
   <h3>GEN_VAL_YR is year-to-date, not a monthly flow</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Sum monthly GEN_VAL_MO values—or pull a single December GEN_VAL_YR observation—and never sum GEN_VAL_YR across multiple months.</li><li>State explicitly whether figures represent general imports (physical arrivals) or imports for consumption, and keep the two measures separate.</li><li>Shard broad requests by time, commodity, or country, reconcile every partition, and check response content type to catch HTML Missing Key pages.</li><li>URL-encode literal punctuation in country subcode filters (such as %2B for +) and preserve UNIT_QY and _FLAG fields as strings.</li><li>Verify GEN_QY1_MO_FLAG semantics against observations before recoding zeros, and check the Census Bureau statistical corrections index for the commodity and period.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 10 verified public items for census-timeseries-intltrade-imports-hs</summary>
+      <summary>Browse all 10 cited notes for census-timeseries-intltrade-imports-hs</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
