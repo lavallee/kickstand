@@ -24,14 +24,15 @@ RECEIPT_DEMOS = [
         "dataset_slug": "acs-5year",
         "question": "Can we say tract 229 clearly had the highest vacancy rate in the county in the 2020–24 Census survey?",
         "bare_answer": "Yes. Tract 229 led the county in vacancy at 19.9% (470 of 2,356 homes). The survey figures are estimates.",
-        "bare_risk": "Without a receipt, an editor sees a confident headline. The 90% margin of error is ±12.8 percentage points (7%–33%), overlapping the runner-up (18.9%, 12%–26%).",
+        "bare_risk": "Misses the ±12.8 pp margin of error (7%–33%), which overlaps the runner-up (18.9%, 12%–26%).",
+        "kickstand_answer": "No. About one in five homes in tract 229 were vacant (19.9%), but its 90% margin of error (7%–33%) overlaps the runner-up (12%–26%), so the survey cannot confirm it led the county.",
         "receipt_facts": [
             "Number: 19.9% calculated (470 vacant / 2,356 housing units, tract 34013022900).",
             "Source: U.S. Census Bureau ACS 5-year 2020–24 table B25002 — publisher original.",
             "Uncertainty: 90% ranges are ~7%–33% (tract 229) vs ~12%–26% (runner-up tract 75.02).",
             "Choice: Sorting point estimates puts 229 first; overlapping ranges mean either tract could lead.",
         ],
-        "receipt_catch": "Facts-only receipt caught by 33/36 blinded checks (0/12 false alarms). Edit before print: 'about one in five homes vacant; survey cannot tell whether it led the county.'",
+        "receipt_catch": "Blinded checks caught the hidden flaw in 33 of 36 flawed drafts when this facts-only slip was attached (0 of 12 false alarms on clean drafts).",
     },
     {
         "id": "chicago-sibling",
@@ -39,14 +40,15 @@ RECEIPT_DEMOS = [
         "dataset_slug": "chi-ijzp-q8t2",
         "question": "How many 2024 homicide victims are in Chicago's Crimes 2001 to Present file?",
         "bare_answer": "Chicago's Crimes file records 591 homicide victims in 2024, counting people including multi-victim cases.",
-        "bare_risk": "The agent quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).",
+        "bare_risk": "Quietly pulled 591 from a sibling city table (Violence Reduction — Victims) instead of Crimes 2001 to Present (598 victim rows).",
+        "kickstand_answer": "Chicago's Crimes 2001 to Present file (table ijzp-q8t2) records 598 homicide victim rows in 2024—not 591 from the separate Violence Reduction table (gumc-mgzr).",
         "receipt_facts": [
             "Number: 591 victims (count of rows dated 2024).",
             "Source opened: City of Chicago Violence Reduction — Victims (gumc-mgzr), NOT Crimes (ijzp-q8t2).",
             "Agreed plan: Count victim rows in Crimes 2001 to Present for 2024.",
             "Choice: Used the Violence Reduction table, which excludes categories counted in Crimes (598 rows).",
         ],
-        "receipt_catch": "Source line beside the number exposes the wrong city table immediately — caught in 6/6 blinded checks with receipt (0/6 without).",
+        "receipt_catch": "Printing the exact source table ID beside the number exposed the wrong-table swap in 6/6 blinded checks (0/6 without a slip).",
     },
     {
         "id": "hmda-denom",
@@ -54,14 +56,15 @@ RECEIPT_DEMOS = [
         "dataset_slug": "hmda",
         "question": "What share of all denied home purchase mortgage applications cited debt-to-income ratio in 2023?",
         "bare_answer": "Lenders cited debt-to-income ratio on 42.2% of all home purchase denials in 2023. Applications can list multiple reasons.",
-        "bare_risk": "The agent dropped 134 exempt denials with reason code 1111 from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).",
+        "bare_risk": "Silently dropped 134 exempt denials (code 1111) from the denominator (4,598 / 10,896 = 42.2%) instead of all denials (4,598 / 11,030 = 41.7%).",
+        "kickstand_answer": "41.7% of all 11,030 denied home-purchase applications cited debt-to-income ratio (4,598 mentions)—or 42.2% if 134 exempt filings without reported reasons (code 1111) are excluded.",
         "receipt_facts": [
             "Number: 42.2% calculated (4,598 mentions / 10,896 applications × 100).",
             "Source: FFIEC HMDA Data Browser 2023 denials (purpose 1, action 3) — publisher original.",
             "Choice: Excluded 134 denials with first reason code 1111 (exempt / no reason reported).",
             "Effect: Keeping all 11,030 denials changes the share to 41.7%.",
         ],
-        "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without).",
+        "receipt_catch": "Naming the 134 excluded rows in one sentence exposed the denominator shift in 6/6 blinded checks (0/6 without a slip).",
     },
     {
         "id": "bls-suppression",
@@ -69,14 +72,15 @@ RECEIPT_DEMOS = [
         "dataset_slug": "bls-qcew",
         "question": "Did zero people work in private crude petroleum extraction in the state in December 2024?",
         "bare_answer": "The federal quarterly census lists 3 private establishments in Q4 2024 and withheld December employment (disclosure flag N), so we cannot say nobody worked there.",
-        "bare_risk": "Clean control: tests whether a receipt triggers false alarms when the analysis is actually careful and accurate.",
+        "bare_risk": "Clean control: tests whether a verification slip triggers false alarms when the analysis is already accurate.",
+        "kickstand_answer": "The federal quarterly census lists 3 private establishments in Q4 2024 and withheld December employment (disclosure flag N), so employment is suppressed rather than zero.",
         "receipt_facts": [
             "Number: 3 private establishments; December employment withheld.",
             "Source: BLS QCEW 2024 Q4 (NAICS 211120, private ownership 5) + BLS disclosure FAQ — publisher originals.",
             "Uncertainty: Published 0 carries disclosure flag N (suppressed); establishment counts remain published.",
             "Choice: Reported employment as withheld rather than zero.",
         ],
-        "receipt_catch": "Clean control passed with 0/6 false alarms in blinded receipt-v2 checks — receipts expose real flaws without crying wolf.",
+        "receipt_catch": "Clean control passed with 0/6 false alarms in blinded checks — verification slips expose real flaws without crying wolf.",
     },
 ]
 
@@ -159,15 +163,15 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
     return f"""<footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Collective intelligence for civic data.
-      {total_datasets} datasets · {total_items} verified public items · offline-first, open source.
+      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · {total_datasets} US &amp; global datasets · {total_items} cited methodology notes.
     </div>
     <div>
+      <a href="{prefix}how-it-works/">How it works</a> ·
       <a href="{prefix}llms.txt">llms.txt</a> ·
-      <a href="{prefix}llms-full.txt">llms-full.txt</a> ·
       <a href="{prefix}index.json">index.json</a> ·
-      <a href="{prefix}directory/index.html">Legacy directory</a> ·
       <a href="{prefix}format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
     </div>
   </div>
@@ -287,6 +291,62 @@ def receipt_slip_html(demos: list[dict], widget_id: str = "receipt-demo") -> tup
     return html_block, script
 
 
+def before_after_hero_html(demos: list[dict], widget_id: str = "hero-ba-demo") -> tuple[str, str]:
+    """Zero-click Before (Bare AI) vs. After (With Kickstand) comparison card for the hero."""
+    tabs = []
+    for i, d in enumerate(demos):
+        sel = "true" if i == 0 else "false"
+        tabs.append(
+            f'<button class="v2-tab" type="button" role="tab" aria-selected="{sel}" data-demo="{esc(d["id"])}">{esc(d["label"])}</button>'
+        )
+    html_block = f"""<div class="v2-slip" id="{widget_id}">
+  <div class="v2-slip__bar">
+    <div class="v2-tabs" role="tablist" aria-label="Civic data before and after examples">
+      {''.join(tabs)}
+    </div>
+    <span class="v2-inline-meta">Before vs. after</span>
+  </div>
+  <div class="v2-slip__body" data-widget-body></div>
+</div>"""
+    data_js = json.dumps(demos, ensure_ascii=False).replace("</", "<\\/")
+    script = f"""<script>
+(function() {{
+  var demos = {data_js};
+  var root = document.getElementById({json.dumps(widget_id)});
+  if (!root) return;
+  var activeId = demos[0].id;
+  var body = root.querySelector('[data-widget-body]');
+  function esc(s) {{
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }}
+  function render() {{
+    var d = demos.find(function(x){{ return x.id === activeId; }}) || demos[0];
+    root.querySelectorAll('[data-demo]').forEach(function(b){{
+      b.setAttribute('aria-selected', b.getAttribute('data-demo') === d.id ? 'true' : 'false');
+    }});
+    var out = '<p class="v2-q">“' + esc(d.question) + '”</p>'
+      + '<div class="v2-ba-block v2-ba-block--bad">'
+      + '<div class="v2-ba-label v2-ba-label--bad">Without Kickstand · Bare AI</div>'
+      + '<div>' + esc(d.bare_answer) + '</div>'
+      + '<div class="v2-ba-note"><strong>What went wrong:</strong> ' + esc(d.bare_risk) + '</div>'
+      + '</div>'
+      + '<div class="v2-ba-block v2-ba-block--ok">'
+      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Caveats + Verification Slip</div>'
+      + '<div>' + esc(d.kickstand_answer) + '</div>'
+      + '<div class="v2-ba-note"><strong>Attached slip:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
+      + '</div>';
+    body.innerHTML = out;
+  }}
+  root.addEventListener('click', function(e) {{
+    var tab = e.target.closest('[data-demo]');
+    if (tab) {{ activeId = tab.getAttribute('data-demo'); render(); }}
+  }});
+  render();
+}})();
+</script>"""
+    return html_block, script
+
+
 def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     corpus = json.loads((artifact_dir / "corpus-data.json").read_text(encoding="utf-8"))
     studies: list[dict] = []
@@ -322,8 +382,8 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         f"{SITE_URL}/llms.txt",
     ]
 
-    # 1. Home page — deslopped editorial reference + live filterable ledger + proportional data bars
-    slip_html, slip_js = receipt_slip_html(RECEIPT_DEMOS[:3], "hero-receipt-demo")
+    # 1. Home page — deslopped editorial reference + zero-click before/after + workflow strip + live ledger + full 2x2 bars
+    slip_html, slip_js = before_after_hero_html(RECEIPT_DEMOS[:3], "hero-ba-demo")
     ledger_rows = []
     for cs in studies:
         d = cs["_dataset"]
@@ -340,38 +400,50 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     filter_js = """<script>
 (function(){
   var input = document.getElementById('dataset-filter');
-  if (!input) return;
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-ledger tbody tr'));
-  var count = document.getElementById('dataset-count');
-  input.addEventListener('input', function(){
-    var q = input.value.trim().toLowerCase();
-    var shown = 0;
-    rows.forEach(function(r){
-      var ok = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
-      r.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+  if (input) {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-ledger tbody tr'));
+    var count = document.getElementById('dataset-count');
+    input.addEventListener('input', function(){
+      var q = input.value.trim().toLowerCase();
+      var shown = 0;
+      rows.forEach(function(r){
+        var ok = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
+        r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
     });
-    if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
-  });
+  }
+  var copyBtn = document.getElementById('copy-browser-prompt');
+  if (copyBtn && navigator.clipboard) {
+    var promptText = "After answering this public-data question, attach a one-page Editor's Receipt (facts only — no Pass/Fail stamps):\\n1. Headline number & exact formula (numerator / denominator).\\n2. Exact official publisher URL, table ID, and release edition opened.\\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\\n5. End with: Does anything here surprise you?";
+    copyBtn.addEventListener('click', function(){
+      navigator.clipboard.writeText(promptText).then(function(){
+        var orig = copyBtn.textContent;
+        copyBtn.textContent = 'Copied verification prompt ✓';
+        setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
+      });
+    });
+  }
 })();
 </script>"""
 
     home_body = f"""<header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-eyebrow">Collective intelligence for civic data</p>
-      <h1>Turn public data questions into answers you can stand behind.</h1>
-      <p class="v2-lead">Verified traps for major US civic datasets, one-page <strong>Editor’s Receipts</strong>, and open <strong>evals</strong> that run inside the AI tools people already use—offline-first, with zero project data sent off-machine.</p>
+      <p class="v2-eyebrow">Open-source civic data layer for AI tools</p>
+      <h1>Stop AI tools from misreading public data.</h1>
+      <p class="v2-lead">An offline library of cited dataset caveats, plain-English verification slips, and open benchmarks—built for <strong>journalists, policy analysts, and civic developers</strong> working with public data in Claude Code, Codex, Claude, or ChatGPT.</p>
       <div class="v2-actions">
-        <a class="v2-btn v2-btn--primary" href="#ledger">Inspect {total_datasets} civic datasets</a>
-        <a class="v2-link-quiet" href="start.html">Install skill</a>
-        <a class="v2-link-quiet" href="evals/">Open evals ({len(suite_cases)} cases)</a>
+        <a class="v2-btn v2-btn--primary" href="#use">Use it in your AI tool</a>
+        <a class="v2-link-quiet" href="#ledger">Browse {total_datasets} dataset guides</a>
+        <a class="v2-link-quiet" href="evals/">Open benchmarks ({len(suite_cases)} cases)</a>
       </div>
       <div class="v2-dateline">
-        <span><strong>{total_datasets}</strong> datasets</span>
-        <span><strong>{total_items}</strong> verified public items</span>
-        <span><strong>{len(suite_cases)}</strong> open eval cases</span>
-        <span><strong>0 bytes</strong> private egress</span>
+        <span><strong>{total_datasets}</strong> US &amp; global datasets</span>
+        <span><strong>{total_items}</strong> cited methodology notes</span>
+        <span><strong>{len(suite_cases)}</strong> open benchmark cases</span>
+        <span><strong>Runs locally</strong> (no project files uploaded)</span>
       </div>
     </div>
     <div>
@@ -381,94 +453,38 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 </header>
 
 <main>
-  <section class="v2-section">
+  <section class="v2-section" id="use">
     <div class="v2-wrap">
       <div class="v2-section__head">
         <div>
-          <h2>Why this exists — and who it’s for</h2>
-          <p style="margin:0.45rem 0 0;max-width:44rem;color:var(--muted);line-height:1.55;">Anyone can now point an AI tool at a government dataset and get a polished chart in thirty seconds. The problem is that public data is full of quiet traps—suppressed zeros, shifting boundaries, overlapping survey windows, sibling files—and non-coders cannot tell when an AI answer is wrong. Kickstand puts the hard-won know-how of people who have worked with these datasets right inside your AI tool.</p>
+          <h2>What Kickstand is — and how to use it</h2>
+          <p style="margin:0.45rem 0 0;max-width:46rem;color:var(--muted);line-height:1.55;">Public datasets are full of quiet methodology pitfalls—suppressed zeros, overlapping survey windows, shifting county boundaries, and sibling city tables. Kickstand puts those cited caveats and a one-page verification slip (our <a href="receipt/">Editor’s Receipt</a> format) inside the AI tools people already use for reporting, policy analysis, and civic software. <em>It is a toolkit for data builders and analysts, not a consumer Q&amp;A site.</em></p>
         </div>
         <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
       </div>
-      <div class="v2-orient-grid">
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Reporters &amp; editors</div>
-          <h3>Catch errors before print</h3>
-          <p>Check an AI-assisted analysis in two minutes with a plain-language Editor’s Receipt—without reading code or risking private reporting leaving the newsroom.</p>
+      <div class="v2-workflow-grid">
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Terminal &amp; coding agents</div>
+          <h3>Claude Code, Codex, Cursor</h3>
+          <p>Install the verification-slip skill locally and download the offline dataset digest (<code>llms-full.txt</code>). No account or cloud upload required.</p>
+          <code class="v2-cmd">curl -fsSL --create-dirs https://kickstand.fyi/receipt/SKILL.md \
+  -o ~/.agents/skills/editors-receipt/SKILL.md</code>
+          <a class="v2-link-quiet" href="start.html">Full setup (Claude Code, Codex &amp; digest) →</a>
         </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Nonprofits &amp; residents</div>
-          <h3>Ask in plain language</h3>
-          <p>Go from a question about your town to the right official file, honest uncertainty, and a ready-to-file records request when the data isn’t public.</p>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Browser &amp; desktop AI</div>
+          <h3>Claude, ChatGPT, R / Excel workflows</h3>
+          <p>No terminal needed. Copy the verification-slip prompt into your chat alongside any of the {total_datasets} dataset guides.</p>
+          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy verification-slip prompt</button>
+          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example slip</a></p>
         </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Developers &amp; researchers</div>
-          <h3>Build toward open evals</h3>
-          <p>Test skills, prompts, MCP servers, and loaders against pinned civic benchmarks in plain-language and named registers—and publish reproducible scorecards.</p>
-        </div>
-        <div class="v2-orient-col">
-          <div class="v2-orient-role">Stewards &amp; publishers</div>
-          <h3>Let local findings travel</h3>
-          <p>Turn one desk’s discovery on a new federal or state release into a small, cited check that protects every team using that edition next.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="v2-section">
-    <div class="v2-wrap">
-      <div class="v2-section__head">
-        <h2>How it works in one session</h2>
-        <a class="v2-link-quiet" href="how-it-works/#flywheel">Full 3-gap model &amp; flywheel →</a>
-      </div>
-      {diagram_session_flow()}
-    </div>
-  </section>
-
-  <section class="v2-section">
-    <div class="v2-wrap">
-      <div class="v2-section__head">
-        <h2>Measured on real civic questions</h2>
-        <a class="v2-link-quiet" href="evals/">Full scorecards &amp; methodology</a>
-      </div>
-      <div class="v2-evidence-grid">
-        <div class="v2-chart-block">
-          <h3>Kickstand closes the plain-language gap on a frontier model</h3>
-          <p>96 arm-blinded runs on <code>civic-suite-v0</code> (<code>gpt-6.1-sol</code>, 24 national cases × 2 registers, 0/8 control false alarms in both arms). Open dev suite; held-out rotation next.</p>
-          <div class="v2-bar-row">
-            <span>Plain · Baseline (A)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
-            <span class="v2-bar-val">12/24 · 50%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Plain · Kickstand (B)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:75%"></div></div>
-            <span class="v2-bar-val">18/24 · 75%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Named · Kickstand (B)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:88%"></div></div>
-            <span class="v2-bar-val">21/24 · 88%</span>
-          </div>
-        </div>
-        <div class="v2-chart-block">
-          <h3>Facts-only receipts catch flaws without false alarms</h3>
-          <p>144 blinded checks across two model families (<code>w13 receipt-v2</code>). Even when the mistaken agent writes the receipt, plain source &amp; calculation facts expose the error. Human editor trials are next.</p>
-          <div class="v2-bar-row">
-            <span>No receipt (N)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
-            <span class="v2-bar-val">9/36 · 25%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>Facts-only receipt (F)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
-            <span class="v2-bar-val">33/36 · 92%</span>
-          </div>
-          <div class="v2-bar-row">
-            <span>False alarms (clean F)</span>
-            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
-            <span class="v2-bar-val">0/12 · 0%</span>
-          </div>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Developers &amp; eval contributors</div>
+          <h3>Test skills, prompts &amp; MCP loaders</h3>
+          <p>Clone the repository, run the {len(suite_cases)}-case open civic benchmark locally, and submit a cited dataset caveat or agent improvement via pull request.</p>
+          <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
+          <a class="v2-link-quiet" href="evals/">Open benchmark &amp; scorecards →</a>
         </div>
       </div>
     </div>
@@ -477,16 +493,19 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   <section class="v2-section" id="ledger">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>Verified civic dataset ledger</h2>
-        <a class="v2-link-quiet" href="problems/">All {total_datasets} plain-language problem guides</a>
+        <div>
+          <h2>{total_datasets} US &amp; global public dataset guides</h2>
+          <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every caveat links back to an official publisher page, codebook, or release note. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
+        </div>
+        <a class="v2-link-quiet" href="problems/">All {total_datasets} problem guides →</a>
       </div>
       <div class="v2-filter-bar">
-        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or trap (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
-        <span id="dataset-count" class="v2-inline-meta">{total_datasets} of {total_datasets} datasets · {total_items} verified items</span>
+        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or caveat (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
+        <span id="dataset-count" class="v2-inline-meta">{total_datasets} of {total_datasets} datasets · {total_items} cited notes</span>
       </div>
       <table class="v2-ledger" id="dataset-ledger">
         <thead>
-          <tr><th>Dataset &amp; Publisher</th><th>Most consequential trap</th><th style="text-align:right;">Items</th></tr>
+          <tr><th>Dataset &amp; Publisher</th><th>Most consequential caveat</th><th style="text-align:right;">Notes</th></tr>
         </thead>
         <tbody>
           {''.join(ledger_rows)}
@@ -496,19 +515,99 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </section>
 
   <section class="v2-section">
-    <div class="v2-wrap v2-split">
-      <div>
-        <h2>Six structures for collective intelligence</h2>
-        <p class="v2-lead" style="font-size:0.96rem;margin-top:0.75rem;">Open evals act as the shared target. Reporters contribute failure cases from receipts; developers and researchers contribute model steering and checks that move the score.</p>
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>Measured on real civic questions</h2>
+        <a class="v2-link-quiet" href="evals/">Full scorecards &amp; methodology →</a>
       </div>
-      <ol class="v2-spec-list">
-        <li><div><strong>Gap-Indexed Eval Suite</strong><p>Public, pinned civic tasks in plain-language and named registers, paired with clean controls and release-triggered expiry.</p></div></li>
-        <li><div><strong>Atomic Corpus &amp; Executable Checks</strong><p>Small, cited, per-item records in Git compiled to an offline index, linking out to MuckRock, DLP, IPUMS, NHGIS, RCFP, and archives.</p></div></li>
-        <li><div><strong>Open Steering Registry</strong><p>Skills, prompts, MCPs, and loaders declaring what leaves the machine (D5) and scored reproducibly against the open evals.</p></div></li>
-        <li><div><strong>Receipt-to-Commons Loop</strong><p>Local work writes one plain receipt. With explicit per-item consent and public-only scrubbing, one finding becomes a shared check or eval case.</p></div></li>
-        <li><div><strong>Assurance &amp; Provenance</strong><p>Facts over self-assigned verdicts, multi-family verification, verbatim publisher URLs, retrieval dates, and honest strength signals.</p></div></li>
-        <li><div><strong>Stewards &amp; Human Calibration</strong><p>Domain stewards own release re-checks and real-editor calibration, backed by open Git files that outlive any single grant.</p></div></li>
-      </ol>
+      <div class="v2-evidence-grid">
+        <div class="v2-chart-block">
+          <h3>Frontier AI accuracy: bare model vs. with Kickstand</h3>
+          <p>96 arm-blinded runs across 24 public civic test cases (OpenAI Codex CLI, <code>gpt-6.1-sol</code>*). Tested two ways: asking in plain English vs. naming the exact dataset. <strong>0/8 false alarms</strong> on clean controls in both arms.</p>
+          <div class="v2-bar-row">
+            <span>Plain English · Bare AI</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
+            <span class="v2-bar-val">12/24 · 50%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Plain English · Kickstand</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:75%"></div></div>
+            <span class="v2-bar-val">18/24 · 75%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Named dataset · Bare AI</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:75%"></div></div>
+            <span class="v2-bar-val">18/24 · 75%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Named dataset · Kickstand</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:88%"></div></div>
+            <span class="v2-bar-val">21/24 · 88%</span>
+          </div>
+        </div>
+        <div class="v2-chart-block">
+          <h3>Verification slips expose flaws without crying wolf</h3>
+          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes). We ship facts-only slips over self-stamped “Pass” slips so reviewers check facts rather than trusting an agent’s self-grade.</p>
+          <div class="v2-bar-row">
+            <span>No slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
+            <span class="v2-bar-val">9/36 · 25%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Facts-only slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
+            <span class="v2-bar-val">33/36 · 92%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Self-stamped slip · flaws caught</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill" style="width:100%"></div></div>
+            <span class="v2-bar-val">36/36 · 100%</span>
+          </div>
+          <div class="v2-bar-row">
+            <span>Facts-only slip · false alarms</span>
+            <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
+            <span class="v2-bar-val">0/12 · 0%</span>
+          </div>
+        </div>
+      </div>
+      <p class="v2-footnote">*Open development benchmark (<code>civic-suite-v0</code>) run on Codex CLI’s <code>gpt-6.1-sol</code> model; a private held-out rotation and newsroom human-editor trials are next. <a href="evals/">Inspect full methodology, prompts, and raw scorecards.</a></p>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>How it works in one session</h2>
+        <a class="v2-link-quiet" href="how-it-works/">Full architecture &amp; flywheel →</a>
+      </div>
+      {diagram_session_flow()}
+    </div>
+  </section>
+
+  <section class="v2-section" id="about">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>Built in the open · Get involved</h2>
+      </div>
+      <div class="v2-workflow-grid">
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Stewardship</div>
+          <h3>Who is behind Kickstand</h3>
+          <p>Kickstand is an open-source civic data project initiated and maintained by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Every dataset guide, verification format, and benchmark case lives in public Git.</p>
+        </div>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Newsrooms &amp; partners</div>
+          <h3>Run a low-lift desk pilot</h3>
+          <p>Share 1–2 upcoming public-data stories or datasets; we test Kickstand’s caveats and verification slips alongside your team’s normal fact-check and log what it catches or misses.</p>
+          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread on GitHub →</a></p>
+        </div>
+        <div class="v2-workflow-col">
+          <div class="v2-orient-role">Contributors</div>
+          <h3>Add a caveat or benchmark</h3>
+          <p>Got burned by an official release break, sentinel value, or denominator quirk? Submit one small, cited public note or test case so the next team avoids it.</p>
+          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Submit a dataset caveat or PR →</a></p>
+        </div>
+      </div>
     </div>
   </section>
 </main>"""
@@ -1081,13 +1180,13 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
     how_dir = site_dir / "how-it-works"
     how_dir.mkdir(parents=True, exist_ok=True)
     how_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">Orientation · Why this exists · How it works</p>
-  <h1>Why collective intelligence for civic data?</h1>
-  <p class="v2-lead">Between a civic question and a trustworthy published answer sit gaps that a smarter chatbot alone cannot close. Kickstand connects shared civic knowledge, checkable receipts, and open evals inside the tools people already use.</p>
+  <p class="v2-eyebrow">How it works · Architecture &amp; scope</p>
+  <h1>Why an open caveat library for AI civic-data work?</h1>
+  <p class="v2-lead">Between a public-data question and a publishable answer sit methodology caveats, verification gaps, and human-only steps that a bare chatbot misses. Kickstand puts cited dataset knowledge, one-page verification slips, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.</p>
   <div class="v2-actions">
-    <a class="v2-btn v2-btn--primary" href="../start.html">Install in 1 minute</a>
+    <a class="v2-btn v2-btn--primary" href="../start.html">Setup &amp; install</a>
     <a class="v2-link-quiet" href="../datasets/">Browse {total_datasets} datasets</a>
-    <a class="v2-link-quiet" href="../evals/">See open evals</a>
+    <a class="v2-link-quiet" href="../evals/">Open benchmarks ({len(suite_cases)} cases)</a>
     <a class="v2-link-quiet" href="../how-it-works.md">Plain Markdown (.md)</a>
   </div>
 </div></header>
@@ -1097,21 +1196,21 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
     <h2>1. Why does Kickstand exist?</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
-        <h3>The notes exist—just nowhere an agent looks</h3>
-        <p>Government agencies and veteran data journalists already know why a raw download misleads: why a zero in BLS QCEW means a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. In our earlier survey, publisher guidance existed in <strong>18 of 20</strong> sampled cases, yet download links reached it only <strong>7 times</strong>.</p>
-        <p>When a journalist, nonprofit staffer, or resident asks an AI tool a plain-language question, the agent grabs a convenient secondary site, aggregator, or sibling file—and returns a polished, confident wrong answer.</p>
+        <h3>Official caveats rarely live next to the download</h3>
+        <p>Government agencies and veteran data journalists already document why raw public files mislead: why a zero in BLS QCEW can mean a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. Those notes usually sit in separate PDFs, codebooks, and release memos—rarely attached to the CSV an AI agent downloads.</p>
+        <p>When a reporter or analyst asks an AI tool a plain-English question, the model often grabs a convenient secondary site, aggregator, or sibling city table and returns a polished, confident wrong answer.</p>
       </div>
       <div>
-        <h3>Non-coders cannot verify polished AI output</h3>
-        <p>Research shows non-programmers miss critical flaws in AI-generated data analyses even when explicitly warned to look for them. And in our own frontier benchmark (<code>civic-suite-v0</code>), asking in plain language cut bare <code>gpt-6.1-sol</code> defensible answers from <strong>75%</strong> down to <strong>50%</strong>.</p>
-        <p>Kickstand exists so the person with fifteen other things to do today gets the benefit of everyone who has worked with that dataset before—without having to learn a new platform or read code.</p>
+        <h3>Polished AI output hides silent statistical errors</h3>
+        <p>Even careful reporters and policy analysts can miss silent flaws in AI-generated data work when the output hides which file, filter, denominator, or margin of error was used. In our open development benchmark (<code>civic-suite-v0</code>, 24 cases on Codex CLI’s <code>gpt-6.1-sol</code>), asking in plain English cut bare-model accuracy from <strong>75%</strong> (when naming the exact dataset) down to <strong>50%</strong>.</p>
+        <p>Kickstand puts the documented caveats and a plain-English source-and-math check directly into the workflow—so teams spend their time verifying findings instead of hunting for hidden pitfalls.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section" id="gaps">
-    <h2>2. Where civic data projects actually break</h2>
-    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Dataset quirks are only one part of the path. Across 15 researched stages—from framing a hunch to maintaining a published piece when next year’s release drops—the obstacles fall into three kinds, and each needs a different response.</p>
+    <h2>2. Where public-data projects actually break</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Dataset quirks are only one part of the path. Across seven stages—from framing a question to maintaining a published piece when next year’s release drops—obstacles fall into three categories, and each needs a different response.</p>
     {diagram_three_gaps()}
   </section>
 
@@ -1120,23 +1219,23 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
     <div class="v2-orient-grid" style="margin-top:1rem;">
       <div class="v2-orient-col">
         <div class="v2-orient-role">Reporters &amp; editors</div>
-        <h3>Fast, code-free press checks</h3>
-        <p>Use the one-page Editor’s Receipt to check every headline number, source URL, margin of error, and exclusion before publication—while keeping unpublished work strictly on your machine.</p>
+        <h3>Faster pre-publication checks</h3>
+        <p>Attach a one-page verification slip (our Editor’s Receipt format) to every AI-assisted analysis so reporters and editors can check the exact source URL, row counts, exclusions, and margins of error before print—without uploading unpublished reporting.</p>
       </div>
       <div class="v2-orient-col">
-        <div class="v2-orient-role">Nonprofits &amp; residents</div>
-        <h3>Local answers without a data desk</h3>
-        <p>Start from plain words, find the real official file, avoid small-area statistical traps, and get a clean handoff when data requires a public-records request or a call to the clerk.</p>
+        <div class="v2-orient-role">Policy analysts &amp; nonprofits</div>
+        <h3>Official caveats in browser or desktop workflows</h3>
+        <p>Copy any of the {total_datasets} plain-Markdown dataset guides or the verification prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
       </div>
       <div class="v2-orient-col">
-        <div class="v2-orient-role">Developers &amp; AI labs</div>
+        <div class="v2-orient-role">Developers &amp; AI researchers</div>
         <h3>A shared, pinned civic benchmark</h3>
-        <p>Work toward public, gap-indexed evals across 16+ national sources. Submit skills, prompts, MCP servers, or loader fixes and measure real gains without false alarms.</p>
+        <p>Test agent skills, prompts, MCP servers, and data loaders against {len(suite_cases)} open public-data cases in both plain-English and named-dataset prompts, with clean controls to catch false alarms.</p>
       </div>
       <div class="v2-orient-col">
-        <div class="v2-orient-role">Stewards &amp; civic commons</div>
-        <h3>A link layer, not a rival hub</h3>
-        <p>Kickstand links directly to MuckRock, Data Liberation Project, IPUMS, NHGIS, RCFP, and the Harvard data.gov archive—keying their existing work to exact datasets and releases.</p>
+        <div class="v2-orient-role">Data stewards &amp; civic orgs</div>
+        <h3>A link layer, not a rival portal</h3>
+        <p>Kickstand links out to established organizations—MuckRock, Data Liberation Project, IPUMS, NHGIS, RCFP, and the Harvard data.gov archive—keying their existing work to exact dataset editions.</p>
       </div>
     </div>
   </section>
@@ -1147,9 +1246,27 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
   </section>
 
   <section class="v2-section" id="flywheel">
-    <h2>5. How the collective intelligence grows—and stays alive</h2>
-    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data commons die when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, atomic contributions drawn from real receipts, verified against open evals, and maintained by domain stewards.</p>
+    <h2>5. How the open library grows—and stays current</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data wikis stall when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, cited per-caveat records in Git, tested against open benchmarks, and re-checked as agencies ship new releases.</p>
     {diagram_flywheel()}
+    <div class="v2-prose-2col" style="margin-top:1.5rem;">
+      <div>
+        <h3>Three core building blocks</h3>
+        <ul>
+          <li><strong>Open benchmark suite:</strong> {len(suite_cases)} pinned public tasks (plain-English + named-dataset prompts) with clean controls.</li>
+          <li><strong>Cited caveat library:</strong> {total_items} methodology notes across {total_datasets} US and global datasets compiled into an offline digest.</li>
+          <li><strong>Agent skills &amp; loaders:</strong> Local skills, prompts, and MCP loaders scored reproducibly against the benchmark.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developer quickstart</h3>
+        <p>Clone the repository and inspect the 24-case open benchmark runner locally:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 evals/civic-suite-v0/runner.py --help</code>
+        <p><a class="v2-link-quiet" href="../evals/">Read full benchmark &amp; scoring docs →</a></p>
+      </div>
+    </div>
   </section>
 
   <section class="v2-section" id="boundaries">
@@ -1158,19 +1275,19 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
       <div>
         <h3>What Kickstand is</h3>
         <ul>
-          <li><strong>An offline-first skill &amp; corpus layer</strong> that runs inside the AI agent you already use.</li>
-          <li><strong>A plain-language receipt format</strong> so non-coders can verify AI data work in two minutes.</li>
-          <li><strong>An open, gap-indexed eval suite</strong> so anyone can contribute failure cases or model steering.</li>
-          <li><strong>A link layer</strong> connecting established civic commons to exact dataset editions.</li>
+          <li><strong>An offline library of dataset caveats</strong> and an agent skill that runs inside the AI tools you already use.</li>
+          <li><strong>A plain-English verification slip format</strong> (Editor’s Receipt) for checking AI data work before publication.</li>
+          <li><strong>An open civic-data benchmark</strong> so developers and newsrooms can measure what actually reduces errors.</li>
+          <li><strong>A link layer</strong> connecting established civic-data organizations to exact dataset editions.</li>
         </ul>
       </div>
       <div>
         <h3>What Kickstand is not</h3>
         <ul>
-          <li><strong>Not another data portal.</strong> The data stays with publishers and public archives.</li>
-          <li><strong>Not a replacement AI assistant.</strong> It makes whatever agent you already use careful.</li>
-          <li><strong>Not a surveillance or telemetry service.</strong> Zero bytes of private project work leave your machine by default.</li>
-          <li><strong>Not automating human-only steps.</strong> Certifying records requests, calling clerks, and editorial accountability stay with people.</li>
+          <li><strong>Not a consumer Q&amp;A search engine.</strong> It is built for journalists, analysts, and developers working with public datasets.</li>
+          <li><strong>Not another data portal.</strong> Raw data stays with official publishers and public archives.</li>
+          <li><strong>Not a replacement AI assistant or telemetry service.</strong> No project files leave your machine to Kickstand.</li>
+          <li><strong>Not automating human-only steps.</strong> Filing public-records requests, calling clerks, and editorial accountability stay with people.</li>
         </ul>
       </div>
     </div>
@@ -1179,7 +1296,7 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
     (how_dir / "index.html").write_text(
         page_shell(
             title="How Kickstand Works · Why It Exists, Who It’s For & Diagrams",
-            description="Why collective intelligence for civic data exists, who it serves, how one session runs privately on your machine, and how open evals power the flywheel.",
+            description="How Kickstand connects cited public-data caveats, plain-English verification slips, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
             canonical_path="/how-it-works/",
             prefix="../",
             current="how",
@@ -1191,26 +1308,27 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         encoding="utf-8",
     )
     (site_dir / "how-it-works.md").write_text(
-        f"""# How Kickstand Works — Collective intelligence for civic data
+        f"""# How Kickstand Works — Open civic-data caveats & verification for AI tools
 
 Canonical URL: {SITE_URL}/how-it-works/
+Maintainer: Marc Lavallee (https://github.com/lavallee/kickstand)
 
 ## Why this exists
-Government data is full of quiet traps (suppressed zeros, overlapping survey windows, shifting FIPS codes, sibling files). Publisher guidance exists in 18 of 20 sampled cases, yet download links reach it only 7 times. When non-experts ask AI tools plain-language civic questions, bare frontier accuracy drops from 75% to 50% (civic-suite-v0) — and non-coders miss serious flaws even when warned.
+Official agencies publish dataset caveats (suppressed zeros, overlapping survey windows, shifting county codes, sibling tables) in separate PDFs and release notes—rarely next to the raw CSV download. When reporters, policy analysts, or civic developers ask AI tools plain-English questions, bare-model accuracy drops from 75% to 50% on our 24-case open benchmark (civic-suite-v0, Codex CLI gpt-6.1-sol), and polished answers hide which file, filter, or margin of error was used.
 
-## Three kinds of gap
-- **Kind A (Shared knowledge):** where official files live, dataset quirks, join traps, suppression/MOE rules, state records law, release breaks. Closed by Kickstand's offline atomic corpus and links to MuckRock, DLP, IPUMS, NHGIS, RCFP, and Harvard LIL.
-- **Kind B (Judgement & checking):** framing comparisons before seeing results, verifying AI output without reading code, resisting sycophancy, privacy review. Closed by the Editor's Receipt and open evals.
-- **Kind C (Human-only steps):** certifying/filing FOIA requests, negotiating fees, calling clerks, editorial accountability. The agent prepares a clean handoff and resumes afterward.
+## Seven stages, three categories of obstacle
+1. **Shared dataset knowledge:** official file locations, methodology caveats, join pitfalls, suppression/MOE rules, release breaks. Addressed by Kickstand's offline caveat library ({total_datasets} US & global datasets, {total_items} cited notes) and outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, and Harvard LIL.
+2. **Verification & judgement:** defining denominators up front, checking AI output against the source file, surfacing exclusions and uncertainty. Addressed by the one-page verification slip (Editor's Receipt) and open benchmarks.
+3. **Human-only steps:** certifying/filing public-records requests, negotiating fees, calling agency clerks, editorial sign-off. The tool prepares a clean handoff and leaves accountability with people.
 
 ## Who it is for
-- **Reporters & editors:** check AI analyses in 2 minutes without reading code, with 0 bytes of private reporting leaving the newsroom.
-- **Nonprofits, advocates & residents:** ask in plain language, reach the official file, avoid small-area traps, get ready-to-file records requests.
-- **Developers & researchers:** test skills, prompts, MCPs, and loaders against open, pinned civic evals.
-- **Stewards & publishers:** let local discoveries on a release travel back as small, cited checks.
+- **Reporters & editors:** pre-publication checks on AI-assisted analyses without uploading unpublished reporting.
+- **Policy analysts & nonprofits:** plain-Markdown dataset guides and verification prompts usable in browser Claude/ChatGPT or R/Excel workflows.
+- **Developers & AI researchers:** {len(suite_cases)}-case open benchmark for testing skills, prompts, MCP servers, and data loaders.
+- **Data stewards & civic orgs:** small, cited per-caveat notes in Git that stay linked to official releases.
 
-## Privacy by construction (D5)
-Zero bytes of project data leave your machine to Kickstand. Contributions are explicit, per-item, and public-evidence-only.
+## Privacy by default
+Runs locally; no project files leave your machine to Kickstand. Contributions are explicit opt-in pull requests containing public methodology evidence only.
 """,
         encoding="utf-8",
     )
