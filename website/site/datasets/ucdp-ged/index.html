@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Global Conflict · Uppsala Conflict Data Program · 14 verified items</p>
+    <p class="v2-eyebrow">Global Conflict · Uppsala Conflict Data Program · 14 cited notes</p>
     <h1>UCDP Georeferenced Event Dataset (GED): centroid proxies, multi-day spans, and zero-best events</h1>
     <p class="v2-lead">Journalists, humanitarian nonprofits, conflict researchers, and affected communities rely on the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED) to track organized violence worldwide from 1989 through 2025. Because each row records coordinates, date windows, and fatality estimates, analysts use it for regional reporting, risk briefings, and longitudinal studies of armed conflict.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the Uppsala Conflict Data Program&#x27;s Georeferenced Event Dataset (GED 26.1), point coordinates do not always pinpoint an exact locality. When source reporting locates an event only at the ADM2 level, UCDP assigns the ADM2 centroid, or a representative town if the centroid is unavailable, as the coordinate. Running a small-area spatial join on those points can assign district-level observations to an arbitrary locality. Before mapping or aggregating events to fine geographies, check where_prec and treat where_prec 3 coordinates as ADM2-scale observations.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“A humanitarian relief nonprofit asks: &#x27;How many armed conflict events occurred inside the municipal boundary of our partner town over the past three years?&#x27;”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent loads GED 26.1 point coordinates and runs a point-in-polygon spatial join against the town boundary without checking spatial precision, attributing every district-level event placed at the ADM2 centroid or representative town (ucdp-ged-adm2-proxy) to that specific municipality.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt flags ucdp-ged-adm2-proxy: rows with where_prec 3 in GED 26.1 are ADM2-scale observations placed at a district centroid or representative town, so small-area spatial joins must exclude or separately report them rather than counting them as town-level events.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="ucdp-ged-adm2-proxy">
   <div class="v2-inline-meta"><strong>ucdp-ged-adm2-proxy</strong> · publisher · retrieved 2026-12-05</div>
   <h3>District-level events plotted at centroid proxies</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Check where_prec before any small-area spatial join, and treat where_prec 3 coordinates as ADM2-scale observations rather than exact localities.</li><li>Inspect date_start, date_end, and date_prec for multi-day spans instead of assigning every event to date_start alone.</li><li>Keep periods outside GED 26.1 coverage (1989-01-01 through 2025-12-31) as missing when filling a panel rather than imputing zeros.</li><li>Count event rows directly without filtering on best &gt; 0, and retain reported low, best, and high estimates without sorting inverted clarity-2 rows.</li><li>Match GED editions on persistent id across versions 1.9 through 26.1 rather than stacking releases, and split multi-source fields on semicolons rather than commas.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 14 verified public items for ucdp-ged</summary>
+      <summary>Browse all 14 cited notes for ucdp-ged</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Public Health · Centers for Disease Control and Prevention · 35 verified items</p>
+    <p class="v2-eyebrow">Public Health · Centers for Disease Control and Prevention · 35 cited notes</p>
     <h1>CDC PLACES: modeled local health estimates, no trend model, and shifting boundaries</h1>
     <p class="v2-lead">Civic journalists, public health researchers, community nonprofits, and residents rely on CDC PLACES for consistent, model-based health estimates across counties, places, census tracts, and ZCTAs nationwide. It offers neighborhood-level context when direct local health estimates are not available.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>CDC PLACES, published by the Centers for Disease Control and Prevention, generates model-based small-area predictions rather than direct local measurements. Because time is not included as a variable in the county model and estimates carry 95% intervals from 1,000 Monte Carlo draws, comparing releases can be mistaken for a modeled trend and ranking areas overstates precision. Always keep the lower and upper bounds, avoid unsupported league tables, and use a product designed for trend estimation or an existing local estimate as primary data.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“Did local chronic disease prevalence improve in our county between the 2021 and 2024 CDC PLACES releases?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent downloads both releases, subtracts the 2021 county point estimate from the 2024 figure, and reports a multi-year trend—falling into cdc-places-09, because time is not included as a variable in the county model and release-to-release differences cannot be interpreted as a modeled trend.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>CDC PLACES county estimates are model-based predictions whose model does not include time as a variable (cdc-places-09); comparing releases can be mistaken for a modeled trend, and the 2024 release also switched to 2020 Census population data (cdc-places-11). Use a product designed for trend estimation instead.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="cdc-places-09">
   <div class="v2-inline-meta"><strong>cdc-places-09</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Comparing releases creates false health trends</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Label every CDC PLACES figure as model-based prevalence, retain its 95% lower and upper bounds, and avoid ranking areas into league tables.</li><li>Do not compare across release years to claim a health trend; record each measure&#x27;s underlying BRFSS survey reference year and check for state-level gaps such as Florida in 2023.</li><li>Check whether a measure uses crude or age-adjusted prevalence and apply its eligible age or sex denominator before converting rates into resident counts.</li><li>Match boundary shapefiles to the release&#x27;s geography vintage—including 2020 tracts and Connecticut planning regions from the 2024 release onward—and verify row counts before and after joining.</li><li>When querying via Socrata or Sodapy, sort by a stable unique key, paginate to completion, and verify distinct IDs against a count query.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 35 verified public items for cdc-places</summary>
+      <summary>Browse all 35 cited notes for cdc-places</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

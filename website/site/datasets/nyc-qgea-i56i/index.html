@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Crime &amp; Policing · New York City Police Department · 20 verified items</p>
+    <p class="v2-eyebrow">Crime &amp; Policing · New York City Police Department · 20 cited notes</p>
     <h1>NYPD Complaint Data Historic: Six Traps That Distort Crime Totals, Maps, and Trends</h1>
     <p class="v2-lead">Civic journalists, criminology researchers, community nonprofits, and New York City residents rely on NYPD Complaint Data Historic to track long-term public safety patterns, verify neighborhood incident trends, and evaluate policing and policy outcomes across precincts.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>NYPD Complaint Data Historic totals do not match FBI UCR reported crime because the New York City Police Department publishes its complaint categories under New York State Penal Law definitions rather than federal UCR definitions. Comparing the two series directly causes definition differences across sources to be mistaken for real shifts in crime rates. Before comparing NYPD complaint totals against UCR figures or other agencies, use a documented crosswalk or switch to a crime series built on matched definitions.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“How many crimes occurred in New York City during a specific calendar year according to NYPD Complaint Data Historic?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>The agent filters rows by report date and presents the total as crimes that occurred that year (nyc-qgea-i56i-report-cutoff), sweeping in incidents that happened years earlier and were only reported during that window.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Date-field audit: series filtered on occurrence date rather than report date, with a check documenting how late-reported complaints revise earlier occurrence years.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="nyc-qgea-i56i-ucr-definitions">
   <div class="v2-inline-meta"><strong>nyc-qgea-i56i-ucr-definitions</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Penal Law categories are not comparable to FBI UCR crime totals</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Verify you are not comparing NYPD Penal Law complaint categories directly to FBI UCR totals without a documented crosswalk.</li><li>Separate report date from occurrence date, and verify actual report-date coverage in your extract rather than relying on stale dataset descriptions.</li><li>Inspect detailed offense classifications for attempted murder under felony assault and note that multi-offense complaints record only the most serious offense.</li><li>Aggregate rape, sex-crime, and uncoded complaints at the precinct level so station-house coordinate substitutions are not mapped as incident hotspots.</li><li>Order paged API pulls by an explicit unique row key, reconcile any overlap with year-to-date feeds by complaint ID, and record the extract snapshot date.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 20 verified public items for nyc-qgea-i56i</summary>
+      <summary>Browse all 20 cited notes for nyc-qgea-i56i</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Jobs &amp; Wages · U.S. Bureau of Labor Statistics · 37 verified items</p>
+    <p class="v2-eyebrow">Jobs &amp; Wages · U.S. Bureau of Labor Statistics · 37 cited notes</p>
     <h1>BLS QCEW: suppressed zeros, place-of-work job counts, and shifting NAICS vintages</h1>
     <p class="v2-lead">Civic journalists, labor researchers, economic-development nonprofits, and residents rely on QCEW to track local employment, wages, and industry trends by area and sector. Because it reports quarterly and annual counts of unemployment-insurance-covered jobs, it is a foundational baseline for measuring local economic health.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“A local reporter in Ashtabula County, Ohio asks: &#x27;How many manufacturing jobs are in our county across each subsector, and why did two local manufacturing industries show zero jobs this quarter?&#x27;”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent sums the county&#x27;s visible manufacturing subsector rows and reports two subsectors as having zero jobs—falling into bls-qcew-06 by treating N-flagged suppressed cells as real zeros and bls-qcew-05 by summing visible rows instead of reading the published manufacturing total.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt flags bls-qcew-06 and bls-qcew-05: rows with disclosure code N are suppressed rather than zero, and the published manufacturing sector total already includes those suppressed subsectors—use the published sector total and label the N-flagged subsectors as suppressed.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="bls-qcew-06">
   <div class="v2-inline-meta"><strong>bls-qcew-06</strong> · publisher · retrieved 2026-12-05</div>
   <h3>Disclosure code N marks suppressed cells, not zeros</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.</li><li>Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.</li><li>Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.</li><li>Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.</li><li>Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 37 verified public items for bls-qcew</summary>
+      <summary>Browse all 37 cited notes for bls-qcew</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

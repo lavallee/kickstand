@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Education (National) · National Center for Education Statistics · 34 verified items</p>
+    <p class="v2-eyebrow">Education (National) · National Center for Education Statistics · 34 cited notes</p>
     <h1>NCES Common Core of Data: mismatched rollups, negative codes, and stripped school IDs</h1>
     <p class="v2-lead">Education journalists, policy researchers, school funding nonprofits, and parents rely on the National Center for Education Statistics Common Core of Data (CCD) as the primary national directory and enrollment record for U.S. public schools and school districts. It underpins reporting on district enrollment trends, demographic shifts, and state-by-state public education comparisons.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“How many public school students were enrolled in our local school district this year?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent downloads the CCD school-level membership file, filters to the district, and sums enrollment across all school rows (trap nces-ccd-05). That rollup omits students served by the district who are not assigned to any school in the school universe, understating total district enrollment.</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>An Editor&#x27;s Receipt checks the CCD source level and flags that district enrollment was rolled up from the school universe instead of read from the district membership file (nces-ccd-05), prompting the analyst to switch to the LEA-level membership product before publication.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="nces-ccd-05">
   <div class="v2-inline-meta"><strong>nces-ccd-05</strong> · publisher · retrieved 2026-12-05</div>
   <h3>District enrollment can exceed summed school totals</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Match the CCD product level to your question: use district membership files for district totals, the State Nonfiscal Survey for official state totals, and check agency type for state-operated schools.</li><li>Record the exact filename, release stage (preliminary versus reviewed), provisional version (such as 1a or 1b), and file hash rather than citing only the school year.</li><li>Filter long-form membership files to the exact grade, sex, and race dimensions required before joining or summing so recurring school and district IDs do not duplicate counts.</li><li>Decode negative sentinel codes (-1 missing, -2 not applicable, -9 suppressed) before aggregation, and retain imputation and membership flags through every join.</li><li>Load CCD files with a database or dataframe reader rather than Excel, and keep 12-character NCESSCH school IDs and 7-character district IDs as text strings so leading zeros are preserved.</li></ul>
     <details class="v2-details">
-      <summary>Browse all 34 verified public items for nces-ccd</summary>
+      <summary>Browse all 34 cited notes for nces-ccd</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>

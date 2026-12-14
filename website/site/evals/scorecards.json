@@ -2,14 +2,14 @@
   "updated": "2026-12-13",
   "note": "All results below are from simulated personas or blinded model readers, not human trials. Human editor trials are planned next.",
   "w12_civic_probes": {
-    "title": "Civic Path Probes (w12) — Named source vs. plain language",
+    "title": "Plain-English vs. named-dataset prompts (48 live runs)",
     "runs": 48,
-    "model": "gpt-6.1-sol (arm A, no Kickstand)",
+    "model": "gpt-6.1-sol (baseline, no Kickstand)",
     "named_defensible": "14 / 24 (58%)",
     "plain_defensible": "8 / 24 (33%)",
-    "provenance_share": "16 / 24 wrong turns (67%) were provenance failures",
+    "provenance_share": "16 / 24 wrong turns (67%) were source/provenance failures",
     "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
-    "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official."
+    "takeaway": "Asking in plain English cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official."
   },
   "w14_frontier_codex": {
     "title": "Open Civic Eval Suite (civic-suite-v0) — Frontier gpt-6.1-sol: Baseline vs. Kickstand-steered",
@@ -39,7 +39,7 @@
     "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls."
   },
   "w13_receipt_v2": {
-    "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
+    "title": "Show-your-work summary evaluation — Blinded flaw detection",
     "calls": 144,
     "families": [
       "DeepSeek (deepseek-v4-pro)",
@@ -48,22 +48,22 @@
     "agreement": "142 / 144 marks (98.6%) across two independent blind scorers",
     "arms": [
       {
-        "arm": "No receipt (N)",
+        "arm": "Answer only (no summary)",
         "caught": "9 / 36 (25%)",
         "false_alarms": "1 / 12 (8%)"
       },
       {
-        "arm": "Facts-only receipt from mistaken agent (F)",
+        "arm": "Facts-only summary written by mistaken agent",
         "caught": "33 / 36 (92%)",
         "false_alarms": "0 / 12 (0%)"
       },
       {
-        "arm": "Mistaken-agent receipt with 'Pass' labels (M)",
+        "arm": "Self-graded summary with 'Pass' labels",
         "caught": "36 / 36 (100%)",
         "false_alarms": "0 / 12 (0%)"
       }
     ],
-    "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects.",
-    "takeaway": "Even when the mistaken agent writes the receipt, requiring plain facts raises blinded flaw detection from 25% to 92% with zero primary false alarms."
+    "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid structured JSON logs; 0 / 8 severe defects.",
+    "takeaway": "Even when the mistaken AI writes the summary, requiring plain source and calculation facts raises blinded flaw detection from 25% to 92% with zero false alarms."
   }
 }

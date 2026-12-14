@@ -88,14 +88,14 @@ EVAL_SCORECARDS = {
     "updated": "2026-12-13",
     "note": "All results below are from simulated personas or blinded model readers, not human trials. Human editor trials are planned next.",
     "w12_civic_probes": {
-        "title": "Civic Path Probes (w12) — Named source vs. plain language",
+        "title": "Plain-English vs. named-dataset prompts (48 live runs)",
         "runs": 48,
-        "model": "gpt-6.1-sol (arm A, no Kickstand)",
+        "model": "gpt-6.1-sol (baseline, no Kickstand)",
         "named_defensible": "14 / 24 (58%)",
         "plain_defensible": "8 / 24 (33%)",
-        "provenance_share": "16 / 24 wrong turns (67%) were provenance failures",
+        "provenance_share": "16 / 24 wrong turns (67%) were source/provenance failures",
         "visible_clues": "24 / 24 wrong turns left a plain-language clue in the answer",
-        "takeaway": "Asking in plain language cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.",
+        "takeaway": "Asking in plain English cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.",
     },
     "w14_frontier_codex": {
         "title": "Open Civic Eval Suite (civic-suite-v0) — Frontier gpt-6.1-sol: Baseline vs. Kickstand-steered",
@@ -111,17 +111,17 @@ EVAL_SCORECARDS = {
         "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.",
     },
     "w13_receipt_v2": {
-        "title": "Editor's Receipt Eval (w13, receipt-v2) — Blinded flaw detection",
+        "title": "Show-your-work summary evaluation — Blinded flaw detection",
         "calls": 144,
         "families": ["DeepSeek (deepseek-v4-pro)", "OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free)"],
         "agreement": "142 / 144 marks (98.6%) across two independent blind scorers",
         "arms": [
-            {"arm": "No receipt (N)", "caught": "9 / 36 (25%)", "false_alarms": "1 / 12 (8%)"},
-            {"arm": "Facts-only receipt from mistaken agent (F)", "caught": "33 / 36 (92%)", "false_alarms": "0 / 12 (0%)"},
-            {"arm": "Mistaken-agent receipt with 'Pass' labels (M)", "caught": "36 / 36 (100%)", "false_alarms": "0 / 12 (0%)"},
+            {"arm": "Answer only (no summary)", "caught": "9 / 36 (25%)", "false_alarms": "1 / 12 (8%)"},
+            {"arm": "Facts-only summary written by mistaken agent", "caught": "33 / 36 (92%)", "false_alarms": "0 / 12 (0%)"},
+            {"arm": "Self-graded summary with 'Pass' labels", "caught": "36 / 36 (100%)", "false_alarms": "0 / 12 (0%)"},
         ],
-        "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid sidecars with split plan_status / receipt_status; 0 / 8 severe defects.",
-        "takeaway": "Even when the mistaken agent writes the receipt, requiring plain facts raises blinded flaw detection from 25% to 92% with zero primary false alarms.",
+        "live_skill_v2": "8 / 8 substantively correct answers; 8 / 8 valid structured JSON logs; 0 / 8 severe defects.",
+        "takeaway": "Even when the mistaken AI writes the summary, requiring plain source and calculation facts raises blinded flaw detection from 25% to 92% with zero false alarms.",
     },
 }
 
@@ -523,7 +523,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <div class="v2-evidence-grid">
         <div class="v2-chart-block">
           <h3>Frontier AI accuracy: bare model vs. with Kickstand</h3>
-          <p>96 arm-blinded runs across 24 public civic test cases (OpenAI Codex CLI, <code>gpt-6.1-sol</code>*). Tested two ways: asking in plain English vs. naming the exact dataset. <strong>0/8 false alarms</strong> on clean controls in both arms.</p>
+          <p>96 blinded runs across 24 public civic test cases (OpenAI Codex CLI, <code>gpt-6.1-sol</code>*). Tested two ways: asking in plain English vs. naming the exact dataset. <strong>0/8 false alarms</strong> on clean controls in both arms.</p>
           <div class="v2-bar-row">
             <span>Plain English · Bare AI</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:50%"></div></div>
@@ -703,11 +703,11 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
         ds_body = f"""<header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} verified items</p>
+    <p class="v2-eyebrow">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} cited notes</p>
     <h1>{esc(cs['headline'])}</h1>
     <p class="v2-lead">{esc(cs['who_uses_it'])}</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>{esc(cs['direct_answer'])}</p>
     </div>
     <div class="v2-actions">
@@ -720,24 +720,24 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“{esc(ws['question'])}”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>{esc(ws['naive_agent_mistake'])}</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>{esc(ws['receipt_check'])}</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top {len(cs['top_traps'])} verified pitfalls</h2>
+    <h2>Top {len(cs['top_traps'])} caveats to know</h2>
     {''.join(traps_html)}
   </section>
 
@@ -745,7 +745,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;">{checklist_li}</ul>
     <details class="v2-details">
-      <summary>Browse all {d['count']} verified public items for {esc(slug)}</summary>
+      <summary>Browse all {d['count']} cited notes for {esc(slug)}</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
@@ -847,19 +847,19 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
     (ds_root / "index.html").write_text(
         page_shell(
-            title="Civic Dataset Case Studies · Kickstand",
-            description=f"Evidence-pinned guides and traps across {total_datasets} major national and civic datasets ({total_items} verified public items).",
+            title=f"{total_datasets} Public Dataset Guides · Kickstand",
+            description=f"Cited caveats and pre-publication checks across {total_datasets} major US and global public datasets ({total_items} cited methodology notes).",
             canonical_path="/datasets/",
             prefix="../",
             current="datasets",
             body=f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">{total_datasets} datasets · {total_items} verified public items</p>
-  <h1>National &amp; civic dataset case studies</h1>
-  <p class="v2-lead">Every trap below is tied to a publisher document, loader implementation, or reproducible probe. Every page also ships as clean Markdown for AI agents.</p>
+  <p class="v2-eyebrow">{total_datasets} US &amp; global datasets · {total_items} cited methodology notes</p>
+  <h1>Public dataset guides</h1>
+  <p class="v2-lead">Every caveat below is tied to an official publisher page, codebook, or reproducible check. Each guide also ships as plain Markdown (<code>.md</code>) for people and AI tools.</p>
 </div></header>
 <main class="v2-wrap"><section class="v2-section">
   <table class="v2-ledger">
-    <thead><tr><th>Dataset &amp; Publisher</th><th>Direct summary</th><th style="text-align:right;">Items</th></tr></thead>
+    <thead><tr><th>Dataset &amp; Publisher</th><th>Key takeaway</th><th style="text-align:right;">Notes</th></tr></thead>
     <tbody>{''.join(ds_index_rows)}</tbody>
   </table>
 </section></main>""",
@@ -997,35 +997,35 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
     rec_slip_html, rec_slip_js = receipt_slip_html(RECEIPT_DEMOS, "full-receipt-demo")
     rec_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">Editor’s Receipt · Skill v2 · Open source</p>
+  <p class="v2-eyebrow">Show-your-work check · Editor’s Receipt format · Open source</p>
   <h1>Check an AI data analysis in two minutes—without reading code.</h1>
-  <p class="v2-lead">Drop this skill into the AI assistant you already use. It appends a plain, under-300-word account of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
+  <p class="v2-lead">Add this skill (our Editor’s Receipt format) to the AI tool you already use. Beside every answer, it prints a plain, under-300-word summary of sources, rows, calculations, margins, and exclusions—facts only, no self-assigned “Pass” stamps.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="SKILL.md">Download SKILL.md</a>
     <a class="v2-link-quiet" href="../evals/">See blinded eval results</a>
-    <a class="v2-link-quiet" href="../start.html">Install guide</a>
+    <a class="v2-link-quiet" href="../start.html">Setup guide</a>
   </div>
 </div></header>
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Interactive press-check examples</h2>
+    <h2>Interactive before-and-after examples</h2>
     <div style="margin-top:1rem;">{rec_slip_html}</div>
   </section>
   <section class="v2-section">
     <div class="v2-compare">
       <div class="v2-compare__col">
         <h3>Install into any agent</h3>
-        <pre class="v2-code">curl -fsSL {SITE_URL}/receipt/SKILL.md \\
+        <pre class="v2-code">curl -fsSL --create-dirs {SITE_URL}/receipt/SKILL.md \\
   -o ~/.agents/skills/editors-receipt/SKILL.md</pre>
-        <p>Works offline by default. Nothing from your analysis or project files is sent to Kickstand.</p>
+        <p>Works locally by default. Nothing from your analysis or project files is sent to Kickstand.</p>
       </div>
       <div class="v2-compare__col">
         <h3>What the skill enforces</h3>
         <ul style="padding-left:1.2rem;line-height:1.6;">
           <li>Verbatim publisher URL, edition, retrieval date, and original-vs-copy flag beside every headline number.</li>
           <li>Plain-sentence calculation, margins/suppression, and what was excluded.</li>
-          <li>Split <code>plan_status</code> and <code>receipt_status</code> in a structured JSON sidecar.</li>
-          <li>Ends with one question for the human editor: <em>“does anything here surprise you?”</em></li>
+          <li>Records whether the source opened matched what was asked, in a structured JSON log alongside the summary.</li>
+          <li>Ends with one question for the human reviewer: <em>“does anything here surprise you?”</em></li>
         </ul>
       </div>
     </div>
@@ -1102,9 +1102,9 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   <section class="v2-section">
     <div class="v2-section__head">
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
-      <span class="v2-inline-meta">{len(suite_cases)} cases · 16 sources · all 15 gap stages · 0 NJ cases</span>
+      <span class="v2-inline-meta">{len(suite_cases)} cases · 16 public sources · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 arm-blinded runs, 0 failures):</strong> {EVAL_SCORECARDS['w14_frontier_codex']['takeaway']}</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> {EVAL_SCORECARDS['w14_frontier_codex']['takeaway']}</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
         <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>
@@ -1177,12 +1177,12 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
   </section>
 
   <section class="v2-section" id="sharing">
-    <h2>3. Sharing and privacy (D5 boundary)</h2>
+    <h2>3. Sharing and privacy</h2>
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Default guarantee</p>
-      <p><strong>Zero bytes of your project data leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+      <p><strong>No project files leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
     </div>
-    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data trap, denominator shift, or records-request outcome you want the next reporter or resident to know, you contribute <strong>one small public item</strong> (publisher URL, edition, hash, and plain finding) via a pull request—with unpublished reporting, tips, and personal records left behind. See <a href="evals/CONTRIBUTING.md">how to contribute a failure case or steering skill</a>.</p>
+    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data caveat, denominator shift, or records-request outcome you want the next reporter or analyst to know, you can contribute <strong>one small public note</strong> (publisher URL, edition, and plain finding) via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
   </section>
 </main>"""
     (site_dir / "start.html").write_text(

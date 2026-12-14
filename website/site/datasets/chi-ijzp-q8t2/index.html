@@ -83,11 +83,11 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Crime &amp; Policing · City of Chicago · 6 verified items</p>
+    <p class="v2-eyebrow">Crime &amp; Policing · City of Chicago · 6 cited notes</p>
     <h1>Chicago Crimes (2001–Present): victim-level homicides, seven-day cutoffs, and geocode gaps</h1>
     <p class="v2-lead">Crime reporters, civic researchers, community organizations, and Chicago residents rely on the City of Chicago&#x27;s Crimes — 2001 to Present portal to track incident trends, map neighborhood safety, and verify official crime statistics. Its record-level history back to 2001 also powers local dashboards, newsroom loaders, and public-safety analyses.</p>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Direct answer</p>
+      <p class="v2-direct-answer__label">Key takeaway</p>
       <p>In the City of Chicago&#x27;s Crimes — 2001 to Present dataset, murder records are logged by victim rather than by incident, so multiple homicide victims can share one case number. In a 2024 HOMICIDE API extract, 598 rows correspond to 569 distinct case numbers; deduplicating by case number erases 29 victim records. To report homicide victim totals accurately, count rows by their row ID, and use distinct case numbers only when your measure specifically asks for separate incidents.</p>
     </div>
     <div class="v2-actions">
@@ -100,24 +100,24 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Worked civic scenario</h2>
+    <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“How many homicide victims were recorded in Chicago in 2024?”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without Kickstand / Receipt</strong></div>
-        <h3>What an unguided agent gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
         <p>An unguided agent filters the 2024 extract to HOMICIDE and deduplicates on case number to remove what it assumes are duplicate rows, reporting 569 instead of 598 and erasing 29 victims (chi-ijzp-q8t2/homicide-victim-grain).</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With Editor’s Receipt</strong></div>
-        <h3>The fact that catches it before publication</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
         <p>Editor&#x27;s Receipt: Murder records in Chicago Crimes are logged by victim, not by incident (598 rows vs. 569 distinct case numbers in the 2024 HOMICIDE extract). Count by row ID for victims, and reserve distinct case numbers for incident counts.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Top 6 verified pitfalls</h2>
+    <h2>Top 6 caveats to know</h2>
     <article class="v2-trap" id="chi-ijzp-q8t2/homicide-victim-grain">
   <div class="v2-inline-meta"><strong>chi-ijzp-q8t2/homicide-victim-grain</strong> · probe · retrieved 2026-12-05</div>
   <h3>Deduplicating by case number erases homicide victims</h3>
@@ -173,7 +173,7 @@
     <h2>Pre-publication checklist</h2>
     <ul style="padding-left:1.25rem;line-height:1.65;"><li>Count homicide victims by row ID, and deduplicate by case number only when reporting distinct cases.</li><li>Align trend comparisons to matched occurrence-date cutoffs rather than the portal&#x27;s update timestamp, accounting for the seven-day occurrence exclusion, and log the retrieval timestamp.</li><li>Measure per-day latitude completeness and compare mapped point counts against unfiltered row totals before reporting neighborhood or citywide map trends.</li><li>Fetch data fail-closed with coverage checks and a provenance receipt so partial API pages or synthetic fallback rows cannot enter analysis.</li><li>Preserve original case numbers during joins and rebuild all comparison periods under one consistent grouping scheme (primary_type or fbi_code).</li></ul>
     <details class="v2-details">
-      <summary>Browse all 6 verified public items for chi-ijzp-q8t2</summary>
+      <summary>Browse all 6 cited notes for chi-ijzp-q8t2</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
