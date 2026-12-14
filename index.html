@@ -49,7 +49,7 @@
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="datasets/">Datasets</a> <a href="problems/">Problems</a> <a href="receipt/">Editor’s Receipt</a> <a href="evals/">Open Evals</a> <a href="start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="how-it-works/">How it works</a> <a href="datasets/">Datasets</a> <a href="problems/">Problems</a> <a href="receipt/">Editor’s Receipt</a> <a href="evals/">Open Evals</a> <a href="start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -89,6 +89,110 @@
 </header>
 
 <main>
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <h2>Why this exists — and who it’s for</h2>
+          <p style="margin:0.45rem 0 0;max-width:44rem;color:var(--muted);line-height:1.55;">Anyone can now point an AI tool at a government dataset and get a polished chart in thirty seconds. The problem is that public data is full of quiet traps—suppressed zeros, shifting boundaries, overlapping survey windows, sibling files—and non-coders cannot tell when an AI answer is wrong. Kickstand puts the hard-won know-how of people who have worked with these datasets right inside your AI tool.</p>
+        </div>
+        <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
+      </div>
+      <div class="v2-orient-grid">
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Reporters &amp; editors</div>
+          <h3>Catch errors before print</h3>
+          <p>Check an AI-assisted analysis in two minutes with a plain-language Editor’s Receipt—without reading code or risking private reporting leaving the newsroom.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Nonprofits &amp; residents</div>
+          <h3>Ask in plain language</h3>
+          <p>Go from a question about your town to the right official file, honest uncertainty, and a ready-to-file records request when the data isn’t public.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Developers &amp; researchers</div>
+          <h3>Build toward open evals</h3>
+          <p>Test skills, prompts, MCP servers, and loaders against pinned civic benchmarks in plain-language and named registers—and publish reproducible scorecards.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Stewards &amp; publishers</div>
+          <h3>Let local findings travel</h3>
+          <p>Turn one desk’s discovery on a new federal or state release into a small, cited check that protects every team using that edition next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>How it works in one session</h2>
+        <a class="v2-link-quiet" href="how-it-works/#flywheel">Full 3-gap model &amp; flywheel →</a>
+      </div>
+      <figure class="v2-diagram-fig">
+  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your question goes to your own AI agent backed by Kickstand's offline corpus, which produces a one-page Editor's Receipt for you to check before publishing, with an optional public-only return loop.">
+    <defs>
+      <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
+      </marker>
+      <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <!-- Local boundary box -->
+    <rect x="12" y="16" width="936" height="168" class="v2-svg-box-soft" stroke-dasharray="5 4"/>
+    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR MACHINE · PRIVATE BY DEFAULT (0 BYTES SENT TO KICKSTAND)</text>
+
+    <!-- Step 1: Person & Question -->
+    <rect x="28" y="54" width="182" height="110" class="v2-svg-box"/>
+    <text x="42" y="76" font-size="11" class="v2-svg-mono">1 · YOUR QUESTION</text>
+    <text x="42" y="99" font-size="14" font-weight="700" class="v2-svg-text">Plain-language ask</text>
+    <text x="42" y="120" font-size="12" class="v2-svg-muted">“Did local evictions or</text>
+    <text x="42" y="137" font-size="12" class="v2-svg-muted">vacancies rise here?”</text>
+    <text x="42" y="155" font-size="11" class="v2-svg-muted">No dataset ID required.</text>
+
+    <line x1="210" y1="109" x2="254" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 2: Existing AI agent + Kickstand offline -->
+    <rect x="258" y="54" width="218" height="110" class="v2-svg-box-accent"/>
+    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI AGENT + KICKSTAND</text>
+    <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, any agent</text>
+    <text x="272" y="120" font-size="12" class="v2-svg-muted">Reads offline corpus of traps,</text>
+    <text x="272" y="137" font-size="12" class="v2-svg-muted">editions, joins &amp; checks.</text>
+    <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new app or account.</text>
+
+    <line x1="476" y1="109" x2="520" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 3: Editor's Receipt -->
+    <rect x="524" y="54" width="204" height="110" class="v2-svg-box"/>
+    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · EDITOR’S RECEIPT</text>
+    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">Checkable 1-page slip</text>
+    <text x="538" y="120" font-size="12" class="v2-svg-muted">Exact publisher URL, edition,</text>
+    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, gaps.</text>
+    <text x="538" y="155" font-size="11" class="v2-svg-muted">Facts only — no “Pass” stamps.</text>
+
+    <line x1="728" y1="109" x2="770" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 4: Human decision -->
+    <rect x="774" y="54" width="158" height="110" class="v2-svg-box"/>
+    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU DECIDE</text>
+    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Check &amp; publish</text>
+    <text x="788" y="120" font-size="12" class="v2-svg-muted">Catch errors in 2 min</text>
+    <text x="788" y="137" font-size="12" class="v2-svg-muted">without reading code.</text>
+    <text x="788" y="155" font-size="11" class="v2-svg-muted">Call clerk / file FOIA.</text>
+
+    <!-- Optional return loop -->
+    <path d="M 853 164 L 853 230 L 367 230 L 367 168" class="v2-svg-accent" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-acc)"/>
+    <rect x="395" y="204" width="430" height="50" class="v2-svg-box"/>
+    <text x="411" y="224" font-size="11" class="v2-svg-mono">OPTIONAL RETURN · EXPLICIT CONSENT ONLY</text>
+    <text x="411" y="242" font-size="12" class="v2-svg-muted">Found a new trap? Export 1 scrubbed public item to the commons.</text>
+  </svg>
+  <figcaption><strong>How one session runs.</strong> Kickstand does not replace your AI assistant or host your data. It supplies verified civic-data knowledge locally, appends a checkable receipt beside every answer, and lets you contribute one scrubbed public finding back when you get burned.</figcaption>
+</figure>
+    </div>
+  </section>
+
   <section class="v2-section">
     <div class="v2-wrap">
       <div class="v2-section__head">
