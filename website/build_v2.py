@@ -13,6 +13,8 @@ import html
 import json
 from pathlib import Path
 
+from diagrams import diagram_flywheel, diagram_session_flow, diagram_three_gaps
+
 SITE_URL = "https://kickstand.fyi"
 
 RECEIPT_DEMOS = [
@@ -131,6 +133,7 @@ def json_ld(obj: dict) -> str:
 
 def nav_html(prefix: str, current: str) -> str:
     links = [
+        ("how", f"{prefix}how-it-works/", "How it works"),
         ("datasets", f"{prefix}datasets/", "Datasets"),
         ("problems", f"{prefix}problems/", "Problems"),
         ("receipt", f"{prefix}receipt/", "Editor’s Receipt"),
@@ -305,6 +308,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     total_items = sum(d["count"] for d in corpus)
     sitemap_urls: list[str] = [
         f"{SITE_URL}/",
+        f"{SITE_URL}/how-it-works/",
         f"{SITE_URL}/datasets/",
         f"{SITE_URL}/problems/",
         f"{SITE_URL}/receipt/",
@@ -377,6 +381,50 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 </header>
 
 <main>
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <div>
+          <h2>Why this exists — and who it’s for</h2>
+          <p style="margin:0.45rem 0 0;max-width:44rem;color:var(--muted);line-height:1.55;">Anyone can now point an AI tool at a government dataset and get a polished chart in thirty seconds. The problem is that public data is full of quiet traps—suppressed zeros, shifting boundaries, overlapping survey windows, sibling files—and non-coders cannot tell when an AI answer is wrong. Kickstand puts the hard-won know-how of people who have worked with these datasets right inside your AI tool.</p>
+        </div>
+        <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
+      </div>
+      <div class="v2-orient-grid">
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Reporters &amp; editors</div>
+          <h3>Catch errors before print</h3>
+          <p>Check an AI-assisted analysis in two minutes with a plain-language Editor’s Receipt—without reading code or risking private reporting leaving the newsroom.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Nonprofits &amp; residents</div>
+          <h3>Ask in plain language</h3>
+          <p>Go from a question about your town to the right official file, honest uncertainty, and a ready-to-file records request when the data isn’t public.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Developers &amp; researchers</div>
+          <h3>Build toward open evals</h3>
+          <p>Test skills, prompts, MCP servers, and loaders against pinned civic benchmarks in plain-language and named registers—and publish reproducible scorecards.</p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Stewards &amp; publishers</div>
+          <h3>Let local findings travel</h3>
+          <p>Turn one desk’s discovery on a new federal or state release into a small, cited check that protects every team using that edition next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-wrap">
+      <div class="v2-section__head">
+        <h2>How it works in one session</h2>
+        <a class="v2-link-quiet" href="how-it-works/#flywheel">Full 3-gap model &amp; flywheel →</a>
+      </div>
+      {diagram_session_flow()}
+    </div>
+  </section>
+
   <section class="v2-section">
     <div class="v2-wrap">
       <div class="v2-section__head">
@@ -1028,6 +1076,145 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         encoding="utf-8",
     )
 
+
+    # 5c. Dedicated orientation page: /how-it-works/ + /how-it-works.md
+    how_dir = site_dir / "how-it-works"
+    how_dir.mkdir(parents=True, exist_ok=True)
+    how_body = f"""<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Orientation · Why this exists · How it works</p>
+  <h1>Why collective intelligence for civic data?</h1>
+  <p class="v2-lead">Between a civic question and a trustworthy published answer sit gaps that a smarter chatbot alone cannot close. Kickstand connects shared civic knowledge, checkable receipts, and open evals inside the tools people already use.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../start.html">Install in 1 minute</a>
+    <a class="v2-link-quiet" href="../datasets/">Browse {total_datasets} datasets</a>
+    <a class="v2-link-quiet" href="../evals/">See open evals</a>
+    <a class="v2-link-quiet" href="../how-it-works.md">Plain Markdown (.md)</a>
+  </div>
+</div></header>
+
+<main class="v2-wrap">
+  <section class="v2-section" id="why">
+    <h2>1. Why does Kickstand exist?</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>The notes exist—just nowhere an agent looks</h3>
+        <p>Government agencies and veteran data journalists already know why a raw download misleads: why a zero in BLS QCEW means a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. In our earlier survey, publisher guidance existed in <strong>18 of 20</strong> sampled cases, yet download links reached it only <strong>7 times</strong>.</p>
+        <p>When a journalist, nonprofit staffer, or resident asks an AI tool a plain-language question, the agent grabs a convenient secondary site, aggregator, or sibling file—and returns a polished, confident wrong answer.</p>
+      </div>
+      <div>
+        <h3>Non-coders cannot verify polished AI output</h3>
+        <p>Research shows non-programmers miss critical flaws in AI-generated data analyses even when explicitly warned to look for them. And in our own frontier benchmark (<code>civic-suite-v0</code>), asking in plain language cut bare <code>gpt-6.1-sol</code> defensible answers from <strong>75%</strong> down to <strong>50%</strong>.</p>
+        <p>Kickstand exists so the person with fifteen other things to do today gets the benefit of everyone who has worked with that dataset before—without having to learn a new platform or read code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="gaps">
+    <h2>2. Where civic data projects actually break</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Dataset quirks are only one part of the path. Across 15 researched stages—from framing a hunch to maintaining a published piece when next year’s release drops—the obstacles fall into three kinds, and each needs a different response.</p>
+    {diagram_three_gaps()}
+  </section>
+
+  <section class="v2-section" id="who">
+    <h2>3. Who is it for?</h2>
+    <div class="v2-orient-grid" style="margin-top:1rem;">
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Reporters &amp; editors</div>
+        <h3>Fast, code-free press checks</h3>
+        <p>Use the one-page Editor’s Receipt to check every headline number, source URL, margin of error, and exclusion before publication—while keeping unpublished work strictly on your machine.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Nonprofits &amp; residents</div>
+        <h3>Local answers without a data desk</h3>
+        <p>Start from plain words, find the real official file, avoid small-area statistical traps, and get a clean handoff when data requires a public-records request or a call to the clerk.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Developers &amp; AI labs</div>
+        <h3>A shared, pinned civic benchmark</h3>
+        <p>Work toward public, gap-indexed evals across 16+ national sources. Submit skills, prompts, MCP servers, or loader fixes and measure real gains without false alarms.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Stewards &amp; civic commons</div>
+        <h3>A link layer, not a rival hub</h3>
+        <p>Kickstand links directly to MuckRock, Data Liberation Project, IPUMS, NHGIS, RCFP, and the Harvard data.gov archive—keying their existing work to exact datasets and releases.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="session">
+    <h2>4. How one session works</h2>
+    {diagram_session_flow()}
+  </section>
+
+  <section class="v2-section" id="flywheel">
+    <h2>5. How the collective intelligence grows—and stays alive</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data commons die when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, atomic contributions drawn from real receipts, verified against open evals, and maintained by domain stewards.</p>
+    {diagram_flywheel()}
+  </section>
+
+  <section class="v2-section" id="boundaries">
+    <h2>6. What Kickstand is — and what it is not</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>What Kickstand is</h3>
+        <ul>
+          <li><strong>An offline-first skill &amp; corpus layer</strong> that runs inside the AI agent you already use.</li>
+          <li><strong>A plain-language receipt format</strong> so non-coders can verify AI data work in two minutes.</li>
+          <li><strong>An open, gap-indexed eval suite</strong> so anyone can contribute failure cases or model steering.</li>
+          <li><strong>A link layer</strong> connecting established civic commons to exact dataset editions.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What Kickstand is not</h3>
+        <ul>
+          <li><strong>Not another data portal.</strong> The data stays with publishers and public archives.</li>
+          <li><strong>Not a replacement AI assistant.</strong> It makes whatever agent you already use careful.</li>
+          <li><strong>Not a surveillance or telemetry service.</strong> Zero bytes of private project work leave your machine by default.</li>
+          <li><strong>Not automating human-only steps.</strong> Certifying records requests, calling clerks, and editorial accountability stay with people.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>"""
+    (how_dir / "index.html").write_text(
+        page_shell(
+            title="How Kickstand Works · Why It Exists, Who It’s For & Diagrams",
+            description="Why collective intelligence for civic data exists, who it serves, how one session runs privately on your machine, and how open evals power the flywheel.",
+            canonical_path="/how-it-works/",
+            prefix="../",
+            current="how",
+            body=how_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            md_alt="/how-it-works.md",
+        ),
+        encoding="utf-8",
+    )
+    (site_dir / "how-it-works.md").write_text(
+        f"""# How Kickstand Works — Collective intelligence for civic data
+
+Canonical URL: {SITE_URL}/how-it-works/
+
+## Why this exists
+Government data is full of quiet traps (suppressed zeros, overlapping survey windows, shifting FIPS codes, sibling files). Publisher guidance exists in 18 of 20 sampled cases, yet download links reach it only 7 times. When non-experts ask AI tools plain-language civic questions, bare frontier accuracy drops from 75% to 50% (civic-suite-v0) — and non-coders miss serious flaws even when warned.
+
+## Three kinds of gap
+- **Kind A (Shared knowledge):** where official files live, dataset quirks, join traps, suppression/MOE rules, state records law, release breaks. Closed by Kickstand's offline atomic corpus and links to MuckRock, DLP, IPUMS, NHGIS, RCFP, and Harvard LIL.
+- **Kind B (Judgement & checking):** framing comparisons before seeing results, verifying AI output without reading code, resisting sycophancy, privacy review. Closed by the Editor's Receipt and open evals.
+- **Kind C (Human-only steps):** certifying/filing FOIA requests, negotiating fees, calling clerks, editorial accountability. The agent prepares a clean handoff and resumes afterward.
+
+## Who it is for
+- **Reporters & editors:** check AI analyses in 2 minutes without reading code, with 0 bytes of private reporting leaving the newsroom.
+- **Nonprofits, advocates & residents:** ask in plain language, reach the official file, avoid small-area traps, get ready-to-file records requests.
+- **Developers & researchers:** test skills, prompts, MCPs, and loaders against open, pinned civic evals.
+- **Stewards & publishers:** let local discoveries on a release travel back as small, cited checks.
+
+## Privacy by construction (D5)
+Zero bytes of project data leave your machine to Kickstand. Contributions are explicit, per-item, and public-evidence-only.
+""",
+        encoding="utf-8",
+    )
+
     # 6. Machine-readable AEO/SEO files
     llms_lines = [
         "# Kickstand — Collective intelligence for civic data",
@@ -1036,6 +1223,7 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         "",
         "## Core pages",
         f"- [Home]({SITE_URL}/)",
+        f"- [How Kickstand Works (Architecture & Diagrams)]({SITE_URL}/how-it-works.md)",
         f"- [Editor's Receipt Skill v2 (Markdown)]({SITE_URL}/receipt/SKILL.md)",
         f"- [Editor's Receipt Interactive Demo]({SITE_URL}/receipt/)",
         f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json), [24 open cases JSON]({SITE_URL}/evals/civic-suite-v0.json))",
