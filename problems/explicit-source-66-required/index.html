@@ -86,7 +86,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -113,11 +113,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why do World Bank LPI API queries sometimes return different row counts?</h3><p>The World Bank Indicator API requires a source ID query parameter to fetch an indicator from a specific database, and clients such as WBGAPI default to database 2 (World Development Indicators). Pass source=66 (or db=66 in WBGAPI) explicitly and verify sourceid in the returned metadata to ensure you pull the survey LPI series.</p></div><div class="v2-faq__item"><h3>Can you compare 2018 and 2023 Logistics Performance Index averages directly?</h3><p>Not without aligning economy coverage first. In the captured source 66 overall-score series, 2018 has 160 non-null rows and 2023 has 139, so comparing raw averages can mistake a sample-coverage change for a performance shift. Compare common economy codes for like-for-like averages and publish each edition&#x27;s coverage.</p></div><div class="v2-faq__item"><h3>Does LPI 2.0 replace the overall country ranking from the 2007–2023 LPI surveys?</h3><p>No. The 2007–2023 LPI editions are based on responses from international logistics operators on a 1-to-5 scale where higher scores mean better performance, whereas LPI 2.0 uses tracking measures and supports ranking countries only on individual indicators with no single overall ranking. End the survey overall-rank series at the survey editions and name the LPI 2.0 indicator in any new ranking.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>World Bank Logistics Performance Index (LPI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

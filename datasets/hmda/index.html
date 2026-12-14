@@ -77,7 +77,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -187,11 +187,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Does public HMDA data include applicant credit scores or automated underwriting results?</h3><p>No. Under Consumer Financial Protection Bureau / FFIEC privacy modification rules, public HMDA loan-level files exclude both the credit score used in the lending decision and the automated underwriting result, even though applicant income is disclosed without privacy modification. Public-only analyses cannot directly control for credit scores and must disclose that omitted predictor.</p></div><div class="v2-faq__item"><h3>Why do HMDA mortgage denial reason counts add up to more than the number of denied applications?</h3><p>Lenders can submit up to four structured denial reasons for a single mortgage application, while free-form text explanations are excluded from public files. Because reasons overlap, summing reason categories can exceed total denied applications; use denied applications as the denominator for per-application rates and note that reasons can overlap.</p></div><div class="v2-faq__item"><h3>Can public HMDA files be used to track loan processing times or link records by property address?</h3><p>No. Public HMDA Loan/Application Register files exclude application dates, action dates, property addresses, and universal or non-universal loan identifiers. Analysts must work at the activity-year level using disclosed geography and institution Legal Entity Identifiers (LEIs), and use another authorized source for processing times.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>FFIEC Home Mortgage Disclosure Act (HMDA)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+hmda&amp;body=Dataset%3A+hmda%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

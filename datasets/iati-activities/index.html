@@ -77,7 +77,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -187,11 +187,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why does filtering IATI activities by recipient country miss some aid projects?</h3><p>Under IATI 2.03, if an activity reports a recipient country or region on any transaction, it must report recipient geography on every transaction and is forbidden from reporting activity-level recipient geography. Filtering only activity-level country fields omits those transactions; inspect transaction-level recipient geography whenever activity-level geography is absent.</p></div><div class="v2-faq__item"><h3>Can I assume IATI transactions without a currency attribute are in USD?</h3><p>No. In IATI 2.03, the activity-level currency attribute defines the default currency for financial values in that activity. Dropping currency-less rows or assuming USD can omit or misstate most amounts in a publisher&#x27;s file; resolve missing transaction currencies against the activity default first, and use value-date rather than transaction-date to choose exchange rates.</p></div><div class="v2-faq__item"><h3>Why can IATI Datastore CSV exports and advanced searches overcount activities or misattribute country shares?</h3><p>IATI Datastore offers three CSV row grains—activity, transaction, and budget—so counting rows in a transaction or budget export as distinct activities inflates counts unless you key on the published iati-identifier. In addition, Datastore advanced search cannot bind multivalued predicates to the same repeated element, so country codes and percentages must be checked together in the returned XML.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>IATI International Aid Transparency Activities</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+iati-activities&amp;body=Dataset%3A+iati-activities%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

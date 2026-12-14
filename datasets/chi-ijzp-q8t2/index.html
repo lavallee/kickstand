@@ -77,7 +77,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -187,11 +187,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why does deduplicating Chicago Crimes by case number undercount homicides?</h3><p>The City of Chicago records murder data by victim rather than by incident, so multiple victims can share one case number. In a 2024 HOMICIDE API extract, 598 rows map to 569 distinct case numbers; deduplicating by case number drops 29 victims. Count homicide victims by row ID, and use case number only for distinct cases.</p></div><div class="v2-faq__item"><h3>Why do the most recent seven days of Chicago crime data look artificially low?</h3><p>The City of Chicago portal applies a seven-day occurrence exclusion, so the latest occurrence date trails the latest update date by seven calendar days. Treating the update timestamp as the last covered occurrence day creates an apparent drop; compare periods through matched occurrence-date cutoffs and record retrieval timestamps instead.</p></div><div class="v2-faq__item"><h3>Why can a Chicago crime map show a sudden drop when total crime did not fall?</h3><p>Geocoding outages leave latitude blank on a large share of rows—for example, 489 of 663 rows on September 28, 2025 and 151 of 713 rows on September 29, 2025 in the captured API. Point maps drop unmapped rows, so publish per-day geocode completeness and check mapped totals against unfiltered counts.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Chicago Crimes — 2001 to Present</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+chi-ijzp-q8t2&amp;body=Dataset%3A+chi-ijzp-q8t2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

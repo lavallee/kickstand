@@ -49,20 +49,20 @@
   <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="how-it-works/">How it works</a> <a href="datasets/">Datasets</a> <a href="problems/">Problems</a> <a href="receipt/">Editor’s Receipt</a> <a href="evals/">Open Evals</a> <a href="start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="how-it-works/">How it works</a> <a href="datasets/">Datasets</a> <a href="receipt/">Show-your-work</a> <a href="evals/">Open Evals</a> <a href="contribute/">Contribute</a> <a href="start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-eyebrow">Open-source civic data layer for AI tools</p>
-      <h1>Stop AI tools from misreading public data.</h1>
-      <p class="v2-lead">An offline library of cited dataset caveats, plain-English verification slips, and open benchmarks—built for <strong>journalists, policy analysts, and civic developers</strong> working with public data in Claude Code, Codex, Claude, or ChatGPT.</p>
+      <p class="v2-eyebrow">Collective intelligence for civic data</p>
+      <h1>Shared knowledge for working with public data—built for people and AI tools.</h1>
+      <p class="v2-lead">Reporters, policy analysts, and civic developers pool what they know about tricky government datasets—methodology caveats, plain <strong>show-your-work checks</strong>, and open benchmarks—so the next person’s AI tool doesn’t repeat the same mistakes.</p>
       <div class="v2-actions">
         <a class="v2-btn v2-btn--primary" href="#use">Use it in your AI tool</a>
+        <a class="v2-link-quiet" href="contribute/">Contribute a caveat</a>
         <a class="v2-link-quiet" href="#ledger">Browse 18 dataset guides</a>
-        <a class="v2-link-quiet" href="evals/">Open benchmarks (24 cases)</a>
       </div>
       <div class="v2-dateline">
         <span><strong>18</strong> US &amp; global datasets</span>
@@ -90,8 +90,8 @@
     <div class="v2-wrap">
       <div class="v2-section__head">
         <div>
-          <h2>What Kickstand is — and how to use it</h2>
-          <p style="margin:0.45rem 0 0;max-width:46rem;color:var(--muted);line-height:1.55;">Public datasets are full of quiet methodology pitfalls—suppressed zeros, overlapping survey windows, shifting county boundaries, and sibling city tables. Kickstand puts those cited caveats and a one-page verification slip (our <a href="receipt/">Editor’s Receipt</a> format) inside the AI tools people already use for reporting, policy analysis, and civic software. <em>It is a toolkit for data builders and analysts, not a consumer Q&amp;A site.</em></p>
+          <h2>Use the shared knowledge — or add what you know</h2>
+          <p style="margin:0.45rem 0 0;max-width:48rem;color:var(--muted);line-height:1.55;">Anyone who has worked with Census, BLS, FEC, or city open data has been burned by a suppressed zero, overlapping survey window, or sibling table. Kickstand turns that hard-won community know-how into cited guides and a plain show-your-work check (our <a href="receipt/">Editor’s Receipt</a> format) that run inside the AI tools people already use. <em>Built for journalists, analysts, and civic developers—not a consumer Q&amp;A site.</em></p>
         </div>
         <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
       </div>
@@ -99,24 +99,23 @@
         <div class="v2-workflow-col">
           <div class="v2-orient-role">Terminal &amp; coding agents</div>
           <h3>Claude Code, Codex, Cursor</h3>
-          <p>Install the verification-slip skill locally and download the offline dataset digest (<code>llms-full.txt</code>). No account or cloud upload required.</p>
+          <p>Install the local show-your-work skill and download the offline dataset digest (<code>llms-full.txt</code>). Runs locally with no account or cloud upload.</p>
           <code class="v2-cmd">curl -fsSL --create-dirs https://kickstand.fyi/receipt/SKILL.md   -o ~/.agents/skills/editors-receipt/SKILL.md</code>
           <a class="v2-link-quiet" href="start.html">Full setup (Claude Code, Codex &amp; digest) →</a>
         </div>
         <div class="v2-workflow-col">
           <div class="v2-orient-role">Browser &amp; desktop AI</div>
           <h3>Claude, ChatGPT, R / Excel workflows</h3>
-          <p>No terminal needed. Copy the verification-slip prompt into your chat alongside any of the 18 dataset guides.</p>
-          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy verification-slip prompt</button>
-          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example slip</a></p>
+          <p>No terminal needed. Copy the show-your-work prompt into your chat alongside any of the 18 community dataset guides.</p>
+          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy show-your-work prompt</button>
+          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example</a></p>
         </div>
         <div class="v2-workflow-col">
-          <div class="v2-orient-role">Developers &amp; eval contributors</div>
-          <h3>Test skills, prompts &amp; MCP loaders</h3>
-          <p>Clone the repository, run the 24-case open civic benchmark locally, and submit a cited dataset caveat or agent improvement via pull request.</p>
-          <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
-python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
-          <a class="v2-link-quiet" href="evals/">Open benchmark &amp; scorecards →</a>
+          <div class="v2-orient-role">Community &amp; contributors</div>
+          <h3>Share a caveat, test case, or skill</h3>
+          <p>Got burned by a public dataset or built a better agent prompt? Share one cited note in two minutes (no code needed) or run the 24-case open benchmark.</p>
+          <p style="margin:0.35rem 0 0.55rem;"><a class="v2-copy-btn" style="text-decoration:none;" href="contribute/#caveat">Submit a 2-minute caveat →</a></p>
+          <a class="v2-link-quiet" href="contribute/">All 4 ways to contribute</a> · <a class="v2-link-quiet" href="evals/">Run benchmarks</a>
         </div>
       </div>
     </div>
@@ -129,7 +128,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           <h2>18 US &amp; global public dataset guides</h2>
           <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every caveat links back to an official publisher page, codebook, or release note. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
         </div>
-        <a class="v2-link-quiet" href="problems/">All 18 problem guides →</a>
+        <a class="v2-link-quiet" href="contribute/#caveat">Add a dataset or caveat →</a>
       </div>
       <div class="v2-filter-bar">
         <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or caveat (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
@@ -143,6 +142,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           <tr data-filter="us census american community survey (acs 5-year) acs-5year demographics &amp; housing u.s. census bureau why you can&#x27;t compare overlapping 5-year acs periods or rank tracts without margins of error"><td><a class="v2-ledger__title" href="datasets/acs-5year/">US Census American Community Survey (ACS 5-Year)</a><span class="v2-ledger__meta">Demographics &amp; Housing · U.S. Census Bureau</span></td><td><a href="problems/acs-5year-overlapping-periods-margin-of-error/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare overlapping 5-year ACS periods or rank tracts without margins of error</a></td><td class="v2-ledger__num">48</td></tr><tr data-filter="bls quarterly census of employment and wages (qcew) bls-qcew jobs &amp; wages u.s. bureau of labor statistics why zeros in bls qcew often mean suppressed data—and why industry rows don&#x27;t add up"><td><a class="v2-ledger__title" href="datasets/bls-qcew/">BLS Quarterly Census of Employment and Wages (QCEW)</a><span class="v2-ledger__meta">Jobs &amp; Wages · U.S. Bureau of Labor Statistics</span></td><td><a href="problems/bls-qcew-suppressed-zeros-disclosure-code-n/" style="color:var(--text);text-decoration:none;">Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up</a></td><td class="v2-ledger__num">37</td></tr><tr data-filter="fec campaign finance bulk data fec-bulk campaign finance federal election commission why summing fec bulk contribution rows double-counts donations and still misses total receipts"><td><a class="v2-ledger__title" href="datasets/fec-bulk/">FEC Campaign Finance Bulk Data</a><span class="v2-ledger__meta">Campaign Finance · Federal Election Commission</span></td><td><a href="problems/fec-bulk-memo-rows-amended-filings-double-counting/" style="color:var(--text);text-decoration:none;">Why summing FEC bulk contribution rows double-counts donations and still misses total receipts</a></td><td class="v2-ledger__num">36</td></tr><tr data-filter="cdc places: local data for better health cdc-places public health centers for disease control and prevention why you can&#x27;t rank neighborhoods or track multi-year trends with cdc places"><td><a class="v2-ledger__title" href="datasets/cdc-places/">CDC PLACES: Local Data for Better Health</a><span class="v2-ledger__meta">Public Health · Centers for Disease Control and Prevention</span></td><td><a href="problems/cdc-places-modeled-estimates-trends-and-rankings/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t rank neighborhoods or track multi-year trends with CDC PLACES</a></td><td class="v2-ledger__num">35</td></tr><tr data-filter="nces common core of data (ccd) nces-ccd education (national) national center for education statistics why summing nces ccd school enrollment doesn&#x27;t match district or state totals"><td><a class="v2-ledger__title" href="datasets/nces-ccd/">NCES Common Core of Data (CCD)</a><span class="v2-ledger__meta">Education (National) · National Center for Education Statistics</span></td><td><a href="problems/nces-ccd-summing-schools-for-district-state-totals/" style="color:var(--text);text-decoration:none;">Why summing NCES CCD school enrollment doesn&#x27;t match district or state totals</a></td><td class="v2-ledger__num">34</td></tr><tr data-filter="ffiec home mortgage disclosure act (hmda) hmda housing &amp; lending consumer financial protection bureau / ffiec why public hmda files omit credit scores and underwriting results—and how that affects disparity analysis"><td><a class="v2-ledger__title" href="datasets/hmda/">FFIEC Home Mortgage Disclosure Act (HMDA)</a><span class="v2-ledger__meta">Housing &amp; Lending · Consumer Financial Protection Bureau / FFIEC</span></td><td><a href="problems/hmda-public-data-missing-credit-scores-underwriting/" style="color:var(--text);text-decoration:none;">Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="fbi crime data (ucr / nibrs) fbi-ucr-nibrs crime &amp; policing federal bureau of investigation why you can&#x27;t compare raw fbi crime totals across the 2021 nibrs transition"><td><a class="v2-ledger__title" href="datasets/fbi-ucr-nibrs/">FBI Crime Data (UCR / NIBRS)</a><span class="v2-ledger__meta">Crime &amp; Policing · Federal Bureau of Investigation</span></td><td><a href="problems/fbi-nibrs-2021-transition-coverage-break/" style="color:var(--text);text-decoration:none;">Why you can&#x27;t compare raw FBI crime totals across the 2021 NIBRS transition</a></td><td class="v2-ledger__num">31</td></tr><tr data-filter="nyc 311 service requests nyc-311 municipal services city of new york why nyc 311 request counts don&#x27;t measure underlying neighborhood need"><td><a class="v2-ledger__title" href="datasets/nyc-311/">NYC 311 Service Requests</a><span class="v2-ledger__meta">Municipal Services · City of New York</span></td><td><a href="problems/nyc-311-reporting-bias-not-underlying-need/" style="color:var(--text);text-decoration:none;">Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</a></td><td class="v2-ledger__num">33</td></tr><tr data-filter="nypd complaint data historic nyc-qgea-i56i crime &amp; policing new york city police department why nypd complaint data totals do not match fbi ucr crime statistics"><td><a class="v2-ledger__title" href="datasets/nyc-qgea-i56i/">NYPD Complaint Data Historic</a><span class="v2-ledger__meta">Crime &amp; Policing · New York City Police Department</span></td><td><a href="problems/nypd-complaint-data-fbi-ucr-mismatch/" style="color:var(--text);text-decoration:none;">Why NYPD Complaint Data Totals Do Not Match FBI UCR Crime Statistics</a></td><td class="v2-ledger__num">20</td></tr><tr data-filter="noaa global historical climatology network (ghcn-daily) noaa-ghcn-daily climate &amp; weather noaa ncei why averaging noaa ghcn-daily values without stripping -9999 and checking quality flags skews climate statistics"><td><a class="v2-ledger__title" href="datasets/noaa-ghcn-daily/">NOAA Global Historical Climatology Network (GHCN-Daily)</a><span class="v2-ledger__meta">Climate &amp; Weather · NOAA NCEI</span></td><td><a href="problems/ghcn-daily-9999-missing-sentinel-quality-flags/" style="color:var(--text);text-decoration:none;">Why averaging NOAA GHCN-Daily values without stripping -9999 and checking quality flags skews climate statistics</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="irs statistics of income (soi) zip code data irs-zip-soi tax &amp; income internal revenue service why summing irs soi zip code csvs double-counts state totals and misplaces pooled 99999 returns"><td><a class="v2-ledger__title" href="datasets/irs-zip-soi/">IRS Statistics of Income (SOI) ZIP Code Data</a><span class="v2-ledger__meta">Tax &amp; Income · Internal Revenue Service</span></td><td><a href="problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/" style="color:var(--text);text-decoration:none;">Why summing IRS SOI ZIP code CSVs double-counts state totals and misplaces pooled 99999 returns</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="chicago crimes — 2001 to present chi-ijzp-q8t2 crime &amp; policing city of chicago why deduplicating chicago crimes by case number undercounts homicides"><td><a class="v2-ledger__title" href="datasets/chi-ijzp-q8t2/">Chicago Crimes — 2001 to Present</a><span class="v2-ledger__meta">Crime &amp; Policing · City of Chicago</span></td><td><a href="problems/chicago-crimes-homicide-deduplication-case-number/" style="color:var(--text);text-decoration:none;">Why deduplicating Chicago Crimes by case number undercounts homicides</a></td><td class="v2-ledger__num">6</td></tr><tr data-filter="ucdp georeferenced event dataset (ged) ucdp-ged global conflict uppsala conflict data program why ucdp ged point coordinates can&#x27;t be mapped to exact towns without checking where_prec"><td><a class="v2-ledger__title" href="datasets/ucdp-ged/">UCDP Georeferenced Event Dataset (GED)</a><span class="v2-ledger__meta">Global Conflict · Uppsala Conflict Data Program</span></td><td><a href="problems/ucdp-ged-centroid-coordinates-where-prec/" style="color:var(--text);text-decoration:none;">Why UCDP GED point coordinates can&#x27;t be mapped to exact towns without checking where_prec</a></td><td class="v2-ledger__num">14</td></tr><tr data-filter="world bank logistics performance index (lpi) world-bank-source-66 global trade world bank why world bank lpi api queries silently return the wrong database without source=66"><td><a class="v2-ledger__title" href="datasets/world-bank-source-66/">World Bank Logistics Performance Index (LPI)</a><span class="v2-ledger__meta">Global Trade · World Bank</span></td><td><a href="problems/explicit-source-66-required/" style="color:var(--text);text-decoration:none;">Why World Bank LPI API queries silently return the wrong database without source=66</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="iati international aid transparency activities iati-activities global aid international aid transparency initiative why activity-level country filters miss aid in iati"><td><a class="v2-ledger__title" href="datasets/iati-activities/">IATI International Aid Transparency Activities</a><span class="v2-ledger__meta">Global Aid · International Aid Transparency Initiative</span></td><td><a href="problems/iati-missing-transaction-level-country/" style="color:var(--text);text-decoration:none;">Why Activity-Level Country Filters Miss Aid in IATI</a></td><td class="v2-ledger__num">12</td></tr><tr data-filter="us census international trade imports (hs) census-timeseries-intltrade-imports-hs trade &amp; tariffs u.s. census bureau why summing gen_val_yr in u.s. census hs import data inflates annual totals"><td><a class="v2-ledger__title" href="datasets/census-timeseries-intltrade-imports-hs/">US Census International Trade Imports (HS)</a><span class="v2-ledger__meta">Trade &amp; Tariffs · U.S. Census Bureau</span></td><td><a href="problems/census-hs-imports-gen-val-yr-double-counting/" style="color:var(--text);text-decoration:none;">Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals</a></td><td class="v2-ledger__num">10</td></tr><tr data-filter="social capital atlas (opportunity insights) social-capital-atlas economic mobility opportunity insights why social capital atlas economic connectedness (ec_zip) is twice the raw friend share"><td><a class="v2-ledger__title" href="datasets/social-capital-atlas/">Social Capital Atlas (Opportunity Insights)</a><span class="v2-ledger__meta">Economic Mobility · Opportunity Insights</span></td><td><a href="problems/economic-connectedness-ec-zip-doubled-scale/" style="color:var(--text);text-decoration:none;">Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share</a></td><td class="v2-ledger__num">9</td></tr><tr data-filter="our world in data co₂ &amp; greenhouse gas emissions our-world-in-data-co2 climate &amp; emissions our world in data why summing our world in data co₂ rows inflates global emissions totals"><td><a class="v2-ledger__title" href="datasets/our-world-in-data-co2/">Our World in Data CO₂ &amp; Greenhouse Gas Emissions</a><span class="v2-ledger__meta">Climate &amp; Emissions · Our World in Data</span></td><td><a href="problems/aggregate-rows-double-count-global-emissions/" style="color:var(--text);text-decoration:none;">Why summing Our World in Data CO₂ rows inflates global emissions totals</a></td><td class="v2-ledger__num">9</td></tr>
         </tbody>
       </table>
+      <p class="v2-footnote">Don’t see a dataset you work with, or spotted a caveat we missed? <a href="contribute/#caveat">Submit a 2-minute cited note (no code required) →</a> · <a href="problems/">Browse all 18 problem guides</a></p>
     </div>
   </section>
 
@@ -178,25 +178,25 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           </div>
         </div>
         <div class="v2-chart-block">
-          <h3>Verification slips expose flaws without crying wolf</h3>
-          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes). We ship facts-only slips over self-stamped “Pass” slips so reviewers check facts rather than trusting an agent’s self-grade.</p>
+          <h3>Show-your-work summaries expose errors without crying wolf</h3>
+          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes; 0/12 false alarms in both summary modes). We ship facts-only summaries so human reviewers check sources and math rather than rubber-stamping an AI’s self-assigned “Pass” grade.</p>
           <div class="v2-bar-row">
-            <span>No slip · flaws caught</span>
+            <span>Answer only · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
             <span class="v2-bar-val">9/36 · 25%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Facts-only slip · flaws caught</span>
+            <span>Facts-only summary · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
             <span class="v2-bar-val">33/36 · 92%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Self-stamped slip · flaws caught</span>
+            <span>Self-graded summary · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill" style="width:100%"></div></div>
             <span class="v2-bar-val">36/36 · 100%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Facts-only slip · false alarms</span>
+            <span>Facts-only summary · false alarms</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
             <span class="v2-bar-val">0/12 · 0%</span>
           </div>
@@ -209,11 +209,11 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
   <section class="v2-section">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>How it works in one session</h2>
+        <h2>How one session works — and feeds back to the community</h2>
         <a class="v2-link-quiet" href="how-it-works/">Full architecture &amp; flywheel →</a>
       </div>
       <figure class="v2-diagram-fig">
-  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your own AI tool backed by Kickstand's offline dataset caveats, which produces a one-page verification slip for you to check before publishing, with an optional public-only contribution loop.">
+  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your AI tool backed by community-verified dataset caveats, which prints a plain show-your-work summary of sources, math, and uncertainty for you to fact-check, with an opt-in loop to share new findings back to the community.">
     <defs>
       <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
@@ -225,7 +225,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
 
     <!-- Local boundary box -->
     <rect x="12" y="16" width="936" height="168" class="v2-svg-box-soft" stroke-dasharray="5 4"/>
-    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED TO KICKSTAND)</text>
+    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED)</text>
 
     <!-- Step 1: Builder & Question -->
     <rect x="28" y="54" width="182" height="110" class="v2-svg-box"/>
@@ -237,67 +237,78 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
 
     <line x1="210" y1="109" x2="254" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 2: Existing AI tool + Kickstand offline -->
+    <!-- Step 2: Existing AI tool + shared knowledge -->
     <rect x="258" y="54" width="218" height="110" class="v2-svg-box-accent"/>
-    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI TOOL + KICKSTAND</text>
+    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI + SHARED NOTES</text>
     <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, ChatGPT</text>
-    <text x="272" y="120" font-size="12" class="v2-svg-muted">Applies cited caveats, exact</text>
-    <text x="272" y="137" font-size="12" class="v2-svg-muted">editions, joins &amp; checks.</text>
+    <text x="272" y="120" font-size="12" class="v2-svg-muted">Uses community-cited caveats,</text>
+    <text x="272" y="137" font-size="12" class="v2-svg-muted">official files, joins &amp; checks.</text>
     <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new platform or account.</text>
 
     <line x1="476" y1="109" x2="520" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 3: Verification slip -->
+    <!-- Step 3: Show-your-work summary -->
     <rect x="524" y="54" width="204" height="110" class="v2-svg-box"/>
-    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · VERIFICATION SLIP</text>
-    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">1-page source &amp; math log</text>
+    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · SHOW-YOUR-WORK</text>
+    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">Sources, math &amp; gaps</text>
     <text x="538" y="120" font-size="12" class="v2-svg-muted">Exact publisher URL, edition,</text>
-    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, gaps.</text>
+    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, exclusions.</text>
     <text x="538" y="155" font-size="11" class="v2-svg-muted">Plain facts — no “Pass” stamps.</text>
 
     <line x1="728" y1="109" x2="770" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
     <!-- Step 4: Human decision -->
     <rect x="774" y="54" width="158" height="110" class="v2-svg-box"/>
-    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU VERIFY</text>
-    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Review &amp; publish</text>
+    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU FACT-CHECK</text>
+    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Verify &amp; publish</text>
     <text x="788" y="120" font-size="12" class="v2-svg-muted">Spot wrong tables or</text>
     <text x="788" y="137" font-size="12" class="v2-svg-muted">exclusions before print.</text>
     <text x="788" y="155" font-size="11" class="v2-svg-muted">Call clerk / file FOIA.</text>
 
-    <!-- Optional return loop -->
+    <!-- Community return loop -->
     <path d="M 853 164 L 853 230 L 367 230 L 367 168" class="v2-svg-accent" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-acc)"/>
-    <rect x="385" y="204" width="450" height="50" class="v2-svg-box"/>
-    <text x="401" y="224" font-size="11" class="v2-svg-mono">OPTIONAL CONTRIBUTION · EXPLICIT OPT-IN ONLY</text>
-    <text x="401" y="242" font-size="12" class="v2-svg-muted">Found a new dataset caveat? Submit one cited public note via GitHub.</text>
+    <rect x="370" y="204" width="480" height="50" class="v2-svg-box"/>
+    <text x="386" y="224" font-size="11" class="v2-svg-mono">SHARE BACK WITH THE COMMUNITY · OPT-IN ONLY</text>
+    <text x="386" y="242" font-size="12" class="v2-svg-muted">Hit a new dataset quirk? Contribute one cited note so the next team avoids it.</text>
   </svg>
-  <figcaption><strong>How one session runs.</strong> Kickstand does not replace your AI tool or host your data. It supplies cited public-data caveats locally, attaches a plain-English verification slip (our Editor’s Receipt format) beside every answer, and lets you contribute one public caveat back when you discover a new issue.</figcaption>
+  <figcaption><strong>One team’s catch protects the next team’s AI session.</strong> Kickstand runs locally inside the AI tool you already use, prints a plain show-your-work summary beside every answer, and lets you share one cited public caveat back to the community when you uncover something new.</figcaption>
 </figure>
     </div>
   </section>
 
-  <section class="v2-section" id="about">
+  <section class="v2-section" id="contribute">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>Built in the open · Get involved</h2>
-      </div>
-      <div class="v2-workflow-grid">
-        <div class="v2-workflow-col">
-          <div class="v2-orient-role">Stewardship</div>
-          <h3>Who is behind Kickstand</h3>
-          <p>Kickstand is an open-source civic data project initiated and maintained by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Every dataset guide, verification format, and benchmark case lives in public Git.</p>
+        <div>
+          <h2>Contribute to the shared knowledge</h2>
+          <p style="margin:0.35rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Collective intelligence works when small, specific catches are easy to share. You never need to document a whole dataset—one cited caveat, one test case, or one desk pilot helps everyone who touches that data next.</p>
         </div>
-        <div class="v2-workflow-col">
+        <a class="v2-link-quiet" href="contribute/">Full contributor guide →</a>
+      </div>
+      <div class="v2-orient-grid">
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">2 minutes · no code</div>
+          <h3>Share a dataset caveat</h3>
+          <p>Send one publisher URL, what goes wrong, and what to do instead—we turn it into a verified note in the shared library.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a caveat →</a></p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Real AI mistakes</div>
+          <h3>Add a benchmark case</h3>
+          <p>Turn a real public-data error an AI tool made into a pinned test case so models and skills can be scored against it.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="contribute/#eval-case">How to add a test case →</a></p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Developers &amp; stewards</div>
+          <h3>Submit a skill or adopt a dataset</h3>
+          <p>Improve prompts, skills, or MCP loaders against the open benchmark—or steward a dataset when agencies ship new releases.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="contribute/#steward">Developer &amp; steward guide →</a></p>
+        </div>
+        <div class="v2-orient-col">
           <div class="v2-orient-role">Newsrooms &amp; partners</div>
           <h3>Run a low-lift desk pilot</h3>
-          <p>Share 1–2 upcoming public-data stories or datasets; we test Kickstand’s caveats and verification slips alongside your team’s normal fact-check and log what it catches or misses.</p>
-          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread on GitHub →</a></p>
-        </div>
-        <div class="v2-workflow-col">
-          <div class="v2-orient-role">Contributors</div>
-          <h3>Add a caveat or benchmark</h3>
-          <p>Got burned by an official release break, sentinel value, or denominator quirk? Submit one small, cited public note or test case so the next team avoids it.</p>
-          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Submit a dataset caveat or PR →</a></p>
+          <p>Initiated by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Share 1–2 upcoming public-data stories to test Kickstand alongside your normal fact-check.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread →</a></p>
         </div>
       </div>
     </div>
@@ -306,7 +317,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>
@@ -343,9 +354,9 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
       + '<div class="v2-ba-note"><strong>What went wrong:</strong> ' + esc(d.bare_risk) + '</div>'
       + '</div>'
       + '<div class="v2-ba-block v2-ba-block--ok">'
-      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Caveats + Verification Slip</div>'
+      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Shared caveats + show-your-work summary</div>'
       + '<div>' + esc(d.kickstand_answer) + '</div>'
-      + '<div class="v2-ba-note"><strong>Attached slip:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
+      + '<div class="v2-ba-note"><strong>Show-your-work summary:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
       + '</div>';
     body.innerHTML = out;
   }
@@ -375,11 +386,11 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
   }
   var copyBtn = document.getElementById('copy-browser-prompt');
   if (copyBtn && navigator.clipboard) {
-    var promptText = "After answering this public-data question, attach a one-page Editor's Receipt (facts only — no Pass/Fail stamps):\n1. Headline number & exact formula (numerator / denominator).\n2. Exact official publisher URL, table ID, and release edition opened.\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\n5. End with: Does anything here surprise you?";
+    var promptText = "After answering this public-data question, print a short show-your-work summary (facts only — no Pass/Fail stamps):\n1. Headline number & exact formula (numerator / denominator).\n2. Exact official publisher URL, table ID, and release edition opened.\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\n5. End with: Does anything here surprise you?";
     copyBtn.addEventListener('click', function(){
       navigator.clipboard.writeText(promptText).then(function(){
         var orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copied verification prompt ✓';
+        copyBtn.textContent = 'Copied show-your-work prompt ✓';
         setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
       });
     });
