@@ -5,7 +5,7 @@ from __future__ import annotations
 
 def diagram_session_flow() -> str:
     return """<figure class="v2-diagram-fig">
-  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your own AI tool backed by Kickstand's offline dataset caveats, which produces a one-page verification slip for you to check before publishing, with an optional public-only contribution loop.">
+  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your AI tool backed by community-verified dataset caveats, which prints a plain show-your-work summary of sources, math, and uncertainty for you to fact-check, with an opt-in loop to share new findings back to the community.">
     <defs>
       <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
@@ -17,7 +17,7 @@ def diagram_session_flow() -> str:
 
     <!-- Local boundary box -->
     <rect x="12" y="16" width="936" height="168" class="v2-svg-box-soft" stroke-dasharray="5 4"/>
-    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED TO KICKSTAND)</text>
+    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED)</text>
 
     <!-- Step 1: Builder & Question -->
     <rect x="28" y="54" width="182" height="110" class="v2-svg-box"/>
@@ -29,41 +29,41 @@ def diagram_session_flow() -> str:
 
     <line x1="210" y1="109" x2="254" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 2: Existing AI tool + Kickstand offline -->
+    <!-- Step 2: Existing AI tool + shared knowledge -->
     <rect x="258" y="54" width="218" height="110" class="v2-svg-box-accent"/>
-    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI TOOL + KICKSTAND</text>
+    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI + SHARED NOTES</text>
     <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, ChatGPT</text>
-    <text x="272" y="120" font-size="12" class="v2-svg-muted">Applies cited caveats, exact</text>
-    <text x="272" y="137" font-size="12" class="v2-svg-muted">editions, joins &amp; checks.</text>
+    <text x="272" y="120" font-size="12" class="v2-svg-muted">Uses community-cited caveats,</text>
+    <text x="272" y="137" font-size="12" class="v2-svg-muted">official files, joins &amp; checks.</text>
     <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new platform or account.</text>
 
     <line x1="476" y1="109" x2="520" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
-    <!-- Step 3: Verification slip -->
+    <!-- Step 3: Show-your-work summary -->
     <rect x="524" y="54" width="204" height="110" class="v2-svg-box"/>
-    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · VERIFICATION SLIP</text>
-    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">1-page source &amp; math log</text>
+    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · SHOW-YOUR-WORK</text>
+    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">Sources, math &amp; gaps</text>
     <text x="538" y="120" font-size="12" class="v2-svg-muted">Exact publisher URL, edition,</text>
-    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, gaps.</text>
+    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, exclusions.</text>
     <text x="538" y="155" font-size="11" class="v2-svg-muted">Plain facts — no “Pass” stamps.</text>
 
     <line x1="728" y1="109" x2="770" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
 
     <!-- Step 4: Human decision -->
     <rect x="774" y="54" width="158" height="110" class="v2-svg-box"/>
-    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU VERIFY</text>
-    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Review &amp; publish</text>
+    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU FACT-CHECK</text>
+    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Verify &amp; publish</text>
     <text x="788" y="120" font-size="12" class="v2-svg-muted">Spot wrong tables or</text>
     <text x="788" y="137" font-size="12" class="v2-svg-muted">exclusions before print.</text>
     <text x="788" y="155" font-size="11" class="v2-svg-muted">Call clerk / file FOIA.</text>
 
-    <!-- Optional return loop -->
+    <!-- Community return loop -->
     <path d="M 853 164 L 853 230 L 367 230 L 367 168" class="v2-svg-accent" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-acc)"/>
-    <rect x="385" y="204" width="450" height="50" class="v2-svg-box"/>
-    <text x="401" y="224" font-size="11" class="v2-svg-mono">OPTIONAL CONTRIBUTION · EXPLICIT OPT-IN ONLY</text>
-    <text x="401" y="242" font-size="12" class="v2-svg-muted">Found a new dataset caveat? Submit one cited public note via GitHub.</text>
+    <rect x="370" y="204" width="480" height="50" class="v2-svg-box"/>
+    <text x="386" y="224" font-size="11" class="v2-svg-mono">SHARE BACK WITH THE COMMUNITY · OPT-IN ONLY</text>
+    <text x="386" y="242" font-size="12" class="v2-svg-muted">Hit a new dataset quirk? Contribute one cited note so the next team avoids it.</text>
   </svg>
-  <figcaption><strong>How one session runs.</strong> Kickstand does not replace your AI tool or host your data. It supplies cited public-data caveats locally, attaches a plain-English verification slip (our Editor’s Receipt format) beside every answer, and lets you contribute one public caveat back when you discover a new issue.</figcaption>
+  <figcaption><strong>One team’s catch protects the next team’s AI session.</strong> Kickstand runs locally inside the AI tool you already use, prints a plain show-your-work summary beside every answer, and lets you share one cited public caveat back to the community when you uncover something new.</figcaption>
 </figure>"""
 
 
@@ -89,13 +89,13 @@ def diagram_three_gaps() -> str:
     <rect x="16" y="102" width="928" height="62" class="v2-svg-box-soft"/>
     <text x="30" y="124" font-size="11" class="v2-svg-mono">1 · SHARED DATASET KNOWLEDGE</text>
     <text x="30" y="146" font-size="12.5" class="v2-svg-text">Where the official file lives · methodology caveats · join pitfalls (ZIP vs ZCTA) · suppression &amp; MOE rules · release breaks</text>
-    <text x="930" y="124" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: CAVEAT LIBRARY &amp; LINKS</text>
+    <text x="930" y="124" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: COMMUNITY NOTES &amp; LINKS</text>
 
     <!-- Band 2 -->
     <rect x="16" y="176" width="928" height="62" class="v2-svg-box-accent"/>
-    <text x="30" y="198" font-size="11" class="v2-svg-mono">2 · VERIFICATION &amp; JUDGEMENT</text>
+    <text x="30" y="198" font-size="11" class="v2-svg-mono">2 · FACT-CHECKING &amp; JUDGEMENT</text>
     <text x="30" y="220" font-size="12.5" class="v2-svg-text">Defining the denominator up front · checking AI output against the source file · surfacing exclusions &amp; uncertainty · privacy review</text>
-    <text x="930" y="198" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: VERIFICATION SLIP + BENCHMARKS</text>
+    <text x="930" y="198" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: SHOW-YOUR-WORK + BENCHMARKS</text>
 
     <!-- Band 3 -->
     <rect x="16" y="250" width="928" height="62" class="v2-svg-box"/>
@@ -103,13 +103,13 @@ def diagram_three_gaps() -> str:
     <text x="30" y="294" font-size="12.5" class="v2-svg-text">Certifying &amp; filing public-records requests · negotiating fees · calling the agency clerk · editorial sign-off on publication</text>
     <text x="930" y="272" text-anchor="end" font-size="11" class="v2-svg-mono-ink">ADDRESSED BY: CLEAN HANDOFF TO PEOPLE</text>
   </svg>
-  <figcaption><strong>Why dataset notes alone are not enough.</strong> Across all seven stages of public-data work, failures fall into three distinct categories: shared knowledge that can be documented once, verification steps that need structured proof, and human-only steps that should never be automated away.</figcaption>
+  <figcaption><strong>Why dataset notes alone are not enough.</strong> Across all seven stages of public-data work, failures fall into three categories: shared knowledge a community can pool once, fact-checking steps that require the AI to show its work, and human-only steps that stay with people.</figcaption>
 </figure>"""
 
 
 def diagram_flywheel() -> str:
     return """<figure class="v2-diagram-fig">
-  <svg viewBox="0 0 960 280" role="img" aria-label="How the open civic data library grows: real reporting and policy work surfaces new caveats and test cases, which feed the open benchmark and caveat library, which developers use to improve agent skills and loaders, maintained by domain stewards.">
+  <svg viewBox="0 0 960 280" role="img" aria-label="How collective intelligence for civic data compounds: practitioners share cited dataset caveats from real work, which feed open benchmarks and community guides, which developers use to improve AI skills and loaders, maintained by domain stewards.">
     <defs>
       <marker id="arr-f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
@@ -121,22 +121,22 @@ def diagram_flywheel() -> str:
 
     <!-- Top left: Real civic work -->
     <rect x="24" y="24" width="260" height="92" class="v2-svg-box"/>
-    <text x="40" y="47" font-size="11" class="v2-svg-mono">1 · REAL DATA WORK</text>
+    <text x="40" y="47" font-size="11" class="v2-svg-mono">1 · PRACTITIONERS SHARE</text>
     <text x="40" y="70" font-size="14" font-weight="700" class="v2-svg-text">Reporters, analysts &amp; builders</text>
-    <text x="40" y="92" font-size="12" class="v2-svg-muted">Work locally with their own AI tool;</text>
-    <text x="40" y="108" font-size="12" class="v2-svg-muted">hit a new caveat or release break.</text>
+    <text x="40" y="92" font-size="12" class="v2-svg-muted">Uncover a dataset caveat, wrong</text>
+    <text x="40" y="108" font-size="12" class="v2-svg-muted">join, or release break in real work.</text>
 
     <!-- Arrow 1 -> 2 -->
     <line x1="284" y1="70" x2="346" y2="70" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-f1)"/>
     <text x="315" y="60" text-anchor="middle" font-size="10" class="v2-svg-muted">1 cited</text>
     <text x="315" y="88" text-anchor="middle" font-size="10" class="v2-svg-muted">public note</text>
 
-    <!-- Top middle: Open Benchmarks + Library -->
+    <!-- Top middle: Shared Knowledge + Benchmarks -->
     <rect x="350" y="24" width="260" height="92" class="v2-svg-box-accent"/>
-    <text x="366" y="47" font-size="11" class="v2-svg-mono">2 · SHARED BENCHMARKS &amp; LIBRARY</text>
-    <text x="366" y="70" font-size="14" font-weight="700" class="v2-svg-text">Open Evals + Caveat Records</text>
+    <text x="366" y="47" font-size="11" class="v2-svg-mono">2 · SHARED KNOWLEDGE &amp; EVALS</text>
+    <text x="366" y="70" font-size="14" font-weight="700" class="v2-svg-text">Community Guides + Benchmarks</text>
     <text x="366" y="92" font-size="12" class="v2-svg-muted">Pinned public data, plain-English</text>
-    <text x="366" y="108" font-size="12" class="v2-svg-muted">prompts, clean controls, checks.</text>
+    <text x="366" y="108" font-size="12" class="v2-svg-muted">test cases, clean controls, checks.</text>
 
     <!-- Arrow 2 -> 3 -->
     <line x1="610" y1="70" x2="672" y2="70" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-f1)"/>
@@ -145,15 +145,15 @@ def diagram_flywheel() -> str:
 
     <!-- Top right: Outside contributors -->
     <rect x="676" y="24" width="260" height="92" class="v2-svg-box"/>
-    <text x="692" y="47" font-size="11" class="v2-svg-mono">3 · TOOLING &amp; SKILLS</text>
+    <text x="692" y="47" font-size="11" class="v2-svg-mono">3 · BETTER AI TOOLS</text>
     <text x="692" y="70" font-size="14" font-weight="700" class="v2-svg-text">Developers &amp; newsroom teams</text>
     <text x="692" y="92" font-size="12" class="v2-svg-muted">Contribute skills, prompts, MCPs,</text>
     <text x="692" y="108" font-size="12" class="v2-svg-muted">and loaders that raise the score.</text>
 
     <!-- Bottom bar: Stewards + Existing Commons -->
     <rect x="165" y="170" width="630" height="84" class="v2-svg-box-soft"/>
-    <text x="181" y="193" font-size="11" class="v2-svg-mono-ok">4 · STEWARDS, CALIBRATION &amp; EXISTING COMMONS</text>
-    <text x="181" y="216" font-size="13" font-weight="700" class="v2-svg-text">Domain stewards + outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, Harvard LIL</text>
+    <text x="181" y="193" font-size="11" class="v2-svg-mono-ok">4 · DOMAIN STEWARDS &amp; EXISTING CIVIC COMMONS</text>
+    <text x="181" y="216" font-size="13" font-weight="700" class="v2-svg-text">Dataset stewards + outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, Harvard LIL</text>
     <text x="181" y="238" font-size="12" class="v2-svg-muted">Re-check when agencies ship new releases; validate with working editors; keep Git files open.</text>
 
     <!-- Return arrows -->
@@ -161,5 +161,5 @@ def diagram_flywheel() -> str:
     <path d="M 165 212 L 100 212 L 100 120" class="v2-svg-accent" stroke-width="1.5" marker-end="url(#arr-f2)"/>
     <line x1="480" y1="170" x2="480" y2="120" class="v2-svg-rule" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-f1)"/>
   </svg>
-  <figcaption><strong>Open benchmarks turn contributions into testable claims.</strong> Kickstand links out to established civic-data organizations rather than rebuilding them, while domain stewards re-check records as publishers ship new releases.</figcaption>
+  <figcaption><strong>Collective intelligence, compounded in public Git.</strong> Every shared caveat becomes a guide and a test case. Kickstand links out to established civic-data organizations rather than rebuilding them, while stewards keep notes fresh across agency releases.</figcaption>
 </figure>"""

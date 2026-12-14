@@ -1,8 +1,8 @@
 window.__ERGO_META__ = {
-  "generated": "2026-12-14T16:13:14+00:00",
+  "generated": "2026-12-14T17:26:13+00:00",
   "tool_version": "0.5.0",
   "format_version": "0.5",
-  "revision": "b82e1bb",
+  "revision": "cd1ce44",
   "spec_status": "draft v0.5 · 2026-07-31",
   "spec_lines": 1516,
   "spec_sections": 16,

@@ -77,7 +77,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../problems/">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -187,11 +187,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I use CDC PLACES to track health trends over time?</h3><p>No. The Centers for Disease Control and Prevention notes that time is not included as a variable in the county model described in its FAQ, so comparing releases can be mistaken for a modeled trend. Editions can also shift population vintages, carry over earlier BRFSS survey years for specific states, or revise and retire measures. Use a product designed for trend estimation instead.</p></div><div class="v2-faq__item"><h3>Why shouldn&#x27;t I rank neighborhoods or counties using CDC PLACES?</h3><p>CDC PLACES produces model-based small-area predictions with 95% intervals estimated from 1,000 Monte Carlo draws rather than direct local measurements. The CDC cautions against ranking areas with modeled estimates because small differences in point estimates can carry substantial uncertainty, so a league table can overstate precision.</p></div><div class="v2-faq__item"><h3>Why do some states or counties disappear when mapping 2024 CDC PLACES data?</h3><p>Starting with the 2024 release, CDC PLACES adopted 2020 Census population data and Connecticut planning regions as county equivalents. Joining post-2020 county releases to 2020 county shapes on locationid and GEOID drops all nine Connecticut planning regions; additionally, state coverage varies by underlying BRFSS survey year, such as missing 2021-BRFSS measures for Florida in the 2023 edition and missing 2019-BRFSS measures for New Jersey in the 2022 edition.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>CDC PLACES: Local Data for Better Health</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cdc-places&amp;body=Dataset%3A+cdc-places%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

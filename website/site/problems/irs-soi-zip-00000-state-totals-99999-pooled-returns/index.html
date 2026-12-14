@@ -86,7 +86,7 @@
   <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
   <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
   <div class="nav-links">
-    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../problems/" aria-current="page">Problems</a> <a href="../../receipt/">Editor’s Receipt</a> <a href="../../evals/">Open Evals</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
   </div>
   <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
 </nav>
@@ -113,11 +113,18 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>Why do IRS SOI ZIP code CSVs include ZIP 00000 and ZIP 99999?</h3><p>In reviewed IRS Statistics of Income ZIP files from 2011 through 2022 (except tax year 2016), ZIP 00000 is the state-total aggregate row. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns as well as single-building and nonresidential ZIP codes. Separate 00000 before summing ZIP detail to avoid double-counting state returns, and keep 99999 for state reconciliation while excluding it from postal-geography maps.</p></div><div class="v2-faq__item"><h3>Which IRS SOI ZIP CSV file should I use for ZIP totals versus income-bracket analysis?</h3><p>Use the published no-AGI CSV when you need ZIP totals, because the tax-year 2022 no-AGI file has one row per state and ZIP pair. The AGI-classified variant has a state, ZIP, and adjusted-gross-income grain, so joining it on state and ZIP alone can multiply rows. Read ZIP codes as five-character text to preserve leading zeros, and normalize CSV header case across years and variants.</p></div><div class="v2-faq__item"><h3>Why are some income or tax items missing or slightly different in IRS SOI ZIP data?</h3><p>For tax year 2022, the Internal Revenue Service rounds counts of returns to the nearest ten, excludes income and tax items with fewer than 20 returns within a ZIP code, and combines items with fewer than 20 returns for an AGI class with another class in the same ZIP code. In addition, the tax-year 2022 publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns.</p></div></div>
   </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>IRS Statistics of Income (SOI) ZIP Code Data</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
     </div>
     <div>

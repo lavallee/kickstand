@@ -139,9 +139,9 @@ def nav_html(prefix: str, current: str) -> str:
     links = [
         ("how", f"{prefix}how-it-works/", "How it works"),
         ("datasets", f"{prefix}datasets/", "Datasets"),
-        ("problems", f"{prefix}problems/", "Problems"),
-        ("receipt", f"{prefix}receipt/", "Editor’s Receipt"),
+        ("receipt", f"{prefix}receipt/", "Show-your-work"),
         ("evals", f"{prefix}evals/", "Open Evals"),
+        ("contribute", f"{prefix}contribute/", "Contribute"),
         ("start", f"{prefix}start.html", "Install"),
     ]
     items = []
@@ -163,7 +163,7 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
     return f"""<footer class="site-foot">
   <div class="site-foot__inner">
     <div>
-      <strong>Kickstand</strong> · Open-source civic data caveats &amp; verification for AI tools.
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
       Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · {total_datasets} US &amp; global datasets · {total_items} cited methodology notes.
     </div>
     <div>
@@ -331,9 +331,9 @@ def before_after_hero_html(demos: list[dict], widget_id: str = "hero-ba-demo") -
       + '<div class="v2-ba-note"><strong>What went wrong:</strong> ' + esc(d.bare_risk) + '</div>'
       + '</div>'
       + '<div class="v2-ba-block v2-ba-block--ok">'
-      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Caveats + Verification Slip</div>'
+      + '<div class="v2-ba-label v2-ba-label--ok">With Kickstand · Shared caveats + show-your-work summary</div>'
       + '<div>' + esc(d.kickstand_answer) + '</div>'
-      + '<div class="v2-ba-note"><strong>Attached slip:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
+      + '<div class="v2-ba-note"><strong>Show-your-work summary:</strong> ' + esc(d.receipt_facts[1]) + ' · ' + esc(d.receipt_facts[2]) + '</div>'
       + '</div>';
     body.innerHTML = out;
   }}
@@ -369,6 +369,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     sitemap_urls: list[str] = [
         f"{SITE_URL}/",
         f"{SITE_URL}/how-it-works/",
+        f"{SITE_URL}/contribute/",
         f"{SITE_URL}/datasets/",
         f"{SITE_URL}/problems/",
         f"{SITE_URL}/receipt/",
@@ -416,11 +417,11 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   }
   var copyBtn = document.getElementById('copy-browser-prompt');
   if (copyBtn && navigator.clipboard) {
-    var promptText = "After answering this public-data question, attach a one-page Editor's Receipt (facts only — no Pass/Fail stamps):\\n1. Headline number & exact formula (numerator / denominator).\\n2. Exact official publisher URL, table ID, and release edition opened.\\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\\n5. End with: Does anything here surprise you?";
+    var promptText = "After answering this public-data question, print a short show-your-work summary (facts only — no Pass/Fail stamps):\\n1. Headline number & exact formula (numerator / denominator).\\n2. Exact official publisher URL, table ID, and release edition opened.\\n3. Any rows excluded, suppressed cells, or margin-of-error / uncertainty ranges.\\n4. Any choice that could change the conclusion (e.g., sibling table, year window, geography).\\n5. End with: Does anything here surprise you?";
     copyBtn.addEventListener('click', function(){
       navigator.clipboard.writeText(promptText).then(function(){
         var orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copied verification prompt ✓';
+        copyBtn.textContent = 'Copied show-your-work prompt ✓';
         setTimeout(function(){ copyBtn.textContent = orig; }, 2200);
       });
     });
@@ -431,13 +432,13 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     home_body = f"""<header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-eyebrow">Open-source civic data layer for AI tools</p>
-      <h1>Stop AI tools from misreading public data.</h1>
-      <p class="v2-lead">An offline library of cited dataset caveats, plain-English verification slips, and open benchmarks—built for <strong>journalists, policy analysts, and civic developers</strong> working with public data in Claude Code, Codex, Claude, or ChatGPT.</p>
+      <p class="v2-eyebrow">Collective intelligence for civic data</p>
+      <h1>Shared knowledge for working with public data—built for people and AI tools.</h1>
+      <p class="v2-lead">Reporters, policy analysts, and civic developers pool what they know about tricky government datasets—methodology caveats, plain <strong>show-your-work checks</strong>, and open benchmarks—so the next person’s AI tool doesn’t repeat the same mistakes.</p>
       <div class="v2-actions">
         <a class="v2-btn v2-btn--primary" href="#use">Use it in your AI tool</a>
+        <a class="v2-link-quiet" href="contribute/">Contribute a caveat</a>
         <a class="v2-link-quiet" href="#ledger">Browse {total_datasets} dataset guides</a>
-        <a class="v2-link-quiet" href="evals/">Open benchmarks ({len(suite_cases)} cases)</a>
       </div>
       <div class="v2-dateline">
         <span><strong>{total_datasets}</strong> US &amp; global datasets</span>
@@ -457,8 +458,8 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     <div class="v2-wrap">
       <div class="v2-section__head">
         <div>
-          <h2>What Kickstand is — and how to use it</h2>
-          <p style="margin:0.45rem 0 0;max-width:46rem;color:var(--muted);line-height:1.55;">Public datasets are full of quiet methodology pitfalls—suppressed zeros, overlapping survey windows, shifting county boundaries, and sibling city tables. Kickstand puts those cited caveats and a one-page verification slip (our <a href="receipt/">Editor’s Receipt</a> format) inside the AI tools people already use for reporting, policy analysis, and civic software. <em>It is a toolkit for data builders and analysts, not a consumer Q&amp;A site.</em></p>
+          <h2>Use the shared knowledge — or add what you know</h2>
+          <p style="margin:0.45rem 0 0;max-width:48rem;color:var(--muted);line-height:1.55;">Anyone who has worked with Census, BLS, FEC, or city open data has been burned by a suppressed zero, overlapping survey window, or sibling table. Kickstand turns that hard-won community know-how into cited guides and a plain show-your-work check (our <a href="receipt/">Editor’s Receipt</a> format) that run inside the AI tools people already use. <em>Built for journalists, analysts, and civic developers—not a consumer Q&amp;A site.</em></p>
         </div>
         <a class="v2-link-quiet" href="how-it-works/">How it works &amp; diagrams →</a>
       </div>
@@ -466,7 +467,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         <div class="v2-workflow-col">
           <div class="v2-orient-role">Terminal &amp; coding agents</div>
           <h3>Claude Code, Codex, Cursor</h3>
-          <p>Install the verification-slip skill locally and download the offline dataset digest (<code>llms-full.txt</code>). No account or cloud upload required.</p>
+          <p>Install the local show-your-work skill and download the offline dataset digest (<code>llms-full.txt</code>). Runs locally with no account or cloud upload.</p>
           <code class="v2-cmd">curl -fsSL --create-dirs https://kickstand.fyi/receipt/SKILL.md \
   -o ~/.agents/skills/editors-receipt/SKILL.md</code>
           <a class="v2-link-quiet" href="start.html">Full setup (Claude Code, Codex &amp; digest) →</a>
@@ -474,17 +475,16 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         <div class="v2-workflow-col">
           <div class="v2-orient-role">Browser &amp; desktop AI</div>
           <h3>Claude, ChatGPT, R / Excel workflows</h3>
-          <p>No terminal needed. Copy the verification-slip prompt into your chat alongside any of the {total_datasets} dataset guides.</p>
-          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy verification-slip prompt</button>
-          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example slip</a></p>
+          <p>No terminal needed. Copy the show-your-work prompt into your chat alongside any of the {total_datasets} community dataset guides.</p>
+          <button type="button" class="v2-copy-btn" id="copy-browser-prompt">Copy show-your-work prompt</button>
+          <p><a class="v2-link-quiet" href="#ledger">Pick a dataset guide</a> · <a class="v2-link-quiet" href="receipt/">See full example</a></p>
         </div>
         <div class="v2-workflow-col">
-          <div class="v2-orient-role">Developers &amp; eval contributors</div>
-          <h3>Test skills, prompts &amp; MCP loaders</h3>
-          <p>Clone the repository, run the {len(suite_cases)}-case open civic benchmark locally, and submit a cited dataset caveat or agent improvement via pull request.</p>
-          <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
-python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
-          <a class="v2-link-quiet" href="evals/">Open benchmark &amp; scorecards →</a>
+          <div class="v2-orient-role">Community &amp; contributors</div>
+          <h3>Share a caveat, test case, or skill</h3>
+          <p>Got burned by a public dataset or built a better agent prompt? Share one cited note in two minutes (no code needed) or run the {len(suite_cases)}-case open benchmark.</p>
+          <p style="margin:0.35rem 0 0.55rem;"><a class="v2-copy-btn" style="text-decoration:none;" href="contribute/#caveat">Submit a 2-minute caveat →</a></p>
+          <a class="v2-link-quiet" href="contribute/">All 4 ways to contribute</a> · <a class="v2-link-quiet" href="evals/">Run benchmarks</a>
         </div>
       </div>
     </div>
@@ -497,7 +497,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           <h2>{total_datasets} US &amp; global public dataset guides</h2>
           <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every caveat links back to an official publisher page, codebook, or release note. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
         </div>
-        <a class="v2-link-quiet" href="problems/">All {total_datasets} problem guides →</a>
+        <a class="v2-link-quiet" href="contribute/#caveat">Add a dataset or caveat →</a>
       </div>
       <div class="v2-filter-bar">
         <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or caveat (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
@@ -511,6 +511,7 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           {''.join(ledger_rows)}
         </tbody>
       </table>
+      <p class="v2-footnote">Don’t see a dataset you work with, or spotted a caveat we missed? <a href="contribute/#caveat">Submit a 2-minute cited note (no code required) →</a> · <a href="problems/">Browse all {total_datasets} problem guides</a></p>
     </div>
   </section>
 
@@ -546,25 +547,25 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
           </div>
         </div>
         <div class="v2-chart-block">
-          <h3>Verification slips expose flaws without crying wolf</h3>
-          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes). We ship facts-only slips over self-stamped “Pass” slips so reviewers check facts rather than trusting an agent’s self-grade.</p>
+          <h3>Show-your-work summaries expose errors without crying wolf</h3>
+          <p>144 automated blinded checks across two model families (<code>deepseek-v4-pro</code> + <code>nemotron-3-ultra-550b</code>; 36 flawed drafts + 12 clean controls per mode × 3 modes; 0/12 false alarms in both summary modes). We ship facts-only summaries so human reviewers check sources and math rather than rubber-stamping an AI’s self-assigned “Pass” grade.</p>
           <div class="v2-bar-row">
-            <span>No slip · flaws caught</span>
+            <span>Answer only · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--muted" style="width:25%"></div></div>
             <span class="v2-bar-val">9/36 · 25%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Facts-only slip · flaws caught</span>
+            <span>Facts-only summary · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:92%"></div></div>
             <span class="v2-bar-val">33/36 · 92%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Self-stamped slip · flaws caught</span>
+            <span>Self-graded summary · flaws caught</span>
             <div class="v2-bar-track"><div class="v2-bar-fill" style="width:100%"></div></div>
             <span class="v2-bar-val">36/36 · 100%</span>
           </div>
           <div class="v2-bar-row">
-            <span>Facts-only slip · false alarms</span>
+            <span>Facts-only summary · false alarms</span>
             <div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--ok" style="width:0%"></div></div>
             <span class="v2-bar-val">0/12 · 0%</span>
           </div>
@@ -577,35 +578,46 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
   <section class="v2-section">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>How it works in one session</h2>
+        <h2>How one session works — and feeds back to the community</h2>
         <a class="v2-link-quiet" href="how-it-works/">Full architecture &amp; flywheel →</a>
       </div>
       {diagram_session_flow()}
     </div>
   </section>
 
-  <section class="v2-section" id="about">
+  <section class="v2-section" id="contribute">
     <div class="v2-wrap">
       <div class="v2-section__head">
-        <h2>Built in the open · Get involved</h2>
-      </div>
-      <div class="v2-workflow-grid">
-        <div class="v2-workflow-col">
-          <div class="v2-orient-role">Stewardship</div>
-          <h3>Who is behind Kickstand</h3>
-          <p>Kickstand is an open-source civic data project initiated and maintained by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Every dataset guide, verification format, and benchmark case lives in public Git.</p>
+        <div>
+          <h2>Contribute to the shared knowledge</h2>
+          <p style="margin:0.35rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Collective intelligence works when small, specific catches are easy to share. You never need to document a whole dataset—one cited caveat, one test case, or one desk pilot helps everyone who touches that data next.</p>
         </div>
-        <div class="v2-workflow-col">
+        <a class="v2-link-quiet" href="contribute/">Full contributor guide →</a>
+      </div>
+      <div class="v2-orient-grid">
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">2 minutes · no code</div>
+          <h3>Share a dataset caveat</h3>
+          <p>Send one publisher URL, what goes wrong, and what to do instead—we turn it into a verified note in the shared library.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a caveat →</a></p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Real AI mistakes</div>
+          <h3>Add a benchmark case</h3>
+          <p>Turn a real public-data error an AI tool made into a pinned test case so models and skills can be scored against it.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="contribute/#eval-case">How to add a test case →</a></p>
+        </div>
+        <div class="v2-orient-col">
+          <div class="v2-orient-role">Developers &amp; stewards</div>
+          <h3>Submit a skill or adopt a dataset</h3>
+          <p>Improve prompts, skills, or MCP loaders against the open benchmark—or steward a dataset when agencies ship new releases.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="contribute/#steward">Developer &amp; steward guide →</a></p>
+        </div>
+        <div class="v2-orient-col">
           <div class="v2-orient-role">Newsrooms &amp; partners</div>
           <h3>Run a low-lift desk pilot</h3>
-          <p>Share 1–2 upcoming public-data stories or datasets; we test Kickstand’s caveats and verification slips alongside your team’s normal fact-check and log what it catches or misses.</p>
-          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread on GitHub →</a></p>
-        </div>
-        <div class="v2-workflow-col">
-          <div class="v2-orient-role">Contributors</div>
-          <h3>Add a caveat or benchmark</h3>
-          <p>Got burned by an official release break, sentinel value, or denominator quirk? Submit one small, cited public note or test case so the next team avoids it.</p>
-          <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Submit a dataset caveat or PR →</a></p>
+          <p>Initiated by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Share 1–2 upcoming public-data stories to test Kickstand alongside your normal fact-check.</p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread →</a></p>
         </div>
       </div>
     </div>
@@ -747,6 +759,13 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
   <section class="v2-section">
     <h2>Common questions</h2>
     <div class="v2-faq">{faq_html}</div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>{esc(d['title'])}</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+{esc(slug)}&amp;body=Dataset%3A+{esc(slug)}%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
   </section>
 </main>"""
 
@@ -895,6 +914,13 @@ python3 kickstand/evals/civic-suite-v0/runner.py --help</code>
   <section class="v2-section">
     <h2>Common questions</h2>
     <div class="v2-faq">{faq_html}</div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>{esc(d['title'])}</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+{esc(slug)}&amp;body=Dataset%3A+{esc(slug)}%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
   </section>
 </main>"""
         p_ld = [
@@ -1180,30 +1206,30 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
     how_dir = site_dir / "how-it-works"
     how_dir.mkdir(parents=True, exist_ok=True)
     how_body = f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">How it works · Architecture &amp; scope</p>
-  <h1>Why an open caveat library for AI civic-data work?</h1>
-  <p class="v2-lead">Between a public-data question and a publishable answer sit methodology caveats, verification gaps, and human-only steps that a bare chatbot misses. Kickstand puts cited dataset knowledge, one-page verification slips, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.</p>
+  <p class="v2-eyebrow">Collective intelligence for civic data · How it works</p>
+  <h1>How shared civic-data knowledge makes every AI tool safer.</h1>
+  <p class="v2-lead">People who work with government datasets learn the same hard lessons over and over. Kickstand is a community-maintained pool of cited dataset caveats, plain show-your-work checks, and open benchmarks that plug straight into the AI tools journalists, policy analysts, and civic developers already use.</p>
   <div class="v2-actions">
-    <a class="v2-btn v2-btn--primary" href="../start.html">Setup &amp; install</a>
+    <a class="v2-btn v2-btn--primary" href="../contribute/">Contribute a caveat</a>
+    <a class="v2-link-quiet" href="../start.html">Setup &amp; install</a>
     <a class="v2-link-quiet" href="../datasets/">Browse {total_datasets} datasets</a>
-    <a class="v2-link-quiet" href="../evals/">Open benchmarks ({len(suite_cases)} cases)</a>
     <a class="v2-link-quiet" href="../how-it-works.md">Plain Markdown (.md)</a>
   </div>
 </div></header>
 
 <main class="v2-wrap">
   <section class="v2-section" id="why">
-    <h2>1. Why does Kickstand exist?</h2>
+    <h2>1. Why pool this knowledge in public?</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
-        <h3>Official caveats rarely live next to the download</h3>
-        <p>Government agencies and veteran data journalists already document why raw public files mislead: why a zero in BLS QCEW can mean a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. Those notes usually sit in separate PDFs, codebooks, and release memos—rarely attached to the CSV an AI agent downloads.</p>
+        <h3>People already know the pitfalls—just not where AI tools look</h3>
+        <p>Government agencies and veteran data journalists already document why raw public files mislead: why a zero in BLS QCEW can mean a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. Those notes usually sit in separate PDFs, codebooks, and release memos—rarely next to the CSV an AI agent downloads.</p>
         <p>When a reporter or analyst asks an AI tool a plain-English question, the model often grabs a convenient secondary site, aggregator, or sibling city table and returns a polished, confident wrong answer.</p>
       </div>
       <div>
         <h3>Polished AI output hides silent statistical errors</h3>
         <p>Even careful reporters and policy analysts can miss silent flaws in AI-generated data work when the output hides which file, filter, denominator, or margin of error was used. In our open development benchmark (<code>civic-suite-v0</code>, 24 cases on Codex CLI’s <code>gpt-6.1-sol</code>), asking in plain English cut bare-model accuracy from <strong>75%</strong> (when naming the exact dataset) down to <strong>50%</strong>.</p>
-        <p>Kickstand puts the documented caveats and a plain-English source-and-math check directly into the workflow—so teams spend their time verifying findings instead of hunting for hidden pitfalls.</p>
+        <p>Kickstand pools community-documented caveats and requires a plain show-your-work summary of sources, math, and exclusions—so every desk benefits from what others have already caught.</p>
       </div>
     </div>
   </section>
@@ -1215,21 +1241,21 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
   </section>
 
   <section class="v2-section" id="who">
-    <h2>3. Who is it for?</h2>
+    <h2>3. Who participates?</h2>
     <div class="v2-orient-grid" style="margin-top:1rem;">
       <div class="v2-orient-col">
         <div class="v2-orient-role">Reporters &amp; editors</div>
-        <h3>Faster pre-publication checks</h3>
-        <p>Attach a one-page verification slip (our Editor’s Receipt format) to every AI-assisted analysis so reporters and editors can check the exact source URL, row counts, exclusions, and margins of error before print—without uploading unpublished reporting.</p>
+        <h3>Fact-check AI output before print</h3>
+        <p>Get a plain show-your-work summary (our Editor’s Receipt format) listing the exact source URL, row counts, exclusions, and margins of error beside every answer—without uploading unpublished reporting.</p>
       </div>
       <div class="v2-orient-col">
         <div class="v2-orient-role">Policy analysts &amp; nonprofits</div>
-        <h3>Official caveats in browser or desktop workflows</h3>
-        <p>Copy any of the {total_datasets} plain-Markdown dataset guides or the verification prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
+        <h3>Use shared caveats in browser or desktop workflows</h3>
+        <p>Copy any of the {total_datasets} community dataset guides or the show-your-work prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
       </div>
       <div class="v2-orient-col">
         <div class="v2-orient-role">Developers &amp; AI researchers</div>
-        <h3>A shared, pinned civic benchmark</h3>
+        <h3>Build toward a shared civic benchmark</h3>
         <p>Test agent skills, prompts, MCP servers, and data loaders against {len(suite_cases)} open public-data cases in both plain-English and named-dataset prompts, with clean controls to catch false alarms.</p>
       </div>
       <div class="v2-orient-col">
@@ -1241,20 +1267,20 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
   </section>
 
   <section class="v2-section" id="session">
-    <h2>4. How one session works</h2>
+    <h2>4. How one session works — and feeds back</h2>
     {diagram_session_flow()}
   </section>
 
   <section class="v2-section" id="flywheel">
-    <h2>5. How the open library grows—and stays current</h2>
-    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data wikis stall when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, cited per-caveat records in Git, tested against open benchmarks, and re-checked as agencies ship new releases.</p>
+    <h2>5. How the collective intelligence compounds</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data wikis stall when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, cited per-caveat notes in Git, tested against open benchmarks, and re-checked by stewards as agencies ship new releases.</p>
     {diagram_flywheel()}
     <div class="v2-prose-2col" style="margin-top:1.5rem;">
       <div>
         <h3>Three core building blocks</h3>
         <ul>
           <li><strong>Open benchmark suite:</strong> {len(suite_cases)} pinned public tasks (plain-English + named-dataset prompts) with clean controls.</li>
-          <li><strong>Cited caveat library:</strong> {total_items} methodology notes across {total_datasets} US and global datasets compiled into an offline digest.</li>
+          <li><strong>Community caveat library:</strong> {total_items} cited methodology notes across {total_datasets} US and global datasets compiled into an offline digest.</li>
           <li><strong>Agent skills &amp; loaders:</strong> Local skills, prompts, and MCP loaders scored reproducibly against the benchmark.</li>
         </ul>
       </div>
@@ -1264,7 +1290,7 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
 cd kickstand
 python3 evals/civic-suite-v0/runner.py --help</code>
-        <p><a class="v2-link-quiet" href="../evals/">Read full benchmark &amp; scoring docs →</a></p>
+        <p><a class="v2-link-quiet" href="../contribute/">Four ways to contribute →</a> · <a class="v2-link-quiet" href="../evals/">Benchmark docs →</a></p>
       </div>
     </div>
   </section>
@@ -1275,8 +1301,8 @@ python3 evals/civic-suite-v0/runner.py --help</code>
       <div>
         <h3>What Kickstand is</h3>
         <ul>
-          <li><strong>An offline library of dataset caveats</strong> and an agent skill that runs inside the AI tools you already use.</li>
-          <li><strong>A plain-English verification slip format</strong> (Editor’s Receipt) for checking AI data work before publication.</li>
+          <li><strong>A community-maintained library of dataset caveats</strong> compiled for people and AI tools.</li>
+          <li><strong>A plain show-your-work check format</strong> so teams can verify AI data answers against official sources and math before publishing.</li>
           <li><strong>An open civic-data benchmark</strong> so developers and newsrooms can measure what actually reduces errors.</li>
           <li><strong>A link layer</strong> connecting established civic-data organizations to exact dataset editions.</li>
         </ul>
@@ -1295,8 +1321,8 @@ python3 evals/civic-suite-v0/runner.py --help</code>
 </main>"""
     (how_dir / "index.html").write_text(
         page_shell(
-            title="How Kickstand Works · Why It Exists, Who It’s For & Diagrams",
-            description="How Kickstand connects cited public-data caveats, plain-English verification slips, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
+            title="How Kickstand Works · Collective Intelligence for Civic Data",
+            description="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
             canonical_path="/how-it-works/",
             prefix="../",
             current="how",
@@ -1308,27 +1334,149 @@ python3 evals/civic-suite-v0/runner.py --help</code>
         encoding="utf-8",
     )
     (site_dir / "how-it-works.md").write_text(
-        f"""# How Kickstand Works — Open civic-data caveats & verification for AI tools
+        f"""# How Kickstand Works — Collective intelligence for civic data
 
 Canonical URL: {SITE_URL}/how-it-works/
 Maintainer: Marc Lavallee (https://github.com/lavallee/kickstand)
 
-## Why this exists
+## Why pool this knowledge in public?
 Official agencies publish dataset caveats (suppressed zeros, overlapping survey windows, shifting county codes, sibling tables) in separate PDFs and release notes—rarely next to the raw CSV download. When reporters, policy analysts, or civic developers ask AI tools plain-English questions, bare-model accuracy drops from 75% to 50% on our 24-case open benchmark (civic-suite-v0, Codex CLI gpt-6.1-sol), and polished answers hide which file, filter, or margin of error was used.
 
 ## Seven stages, three categories of obstacle
-1. **Shared dataset knowledge:** official file locations, methodology caveats, join pitfalls, suppression/MOE rules, release breaks. Addressed by Kickstand's offline caveat library ({total_datasets} US & global datasets, {total_items} cited notes) and outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, and Harvard LIL.
-2. **Verification & judgement:** defining denominators up front, checking AI output against the source file, surfacing exclusions and uncertainty. Addressed by the one-page verification slip (Editor's Receipt) and open benchmarks.
+1. **Shared dataset knowledge:** official file locations, methodology caveats, join pitfalls, suppression/MOE rules, release breaks. Addressed by Kickstand's community caveat library ({total_datasets} US & global datasets, {total_items} cited notes) and outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, and Harvard LIL.
+2. **Fact-checking & judgement:** defining denominators up front, checking AI output against the source file, surfacing exclusions and uncertainty. Addressed by plain show-your-work checks (our Editor's Receipt format) and open benchmarks.
 3. **Human-only steps:** certifying/filing public-records requests, negotiating fees, calling agency clerks, editorial sign-off. The tool prepares a clean handoff and leaves accountability with people.
 
-## Who it is for
-- **Reporters & editors:** pre-publication checks on AI-assisted analyses without uploading unpublished reporting.
-- **Policy analysts & nonprofits:** plain-Markdown dataset guides and verification prompts usable in browser Claude/ChatGPT or R/Excel workflows.
-- **Developers & AI researchers:** {len(suite_cases)}-case open benchmark for testing skills, prompts, MCP servers, and data loaders.
-- **Data stewards & civic orgs:** small, cited per-caveat notes in Git that stay linked to official releases.
+## How to contribute
+See {SITE_URL}/contribute/ (or {SITE_URL}/contribute.md) for four ways to contribute: share one cited dataset caveat (no code needed), submit a real AI failure case, contribute a skill/prompt/loader, or steward a dataset across releases.
+""",
+        encoding="utf-8",
+    )
 
-## Privacy by default
-Runs locally; no project files leave your machine to Kickstand. Contributions are explicit opt-in pull requests containing public methodology evidence only.
+    # 5d. Dedicated contribution trailheads page: /contribute/ + /contribute.md
+    contrib_dir = site_dir / "contribute"
+    contrib_dir.mkdir(parents=True, exist_ok=True)
+    contrib_body = f"""<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Collective intelligence for civic data · Contribute</p>
+  <h1>Share what you learned about a public dataset.</h1>
+  <p class="v2-lead">You never need to document an entire dataset to help. One cited caveat, one real AI mistake, or one improved skill protects every reporter, analyst, and developer who works with that dataset next.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&amp;body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+    <a class="v2-link-quiet" href="#eval-case">Add a benchmark case</a>
+    <a class="v2-link-quiet" href="#steward">Adopt a dataset</a>
+    <a class="v2-link-quiet" href="../contribute.md">Plain Markdown (.md)</a>
+  </div>
+</div></header>
+
+<main class="v2-wrap">
+  <section class="v2-section" id="caveat">
+    <h2>1. Share one dataset caveat (2 minutes, no code required)</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>What makes a great note</h3>
+        <p>Any time a government dataset surprises you—a suppressed zero, a shifting boundary, an amended-filing double count, a sibling table with a nearly identical name—you only need four facts:</p>
+        <ul>
+          <li><strong>Dataset &amp; edition:</strong> e.g., Census ACS 5-Year (2020–24) or BLS QCEW (2024 Q4).</li>
+          <li><strong>Official publisher URL:</strong> Link to the agency documentation, codebook, or release note.</li>
+          <li><strong>What goes wrong:</strong> The mistake a person or AI tool makes if they don’t know this.</li>
+          <li><strong>What to do instead:</strong> The concrete check, filter, or caveat to apply.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Start here</h3>
+        <p>Open a pre-filled issue on GitHub—no Git commands or formatting required. Maintainers verify the official link and merge it into the shared library and offline digest.</p>
+        <p style="margin-top:0.85rem;"><a class="v2-btn v2-btn--primary" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&amp;body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled caveat form on GitHub →</a></p>
+        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="../datasets/">Check our {total_datasets} existing dataset guides first →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="eval-case">
+    <h2>2. Turn a real AI mistake into an open benchmark case</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Why failure cases matter most</h3>
+        <p>When an AI tool gives a confident wrong answer on public data, turning that prompt and official source into a pinned test case in <code>evals/civic-suite-v0/</code> gives the entire open-source community a concrete target to beat.</p>
+        <ul>
+          <li>A plain-English question (how a busy reporter or analyst would actually ask it).</li>
+          <li>A pinned public source URL or small public extract.</li>
+          <li>The specific error to avoid and what a defensible answer includes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Submit a test case</h3>
+        <p>Propose a case in an issue or open a pull request directly under <code>evals/civic-suite-v0/cases/</code>:</p>
+        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Benchmark+case%3A+%5Bshort+title%5D&amp;body=Plain-English+question%3A%0APublic+dataset+%26+URL%3A%0AWhat+a+bare+AI+got+wrong%3A%0AWhat+a+defensible+answer+must+include%3A">Propose a benchmark case on GitHub →</a></p>
+        <p><a class="v2-link-quiet" href="../evals/">Inspect all {len(suite_cases)} current benchmark cases →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="steward">
+    <h2>3. Improve AI skills &amp; loaders — or steward a dataset</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>For developers &amp; AI researchers</h3>
+        <p>Build a better agent skill, prompt, MCP server, or data loader and score it reproducibly against the {len(suite_cases)}-case open benchmark:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 evals/civic-suite-v0/runner.py --help</code>
+        <p><a class="v2-link-quiet" href="../evals/CONTRIBUTING.md">Read the benchmark contribution guide →</a></p>
+      </div>
+      <div>
+        <h3>For domain stewards &amp; newsroom pilots</h3>
+        <p><strong>Adopt a dataset:</strong> Volunteer to re-check one dataset guide (e.g., HMDA, FEC, QCEW, or a local city portal) when the agency ships its next release.</p>
+        <p><strong>Run a low-lift desk pilot:</strong> Share 1–2 upcoming public-data stories with project maintainer <strong>Marc Lavallee</strong> to test Kickstand alongside your normal fact-check.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a steward or pilot thread on GitHub →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="privacy">
+    <h2>4. Privacy rule: public evidence only</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Keep private work private</p>
+      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts). Never submit unpublished reporting, confidential tips, or personal records.</p>
+    </div>
+  </section>
+</main>"""
+    (contrib_dir / "index.html").write_text(
+        page_shell(
+            title="Contribute · Kickstand — Collective Intelligence for Civic Data",
+            description="Four ways to contribute to Kickstand's shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.",
+            canonical_path="/contribute/",
+            prefix="../",
+            current="contribute",
+            body=contrib_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            md_alt="/contribute.md",
+        ),
+        encoding="utf-8",
+    )
+    (site_dir / "contribute.md").write_text(
+        f"""# Contribute to Kickstand — Collective intelligence for civic data
+
+Canonical URL: {SITE_URL}/contribute/
+Repository: https://github.com/lavallee/kickstand
+
+You never need to document an entire dataset to contribute. One cited caveat, one real AI failure case, or one improved skill protects every reporter, analyst, and developer who works with that dataset next.
+
+## 1. Share one dataset caveat (2 minutes, no code)
+Include: dataset & edition, official publisher URL, what goes wrong, and what to do instead.
+Pre-filled form: https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D
+
+## 2. Turn a real AI mistake into an open benchmark case
+Propose a plain-English question, pinned public source URL, what a bare AI got wrong, and what a defensible answer includes under `evals/civic-suite-v0/cases/`.
+
+## 3. Improve skills, prompts, or data loaders
+Clone https://github.com/lavallee/kickstand, run `python3 evals/civic-suite-v0/runner.py --help`, and submit a PR that improves the score without increasing false alarms.
+
+## 4. Steward a dataset or run a newsroom pilot
+Start a thread at https://github.com/lavallee/kickstand/discussions to adopt a dataset across releases or test Kickstand on 1–2 upcoming public-data stories with maintainer Marc Lavallee.
+
+## Privacy rule
+Public evidence only. Never submit unpublished reporting, confidential tips, or personal records.
 """,
         encoding="utf-8",
     )
@@ -1342,6 +1490,7 @@ Runs locally; no project files leave your machine to Kickstand. Contributions ar
         "## Core pages",
         f"- [Home]({SITE_URL}/)",
         f"- [How Kickstand Works (Architecture & Diagrams)]({SITE_URL}/how-it-works.md)",
+        f"- [Contribute (4 Ways to Share Knowledge)]({SITE_URL}/contribute.md)",
         f"- [Editor's Receipt Skill v2 (Markdown)]({SITE_URL}/receipt/SKILL.md)",
         f"- [Editor's Receipt Interactive Demo]({SITE_URL}/receipt/)",
         f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json), [24 open cases JSON]({SITE_URL}/evals/civic-suite-v0.json))",

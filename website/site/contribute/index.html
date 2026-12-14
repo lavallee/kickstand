@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribute · Kickstand — Collective Intelligence for Civic Data</title>
+<meta name="description" content="Four ways to contribute to Kickstand&#x27;s shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.">
+<link rel="canonical" href="https://kickstand.fyi/contribute/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/contribute.md">
+<meta property="og:title" content="Contribute · Kickstand — Collective Intelligence for Civic Data">
+<meta property="og:description" content="Four ways to contribute to Kickstand&#x27;s shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.">
+<meta property="og:url" content="https://kickstand.fyi/contribute/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../v2.css">
+
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../how-it-works/">How it works</a> <a href="../datasets/">Datasets</a> <a href="../receipt/">Show-your-work</a> <a href="../evals/">Open Evals</a> <a href="../contribute/" aria-current="page">Contribute</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Collective intelligence for civic data · Contribute</p>
+  <h1>Share what you learned about a public dataset.</h1>
+  <p class="v2-lead">You never need to document an entire dataset to help. One cited caveat, one real AI mistake, or one improved skill protects every reporter, analyst, and developer who works with that dataset next.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&amp;body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+    <a class="v2-link-quiet" href="#eval-case">Add a benchmark case</a>
+    <a class="v2-link-quiet" href="#steward">Adopt a dataset</a>
+    <a class="v2-link-quiet" href="../contribute.md">Plain Markdown (.md)</a>
+  </div>
+</div></header>
+
+<main class="v2-wrap">
+  <section class="v2-section" id="caveat">
+    <h2>1. Share one dataset caveat (2 minutes, no code required)</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>What makes a great note</h3>
+        <p>Any time a government dataset surprises you—a suppressed zero, a shifting boundary, an amended-filing double count, a sibling table with a nearly identical name—you only need four facts:</p>
+        <ul>
+          <li><strong>Dataset &amp; edition:</strong> e.g., Census ACS 5-Year (2020–24) or BLS QCEW (2024 Q4).</li>
+          <li><strong>Official publisher URL:</strong> Link to the agency documentation, codebook, or release note.</li>
+          <li><strong>What goes wrong:</strong> The mistake a person or AI tool makes if they don’t know this.</li>
+          <li><strong>What to do instead:</strong> The concrete check, filter, or caveat to apply.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Start here</h3>
+        <p>Open a pre-filled issue on GitHub—no Git commands or formatting required. Maintainers verify the official link and merge it into the shared library and offline digest.</p>
+        <p style="margin-top:0.85rem;"><a class="v2-btn v2-btn--primary" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&amp;body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled caveat form on GitHub →</a></p>
+        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="../datasets/">Check our 18 existing dataset guides first →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="eval-case">
+    <h2>2. Turn a real AI mistake into an open benchmark case</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Why failure cases matter most</h3>
+        <p>When an AI tool gives a confident wrong answer on public data, turning that prompt and official source into a pinned test case in <code>evals/civic-suite-v0/</code> gives the entire open-source community a concrete target to beat.</p>
+        <ul>
+          <li>A plain-English question (how a busy reporter or analyst would actually ask it).</li>
+          <li>A pinned public source URL or small public extract.</li>
+          <li>The specific error to avoid and what a defensible answer includes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Submit a test case</h3>
+        <p>Propose a case in an issue or open a pull request directly under <code>evals/civic-suite-v0/cases/</code>:</p>
+        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Benchmark+case%3A+%5Bshort+title%5D&amp;body=Plain-English+question%3A%0APublic+dataset+%26+URL%3A%0AWhat+a+bare+AI+got+wrong%3A%0AWhat+a+defensible+answer+must+include%3A">Propose a benchmark case on GitHub →</a></p>
+        <p><a class="v2-link-quiet" href="../evals/">Inspect all 24 current benchmark cases →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="steward">
+    <h2>3. Improve AI skills &amp; loaders — or steward a dataset</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>For developers &amp; AI researchers</h3>
+        <p>Build a better agent skill, prompt, MCP server, or data loader and score it reproducibly against the 24-case open benchmark:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 evals/civic-suite-v0/runner.py --help</code>
+        <p><a class="v2-link-quiet" href="../evals/CONTRIBUTING.md">Read the benchmark contribution guide →</a></p>
+      </div>
+      <div>
+        <h3>For domain stewards &amp; newsroom pilots</h3>
+        <p><strong>Adopt a dataset:</strong> Volunteer to re-check one dataset guide (e.g., HMDA, FEC, QCEW, or a local city portal) when the agency ships its next release.</p>
+        <p><strong>Run a low-lift desk pilot:</strong> Share 1–2 upcoming public-data stories with project maintainer <strong>Marc Lavallee</strong> to test Kickstand alongside your normal fact-check.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a steward or pilot thread on GitHub →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="privacy">
+    <h2>4. Privacy rule: public evidence only</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Keep private work private</p>
+      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts). Never submit unpublished reporting, confidential tips, or personal records.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../how-it-works/">How it works</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../index.json">index.json</a> ·
+      <a href="../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../site.js"></script>
+
+</body>
+</html>
