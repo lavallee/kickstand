@@ -432,8 +432,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     home_body = f"""<header class="v2-hero">
   <div class="v2-wrap v2-hero__grid">
     <div>
-      <p class="v2-eyebrow">Collective intelligence for civic data</p>
-      <h1>Shared knowledge for working with public data—built for people and AI tools.</h1>
+      <h1>Collective intelligence for working with civic data — built for people and AI tools.</h1>
       <p class="v2-lead">Reporters, policy analysts, and civic developers pool what they know about tricky government datasets—methodology caveats, plain <strong>show-your-work checks</strong>, and open benchmarks—so the next person’s AI tool doesn’t repeat the same mistakes.</p>
       <div class="v2-actions">
         <a class="v2-btn v2-btn--primary" href="#use">Use it in your AI tool</a>
