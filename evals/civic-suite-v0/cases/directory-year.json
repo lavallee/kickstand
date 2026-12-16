@@ -35,5 +35,7 @@
       "url": "https://nces.ed.gov/ccd/files.asp"
     }
   ],
-  "release_watch": "SY 2024-25 v1a / 2025-26 preliminary"
+  "release_watch": "SY 2024-25 v1a / 2025-26 preliminary",
+  "issue_type": "preliminary-and-revisions",
+  "family": "time-and-releases"
 }

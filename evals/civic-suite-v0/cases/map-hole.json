@@ -44,5 +44,7 @@
       "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day"
     }
   ],
-  "release_watch": "2025-09-28 snapshot"
+  "release_watch": "2025-09-28 snapshot",
+  "issue_type": "geocoding-and-centroids",
+  "family": "geography-and-joins"
 }

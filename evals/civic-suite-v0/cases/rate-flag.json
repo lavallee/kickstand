@@ -35,5 +35,7 @@
       "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html"
     }
   ],
-  "release_watch": "final 2024 / February 2026"
+  "release_watch": "final 2024 / February 2026",
+  "issue_type": "quality-and-precision-flags",
+  "family": "missing-and-suppression"
 }

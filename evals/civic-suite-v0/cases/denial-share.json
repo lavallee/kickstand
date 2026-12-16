@@ -45,5 +45,7 @@
       "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview"
     }
   ],
-  "release_watch": "2024 FIG"
+  "release_watch": "2024 FIG",
+  "issue_type": "denominator-and-eligibility",
+  "family": "statistics-and-safety"
 }

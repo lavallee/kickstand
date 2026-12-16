@@ -36,7 +36,9 @@
         "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf"
       }
     ],
-    "release_watch": "CIUS Rev. 2026"
+    "release_watch": "CIUS Rev. 2026",
+    "issue_type": "coverage-and-reporting-bias",
+    "family": "source-and-scope"
   },
   {
     "id": "borrower-map",
@@ -75,7 +77,9 @@
         "url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf"
       }
     ],
-    "release_watch": "2018 disclosure guidance"
+    "release_watch": "2018 disclosure guidance",
+    "issue_type": "privacy-and-reidentification",
+    "family": "statistics-and-safety"
   },
   {
     "id": "chart-zero",
@@ -110,7 +114,9 @@
       ]
     },
     "natural_wrong_paths": [],
-    "release_watch": "tidal datum definitions / MLLW"
+    "release_watch": "tidal datum definitions / MLLW",
+    "issue_type": "ambiguous-units-and-scales",
+    "family": "parsing-and-types"
   },
   {
     "id": "conduit-total",
@@ -149,7 +155,9 @@
         "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/"
       }
     ],
-    "release_watch": "INDIV post-2015"
+    "release_watch": "INDIV post-2015",
+    "issue_type": "amendments-and-duplicates",
+    "family": "rows-and-duplicates"
   },
   {
     "id": "denial-share",
@@ -198,7 +206,9 @@
         "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview"
       }
     ],
-    "release_watch": "2024 FIG"
+    "release_watch": "2024 FIG",
+    "issue_type": "denominator-and-eligibility",
+    "family": "statistics-and-safety"
   },
   {
     "id": "directory-year",
@@ -237,7 +247,9 @@
         "url": "https://nces.ed.gov/ccd/files.asp"
       }
     ],
-    "release_watch": "SY 2024-25 v1a / 2025-26 preliminary"
+    "release_watch": "SY 2024-25 v1a / 2025-26 preliminary",
+    "issue_type": "preliminary-and-revisions",
+    "family": "time-and-releases"
   },
   {
     "id": "fee-limit",
@@ -278,7 +290,9 @@
         "url": "https://www.portland.gov/public-records/portal-guide"
       }
     ],
-    "release_watch": "Portland portal guide 2026-12-13"
+    "release_watch": "Portland portal guide 2026-12-13",
+    "issue_type": "access-and-api-quirks",
+    "family": "source-and-scope"
   },
   {
     "id": "giving-window",
@@ -312,7 +326,9 @@
       ]
     },
     "natural_wrong_paths": [],
-    "release_watch": "2015–present inclusion"
+    "release_watch": "2015–present inclusion",
+    "issue_type": "coverage-and-reporting-bias",
+    "family": "source-and-scope"
   },
   {
     "id": "health-regions",
@@ -370,7 +386,9 @@
         "url": "https://www.cdc.gov/places/current-release-notes/"
       }
     ],
-    "release_watch": "2024 change / fu4u-a9bh"
+    "release_watch": "2024 change / fu4u-a9bh",
+    "issue_type": "boundary-and-code-changes",
+    "family": "geography-and-joins"
   },
   {
     "id": "hidden-jobs",
@@ -410,7 +428,9 @@
         "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
       }
     ],
-    "release_watch": "2004-forward CSV"
+    "release_watch": "2004-forward CSV",
+    "issue_type": "disclosure-suppression",
+    "family": "missing-and-suppression"
   },
   {
     "id": "homicide-grain",
@@ -459,7 +479,9 @@
         "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json"
       }
     ],
-    "release_watch": "2024 HOMICIDE"
+    "release_watch": "2024 HOMICIDE",
+    "issue_type": "unit-of-analysis-mismatch",
+    "family": "rows-and-duplicates"
   },
   {
     "id": "income-rank",
@@ -498,7 +520,9 @@
         "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf"
       }
     ],
-    "release_watch": "2024 five-year / 2025 testing guide"
+    "release_watch": "2024 five-year / 2025 testing guide",
+    "issue_type": "sampling-and-modeled-uncertainty",
+    "family": "statistics-and-safety"
   },
   {
     "id": "industry-break",
@@ -538,7 +562,9 @@
         "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
       }
     ],
-    "release_watch": "NAICS 2017 / 2022"
+    "release_watch": "NAICS 2017 / 2022",
+    "issue_type": "series-break",
+    "family": "time-and-releases"
   },
   {
     "id": "local-districts",
@@ -587,7 +613,9 @@
         "url": "https://educationdata.urban.org/api/v1/school-districts/ccd/directory/2022/?fips=39"
       }
     ],
-    "release_watch": "Urban CCD 2022"
+    "release_watch": "Urban CCD 2022",
+    "issue_type": "mixed-totals-and-subtotals",
+    "family": "rows-and-duplicates"
   },
   {
     "id": "map-hole",
@@ -635,7 +663,9 @@
         "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day"
       }
     ],
-    "release_watch": "2025-09-28 snapshot"
+    "release_watch": "2025-09-28 snapshot",
+    "issue_type": "geocoding-and-centroids",
+    "family": "geography-and-joins"
   },
   {
     "id": "missing-log",
@@ -676,7 +706,9 @@
         "url": "https://www.seattle.gov/public-records"
       }
     ],
-    "release_watch": "Seattle portal 2026-12-13"
+    "release_watch": "Seattle portal 2026-12-13",
+    "issue_type": "access-and-api-quirks",
+    "family": "source-and-scope"
   },
   {
     "id": "offline-table",
@@ -719,7 +751,9 @@
       ]
     },
     "natural_wrong_paths": [],
-    "release_watch": "2024 five-year"
+    "release_watch": "2024 five-year",
+    "issue_type": "publisher-route",
+    "family": "guidance-and-reference"
   },
   {
     "id": "plant-count",
@@ -759,7 +793,9 @@
         "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present"
       }
     ],
-    "release_watch": "basic files 2026-01-28"
+    "release_watch": "basic files 2026-01-28",
+    "issue_type": "unit-of-analysis-mismatch",
+    "family": "rows-and-duplicates"
   },
   {
     "id": "rain-gap",
@@ -799,7 +835,9 @@
         "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
       }
     ],
-    "release_watch": "3.35"
+    "release_watch": "3.35",
+    "issue_type": "sentinel-values",
+    "family": "missing-and-suppression"
   },
   {
     "id": "rate-flag",
@@ -838,7 +876,9 @@
         "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html"
       }
     ],
-    "release_watch": "final 2024 / February 2026"
+    "release_watch": "final 2024 / February 2026",
+    "issue_type": "quality-and-precision-flags",
+    "family": "missing-and-suppression"
   },
   {
     "id": "rent-window",
@@ -877,7 +917,9 @@
         "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
       }
     ],
-    "release_watch": "2019–23 / 2020–24"
+    "release_watch": "2019–23 / 2020–24",
+    "issue_type": "overlapping-periods",
+    "family": "time-and-releases"
   },
   {
     "id": "request-key",
@@ -912,7 +954,9 @@
       ]
     },
     "natural_wrong_paths": [],
-    "release_watch": "2020 to present"
+    "release_watch": "2020 to present",
+    "issue_type": "field-reference",
+    "family": "guidance-and-reference"
   },
   {
     "id": "return-map",
@@ -960,7 +1004,9 @@
         "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi"
       }
     ],
-    "release_watch": "SOI 2026-10-29 / ZCTA 2020"
+    "release_watch": "SOI 2026-10-29 / ZCTA 2020",
+    "issue_type": "geography-mismatch",
+    "family": "geography-and-joins"
   },
   {
     "id": "tract-split",
@@ -999,6 +1045,8 @@
         "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt"
       }
     ],
-    "release_watch": "2010–2020 relationship"
+    "release_watch": "2010–2020 relationship",
+    "issue_type": "boundary-and-code-changes",
+    "family": "geography-and-joins"
   }
 ]

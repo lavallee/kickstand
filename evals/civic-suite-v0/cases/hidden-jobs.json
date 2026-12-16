@@ -36,5 +36,7 @@
       "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
     }
   ],
-  "release_watch": "2004-forward CSV"
+  "release_watch": "2004-forward CSV",
+  "issue_type": "disclosure-suppression",
+  "family": "missing-and-suppression"
 }

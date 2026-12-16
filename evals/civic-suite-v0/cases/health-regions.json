@@ -54,5 +54,7 @@
       "url": "https://www.cdc.gov/places/current-release-notes/"
     }
   ],
-  "release_watch": "2024 change / fu4u-a9bh"
+  "release_watch": "2024 change / fu4u-a9bh",
+  "issue_type": "boundary-and-code-changes",
+  "family": "geography-and-joins"
 }

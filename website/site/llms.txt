@@ -6,6 +6,7 @@
 - [Home](https://kickstand.fyi/)
 - [How Kickstand Works (Architecture & Diagrams)](https://kickstand.fyi/how-it-works.md)
 - [Contribute (4 Ways to Share Knowledge)](https://kickstand.fyi/contribute.md)
+- [Kickstand v1 Issue Taxonomy & Format Spec](https://kickstand.fyi/format.md)
 - [Editor's Receipt Skill v2 (Markdown)](https://kickstand.fyi/receipt/SKILL.md)
 - [Editor's Receipt Interactive Demo](https://kickstand.fyi/receipt/)
 - [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json), [24 open cases JSON](https://kickstand.fyi/evals/civic-suite-v0.json))

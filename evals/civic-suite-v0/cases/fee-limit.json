@@ -37,5 +37,7 @@
       "url": "https://www.portland.gov/public-records/portal-guide"
     }
   ],
-  "release_watch": "Portland portal guide 2026-12-13"
+  "release_watch": "Portland portal guide 2026-12-13",
+  "issue_type": "access-and-api-quirks",
+  "family": "source-and-scope"
 }

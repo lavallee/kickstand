@@ -31,5 +31,7 @@
     ]
   },
   "natural_wrong_paths": [],
-  "release_watch": "tidal datum definitions / MLLW"
+  "release_watch": "tidal datum definitions / MLLW",
+  "issue_type": "ambiguous-units-and-scales",
+  "family": "parsing-and-types"
 }

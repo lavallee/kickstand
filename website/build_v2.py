@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 
 from diagrams import diagram_flywheel, diagram_session_flow, diagram_three_gaps
+from taxonomy_v1 import FAMILIES, FAMILY_BY_SLUG, ISSUE_TYPES, ISSUE_TYPE_BY_SLUG
 
 SITE_URL = "https://kickstand.fyi"
 
@@ -388,7 +389,9 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     ledger_rows = []
     for cs in studies:
         d = cs["_dataset"]
-        search_blob = f"{d['title']} {d['slug']} {d['domain']} {d['publisher']} {cs['problem_title']}".lower()
+        fam_labels = sorted({FAMILY_BY_SLUG[it["family"]]["label"] for it in d["items"] if it.get("family") in FAMILY_BY_SLUG})
+        type_labels = sorted({ISSUE_TYPE_BY_SLUG[it["issue_type"]]["label"] for it in d["items"] if it.get("issue_type") in ISSUE_TYPE_BY_SLUG})
+        search_blob = f"{d['title']} {d['slug']} {d['domain']} {d['publisher']} {cs['problem_title']} {' '.join(fam_labels)} {' '.join(type_labels)}".lower()
         ledger_rows.append(
             f'<tr data-filter="{esc(search_blob)}">'
             f'<td><a class="v2-ledger__title" href="datasets/{esc(d["slug"])}/">{esc(d["title"])}</a>'
@@ -499,8 +502,8 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         <a class="v2-link-quiet" href="contribute/#caveat">Add a dataset or caveat →</a>
       </div>
       <div class="v2-filter-bar">
-        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or caveat (e.g. ACS, FEC, HMDA, ZIP)…" aria-label="Filter datasets">
-        <span id="dataset-count" class="v2-inline-meta">{total_datasets} of {total_datasets} datasets · {total_items} cited notes</span>
+        <input id="dataset-filter" class="v2-search" type="search" placeholder="Filter by dataset, publisher, or issue (e.g. ACS, suppression, geography, duplicates)…" aria-label="Filter datasets">
+        <span id="dataset-count" class="v2-inline-meta">{total_datasets} of {total_datasets} datasets · {total_items} cited notes · <a href="format.html">7 issue families</a></span>
       </div>
       <table class="v2-ledger" id="dataset-ledger">
         <thead>
@@ -688,8 +691,10 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
         all_rows = []
         for it in d["items"]:
+            itype_label = ISSUE_TYPE_BY_SLUG.get(it.get("issue_type", ""), {}).get("label", it.get("issue_type", ""))
+            fam_label = FAMILY_BY_SLUG.get(it.get("family", ""), {}).get("label", it.get("family", ""))
             all_rows.append(
-                f"<tr><td><code>{esc(it['id'])}</code></td><td>{esc(it['kind'])}</td>"
+                f"<tr><td><code>{esc(it['id'])}</code></td><td><strong>{esc(itype_label)}</strong><br><span class=\"v2-inline-meta\">{esc(fam_label)}</span></td>"
                 f"<td>{esc(it['observation'])}</td><td>{esc(it['action'])}</td>"
                 f"<td><a href=\"{esc(it['source_url'])}\">{esc(it['evidence_kind'] or 'source')}</a> ({esc(it['retrieved'])})</td></tr>"
             )
@@ -748,7 +753,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <summary>Browse all {d['count']} cited notes for {esc(slug)}</summary>
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
-          <thead><tr><th>ID</th><th>Kind</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
           <tbody>{''.join(all_rows)}</tbody>
         </table>
       </div>
@@ -1060,8 +1065,11 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     (eval_dir / "scorecards.json").write_text(
         json.dumps(EVAL_SCORECARDS, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
+    suite_types = {c.get("issue_type") for c in suite_cases if c.get("issue_type")}
     suite_rows = "".join(
-        f"<tr><td><code>{esc(c['id'])}</code></td><td>{esc(str(c.get('stage','')))}</td>"
+        f"<tr><td><code>{esc(c['id'])}</code></td>"
+        f"<td><strong>{esc(ISSUE_TYPE_BY_SLUG.get(c.get('issue_type',''), {}).get('label', c.get('issue_type','')))}</strong>"
+        f"<br><span class=\"v2-inline-meta\">{esc(FAMILY_BY_SLUG.get(c.get('family',''), {}).get('label', c.get('family','')))}</span></td>"
         f"<td class=\"v2-inline-meta\"><strong>{esc(c.get('dataset',''))}</strong></td>"
         f"<td>{esc(c.get('prompt_plain',''))}</td></tr>"
         for c in suite_cases
@@ -1102,7 +1110,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   <section class="v2-section">
     <div class="v2-section__head">
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
-      <span class="v2-inline-meta">{len(suite_cases)} cases · 16 public sources · 4 clean controls</span>
+      <span class="v2-inline-meta">{len(suite_cases)} cases · 16 public sources · {len(suite_types)} v1 issue types · 4 clean controls</span>
     </div>
     <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> {EVAL_SCORECARDS['w14_frontier_codex']['takeaway']}</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
@@ -1118,7 +1126,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
     <div class="v2-table-wrap">
       <table class="v2-table">
-        <thead><tr><th>Case ID</th><th>Stage</th><th>Dataset</th><th>Plain-language prompt</th></tr></thead>
+        <thead><tr><th>Case ID</th><th>Issue Type &amp; Family</th><th>Dataset</th><th>Plain-language prompt</th></tr></thead>
         <tbody>{suite_rows}</tbody>
       </table>
     </div>
@@ -1376,9 +1384,9 @@ See {SITE_URL}/contribute/ (or {SITE_URL}/contribute.md) for four ways to contri
         <p>Any time a government dataset surprises you—a suppressed zero, a shifting boundary, an amended-filing double count, a sibling table with a nearly identical name—you only need four facts:</p>
         <ul>
           <li><strong>Dataset &amp; edition:</strong> e.g., Census ACS 5-Year (2020–24) or BLS QCEW (2024 Q4).</li>
+          <li><strong>Issue family:</strong> Source &amp; Scope · Time &amp; Releases · Missing Values &amp; Suppression · Parsing &amp; Types · Rows &amp; Duplicates · Geography &amp; Joins · Statistics &amp; Safety (<a href="../format.html">see all 25 types</a>).</li>
           <li><strong>Official publisher URL:</strong> Link to the agency documentation, codebook, or release note.</li>
-          <li><strong>What goes wrong:</strong> The mistake a person or AI tool makes if they don’t know this.</li>
-          <li><strong>What to do instead:</strong> The concrete check, filter, or caveat to apply.</li>
+          <li><strong>What goes wrong &amp; what to do instead:</strong> The mistake a person or AI tool makes, and the concrete check or filter to apply.</li>
         </ul>
       </div>
       <div>
@@ -1480,6 +1488,83 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         encoding="utf-8",
     )
 
+    # 5e. Kickstand v1 Taxonomy & Record Spec: /format.html + /format.md (retiring Ergo 0.x)
+    fam_sections = []
+    md_tax_lines = [
+        "# Kickstand v1 Civic Data Issue Taxonomy & Record Format",
+        "",
+        f"Canonical URL: {SITE_URL}/format.html",
+        "",
+        "Kickstand v1 replaces legacy catch-all labels (`pitfall`, `workaround`, `tip`, `implementation`) with 7 plain-English issue families (25 diagnostic issue types) plus 4 positive-guidance types.",
+        "",
+    ]
+    for fam in FAMILIES:
+        ftypes = [t for t in ISSUE_TYPES if t["family"] == fam["slug"]]
+        rows = "".join(
+            f"<tr><td><code>{esc(t['slug'])}</code></td><td><strong>{esc(t['label'])}</strong></td><td>{esc(t['summary'])}</td></tr>"
+            for t in ftypes
+        )
+        fam_sections.append(f"""  <section class="v2-section" id="{esc(fam['slug'])}">
+    <h2>{esc(fam['label'])}</h2>
+    <p style="margin:0.35rem 0 1rem;color:var(--muted);">{esc(fam['question'])}</p>
+    <div class="v2-table-wrap">
+      <table class="v2-table">
+        <thead><tr><th>Slug</th><th>Plain-English Label</th><th>What to check</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table>
+    </div>
+  </section>""")
+        md_tax_lines.append(f"## {fam['label']} (`{fam['slug']}`)")
+        md_tax_lines.append(f"_{fam['question']}_")
+        md_tax_lines.append("")
+        for t in ftypes:
+            md_tax_lines.append(f"- **`{t['slug']}`** — **{t['label']}:** {t['summary']}")
+        md_tax_lines.append("")
+
+    format_body = f"""<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Kickstand v1 Taxonomy &amp; Record Spec</p>
+  <h1>25 civic-data issue types across 7 plain-English families.</h1>
+  <p class="v2-lead">Grounded in the Quartz Guide to Bad Data, ProPublica’s Data Bulletproofing norms, statistical methodology, and {total_items} cited notes across {total_datasets} public datasets. Every record carries a diagnostic <code>family</code>, a specific <code>issue_type</code>, an official <code>source_url</code>, and a retrieval date.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="contribute/">Contribute a cited note</a>
+    <a class="v2-link-quiet" href="datasets/">Browse {total_datasets} datasets</a>
+    <a class="v2-link-quiet" href="format.md">Plain Markdown (.md)</a>
+  </div>
+</div></header>
+
+<main class="v2-wrap">
+{''.join(fam_sections)}
+
+  <section class="v2-section" id="record-schema">
+    <h2>Minimal v1 Record Schema (JSON)</h2>
+    <p style="margin:0.35rem 0 0.85rem;color:var(--muted);">Every note in Kickstand is a small, independently verifiable JSON record validated by <code>scripts/validate_v1.py</code>:</p>
+    <pre class="v2-code">{{
+  "id": "bls-qcew-01",
+  "family": "missing-and-suppression",
+  "issue_type": "disclosure-suppression",
+  "observation": "BLS publishes 0 employment with disclosure code N when an industry cell is suppressed for confidentiality.",
+  "action": "Check disclosure_code before treating 0 as zero employment; report suppressed cells as withheld.",
+  "source_url": "https://www.bls.gov/cew/questions-and-answers.htm",
+  "retrieved": "2026-12-05"
+}}</pre>
+  </section>
+</main>"""
+    (site_dir / "format.html").write_text(
+        page_shell(
+            title="Kickstand v1 Taxonomy & Record Format · 7 Families, 25 Issue Types",
+            description="The Kickstand v1 civic-data issue taxonomy: 7 plain-English families, 25 diagnostic issue types, 4 positive-guidance types, and the minimal cited JSON record schema.",
+            canonical_path="/format.html",
+            prefix="",
+            current="",
+            body=format_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            md_alt="/format.md",
+        ),
+        encoding="utf-8",
+    )
+    (site_dir / "format.md").write_text("\n".join(md_tax_lines), encoding="utf-8")
+
     # 6. Machine-readable AEO/SEO files
     llms_lines = [
         "# Kickstand — Collective intelligence for civic data",
@@ -1490,6 +1575,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         f"- [Home]({SITE_URL}/)",
         f"- [How Kickstand Works (Architecture & Diagrams)]({SITE_URL}/how-it-works.md)",
         f"- [Contribute (4 Ways to Share Knowledge)]({SITE_URL}/contribute.md)",
+        f"- [Kickstand v1 Issue Taxonomy & Format Spec]({SITE_URL}/format.md)",
         f"- [Editor's Receipt Skill v2 (Markdown)]({SITE_URL}/receipt/SKILL.md)",
         f"- [Editor's Receipt Interactive Demo]({SITE_URL}/receipt/)",
         f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json), [24 open cases JSON]({SITE_URL}/evals/civic-suite-v0.json))",

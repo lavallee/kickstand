@@ -35,5 +35,7 @@
       "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt"
     }
   ],
-  "release_watch": "2010–2020 relationship"
+  "release_watch": "2010–2020 relationship",
+  "issue_type": "boundary-and-code-changes",
+  "family": "geography-and-joins"
 }

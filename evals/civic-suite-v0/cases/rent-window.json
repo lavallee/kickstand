@@ -35,5 +35,7 @@
       "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
     }
   ],
-  "release_watch": "2019–23 / 2020–24"
+  "release_watch": "2019–23 / 2020–24",
+  "issue_type": "overlapping-periods",
+  "family": "time-and-releases"
 }

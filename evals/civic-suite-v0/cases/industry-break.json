@@ -36,5 +36,7 @@
       "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
     }
   ],
-  "release_watch": "NAICS 2017 / 2022"
+  "release_watch": "NAICS 2017 / 2022",
+  "issue_type": "series-break",
+  "family": "time-and-releases"
 }

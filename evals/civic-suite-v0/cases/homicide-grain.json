@@ -45,5 +45,7 @@
       "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json"
     }
   ],
-  "release_watch": "2024 HOMICIDE"
+  "release_watch": "2024 HOMICIDE",
+  "issue_type": "unit-of-analysis-mismatch",
+  "family": "rows-and-duplicates"
 }

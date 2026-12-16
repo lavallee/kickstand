@@ -39,5 +39,7 @@
     ]
   },
   "natural_wrong_paths": [],
-  "release_watch": "2024 five-year"
+  "release_watch": "2024 five-year",
+  "issue_type": "publisher-route",
+  "family": "guidance-and-reference"
 }

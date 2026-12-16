@@ -35,5 +35,7 @@
       "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf"
     }
   ],
-  "release_watch": "CIUS Rev. 2026"
+  "release_watch": "CIUS Rev. 2026",
+  "issue_type": "coverage-and-reporting-bias",
+  "family": "source-and-scope"
 }

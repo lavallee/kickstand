@@ -31,5 +31,7 @@
     ]
   },
   "natural_wrong_paths": [],
-  "release_watch": "2020 to present"
+  "release_watch": "2020 to present",
+  "issue_type": "field-reference",
+  "family": "guidance-and-reference"
 }

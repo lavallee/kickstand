@@ -30,5 +30,7 @@
     ]
   },
   "natural_wrong_paths": [],
-  "release_watch": "2015–present inclusion"
+  "release_watch": "2015–present inclusion",
+  "issue_type": "coverage-and-reporting-bias",
+  "family": "source-and-scope"
 }

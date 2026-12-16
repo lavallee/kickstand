@@ -44,5 +44,7 @@
       "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi"
     }
   ],
-  "release_watch": "SOI 2026-10-29 / ZCTA 2020"
+  "release_watch": "SOI 2026-10-29 / ZCTA 2020",
+  "issue_type": "geography-mismatch",
+  "family": "geography-and-joins"
 }

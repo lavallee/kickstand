@@ -36,5 +36,7 @@
       "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present"
     }
   ],
-  "release_watch": "basic files 2026-01-28"
+  "release_watch": "basic files 2026-01-28",
+  "issue_type": "unit-of-analysis-mismatch",
+  "family": "rows-and-duplicates"
 }

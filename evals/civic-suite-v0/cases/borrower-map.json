@@ -35,5 +35,7 @@
       "url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf"
     }
   ],
-  "release_watch": "2018 disclosure guidance"
+  "release_watch": "2018 disclosure guidance",
+  "issue_type": "privacy-and-reidentification",
+  "family": "statistics-and-safety"
 }
