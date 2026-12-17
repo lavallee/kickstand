@@ -3678,5 +3678,152 @@
     "tam_breadth": "high",
     "priority": "P1-next-wave",
     "status": "top-of-funnel"
+  },
+  {
+    "slug": "hud-income-limits",
+    "title": "HUD Income Limits (Area Median Income / 30%, 50%, 80% AMI)",
+    "publisher": "U.S. Department of Housing and Urban Development",
+    "domain": "Housing & Real Estate",
+    "priority": "P1-next-wave",
+    "official_url": "https://www.huduser.gov/portal/datasets/il.html",
+    "geo_granularity": "HUD Metro FMR Area (HMFA) & nonmetropolitan county (by household size 1–8)",
+    "cadence": "Annual (spring fiscal-year release)",
+    "civic_questions": {
+      "journalist": "How much can a four-person family earn in our metro and still qualify for affordable housing or Section 8 vouchers—and did HUD's cap jump faster than local wages?",
+      "analyst_nonprofit": "How do HUD's 30%, 50%, and 80% AMI thresholds compare to actual renter household incomes across split HUD Metro FMR Areas?",
+      "ambient_ai": "What is the 80% Area Median Income limit for a family of four in my county this year?"
+    },
+    "known_gotcha_hint": "HUD caps annual Income Limit increases/decreases (e.g., 5% floor / max(10%, 2x national median change) cap) and uses custom HMFAs rather than raw Census CBSAs, so HUD's '80% AMI' often does not equal 80% of raw ACS median family income.",
+    "likely_v1_families": [
+      "source-and-scope",
+      "geography-and-joins",
+      "statistics-and-safety"
+    ]
+  },
+  {
+    "slug": "epa-nei",
+    "title": "EPA National Emissions Inventory (NEI)",
+    "publisher": "U.S. Environmental Protection Agency",
+    "domain": "Environment & Health",
+    "priority": "P1-next-wave",
+    "official_url": "https://www.epa.gov/air-emissions-inventories/national-emissions-inventory-nei",
+    "geo_granularity": "Point facility, county, and source-category (point, nonpoint, onroad, nonroad, events)",
+    "cadence": "Triennial (every 3 years: 2014, 2017, 2020, 2023)",
+    "civic_questions": {
+      "journalist": "What share of our county's PM2.5 and nitrogen-oxide air pollution comes from highways and wildfires versus industrial smokestacks?",
+      "analyst_nonprofit": "How do cumulative criteria-pollutant emissions across point, mobile, and event sources shift across triennial NEI releases?",
+      "ambient_ai": "What are the biggest sources of air pollution in my county?"
+    },
+    "known_gotcha_hint": "NEI combines facility-reported point data with modeled mobile/nonpoint estimates and episodic wildfire 'event' emissions; methodology changes across triennial cycles (especially MOVES mobile models and wildfire accounting) make naive multi-year trend comparisons misleading.",
+    "likely_v1_families": [
+      "time-and-releases",
+      "source-and-scope",
+      "statistics-and-safety"
+    ]
+  },
+  {
+    "slug": "census-gazetteer",
+    "title": "U.S. Census Gazetteer Files (Land/Water Area & Internal Points)",
+    "publisher": "U.S. Census Bureau",
+    "domain": "Demographics & Housing",
+    "priority": "P2-high-value",
+    "official_url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html",
+    "geo_granularity": "Nation, state, county, tract, ZCTA, place, school district, congressional district",
+    "cadence": "Annual",
+    "civic_questions": {
+      "journalist": "What is the true population density per square mile of land (excluding lakes and bays) across neighborhoods in our city?",
+      "analyst_nonprofit": "Which Census tracts or ZCTAs changed land area or internal-point centroids between decennial boundary vintages?",
+      "ambient_ai": "What is the land area and population density of my ZIP code or county?"
+    },
+    "known_gotcha_hint": "Gazetteer files separate ALAND (land area) from AWATER (water area) in both square meters and square miles, use tab-delimited text with trailing spaces in column headers, and preserve leading zeroes in GEOIDs—dividing by total area or dropping leading zeroes corrupts coastal densities and FIPS joins.",
+    "likely_v1_families": [
+      "parsing-and-types",
+      "geography-and-joins",
+      "statistics-and-safety"
+    ]
+  },
+  {
+    "slug": "cdc-epht-heat",
+    "title": "CDC Environmental Public Health Tracking (Heat-Related Illness)",
+    "publisher": "Centers for Disease Control and Prevention",
+    "domain": "Health & Safety",
+    "priority": "P1-next-wave",
+    "official_url": "https://ephtracking.cdc.gov/",
+    "geo_granularity": "County and state (participating Tracking states)",
+    "cadence": "Annual",
+    "civic_questions": {
+      "journalist": "How many emergency-department visits for heat-related illness happened in our county over the past five summers?",
+      "analyst_nonprofit": "Which counties show rising age-adjusted heat hospitalization rates, and where are state hospital discharge data missing?",
+      "ambient_ai": "How common are heat-related ER visits in my county during summer?"
+    },
+    "known_gotcha_hint": "CDC Tracking heat-illness hospitalization and ED data cover only participating states (not all 50 states), suppress small county counts for privacy, and mix crude vs. age-adjusted rates across years.",
+    "likely_v1_families": [
+      "source-and-scope",
+      "missing-and-suppression",
+      "statistics-and-safety"
+    ]
+  },
+  {
+    "slug": "bts-latch",
+    "title": "BTS Local Area Transportation Characteristics for Households (LATCH)",
+    "publisher": "U.S. Bureau of Transportation Statistics",
+    "domain": "Transportation & Infrastructure",
+    "priority": "P2-high-value",
+    "official_url": "https://www.bts.gov/latch",
+    "geo_granularity": "Census tract",
+    "cadence": "Periodic (aligned with National Household Travel Survey waves)",
+    "civic_questions": {
+      "journalist": "Which neighborhoods in our metro drive the most miles per household each day because transit alternatives are scarce?",
+      "analyst_nonprofit": "How do modeled daily vehicle miles traveled and household trip counts vary across urban, suburban, and rural Census tracts?",
+      "ambient_ai": "How many miles does an average household drive per day in my neighborhood?"
+    },
+    "known_gotcha_hint": "LATCH estimates are small-area statistical models combining the National Household Travel Survey (NHTS) with ACS covariates—not direct tract-level odometer or GPS measurements—and reflect the NHTS survey wave rather than post-pandemic real-time traffic.",
+    "likely_v1_families": [
+      "statistics-and-safety",
+      "time-and-releases",
+      "source-and-scope"
+    ]
+  },
+  {
+    "slug": "usda-nass-census",
+    "title": "USDA Census of Agriculture & NASS Quick Stats",
+    "publisher": "U.S. Department of Agriculture (NASS)",
+    "domain": "Economy & Labor",
+    "priority": "P1-next-wave",
+    "official_url": "https://www.nass.usda.gov/AgCensus/",
+    "geo_granularity": "County, state, watershed, and ZIP code",
+    "cadence": "Every 5 years (years ending in 2 and 7; Quick Stats annual/monthly)",
+    "civic_questions": {
+      "journalist": "How many small family farms disappeared in our county over the past decade, and how much farmland consolidated into large operations?",
+      "analyst_nonprofit": "How do county crop acreage, irrigation water use, and producer demographics shift between the 2017 and 2022 Censuses of Agriculture?",
+      "ambient_ai": "How many farms and acres of farmland are in my county?"
+    },
+    "known_gotcha_hint": "USDA suppresses county cells with '(D)' (withheld to avoid disclosing individual farms) and '(Z)' (less than half the unit shown); treating '(D)' as zero understates concentrated agricultural counties, and the $1,000 sales farm definition is not inflation-adjusted across decades.",
+    "likely_v1_families": [
+      "missing-and-suppression",
+      "time-and-releases",
+      "parsing-and-types"
+    ]
+  },
+  {
+    "slug": "fed-h15-rates",
+    "title": "Federal Reserve H.15 Selected Interest Rates (Treasury Constant Maturity)",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "domain": "Economy & Labor",
+    "priority": "P2-high-value",
+    "official_url": "https://www.federalreserve.gov/releases/h15/",
+    "geo_granularity": "National (daily, weekly, monthly, annual benchmarks)",
+    "cadence": "Daily (business days)",
+    "civic_questions": {
+      "journalist": "How do today's 10-year Treasury and prime borrowing rates compare to the pre-2022 decade for municipal and home borrowers?",
+      "analyst_nonprofit": "How should we align daily H.15 benchmark yields with monthly housing or municipal-bond issuance series?",
+      "ambient_ai": "What was the 10-year Treasury interest rate on a specific date or year?"
+    },
+    "known_gotcha_hint": "Daily H.15 series encode market holidays as 'ND' (no data) strings, mix nominal Treasury Constant Maturity yields with TIPS real yields, and require explicit business-day vs. calendar-month averaging choices.",
+    "likely_v1_families": [
+      "parsing-and-types",
+      "missing-and-suppression",
+      "time-and-releases"
+    ]
   }
 ]

@@ -266,6 +266,20 @@
     "related_datasets": ["epa-tri", "noaa-ghcn-daily"]
   },
   {
+    "slug": "google-data-commons",
+    "name": "Google Data Commons",
+    "steward": "Google (open-source Data Commons project)",
+    "domain": "Cross-Domain Knowledge Graph",
+    "status": "active",
+    "home_url": "https://datacommons.org/",
+    "lineage_url": "https://github.com/datacommonsorg/data",
+    "replaces_raw": "Dozens of separate federal and international agency portals (Census, BLS, CDC, EPA, NOAA, FEMA, FBI, BEA, EIA, USDA, World Bank, WHO, UN, OECD) with incompatible place IDs and schemas",
+    "what_it_does": "Consolidates and normalizes hundreds of public datasets into one open-source Schema.org knowledge graph with unified place identifiers (DCIDs), REST/Python APIs, and an MCP server.",
+    "provenance": "Every statistical series links to its upstream agency import pipeline and provenance record in the public `datacommonsorg/data` GitHub repository.",
+    "caveats": "Imports can lag the newest primary agency release and may flatten agency-specific nuance (such as ACS margins of error, BLS suppression flags, or FBI NIBRS participation breaks); use it for rapid cross-agency wayfinding and baselines, then spot-check primary agency files before publishing high-stakes claims.",
+    "related_datasets": ["acs-5year", "bls-qcew", "cdc-places", "epa-tri", "fbi-ucr-nibrs", "nces-ccd", "noaa-ghcn-daily"]
+  },
+  {
     "slug": "muckrock-documentcloud",
     "name": "MuckRock & DocumentCloud",
     "steward": "MuckRock Foundation (501(c)(3))",
