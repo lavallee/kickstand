@@ -7,10 +7,19 @@
 <meta name="description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
 <link rel="canonical" href="https://kickstand.fyi/datasets/social-capital-atlas/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/social-capital-atlas.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures · Kickstand">
 <meta property="og:description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
 <meta property="og:url" content="https://kickstand.fyi/datasets/social-capital-atlas/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social Capital Atlas: Six Data Traps in Opportunity Insights ZIP-Level Measures · Kickstand">
+<meta name="twitter:description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -71,6 +80,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Social Capital Atlas (Opportunity Insights)",
+      "item": "https://kickstand.fyi/datasets/social-capital-atlas/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
@@ -92,6 +127,7 @@
     </div>
     <div class="v2-actions">
       <a class="v2-btn v2-btn--primary" href="../../problems/economic-connectedness-ec-zip-doubled-scale/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
       <a class="v2-link-quiet" href="https://socialcapital.org/">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../social-capital-atlas.md">Plain Markdown (.md)</a>
     </div>
@@ -204,8 +240,10 @@
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -214,6 +252,19 @@
 </footer>
 <script src="../../lib/artoo-kit/kit.js"></script>
 <script src="../../site.js"></script>
-
+<script>
+(function(){
+  var btn = document.getElementById('copy-dataset-citation');
+  if (!btn || !navigator.clipboard) return;
+  var txt = "Kickstand (2026). \"Social Capital Atlas (Opportunity Insights): 9 verified public-data caveats.\" https://kickstand.fyi/datasets/social-capital-atlas/ (CC BY 4.0)";
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(txt).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
+    });
+  });
+})();
+</script>
 </body>
 </html>
