@@ -368,6 +368,10 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
     total_datasets = len(corpus)
     total_items = sum(d["count"] for d in corpus)
+    roadmap_path = artifact_dir / "roadmap-data.json"
+    roadmap_all = json.loads(roadmap_path.read_text(encoding="utf-8")) if roadmap_path.is_file() else []
+    live_slugs = {cs["_dataset"]["slug"] for cs in studies}
+    planned_datasets = [r for r in roadmap_all if r["slug"] not in live_slugs]
     sitemap_urls: list[str] = [
         f"{SITE_URL}/",
         f"{SITE_URL}/how-it-works/",
@@ -851,11 +855,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             md_lines += [f"**Q: {f['q']}**", f"A: {f['a']}", ""]
         (ds_root / f"{slug}.md").write_text("\n".join(md_lines), encoding="utf-8")
 
-    # 2b. Planned US dataset roadmap pages (146 top-of-funnel pages + .md mirrors)
-    roadmap_path = artifact_dir / "roadmap-data.json"
-    roadmap_all = json.loads(roadmap_path.read_text(encoding="utf-8")) if roadmap_path.is_file() else []
-    live_slugs = {cs["_dataset"]["slug"] for cs in studies}
-    planned_datasets = [r for r in roadmap_all if r["slug"] not in live_slugs]
+    # 2b. Planned US dataset roadmap pages (top-of-funnel pages + .md mirrors)
 
     prio_labels = {
         "P1-next-wave": "Next Wave (P1)",
