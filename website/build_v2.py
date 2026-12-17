@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import html
 import json
+import shutil
 from pathlib import Path
 
 from diagrams import diagram_flywheel, diagram_session_flow, diagram_three_gaps
@@ -170,8 +171,10 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
     <div>
       <a href="{prefix}how-it-works/">How it works</a> ·
       <a href="{prefix}datasets/">Dataset map</a> ·
+      <a href="{prefix}problems/">Problem guides</a> ·
       <a href="{prefix}contribute/">Contribute</a> ·
       <a href="{prefix}format.html">Format spec</a> ·
+      <a href="{prefix}privacy/">Privacy</a> ·
       <a href="{prefix}llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -196,7 +199,19 @@ def page_shell(
 ) -> str:
     canon = f"{SITE_URL}{canonical_path}"
     alt_tag = f'\n<link rel="alternate" type="text/markdown" href="{SITE_URL}{md_alt}">' if md_alt else ""
-    lds = "\n".join(json_ld(b) for b in (ld_blocks or []))
+    effective_lds = list(ld_blocks) if ld_blocks else [
+        {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            "name": title,
+            "description": description,
+            "url": canon,
+            "isPartOf": {"@type": "WebSite", "name": "Kickstand", "url": f"{SITE_URL}/"},
+        }
+    ]
+    lds = "\n".join(json_ld(b) for b in effective_lds)
+    og_img = f"{SITE_URL}/og-card.png"
+    og_alt = f"{title} — Kickstand open civic data commons"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -205,10 +220,19 @@ def page_shell(
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{canon}">{alt_tag}
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{canon}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{og_img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{og_img}">
 <link rel="icon" href="{prefix}lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="{prefix}lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="{prefix}lib/artoo-kit/base.css">
@@ -642,18 +666,38 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "name": "Kickstand & Editor's Receipt",
+            "name": "Kickstand",
             "applicationCategory": "DeveloperApplication",
             "operatingSystem": "Cross-platform",
             "url": f"{SITE_URL}/",
             "license": "https://github.com/lavallee/kickstand/blob/main/LICENSE",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
         },
+        {
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Kickstand",
+            "url": f"{SITE_URL}/",
+            "logo": f"{SITE_URL}/og-card.png",
+            "sameAs": ["https://github.com/lavallee/kickstand"],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "Kickstand",
+            "alternateName": "kickstand.fyi",
+            "url": f"{SITE_URL}/",
+            "potentialAction": {
+                "@type": "SearchAction",
+                "target": f"{SITE_URL}/datasets/?q={{search_term_string}}",
+                "query-input": "required name=search_term_string",
+            },
+        },
     ]
     (site_dir / "index.html").write_text(
         page_shell(
             title="Kickstand · Collective intelligence for civic data",
-            description="Verified guides for 18 major national and global civic datasets, checkable Editor's Receipts, and open civic-data evals for journalists, nonprofits, residents, and AI agents.",
+            description=f"Verified guides for {total_datasets} major US and global public datasets ({total_items} cited caveats), plain show-your-work checks, and open benchmarks for people, cloud AI, and local AI.",
             canonical_path="/",
             prefix="",
             current="home",
@@ -722,6 +766,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     </div>
     <div class="v2-actions">
       <a class="v2-btn v2-btn--primary" href="../../problems/{esc(cs['problem_slug'])}/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
       <a class="v2-link-quiet" href="{esc(d['home_url'])}">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../{esc(slug)}.md">Plain Markdown (.md)</a>
     </div>
@@ -801,7 +846,31 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
                     for f in cs["faqs"]
                 ],
             },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Kickstand", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Datasets", "item": f"{SITE_URL}/datasets/"},
+                    {"@type": "ListItem", "position": 3, "name": d["title"], "item": f"{SITE_URL}/datasets/{slug}/"},
+                ],
+            },
         ]
+        cite_str = f'Kickstand (2026). "{d["title"]}: {d["count"]} verified public-data caveats." {SITE_URL}/datasets/{slug}/ (CC BY 4.0)'
+        cite_js = f"""<script>
+(function(){{
+  var btn = document.getElementById('copy-dataset-citation');
+  if (!btn || !navigator.clipboard) return;
+  var txt = {json.dumps(cite_str)};
+  btn.addEventListener('click', function(){{
+    navigator.clipboard.writeText(txt).then(function(){{
+      var orig = btn.textContent;
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){{ btn.textContent = orig; }}, 2000);
+    }});
+  }});
+}})();
+</script>"""
         ds_dir = ds_root / slug
         ds_dir.mkdir(parents=True, exist_ok=True)
         (ds_dir / "index.html").write_text(
@@ -816,6 +885,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
                 total_items=total_items,
                 ld_blocks=ds_ld,
                 md_alt=f"/datasets/{slug}.md",
+                extra_script=cite_js,
             ),
             encoding="utf-8",
         )
@@ -1946,9 +2016,126 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    sm_entries = "\n".join(f"  <url><loc>{u}</loc></url>" for u in sitemap_urls)
-    (site_dir / "sitemap.xml").write_text(
-        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm_entries}\n</urlset>\n',
+    # 8. Copy OG card, publish /privacy/ trust anchor, robots.txt, IndexNow key & per-template sitemapindex
+    og_src = artifact_dir / "og-card.png"
+    if og_src.is_file():
+        shutil.copy2(og_src, site_dir / "og-card.png")
+
+    priv_dir = site_dir / "privacy"
+    priv_dir.mkdir(parents=True, exist_ok=True)
+    priv_body = f"""<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Trust &amp; Privacy</p>
+    <h1>Privacy and local-first guarantees</h1>
+    <p class="v2-lead">Kickstand is a static, open-source public reference. No project files, queries, or personal data leave your machine to Kickstand.</p>
+  </div>
+</header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>What runs on kickstand.fyi</h2>
+    <ul>
+      <li><strong>No tracking cookies or ad scripts:</strong> <code>kickstand.fyi</code> serves static HTML, CSS, Markdown, and JSON with zero third-party ad pixels or behavioral trackers.</li>
+      <li><strong>Offline &amp; local-AI friendly:</strong> Every dataset guide, the <code>llms-full.txt</code> digest, the show-your-work skill, and the local MCP server run locally on your machine. Sensitive FOIA drops, embargoed releases, and unpublished drafts stay with you—whether you use cloud AI or local models like Ollama and LM Studio.</li>
+      <li><strong>Public-evidence-only contributions:</strong> Community caveats and open benchmark cases cite only public official documentation, codebooks, release notes, or reproducible public checks.</li>
+      <li><strong>Open licenses:</strong> Code, skills, and MCP server are dual-licensed under <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a>; dataset guides, caveats, and the Kickstand v1 taxonomy are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+    </ul>
+    <p style="margin-top:1rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Questions or pilot inquiries on GitHub Discussions →</a></p>
+  </section>
+</main>"""
+    (priv_dir / "index.html").write_text(
+        page_shell(
+            title="Privacy & Local-First Guarantees · Kickstand",
+            description="Kickstand runs with zero tracking cookies and offline-first tooling so sensitive civic data never leaves your machine.",
+            canonical_path="/privacy/",
+            prefix="../",
+            current="",
+            body=priv_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            md_alt="/privacy.md",
+        ),
         encoding="utf-8",
     )
-    print(f"· built kickstand.fyi v3 (deslopped): {total_datasets} datasets ({total_items} items), {len(studies)} problem guides, {len(suite_cases)} open eval cases, llms.txt, {len(sitemap_urls)} sitemap URLs")
+    (site_dir / "privacy.md").write_text(
+        "# Kickstand Privacy & Local-First Guarantees\n\n"
+        "- No tracking cookies or ad scripts on kickstand.fyi.\n"
+        "- Offline-first & local-AI compatible (Ollama, LM Studio, llama.cpp): zero project files leave your machine to Kickstand.\n"
+        "- Contributions contain public evidence only.\n"
+        "- Code: MIT. Guides & taxonomy: CC BY 4.0.\n",
+        encoding="utf-8",
+    )
+
+    # IndexNow verification key file for Bing / ChatGPT / Yandex instant indexing
+    indexnow_key = "7f4e9c2a1b8d4e6f9a3c5d7e8b2a1f4c"
+    (site_dir / f"{indexnow_key}.txt").write_text(f"{indexnow_key}\n", encoding="utf-8")
+
+    # Explicit AI-search-friendly robots.txt
+    (site_dir / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\n"
+        "User-agent: Googlebot\nAllow: /\n\n"
+        "User-agent: Bingbot\nAllow: /\n\n"
+        "User-agent: OAI-SearchBot\nAllow: /\n\n"
+        "User-agent: ChatGPT-User\nAllow: /\n\n"
+        "User-agent: PerplexityBot\nAllow: /\n\n"
+        "User-agent: Claude-SearchBot\nAllow: /\n\n"
+        "User-agent: ClaudeBot\nAllow: /\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+    # Per-template sitemaps with honest <lastmod> dates (no blanket today-stamping; excludes legacy internal pages)
+    def write_urlset(path: Path, entries: list[tuple[str, str]]) -> None:
+        lines = [f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" for u, lm in entries]
+        path.write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "\n".join(lines)
+            + "\n</urlset>\n",
+            encoding="utf-8",
+        )
+
+    core_entries = [
+        (f"{SITE_URL}/", "2026-12-17"),
+        (f"{SITE_URL}/how-it-works/", "2026-12-17"),
+        (f"{SITE_URL}/contribute/", "2026-12-17"),
+        (f"{SITE_URL}/datasets/", "2026-12-17"),
+        (f"{SITE_URL}/problems/", "2026-12-17"),
+        (f"{SITE_URL}/receipt/", "2026-12-16"),
+        (f"{SITE_URL}/evals/", "2026-12-16"),
+        (f"{SITE_URL}/start.html", "2026-12-17"),
+        (f"{SITE_URL}/format.html", "2026-12-16"),
+        (f"{SITE_URL}/privacy/", "2026-12-17"),
+    ]
+    live_ds_entries = []
+    prob_entries = []
+    for cs in studies:
+        d = cs["_dataset"]
+        max_ret = max((str(it.get("retrieved", "2026-12-05")) for it in d["items"]), default="2026-12-05")
+        live_ds_entries.append((f"{SITE_URL}/datasets/{d['slug']}/", max_ret))
+        prob_entries.append((f"{SITE_URL}/problems/{cs['problem_slug']}/", max_ret))
+    planned_entries = [(f"{SITE_URL}/datasets/{r['slug']}/", "2026-12-17") for r in planned_datasets]
+
+    write_urlset(site_dir / "sitemap-core.xml", core_entries)
+    write_urlset(site_dir / "sitemap-datasets-live.xml", live_ds_entries)
+    write_urlset(site_dir / "sitemap-problems.xml", prob_entries)
+    write_urlset(site_dir / "sitemap-datasets-planned.xml", planned_entries)
+
+    child_sitemaps = [
+        ("sitemap-core.xml", "2026-12-17"),
+        ("sitemap-datasets-live.xml", max(lm for _, lm in live_ds_entries)),
+        ("sitemap-problems.xml", max(lm for _, lm in prob_entries)),
+        ("sitemap-datasets-planned.xml", "2026-12-17"),
+    ]
+    idx_lines = [
+        f"  <sitemap><loc>{SITE_URL}/{name}</loc><lastmod>{lm}</lastmod></sitemap>"
+        for name, lm in child_sitemaps
+    ]
+    (site_dir / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(idx_lines)
+        + "\n</sitemapindex>\n",
+        encoding="utf-8",
+    )
+    total_sm_urls = len(core_entries) + len(live_ds_entries) + len(prob_entries) + len(planned_entries)
+    print(f"· built kickstand.fyi v3 (AEO/SEO upgraded): {total_datasets} live datasets ({total_items} items), {len(planned_datasets)} planned US datasets, {len(studies)} problem guides, {len(suite_cases)} open eval cases, {total_sm_urls} URLs across 4 child sitemaps")
