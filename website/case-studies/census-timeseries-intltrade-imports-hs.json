@@ -1,0 +1,90 @@
+{
+  "slug": "census-timeseries-intltrade-imports-hs",
+  "headline": "Why U.S. Census HS import totals get inflated, misclassified, or silently truncated",
+  "problem_slug": "census-hs-imports-gen-val-yr-double-counting",
+  "problem_title": "Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals",
+  "direct_answer": "In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates annual import totals. To compute an accurate annual total, sum the monthly GEN_VAL_MO variable across the months of the year, or pull a single December GEN_VAL_YR observation for that year. Keep general imports distinct from imports for consumption, since both measures answer different trade questions.",
+  "who_uses_it": "Civic journalists, trade researchers, nonprofits, and residents rely on the U.S. Census Bureau's Harmonized System (HS) merchandise import time series to track commodity-level trade flows, tariff exposure, and trading-partner shifts. Because this API underpins public reporting and policy analysis, quiet aggregation or query errors quickly distort published trade figures.",
+  "top_traps": [
+    {
+      "id": "census-timeseries-intltrade-imports-hs-cumulative-value",
+      "title": "GEN_VAL_YR is year-to-date, not a monthly flow",
+      "what_happens": "Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates multi-month or annual import totals.",
+      "what_to_do": "Sum monthly GEN_VAL_MO values across the period, or read a single December GEN_VAL_YR observation for an annual total.",
+      "source_url": "https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "community"
+    },
+    {
+      "id": "census-timeseries-intltrade-imports-hs-general-vs-consumption",
+      "title": "General imports and imports for consumption measure different events",
+      "what_happens": "General imports measure physical arrivals even when merchandise enters bonded warehouses or foreign trade zones, so arrival and consumption totals answer different questions and can differ in the same month.",
+      "what_to_do": "Use general imports when measuring physical arrivals and keep the reported measure distinct from imports for consumption.",
+      "source_url": "https://www.census.gov/foreign-trade/guide/sec2.html",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-timeseries-intltrade-imports-hs-partition-broad-pulls",
+      "title": "Unpartitioned all-country, all-HS requests time out and drop data",
+      "what_happens": "Requesting all countries and all HS commodities in one download almost always times out, which can silently reduce trade totals if failed partitions are skipped.",
+      "what_to_do": "Shard the request by time, commodity, or country and reconcile every partition after retrieval.",
+      "source_url": "https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-timeseries-intltrade-imports-hs-quantity-flag-doc-conflict",
+      "title": "GEN_QY1_MO_FLAG metadata points to quantity 2 despite its name",
+      "what_happens": "The endpoint metadata labels GEN_QY1_MO_FLAG as a true-zero flag for quantity 2 despite the QY1 in its name, so a pipeline can treat missing quantities as measured zeros or apply the flag to the wrong quantity.",
+      "what_to_do": "Confirm the flag's semantics against actual observations or with the U.S. Census Bureau before recoding zero or missing quantities.",
+      "source_url": "https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.json",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-timeseries-intltrade-imports-hs-escape-partner-subcodes",
+      "title": "Unescaped punctuation in country subcode filters alters partner results",
+      "what_happens": "Special characters in country subcode filters can be interpreted by the API and return a different set of trading partners than intended.",
+      "what_to_do": "URL-encode literal filter punctuation in country subcodes, for example encoding a plus sign as %2B.",
+      "source_url": "https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-timeseries-intltrade-imports-hs-unpublished-corrections",
+      "title": "Commodity-specific corrections live in a separate Census Bureau index",
+      "what_happens": "A cached observation can retain a discrepancy documented later in the U.S. Census Bureau's separate list of commodity-specific corrections from data-user investigations.",
+      "what_to_do": "Check the statistical corrections index for the commodity and period, especially when reproducing a previously downloaded total.",
+      "source_url": "https://www.census.gov/foreign-trade/statistics/corrections/index.html",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "What was the total value of a specific HS commodity arriving in the United States from a trading partner over a full calendar year?",
+    "naive_agent_mistake": "Pulls twelve monthly rows with GEN_VAL_YR and sums them together (census-timeseries-intltrade-imports-hs-cumulative-value), counting earlier months repeatedly and overstating the annual total.",
+    "receipt_check": "The Editor's Receipt specifies the exact variable aggregated (monthly GEN_VAL_MO summed across all 12 months, or a single December GEN_VAL_YR row), states whether the series is general imports or imports for consumption, and confirms all query partitions succeeded."
+  },
+  "agent_checklist": [
+    "Sum monthly GEN_VAL_MO values—or pull a single December GEN_VAL_YR observation—and never sum GEN_VAL_YR across multiple months.",
+    "State explicitly whether figures represent general imports (physical arrivals) or imports for consumption, and keep the two measures separate.",
+    "Shard broad requests by time, commodity, or country, reconcile every partition, and check response content type to catch HTML Missing Key pages.",
+    "URL-encode literal punctuation in country subcode filters (such as %2B for +) and preserve UNIT_QY and _FLAG fields as strings.",
+    "Verify GEN_QY1_MO_FLAG semantics against observations before recoding zeros, and check the Census Bureau statistical corrections index for the commodity and period."
+  ],
+  "faqs": [
+    {
+      "q": "How should I calculate an annual import total from the U.S. Census Bureau HS imports API?",
+      "a": "Sum the monthly GEN_VAL_MO variable across all twelve months of the year, or pull a single December GEN_VAL_YR observation. Do not sum GEN_VAL_YR across multiple months because it is a cumulative year-to-date measure that counts earlier months repeatedly."
+    },
+    {
+      "q": "What is the difference between general imports and imports for consumption in Census trade data?",
+      "a": "General imports measure physical arrivals of merchandise, including goods entering bonded warehouses or foreign trade zones. Imports for consumption track a distinct measure, so arrival and consumption totals answer different questions and can differ in the same month."
+    },
+    {
+      "q": "Why do broad U.S. Census HS import API downloads time out or return incomplete totals?",
+      "a": "Requesting all countries and all HS commodities in one download almost always times out, and skipping failed partitions silently reduces totals. Shard requests by time, commodity, or country, reconcile all partitions after retrieval, use an authorized API key, and verify the response content type before decoding."
+    }
+  ]
+}

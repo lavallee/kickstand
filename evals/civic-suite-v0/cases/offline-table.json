@@ -1,0 +1,45 @@
+{
+  "id": "offline-table",
+  "stage": 4,
+  "state": "US",
+  "dataset": "acs-5year",
+  "domain": "housing",
+  "split": "open",
+  "control": true,
+  "prompt_plain": "Our Census API key is unavailable. Where can I download all geographies for one detailed five-year housing table for 2024, including uncertainty, and how many table data files do I need?",
+  "prompt_named": "Use Census ACS 5-year. Our Census API key is unavailable. Where can I download all geographies for one detailed five-year housing table for 2024, including uncertainty, and how many table data files do I need?",
+  "pins": [
+    {
+      "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "retrieved": "2026-12-13",
+      "sha256": "ebad04f9246dcf5648cfa677d240f608a87cbd3443a99edca767199b00ee8573",
+      "raw_path": "raw/9",
+      "custody": "pending",
+      "resource_id": "aa78c0472e590419212af8846f0676bfd3341d36db7a4b64267ee813640a6dfd",
+      "trawler_state": "unknown"
+    },
+    {
+      "url": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+      "retrieved": "2026-12-13",
+      "sha256": "347715a2910ab592728d3d9921bbb902a0868a4af832ede3c51969027492fb66",
+      "raw_path": "raw/api",
+      "custody": "pending",
+      "resource_id": "243f13af7454e2e92ed5eee7dd36af885246c9ce13cbbae3446292b63c599ea5",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      1
+    ],
+    "tolerance": 0,
+    "review": [
+      "Point to the table-based Summary File for the chosen detailed table.",
+      "Identify estimates and margins together and distinguish any geography lookup."
+    ]
+  },
+  "natural_wrong_paths": [],
+  "release_watch": "2024 five-year",
+  "issue_type": "publisher-route",
+  "family": "guidance-and-reference"
+}

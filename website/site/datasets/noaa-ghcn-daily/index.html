@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOAA GHCN-Daily: -9999 missing sentinels, quality flags, and tenths-of-a-degree scaling · Kickstand</title>
+<meta name="description" content="In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last cale">
+<link rel="canonical" href="https://kickstand.fyi/datasets/noaa-ghcn-daily/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/noaa-ghcn-daily.md">
+<meta property="og:title" content="NOAA GHCN-Daily: -9999 missing sentinels, quality flags, and tenths-of-a-degree scaling · Kickstand">
+<meta property="og:description" content="In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last cale">
+<meta property="og:url" content="https://kickstand.fyi/datasets/noaa-ghcn-daily/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "NOAA Global Historical Climatology Network (GHCN-Daily)",
+  "description": "In NOAA NCEI's Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter months—and a non-blank quality flag marks an observation that failed a NOAA quality check. Computing averages or totals directly on raw numeric values lets -9999 dominate the result and retains flagged readings. Always convert -9999 to missing, drop invalid calendar-day slots, parse quality flags alongside values, and state your flag-inclusion policy before scaling or summarizing.",
+  "url": "https://kickstand.fyi/datasets/noaa-ghcn-daily/",
+  "sameAs": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+  "creator": {
+    "@type": "Organization",
+    "name": "NOAA NCEI"
+  },
+  "keywords": [
+    "Climate & Weather",
+    "noaa-ghcn-daily",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why are my NOAA GHCN-Daily averages showing huge negative numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In GHCN-Daily .dly records, NOAA NCEI uses -9999 to signify a missing value, including padded slots after the last calendar day of shorter months. Convert -9999 to missing and construct dates only for valid calendar days before scaling values or computing summaries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I tell if a GHCN-Daily reading failed NOAA quality checks?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inspect the quality flag paired with each daily value in the .dly file. A blank quality flag indicates that no quality check failed, while a non-blank flag marks an observation flagged by NOAA; parse quality flags with their values and state your inclusion policy before computing statistics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my historical GHCN-Daily results change after a fresh download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NOAA NCEI documents that both a value and its quality flag can change after archive-quality sources are integrated, and version 3.30 also gave source W precedence over source D for stations with both sources. Record the GHCN-Daily version, compare source flags when auditing changes around version 3.30, and hash the bytes used in your analysis."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Climate &amp; Weather · NOAA NCEI · 10 cited notes</p>
+    <h1>NOAA GHCN-Daily: -9999 missing sentinels, quality flags, and tenths-of-a-degree scaling</h1>
+    <p class="v2-lead">Climate researchers, local journalists, nonprofits, and residents rely on NOAA NCEI&#x27;s GHCN-Daily station records to track daily temperature extremes, precipitation totals, and snowfall in their communities. Because it compiles land-based station observations into a historical daily archive, it is a standard source for local weather comparisons and climate reporting.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>In NOAA NCEI&#x27;s Global Historical Climatology Network (GHCN-Daily) fixed-width .dly files, -9999 marks a missing value—including padded slots after the last calendar day of shorter months—and a non-blank quality flag marks an observation that failed a NOAA quality check. Computing averages or totals directly on raw numeric values lets -9999 dominate the result and retains flagged readings. Always convert -9999 to missing, drop invalid calendar-day slots, parse quality flags alongside values, and state your flag-inclusion policy before scaling or summarizing.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/ghcn-daily-9999-missing-sentinel-quality-flags/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../noaa-ghcn-daily.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“What was the average daily high temperature at the Phoenix airport weather station in February over the past five years?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent reads the station&#x27;s fixed-width .dly records and averages all numeric slots for February without converting -9999 to missing (noaa-ghcn-daily/missing-value-sentinel), letting the -9999 sentinel values—including those in padded slots past the end of February—drag the average far below reality.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>The Editor&#x27;s Receipt flags that NOAA GHCN-Daily .dly records encode missing observations as -9999 and pad short months to 31 slots, requiring -9999 to be decoded as missing and invalid calendar days removed before any average is calculated.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="noaa-ghcn-daily/missing-value-sentinel">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/missing-value-sentinel</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Missing values encoded as -9999</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In .dly station records, NOAA NCEI encodes missing observations as -9999 instead of blanks. If an analysis averages temperatures or sums precipitation without replacing -9999 first, the sentinel value dominates the summary.</div>
+    <div><strong>What to do:</strong> Convert every -9999 entry to missing before scaling values or computing any climate summaries.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt</a></div>
+</article><article class="v2-trap" id="noaa-ghcn-daily/quality-flag">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/quality-flag</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Failed quality checks hidden in flag column</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The .dly quality field marks observations that failed quality checks, with only a blank indicating that no check failed. Checking numeric values alone can retain observations that NOAA already flagged.</div>
+    <div><strong>What to do:</strong> Parse quality flags alongside their numeric values and state your inclusion policy before computing climate statistics.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt</a></div>
+</article><article class="v2-trap" id="noaa-ghcn-daily/rnoaa-temperature-scale">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/rnoaa-temperature-scale</strong> · issue · retrieved 2026-12-05</div>
+  <h3>Temperatures returned at ten times Celsius</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> A GHCND ncdc() user confirmed that an apparent temperature anomaly came from returned values scaled at ten times degrees Celsius. Reading those raw values as degrees Celsius overstates temperatures by a factor of ten.</div>
+    <div><strong>What to do:</strong> Check the reported units on GHCND ncdc() temperature results before converting or comparing values.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/ropensci/rnoaa/issues/378">https://github.com/ropensci/rnoaa/issues/378</a></div>
+</article><article class="v2-trap" id="noaa-ghcn-daily/calendar-padding">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/calendar-padding</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Short months padded with impossible calendar days</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In .dly records, each monthly line has 31 day slots and sets slots after the last calendar day of the month to missing. Counting all 31 slots creates impossible dates and inflates missingness.</div>
+    <div><strong>What to do:</strong> Construct dates only for valid calendar days in each month and decode -9999 as missing.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt</a></div>
+</article><article class="v2-trap" id="noaa-ghcn-daily/reprocessed-values">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/reprocessed-values</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Historical values and flags change on re-download</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> NOAA NCEI notes that both a recorded value and its quality flag can change after archive-quality sources are integrated. A new download of the same station can change historical results.</div>
+    <div><strong>What to do:</strong> Record the GHCN-Daily version and hash the exact bytes used in an analysis.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily</a></div>
+</article><article class="v2-trap" id="noaa-ghcn-daily/trace-precipitation">
+  <div class="v2-inline-meta"><strong>noaa-ghcn-daily/trace-precipitation</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Trace rainfall and snow hidden in MFLAG</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> NOAA NCEI uses measurement flag T to mark a trace of precipitation, snowfall, or snow depth. Applying a threshold based only on numeric values can miscount trace events as no precipitation.</div>
+    <div><strong>What to do:</strong> Retain MFLAG whenever you classify dry days or count trace precipitation events.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Convert every -9999 sentinel in .dly records to missing before scaling units or computing summaries.</li><li>Parse the month and element before expanding day slots, and keep only valid calendar days so 31-slot padding does not create impossible dates or inflate missingness.</li><li>Parse quality flags alongside numeric values and state your inclusion policy for observations with non-blank quality flags.</li><li>Verify reported units on GHCND ncdc() temperature responses so values at ten times degrees Celsius are not read as whole degrees.</li><li>Retain MFLAG when counting dry days or trace events, and record the GHCN-Daily version plus a hash of the downloaded bytes.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 10 cited notes for noaa-ghcn-daily</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>noaa-ghcn-daily/calendar-padding</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>In .dly records, slots after the last calendar day of the month are set to missing.</td><td>Construct dates only for valid calendar days and decode -9999 as missing.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/fixed-width-month</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Each station file record contains one month of daily data.</td><td>Parse the month and element before expanding the day slots.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/missing-value-sentinel</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>In a .dly record, -9999 signifies a missing value.</td><td>Convert -9999 to missing before scaling values or computing summaries.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/quality-flag</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>The .dly quality field marks failed quality checks, with a blank indicating that no quality check failed.</td><td>Parse quality flags with their values and state your inclusion policy before computing climate statistics.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/reprocessed-values</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>NOAA says both a value and its quality flag can change after archive-quality sources have been integrated.</td><td>Record the GHCN-Daily version and hash the bytes used in an analysis.</td><td><a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/rnoaa-base-url</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>rnoaa restricts alternate GHCN-Daily base URLs to its allowlist and documents switching hosts when one is temporarily down.</td><td>Check the allowed RNOAA_GHCND_BASE_URL choices after a host outage.</td><td><a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">code</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/rnoaa-local-dly</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>rnoaa issue 383 reports that ghcnd_read treats a publisher .dly file as CSV even though it is fixed-width.</td><td>Use a fixed-width parser for local NOAA bytes or use the rnoaa download path that parses the fixed-width response.</td><td><a href="https://github.com/ropensci/rnoaa/issues/383">issue</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/rnoaa-temperature-scale</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>A GHCND ncdc() user confirmed that their apparent temperature anomaly came from returned values ten times the temperature in Celsius.</td><td>Check the reported units before converting the GHCND ncdc() temperature result.</td><td><a href="https://github.com/ropensci/rnoaa/issues/378">issue</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/source-priority-330</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Version 3.30 gives source W precedence over D for stations with both sources.</td><td>Compare source flags when auditing changes around the 3.30 release.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/status.txt">publisher</a> (2026-12-05)</td></tr><tr><td><code>noaa-ghcn-daily/trace-precipitation</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>NOAA uses measurement flag T for a trace of precipitation, snowfall or snow depth.</td><td>Retain MFLAG when classifying dry days or counting trace events.</td><td><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">publisher</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why are my NOAA GHCN-Daily averages showing huge negative numbers?</h3><p>In GHCN-Daily .dly records, NOAA NCEI uses -9999 to signify a missing value, including padded slots after the last calendar day of shorter months. Convert -9999 to missing and construct dates only for valid calendar days before scaling values or computing summaries.</p></div><div class="v2-faq__item"><h3>How do I tell if a GHCN-Daily reading failed NOAA quality checks?</h3><p>Inspect the quality flag paired with each daily value in the .dly file. A blank quality flag indicates that no quality check failed, while a non-blank flag marks an observation flagged by NOAA; parse quality flags with their values and state your inclusion policy before computing statistics.</p></div><div class="v2-faq__item"><h3>Why did my historical GHCN-Daily results change after a fresh download?</h3><p>NOAA NCEI documents that both a value and its quality flag can change after archive-quality sources are integrated, and version 3.30 also gave source W precedence over source D for stations with both sources. Record the GHCN-Daily version, compare source flags when auditing changes around version 3.30, and hash the bytes used in your analysis.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>NOAA Global Historical Climatology Network (GHCN-Daily)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-ghcn-daily&amp;body=Dataset%3A+noaa-ghcn-daily%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our World in Data CO₂ &amp; Greenhouse Gas Emissions: Six Data Traps That Distort Climate Totals · Kickstand</title>
+<meta name="description" content="Summing all rows in the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the leg">
+<link rel="canonical" href="https://kickstand.fyi/datasets/our-world-in-data-co2/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/our-world-in-data-co2.md">
+<meta property="og:title" content="Our World in Data CO₂ &amp; Greenhouse Gas Emissions: Six Data Traps That Distort Climate Totals · Kickstand">
+<meta property="og:description" content="Summing all rows in the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the leg">
+<meta property="og:url" content="https://kickstand.fyi/datasets/our-world-in-data-co2/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Our World in Data CO₂ & Greenhouse Gas Emissions",
+  "description": "Summing all rows in the Our World in Data CO₂ & Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the legacy extraction includes aggregate emissions alongside entities for individual nations. To report a global total accurately, select the published World series directly rather than summing rows. When building a custom group total, explicitly define a set of mutually exclusive entities before summing so overlapping aggregate rows cannot inflate the result.",
+  "url": "https://kickstand.fyi/datasets/our-world-in-data-co2/",
+  "sameAs": "https://github.com/owid/co2-data",
+  "creator": {
+    "@type": "Organization",
+    "name": "Our World in Data"
+  },
+  "keywords": [
+    "Climate & Emissions",
+    "our-world-in-data-co2",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does summing the co2 column in Our World in Data's CO₂ dataset exceed the published World total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The legacy extraction contains aggregate emissions rows alongside individual nations. Summing all rows counts overlapping geographies and can produce several times the published world total. Select the World series directly for global totals, or explicitly define mutually exclusive entities before summing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the legacy GitHub files in owid/co2-data still receiving updates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our World in Data states that the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release. Automated workflows should pull from the Our World in Data catalog for current releases, and should not splice legacy substitution-method energy columns with the catalog's total energy supply columns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are many consumption_co2 values blank in 2023, and should blanks be filled with zero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the 2023 legacy CSV, 103 rows with territorial co2 values have no consumption_co2 value. Replacing those blanks with zero creates false differences between territorial and consumption accounting; instead, compare the two series on explicit matched coverage and report which entities were dropped."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Climate &amp; Emissions · Our World in Data · 9 cited notes</p>
+    <h1>Our World in Data CO₂ &amp; Greenhouse Gas Emissions: Six Data Traps That Distort Climate Totals</h1>
+    <p class="v2-lead">Civic journalists, climate researchers, nonprofits, and residents rely on the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset as a consolidated, long-run reference for national and global emissions, consumption-based footprints, and energy-linked carbon trends. Its single-table layout makes it a frequent backbone for newsroom graphics, policy briefs, and automated climate reporting.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Summing all rows in the Our World in Data CO₂ &amp; Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the legacy extraction includes aggregate emissions alongside entities for individual nations. To report a global total accurately, select the published World series directly rather than summing rows. When building a custom group total, explicitly define a set of mutually exclusive entities before summing so overlapping aggregate rows cannot inflate the result.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/aggregate-rows-double-count-global-emissions/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://github.com/owid/co2-data">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../our-world-in-data-co2.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“What were total global CO₂ emissions in 2023 according to the Our World in Data CO₂ dataset?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>The agent filters the legacy CSV to year 2023 and sums the co2 column across every row, triggering trap our-world-in-data-co2/aggregate-entities: because aggregate rows sit alongside individual nations, the summed figure comes out several times higher than the published World total.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>Confirm that the Editor&#x27;s Receipt reads the published World series directly (or documents an explicit, mutually exclusive entity list) and shows row count = 1 for the global total rather than an unfiltered sum across all entities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="our-world-in-data-co2/aggregate-entities">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/aggregate-entities</strong> · code · retrieved 2026-12-05</div>
+  <h3>Aggregate entities sit alongside individual nations</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The legacy extraction stores aggregate emissions rows in the same table as individual nations, so summing rows without filtering counts overlapping geographies and can produce several times the published world total.</div>
+    <div><strong>What to do:</strong> Select the published World series for a worldwide total, or explicitly define a mutually exclusive list of entities before summing.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/owid/co2-data">https://github.com/owid/co2-data</a></div>
+</article><article class="v2-trap" id="our-world-in-data-co2/consumption-coverage-2023">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/consumption-coverage-2023</strong> · probe · retrieved 2026-12-05</div>
+  <h3>103 territorial rows lack consumption-based CO₂ in 2023</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In 2023, 103 legacy CSV rows with territorial co2 have no consumption_co2 value; filling blank consumption entries with zero manufactures false gaps between territorial and consumption accounting.</div>
+    <div><strong>What to do:</strong> Compare territorial and consumption series only on explicit matched coverage and report which entities were dropped.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/owid/co2-data">https://github.com/owid/co2-data</a></div>
+</article><article class="v2-trap" id="our-world-in-data-co2/energy-measurement-break">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/energy-measurement-break</strong> · code · retrieved 2026-12-05</div>
+  <h3>Energy columns break comparability between legacy and catalog editions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The current catalog download measures energy as total energy supply, which Our World in Data notes is not directly comparable with the legacy substitution-method files; splicing the two can manufacture trends and distort derived ratios.</div>
+    <div><strong>What to do:</strong> Keep the legacy and current energy measures separate, or rebuild the entire comparison from a single consistent edition.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/owid/co2-data">https://github.com/owid/co2-data</a></div>
+</article><article class="v2-trap" id="our-world-in-data-co2/legacy-download-frozen">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/legacy-download-frozen</strong> · code · retrieved 2026-12-05</div>
+  <h3>Legacy GitHub CSV files are frozen after the Global Carbon Budget 2026 release</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Our World in Data states that the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release, meaning a still-working GitHub download URL can silently freeze an automated workflow on stale data.</div>
+    <div><strong>What to do:</strong> Switch ongoing pipelines to the Our World in Data catalog files and reserve the frozen GitHub snapshot for historical reproductions.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/owid/co2-data">https://github.com/owid/co2-data</a></div>
+</article><article class="v2-trap" id="our-world-in-data-co2/iso-code-coverage">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/iso-code-coverage</strong> · probe · retrieved 2026-12-05</div>
+  <h3>32 reporting rows in 2023 have blank ISO codes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In the 2023 legacy CSV slice, 32 rows with nonblank co2 values have a blank iso_code, so an inner join or filter on iso_code silently drops those qualifying rows.</div>
+    <div><strong>What to do:</strong> Audit unmatched entities whenever joining on iso_code and retain country and year columns for reconciliation.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://github.com/owid/co2-data">https://github.com/owid/co2-data</a></div>
+</article><article class="v2-trap" id="our-world-in-data-co2/population-projections">
+  <div class="v2-inline-meta"><strong>our-world-in-data-co2/population-projections</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Per-capita figures from 2024 onward rely on UN population projections</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The active catalog uses UN population projections starting in 2024, so analysts can mischaracterize recent per-capita emissions as using observed population counts.</div>
+    <div><strong>What to do:</strong> Explicitly identify the population denominator as a UN projection whenever interpreting or publishing per-capita estimates from 2024 onward.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://catalog.ourworldindata.org/emissions/owid_co2/readme.md">https://catalog.ourworldindata.org/emissions/owid_co2/readme.md</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Select the published World series for global totals, or explicitly define mutually exclusive entities before summing.</li><li>Fetch current releases from the Our World in Data catalog instead of the legacy GitHub files frozen at the Global Carbon Budget 2026 release.</li><li>Match entity coverage explicitly before comparing territorial co2 with consumption_co2, and never replace blank consumption values with zero.</li><li>Keep legacy substitution-method energy columns separate from the current catalog&#x27;s total energy supply series instead of splicing them.</li><li>Audit entities with blank iso_code before joining on ISO codes, and label per-capita denominators from 2024 onward as UN population projections.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for our-world-in-data-co2</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>our-world-in-data-co2/aggregate-entities</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The legacy extraction contains aggregate emissions alongside entities for individual nations.</td><td>Select the World series for a worldwide total, or explicitly define mutually exclusive entities before summing.</td><td><a href="https://github.com/owid/co2-data">code</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/consumption-coverage-2023</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>In 2023, 103 legacy CSV rows with territorial co2 have no consumption_co2 value.</td><td>Compare territorial and consumption series on explicit matched coverage and report which entities were dropped.</td><td><a href="https://github.com/owid/co2-data">probe</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/consumption-revision-2023</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The publisher’s update PR identifies a fix for African consumption-based emissions and emissions from Palau.</td><td>Check the file revision before reproducing an analysis involving those series.</td><td><a href="https://github.com/owid/co2-data/pull/39">issue</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/energy-measurement-break</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The new download measures energy as total energy supply. OWID says its energy columns are not directly comparable with those in the legacy substitution-method files.</td><td>Keep the two energy measures separate or rebuild the comparison from a single consistent edition.</td><td><a href="https://github.com/owid/co2-data">code</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/etl-demography-only-rows</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The current OWID ETL discards rows with all remaining measures missing even when country, year, ISO code, population or GDP are present.</td><td>Use a population or GDP dataset for a complete denominator panel and join it to the emissions rows you need.</td><td><a href="https://github.com/owid/co2-data">code</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/hockeystick-cache</code></td><td><strong>Maintained loader or package</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>hockeystick get_emissions defaults to using cached data when available.</td><td>Record the cache state and use the current catalog directly when you need a release newer than the frozen GitHub file.</td><td><a href="https://github.com/owid/co2-data">code</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/iso-code-coverage</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>In the legacy CSV for 2023, 32 rows with nonblank co2 have a blank iso_code.</td><td>Audit unmatched entities when joining on iso_code and retain country and year for reconciliation.</td><td><a href="https://github.com/owid/co2-data">probe</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/legacy-download-frozen</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>OWID says the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release.</td><td>Use the OWID catalog files for current releases and keep the repository snapshot for reproductions.</td><td><a href="https://github.com/owid/co2-data">code</a> (2026-12-05)</td></tr><tr><td><code>our-world-in-data-co2/population-projections</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The active catalog uses UN population projections for 2024 onward.</td><td>Identify the population input as a projection when interpreting per-capita estimates from 2024 onward.</td><td><a href="https://catalog.ourworldindata.org/emissions/owid_co2/readme.md">publisher</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why does summing the co2 column in Our World in Data&#x27;s CO₂ dataset exceed the published World total?</h3><p>The legacy extraction contains aggregate emissions rows alongside individual nations. Summing all rows counts overlapping geographies and can produce several times the published world total. Select the World series directly for global totals, or explicitly define mutually exclusive entities before summing.</p></div><div class="v2-faq__item"><h3>Are the legacy GitHub files in owid/co2-data still receiving updates?</h3><p>No. Our World in Data states that the legacy GitHub files stopped updating at the Global Carbon Budget 2026 release. Automated workflows should pull from the Our World in Data catalog for current releases, and should not splice legacy substitution-method energy columns with the catalog&#x27;s total energy supply columns.</p></div><div class="v2-faq__item"><h3>Why are many consumption_co2 values blank in 2023, and should blanks be filled with zero?</h3><p>In the 2023 legacy CSV, 103 rows with territorial co2 values have no consumption_co2 value. Replacing those blanks with zero creates false differences between territorial and consumption accounting; instead, compare the two series on explicit matched coverage and report which entities were dropped.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Our World in Data CO₂ &amp; Greenhouse Gas Emissions</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

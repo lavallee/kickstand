@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRS SOI ZIP Code Data: phantom 00000 state totals, 99999 catch-all pools, and dropped leading zeros · Kickstand</title>
+<meta name="description" content="Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 t">
+<link rel="canonical" href="https://kickstand.fyi/datasets/irs-zip-soi/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/irs-zip-soi.md">
+<meta property="og:title" content="IRS SOI ZIP Code Data: phantom 00000 state totals, 99999 catch-all pools, and dropped leading zeros · Kickstand">
+<meta property="og:description" content="Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 t">
+<meta property="og:url" content="https://kickstand.fyi/datasets/irs-zip-soi/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "IRS Statistics of Income (SOI) ZIP Code Data",
+  "description": "Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 through 2022 (except tax year 2016), ZIP 00000 holds the state-level total, so summing all rows double-counts state returns. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns plus single-building or nonresidential ZIP codes. Separate 00000 before aggregating ZIP detail, and keep 99999 as a state-level residual for reconciliation while excluding it from postal-geography maps.",
+  "url": "https://kickstand.fyi/datasets/irs-zip-soi/",
+  "sameAs": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi",
+  "creator": {
+    "@type": "Organization",
+    "name": "Internal Revenue Service"
+  },
+  "keywords": [
+    "Tax & Income",
+    "irs-zip-soi",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do IRS SOI ZIP code CSVs include ZIP 00000 and ZIP 99999?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In reviewed IRS Statistics of Income ZIP files from 2011 through 2022 (except tax year 2016), ZIP 00000 is the state-total aggregate row. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns as well as single-building and nonresidential ZIP codes. Separate 00000 before summing ZIP detail to avoid double-counting state returns, and keep 99999 for state reconciliation while excluding it from postal-geography maps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which IRS SOI ZIP CSV file should I use for ZIP totals versus income-bracket analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the published no-AGI CSV when you need ZIP totals, because the tax-year 2022 no-AGI file has one row per state and ZIP pair. The AGI-classified variant has a state, ZIP, and adjusted-gross-income grain, so joining it on state and ZIP alone can multiply rows. Read ZIP codes as five-character text to preserve leading zeros, and normalize CSV header case across years and variants."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some income or tax items missing or slightly different in IRS SOI ZIP data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For tax year 2022, the Internal Revenue Service rounds counts of returns to the nearest ten, excludes income and tax items with fewer than 20 returns within a ZIP code, and combines items with fewer than 20 returns for an AGI class with another class in the same ZIP code. In addition, the tax-year 2022 publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Tax &amp; Income · Internal Revenue Service · 10 cited notes</p>
+    <h1>IRS SOI ZIP Code Data: phantom 00000 state totals, 99999 catch-all pools, and dropped leading zeros</h1>
+    <p class="v2-lead">Civic journalists, researchers, nonprofits, and residents rely on IRS Statistics of Income (SOI) ZIP Code Data to examine local income distributions, tax filings, and community economic profiles at the ZIP code level. Because it publishes individual income tax statistics by state, ZIP code, and adjusted gross income class, it is a standard source for neighborhood-level economic reporting and policy analysis.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-geographic summary rows alongside real postal codes. In reviewed files from 2011 through 2022 (except tax year 2016), ZIP 00000 holds the state-level total, so summing all rows double-counts state returns. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns plus single-building or nonresidential ZIP codes. Separate 00000 before aggregating ZIP detail, and keep 99999 as a state-level residual for reconciliation while excluding it from postal-geography maps.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/irs-soi-zip-00000-state-totals-99999-pooled-returns/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../irs-zip-soi.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“A local reporter in Ohio asks: &#x27;How many individual income tax returns were filed across Ohio in tax year 2022, and how does each ZIP code compare to the state total?&#x27;”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent downloads the tax-year 2022 IRS SOI ZIP CSV, filters to Ohio, and sums return counts across every row in the file. Because it does not separate the ZIP 00000 state-total row (irs-zip-soi/state-total-exception), it adds the statewide aggregate back into the ZIP-level rows and roughly doubles Ohio&#x27;s total return count.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>In IRS SOI ZIP files reviewed from 2011 through 2022 (except tax year 2016), ZIP 00000 is a state-total aggregate row, not a postal ZIP code; separate 00000 before summing ZIP-level rows and check its presence in each edition (irs-zip-soi/state-total-exception).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="irs-zip-soi/state-total-exception">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/state-total-exception</strong> · code · retrieved 2026-12-05</div>
+  <h3>ZIP 00000 state totals double-count sums</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In files reviewed from 2011 through 2022—except tax year 2016—state-total rows appear in the CSV under ZIP 00000. Summing that aggregate row together with ZIP-level detail rows double-counts state returns.</div>
+    <div><strong>What to do:</strong> Separate ZIP 00000 state-total rows before summing geographic rows, and verify whether the state-total row is present in each edition you use.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article><article class="v2-trap" id="irs-zip-soi/other-zip">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/other-zip</strong> · probe · retrieved 2026-12-05</div>
+  <h3>ZIP 99999 pools small and nonresidential areas</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> For tax year 2022, the IRS pools ZIP codes with fewer than 100 returns and ZIP codes identified as single-building or nonresidential into code 99999. Treating 99999 as a real mapped place misallocates those pooled returns.</div>
+    <div><strong>What to do:</strong> Keep 99999 as a state-level residual category when reconciling totals, and exclude it from postal-geography maps.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article><article class="v2-trap" id="irs-zip-soi/agi-grain">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/agi-grain</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>AGI-classified files multiply state-ZIP join rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The AGI-classified IRS ZIP variant has a state, ZIP, and adjusted-gross-income grain rather than one row per ZIP. Joining class-level rows on ZIP and state alone can multiply rows and inflate downstream totals.</div>
+    <div><strong>What to do:</strong> Join on state, ZIP, and AGI class when working with the class-level file, or use the published no-AGI variant when you need one row per state and ZIP for published ZIP totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article><article class="v2-trap" id="irs-zip-soi/leading-zero-zip">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/leading-zero-zip</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Numeric parsing strips leading zeros from ZIPs</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The tax-year 2022 AGI CSV includes postal ZIP identifiers that begin with leading zeros. Allowing a CSV parser to infer numeric types strips those zeros and turns five-character ZIP identifiers into unmatched join keys.</div>
+    <div><strong>What to do:</strong> Read the ZIP identifier column as text and preserve all five characters before joining to other tables or geographic files.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article><article class="v2-trap" id="irs-zip-soi/small-zip-item">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/small-zip-item</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Disclosure exclusions look like zero activity</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> For tax year 2022, the IRS excludes income and tax items with fewer than 20 returns within a ZIP code. Analysts can mistake a disclosure exclusion for a true absence of that income or tax item.</div>
+    <div><strong>What to do:</strong> Treat missing or blank values on affected items as subject to a disclosure rule rather than true zeros when interpreting ZIP-level absence.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article><article class="v2-trap" id="irs-zip-soi/tax-year-filing-window">
+  <div class="v2-inline-meta"><strong>irs-zip-soi/tax-year-filing-window</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Tax-year files follow a calendar filing window</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The tax-year 2022 ZIP publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns. Treating the file as all and only 2022 returns misstates its coverage.</div>
+    <div><strong>What to do:</strong> Record both the labeled tax year and the calendar filing window whenever comparing IRS SOI ZIP figures against other sources.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Separate ZIP 00000 state-total rows before summing ZIP detail, and check whether the edition includes them (tax year 2016 does not).</li><li>Keep ZIP 99999 as a state-level residual when reconciling totals, and exclude it from postal-geography maps.</li><li>Read ZIP codes as five-character text strings and normalize CSV column header case before selecting identifiers across years or variants.</li><li>Match the CSV variant to your join grain: use the no-AGI CSV for one row per state and ZIP, or join on state, ZIP, and AGI class for the AGI-classified variant.</li><li>Account for disclosure, rounding, and cohort rules before reporting zeros or fine differences: tax-year 2022 return counts are rounded to the nearest ten, items with fewer than 20 returns are excluded or collapsed across AGI classes, and the file covers returns filed in calendar year 2023 including some earlier-year proxy returns.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 10 cited notes for irs-zip-soi</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>irs-zip-soi/agi-grain</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The IRS ZIP product has an AGI-classified variant with a state, ZIP and adjusted-gross-income grain.</td><td>Use state, ZIP and AGI class for grain-preserving joins, or select the published no-AGI variant for ZIP totals.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">publisher</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/csv-header-case</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The IRS-Ind documentation reports inconsistent ZIP CSV header case across years and between CSV variants.</td><td>Normalize column names before selecting identifiers across CSV variants.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">code</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/leading-zero-zip</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>The tax-year 2022 AGI CSV includes postal ZIP identifiers with leading zeros.</td><td>Read the ZIP identifier as text and preserve five characters before joining.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/no-agi-grain</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The tax-year 2022 no-AGI CSV has one row per state and ZIP pair.</td><td>Use this variant when the join needs the published ZIP totals.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/other-zip</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>For tax year 2022, the IRS pools ZIP codes with fewer than 100 returns and those identified as single-building or nonresidential into 99999.</td><td>Keep 99999 as a state-level residual category when reconciling totals and exclude it from a postal-geography map.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/rounded-returns</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>For tax year 2022, counts of returns are rounded to the nearest ten.</td><td>Allow for rounding when reconciling fine-grained return counts.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/small-agi-class</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>The 2022 guide says items with fewer than 20 returns for an AGI class are combined with another class in the same ZIP code.</td><td>Check disclosure treatment before interpreting class-level gaps or differences.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/small-zip-item</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>For tax year 2022, the IRS excludes income and tax items with fewer than 20 returns within a ZIP code.</td><td>Treat affected items as subject to a disclosure rule when interpreting absence.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/state-total-exception</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>IRS-Ind reports that state-total rows use ZIP 00000 in the files reviewed from 2011 through 2022, except in tax year 2016.</td><td>Separate state totals before summing geographic rows and check their availability in each edition.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">code</a> (2026-12-05)</td></tr><tr><td><code>irs-zip-soi/tax-year-filing-window</code></td><td><strong>Amended filings, memo rows &amp; duplicate records</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The tax-year 2022 ZIP publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns.</td><td>Record both the labeled tax year and the filing window when comparing sources.</td><td><a href="https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi">probe</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do IRS SOI ZIP code CSVs include ZIP 00000 and ZIP 99999?</h3><p>In reviewed IRS Statistics of Income ZIP files from 2011 through 2022 (except tax year 2016), ZIP 00000 is the state-total aggregate row. For tax year 2022, ZIP 99999 pools ZIP codes with fewer than 100 returns as well as single-building and nonresidential ZIP codes. Separate 00000 before summing ZIP detail to avoid double-counting state returns, and keep 99999 for state reconciliation while excluding it from postal-geography maps.</p></div><div class="v2-faq__item"><h3>Which IRS SOI ZIP CSV file should I use for ZIP totals versus income-bracket analysis?</h3><p>Use the published no-AGI CSV when you need ZIP totals, because the tax-year 2022 no-AGI file has one row per state and ZIP pair. The AGI-classified variant has a state, ZIP, and adjusted-gross-income grain, so joining it on state and ZIP alone can multiply rows. Read ZIP codes as five-character text to preserve leading zeros, and normalize CSV header case across years and variants.</p></div><div class="v2-faq__item"><h3>Why are some income or tax items missing or slightly different in IRS SOI ZIP data?</h3><p>For tax year 2022, the Internal Revenue Service rounds counts of returns to the nearest ten, excludes income and tax items with fewer than 20 returns within a ZIP code, and combines items with fewer than 20 returns for an AGI class with another class in the same ZIP code. In addition, the tax-year 2022 publication uses returns filed during calendar year 2023 and includes some earlier tax-year returns as a proxy for later-filed returns.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>IRS Statistics of Income (SOI) ZIP Code Data</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+irs-zip-soi&amp;body=Dataset%3A+irs-zip-soi%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

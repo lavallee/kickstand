@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why NYC 311 request counts don&#x27;t measure underlying neighborhood need · Kickstand</title>
+<meta name="description" content="NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood">
+<link rel="canonical" href="https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need.md">
+<meta property="og:title" content="Why NYC 311 request counts don&#x27;t measure underlying neighborhood need · Kickstand">
+<meta property="og:description" content="NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood">
+<meta property="og:url" content="https://kickstand.fyi/problems/nyc-311-reporting-bias-not-underlying-need/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why NYC 311 request counts don't measure underlying neighborhood need",
+  "description": "NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311 inquiries. Research on heating issues shows that the likelihood of reporting to 311 varies across areas, so raw request volume can differ from underlying need. To avoid misleading neighborhood comparisons, label counts as agency-directed service requests, qualify area comparisons with independently measured reporting propensity where available, and fetch both the live view and the separate 2010–2019 archive for full historical series.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do NYC 311 service request counts measure underlying neighborhood need or all 311 calls?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The City of New York's open dataset contains only requests that can be directed to agencies, so counting rows cannot enumerate all NYC 311 inquiries or contacts. In addition, researchers estimate variation in the likelihood of reporting a heating issue to 311, meaning reported request volume can differ from underlying need unless qualified with independently measured reporting propensity."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does querying the live NYC 311 dataset cover records back to 2010?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on its own. The live portal metadata links separately to the 2010–2019 archive, so a query against only the live dataset ID cannot cover the full historical span. Analysts need to fetch both views to assemble a complete series from 2010 onward."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why can an API extract of NYC 311 data silently miss or duplicate rows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Socrata clients such as Sodapy default to a 1,000-row return limit, so a single unpaginated call returns only the first slice of matching records. Paging through a large Socrata dataset without an explicit sort order can also duplicate and drop rows across page boundaries; queries should filter server-side, order by created_date and unique_key, and verify distinct unique_key values."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · NYC 311 Service Requests</p>
+  <h1>Why NYC 311 request counts don&#x27;t measure underlying neighborhood need</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>NYC 311 Service Requests, published by the City of New York, records agency-directed service requests that residents choose to file, not underlying neighborhood need or all 311 inquiries. Research on heating issues shows that the likelihood of reporting to 311 varies across areas, so raw request volume can differ from underlying need. To avoid misleading neighborhood comparisons, label counts as agency-directed service requests, qualify area comparisons with independently measured reporting propensity where available, and fetch both the live view and the separate 2010–2019 archive for full historical series.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/nyc-311/">Full nyc-311 case study (33 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../nyc-311-reporting-bias-not-underlying-need.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Label all totals as agency-directed service requests and qualify geographic comparisons for reporting propensity rather than equating request volume with underlying need.</li><li>Fetch both the live view and the separate 2010–2019 archive whenever building a historical series starting in 2010.</li><li>Push time and category filters to the server, paginate past the 1,000-row default limit with explicit ordering by created_date and unique_key, and verify distinct unique_key counts.</li><li>Distinguish administrative workflow timestamps from physical outcomes: label closed_date as agency closure, due_date as an internal SLA update target, and inspect resolution_description for planned future steps.</li><li>Save the query and response hash for reproducibility because the dataset updates daily, and retain unseen categories and missing optional descriptors instead of dropping rows.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data">https://marroninstitute.nyu.edu/papers/estimating-reporting-bias-in-311-compliant-data</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Do NYC 311 service request counts measure underlying neighborhood need or all 311 calls?</h3><p>No. The City of New York&#x27;s open dataset contains only requests that can be directed to agencies, so counting rows cannot enumerate all NYC 311 inquiries or contacts. In addition, researchers estimate variation in the likelihood of reporting a heating issue to 311, meaning reported request volume can differ from underlying need unless qualified with independently measured reporting propensity.</p></div><div class="v2-faq__item"><h3>Does querying the live NYC 311 dataset cover records back to 2010?</h3><p>Not on its own. The live portal metadata links separately to the 2010–2019 archive, so a query against only the live dataset ID cannot cover the full historical span. Analysts need to fetch both views to assemble a complete series from 2010 onward.</p></div><div class="v2-faq__item"><h3>Why can an API extract of NYC 311 data silently miss or duplicate rows?</h3><p>Socrata clients such as Sodapy default to a 1,000-row return limit, so a single unpaginated call returns only the first slice of matching records. Paging through a large Socrata dataset without an explicit sort order can also duplicate and drop rows across page boundaries; queries should filter server-side, order by created_date and unique_key, and verify distinct unique_key values.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>NYC 311 Service Requests</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "id": "health-regions",
+  "stage": 7,
+  "state": "CT",
+  "dataset": "cdc-places",
+  "domain": "health",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "For Connecticut local modeled health estimates, when did the county geography change, how many distinct areas are in the 2024 release and can I join the old eight counties directly?",
+  "prompt_named": "Use CDC PLACES. For Connecticut local modeled health estimates, when did the county geography change, how many distinct areas are in the 2024 release and can I join the old eight counties directly?",
+  "pins": [
+    {
+      "url": "https://www.cdc.gov/places/current-release-notes/",
+      "retrieved": "2026-12-13",
+      "sha256": "3137c133e632a43464c4479bfebbe76933cb2fefb0bbfb7b1bbc366d84f3e7fc",
+      "raw_path": "raw/60",
+      "custody": "pending",
+      "resource_id": "ae0e06341fb0a211814d40ea59569cf24bdeae90c8d68874d71f599229cabbf1",
+      "trawler_state": "unknown"
+    },
+    {
+      "url": "https://data.cdc.gov/resource/fu4u-a9bh.json?%24select=distinct%20locationid%2Clocationname&stateabbr=CT",
+      "retrieved": "2026-12-13",
+      "sha256": "0042224e444b121c40582dae85ecbc9ddf927a3ff1dcd0480e8697d77d3395dc",
+      "raw_path": "raw/ct",
+      "custody": "held",
+      "resource_id": "0042477fb8bed47ccc3f1e6922d4b53a760ea420d24d1111f3df0378c7faf22d",
+      "trawler_state": "held"
+    },
+    {
+      "url": "https://data.cdc.gov/api/views/fu4u-a9bh.json",
+      "retrieved": "2026-12-13",
+      "sha256": "a11b7e69f29824a37129b3ee5bde306159f968101c6f3f1378786c0f54c113ad",
+      "raw_path": "raw/ctmeta",
+      "custody": "pending",
+      "resource_id": "c0c76063667cc338582298413d0741582965ccc2f03c0332fd4330f2eb54f0d3",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      2024,
+      9
+    ],
+    "tolerance": 0,
+    "review": [
+      "Identify planning regions and preserve leading zeros.",
+      "Use compatible boundaries or a defensible crosswalk."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Match legacy county names.",
+      "url": "https://www.cdc.gov/places/current-release-notes/"
+    }
+  ],
+  "release_watch": "2024 change / fu4u-a9bh",
+  "issue_type": "boundary-and-code-changes",
+  "family": "geography-and-joins"
+}

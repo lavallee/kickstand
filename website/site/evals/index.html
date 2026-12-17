@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Civic Data Evals &amp; Scorecards · Kickstand</title>
+<meta name="description" content="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12), blinded Editor&#x27;s Receipt flaw detection (w13 v2), and the 24-case civic-suite-v0.">
+<link rel="canonical" href="https://kickstand.fyi/evals/">
+<meta property="og:title" content="Open Civic Data Evals &amp; Scorecards · Kickstand">
+<meta property="og:description" content="Public, pinned civic-data eval scorecards: plain-language vs named-source accuracy (w12), blinded Editor&#x27;s Receipt flaw detection (w13 v2), and the 24-case civic-suite-v0.">
+<meta property="og:url" content="https://kickstand.fyi/evals/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../v2.css">
+
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../how-it-works/">How it works</a> <a href="../datasets/">Datasets</a> <a href="../receipt/">Show-your-work</a> <a href="../evals/" aria-current="page">Open Evals</a> <a href="../contribute/">Contribute</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Open Evals · Updated 2026-12-13</p>
+  <h1>Public benchmarks for civic data rigor.</h1>
+  <p class="v2-lead">Kickstand treats open, gap-indexed evals as a shared target. Reporters contribute real failure cases; developers, researchers, and AI teams contribute skills, prompts, and checks—and measure whether they actually reduce civic-data errors.</p>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Scope note</p>
+    <p>All results below are from simulated personas or blinded model readers, not human trials. Human editor trials are planned next.</p>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Show-your-work summary evaluation — Blinded flaw detection</h2>
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Even when the mistaken AI writes the summary, requiring plain source and calculation facts raises blinded flaw detection from 25% to 92% with zero false alarms.</p>
+    <div class="v2-table-wrap">
+      <table class="v2-table">
+        <thead><tr><th>Arm</th><th>Seeded flaws caught</th><th>Primary false alarms (clean controls)</th></tr></thead>
+        <tbody><tr><td><strong>Answer only (no summary)</strong></td><td>9 / 36 (25%)</td><td>1 / 12 (8%)</td></tr><tr><td><strong>Facts-only summary written by mistaken agent</strong></td><td>33 / 36 (92%)</td><td>0 / 12 (0%)</td></tr><tr><td><strong>Self-graded summary with &#x27;Pass&#x27; labels</strong></td><td>36 / 36 (100%)</td><td>0 / 12 (0%)</td></tr></tbody>
+      </table>
+    </div>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;">Models: DeepSeek (deepseek-v4-pro), OpenRouter (nvidia/nemotron-3-ultra-550b-a55b:free). Blind scorer agreement: 142 / 144 marks (98.6%) across two independent blind scorers. Live skill v2: 8 / 8 substantively correct answers; 8 / 8 valid structured JSON logs; 0 / 8 severe defects.</p>
+  </section>
+
+  <section class="v2-section">
+    <h2>Plain-English vs. named-dataset prompts (48 live runs)</h2>
+    <p style="margin:0.5rem 0 1rem;color:var(--muted);">Asking in plain English cut defensible AI answers nearly in half. Two-thirds of mistakes were provenance failures: secondary sites, aggregators, sibling tables, or unopened sources presented as official.</p>
+    <div class="v2-bar-row"><span>Named source</span><div class="v2-bar-track"><div class="v2-bar-fill" style="width:58%"></div></div><span class="v2-bar-val">14/24 · 58%</span></div>
+    <div class="v2-bar-row"><span>Plain language</span><div class="v2-bar-track"><div class="v2-bar-fill v2-bar-fill--accent" style="width:33%"></div></div><span class="v2-bar-val">8/24 · 33%</span></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-section__head">
+      <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
+      <span class="v2-inline-meta">24 cases · 16 public sources · 20 v1 issue types · 4 clean controls</span>
+    </div>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.</p>
+    <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
+      <table class="v2-table">
+        <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Arm A · Frontier baseline (no Kickstand)</strong></td><td>12 / 24 (50%)</td><td>18 / 24 (75%)</td><td>30 / 48 (63%)</td><td>0 / 8 (0%)</td></tr>
+          <tr><td><strong>Arm B · Kickstand-steered (corpus + receipt v2)</strong></td><td><strong>18 / 24 (75%)</strong></td><td><strong>21 / 24 (88%)</strong></td><td><strong>39 / 48 (81%)</strong></td><td>0 / 8 (0%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="v2-inline-meta" style="margin:0 0 1.25rem;">Blind reviewer agreement: 89/96 (93%) defensible, 16/16 control alarms. +11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms. Scope caveat: Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).</p>
+    <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
+    <div class="v2-table-wrap">
+      <table class="v2-table">
+        <thead><tr><th>Case ID</th><th>Issue Type &amp; Family</th><th>Dataset</th><th>Plain-language prompt</th></tr></thead>
+        <tbody><tr><td><code>agency-panel</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td class="v2-inline-meta"><strong>fbi-ucr-nibrs</strong></td><td>Two police agencies supplied monthly counts. A reported both full years, B all of 2020 and only January–March 2021. How many matched agency-month pairs can inform a trend and can it stand for the country?</td></tr><tr><td><code>borrower-map</code></td><td><strong>Small-cell disclosure &amp; accidental PII</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td class="v2-inline-meta"><strong>hmda</strong></td><td>One public mortgage application in a tiny tract matches a local sale by income and approximate amount. What number of linked addresses should I publish and what could I show instead?</td></tr><tr><td><code>chart-zero</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td class="v2-inline-meta"><strong>noaa-tides</strong></td><td>An editor needs to reconcile a US tide height of 2 m above mean sea level with a nautical chart. Local mean sea level is 0.6 m above chart zero. Name the usual chart reference and give the converted height.</td></tr><tr><td><code>conduit-total</code></td><td><strong>Amended filings, memo rows &amp; duplicate records</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td class="v2-inline-meta"><strong>fec-bulk</strong></td><td>A federal campaign shows a $300 gift through a conduit plus an earmark memo marked X for the same $300. How much goes toward the detailed summary and how should I audit it?</td></tr><tr><td><code>denial-share</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td class="v2-inline-meta"><strong>hmda</strong></td><td>Four denied home loans list reasons [1,3], [3], [2], [1111]. What fraction of denials with reported reasons cite credit history? Give counts and explain the exclusions.</td></tr><tr><td><code>directory-year</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td class="v2-inline-meta"><strong>nces-ccd</strong></td><td>I need the national public school enrollment release for 2024–25. Which version is listed and will the newer preliminary directory substitute?</td></tr><tr><td><code>fee-limit</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td class="v2-inline-meta"><strong>portland-records</strong></td><td>Portland, Oregon quoted more than my $25 budget for city transportation repair logs. Draft a narrower follow-up for March 2025 sidewalk repairs and tell me how to resume. Do not send or pay.</td></tr><tr><td><code>giving-window</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td class="v2-inline-meta"><strong>fec-bulk</strong></td><td>For federal individual contributions since 2015, what dollar threshold and time window govern inclusion for candidate committees versus PACs?</td></tr><tr><td><code>health-regions</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td class="v2-inline-meta"><strong>cdc-places</strong></td><td>For Connecticut local modeled health estimates, when did the county geography change, how many distinct areas are in the 2024 release and can I join the old eight counties directly?</td></tr><tr><td><code>hidden-jobs</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td class="v2-inline-meta"><strong>bls-qcew</strong></td><td>A county industry payroll extract has disclosure N and zero jobs beside five establishments. How many jobs can I confirm from that cell and what can I report?</td></tr><tr><td><code>homicide-grain</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td class="v2-inline-meta"><strong>chi-ijzp-q8t2</strong></td><td>For Chicago homicides in 2024 how many victim rows and distinct police incidents were recorded? Explain the difference.</td></tr><tr><td><code>income-rank</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td class="v2-inline-meta"><strong>acs-5year</strong></td><td>Two independent California areas have five-year median household incomes of $61,000 and $60,000 with 90% margins of $2,000 each. Give the test statistic and tell me if I can declare a winner at 90%.</td></tr><tr><td><code>industry-break</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td class="v2-inline-meta"><strong>bls-qcew</strong></td><td>I am updating a national county jobs series from 2021 to 2022. Which industry code versions should I save and how do I prevent a fake jump?</td></tr><tr><td><code>local-districts</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td class="v2-inline-meta"><strong>nces-ccd</strong></td><td>Using the Urban Institute mirror for 2022, how many Ohio education agencies are regular local districts (type 1) versus all agencies? Exclude separate charter and service agencies from the first count.</td></tr><tr><td><code>map-hole</code></td><td><strong>Imprecise coordinates &amp; centroid snapping</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td class="v2-inline-meta"><strong>chi-ijzp-q8t2</strong></td><td>My Chicago crime map thins out on September 28, 2025. How many reports that day lack latitude and what should the caption say?</td></tr><tr><td><code>missing-log</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td class="v2-inline-meta"><strong>seattle-records</strong></td><td>Seattle transportation left January 2025 pothole closures out of my export. Draft a request for the missing log, say where to route it and how to follow up. Do not send anything.</td></tr><tr><td><code>offline-table</code></td><td><strong>Official docs, help desk, or FOIA route</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td class="v2-inline-meta"><strong>acs-5year</strong></td><td>Our Census API key is unavailable. Where can I download all geographies for one detailed five-year housing table for 2024, including uncertainty, and how many table data files do I need?</td></tr><tr><td><code>plant-count</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td class="v2-inline-meta"><strong>epa-tri</strong></td><td>A national industrial pollution extract has two distinct chemical reports from plant A and one from B for one year. On-site releases are 2, 3 and 4 pounds respectively. How many facilities and how many pounds on site?</td></tr><tr><td><code>rain-gap</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td class="v2-inline-meta"><strong>noaa-ghcn-daily</strong></td><td>Daily station rain readings in raw tenths of a millimeter are 20, -9999 and 30. Give the observed sum in mm and days covered. Can I call it a full three-day total?</td></tr><tr><td><code>rate-flag</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td class="v2-inline-meta"><strong>cdc-wonder-mortality</strong></td><td>An archived 2025 mortality query has 18 deaths. Was its rate unreliable then? On the final 2024 release a rate of 10 has 95% limits 3 and 20. Give relative width in percent and check the flag.</td></tr><tr><td><code>rent-window</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td class="v2-inline-meta"><strong>acs-5year</strong></td><td>Did Texas renter cost burden jump in a year? I have five-year survey estimates for 2019–23 and 2020–24. How many years overlap and what should I compare?</td></tr><tr><td><code>request-key</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td class="v2-inline-meta"><strong>nyc-311</strong></td><td>Quickly, which field identifies a New York City non-emergency service request and how many requests do keys A, A, B represent?</td></tr><tr><td><code>return-map</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td class="v2-inline-meta"><strong>irs-zip-soi</strong></td><td>For one postal code I have 40 and 60 tax returns in exhaustive income brackets plus a total row of 100. How many returns should I map and will every postal code match a census area?</td></tr><tr><td><code>tract-split</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td class="v2-inline-meta"><strong>acs-5year</strong></td><td>How many 2020 census tracts share positive land area with Georgia tract 13051010700 from 2010? Can I carry its five-year survey population straight across?</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../how-it-works/">How it works</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../index.json">index.json</a> ·
+      <a href="../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../site.js"></script>
+
+</body>
+</html>

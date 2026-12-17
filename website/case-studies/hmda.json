@@ -1,0 +1,90 @@
+{
+  "slug": "hmda",
+  "headline": "FFIEC HMDA: missing credit scores, coarsened ratios, and overlapping denial reasons",
+  "problem_slug": "hmda-public-data-missing-credit-scores-underwriting",
+  "problem_title": "Why public HMDA files omit credit scores and underwriting results—and how that affects disparity analysis",
+  "direct_answer": "Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Consumer Financial Protection Bureau / FFIEC are modified for consumer privacy and exclude both the credit score used in the decision and the automated underwriting result. Because those fields are omitted, a public-only model cannot directly control for credit scores or reproduce underwriting outputs. When analyzing mortgage disparities with public HMDA records, disclose the omitted credit-score predictor explicitly and separate observed loan actions from unobserved underwriting decisions.",
+  "who_uses_it": "Civic journalists, housing researchers, fair-lending nonprofits, and residents rely on FFIEC HMDA loan-level data to examine mortgage approvals, denials, and lending patterns across institutions and neighborhoods. It is the primary public record of U.S. mortgage applications, supporting local reporting and community oversight of housing credit.",
+  "top_traps": [
+    {
+      "id": "hmda-08",
+      "title": "Credit scores are excluded from public files",
+      "what_happens": "The public HMDA file omits the credit score used in the lending decision. As a result, a public-only model cannot directly control for that score when comparing approval or denial rates.",
+      "what_to_do": "Explicitly disclose the omitted credit-score predictor whenever you interpret lending disparities from public HMDA data.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hmda-09",
+      "title": "Automated underwriting results are omitted from disclosure",
+      "what_happens": "CFPB excludes the automated underwriting system result from public loan-level releases. A public model cannot reproduce lenders' underwriting outputs from this dataset.",
+      "what_to_do": "Keep observed loan actions strictly separate from unobserved underwriting results in your analysis and reporting.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hmda-22",
+      "title": "Multiple denial reasons per application inflate counts",
+      "what_happens": "Minneapolis Fed researchers report that lenders can submit up to four denial reasons for a single application. Summing reason-category counts can therefore exceed the total number of denied applications.",
+      "what_to_do": "Use denied applications—not reason mentions—as the denominator for per-application rates, and state clearly that denial reasons can overlap.",
+      "source_url": "https://www.minneapolisfed.org/article/2024/lender-reported-reasons-for-mortgage-denials-dont-explain-racial-disparities",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "community"
+    },
+    {
+      "id": "hmda-14",
+      "title": "Debt-to-income values are coarsened into ranges",
+      "what_happens": "CFPB reduces the precision of most reported debt-to-income values in public files. Treating all published values as exact percentages can distort statistical models and thresholds.",
+      "what_to_do": "Parse both ranges and exact values according to the applicable HMDA codebook before running numeric calculations.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hmda-16",
+      "title": "Coarsened property values distort derived loan-to-value ratios",
+      "what_happens": "CFPB coarsens most publicly released property values for consumer privacy. Calculating a loan-to-value ratio directly from public loan and property amounts inherits that rounding.",
+      "what_to_do": "Use the publisher's documented ratio field instead of recomputing loan-to-value from coarsened public dollar amounts whenever it fits your question.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hmda-24",
+      "title": "Static Data Browser and Dynamic files version differently",
+      "what_happens": "CFPB's guide distinguishes static Data Browser extracts from the Dynamic National Loan-Level Dataset. Comparing a filtered static query against a dynamic delivery can produce different counts because their versioning behavior differs.",
+      "what_to_do": "Record the exact HMDA product and edition you downloaded before comparing numbers across analyses or releases.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_beginners-guide-accessing-using-hmda-data_guide_2022-06.pdf",
+      "retrieved": "2026-12-05",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "In our Ohio county, do mortgage lenders deny Black and Hispanic applicants at higher rates than white applicants with the same income?",
+    "naive_agent_mistake": "An unguided agent groups public HMDA rows by applicant income and race, finds a higher denial rate for one group, and concludes that equally qualified borrowers faced unequal underwriting decisions—missing that public HMDA files exclude the credit score used in the decision (hmda-08).",
+    "receipt_check": "Editor's Receipt notes that Consumer Financial Protection Bureau / FFIEC public HMDA files exclude the credit score used in the lending decision (hmda-08), so a public-only model cannot directly control for credit score and any published disparity must disclose that omitted predictor."
+  },
+  "agent_checklist": [
+    "Record whether the extract came from the static Data Browser or the Dynamic National Loan-Level Dataset, along with the release edition and activity year.",
+    "Disclose that public HMDA files exclude credit scores and automated underwriting results whenever reporting approval or denial disparities.",
+    "Use denied applications—not total reason mentions—as the denominator for denial-reason rates, and note that lenders can submit up to four reasons per application.",
+    "Parse debt-to-income values, loan amounts, property values, and age groups using the year's HMDA codebook rather than treating coarsened bins as exact figures.",
+    "Verify file-year-specific delimiters, header rows, and null-string handling before importing historical Loan/Application Register (LAR) files."
+  ],
+  "faqs": [
+    {
+      "q": "Does public HMDA data include applicant credit scores or automated underwriting results?",
+      "a": "No. Under Consumer Financial Protection Bureau / FFIEC privacy modification rules, public HMDA loan-level files exclude both the credit score used in the lending decision and the automated underwriting result, even though applicant income is disclosed without privacy modification. Public-only analyses cannot directly control for credit scores and must disclose that omitted predictor."
+    },
+    {
+      "q": "Why do HMDA mortgage denial reason counts add up to more than the number of denied applications?",
+      "a": "Lenders can submit up to four structured denial reasons for a single mortgage application, while free-form text explanations are excluded from public files. Because reasons overlap, summing reason categories can exceed total denied applications; use denied applications as the denominator for per-application rates and note that reasons can overlap."
+    },
+    {
+      "q": "Can public HMDA files be used to track loan processing times or link records by property address?",
+      "a": "No. Public HMDA Loan/Application Register files exclude application dates, action dates, property addresses, and universal or non-universal loan identifiers. Analysts must work at the activity-year level using disclosed geography and institution Legal Entity Identifiers (LEIs), and use another authorized source for processing times."
+    }
+  ]
+}

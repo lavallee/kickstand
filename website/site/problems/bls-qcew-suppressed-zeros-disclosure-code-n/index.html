@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up · Kickstand</title>
+<meta name="description" content="In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than z">
+<link rel="canonical" href="https://kickstand.fyi/problems/bls-qcew-suppressed-zeros-disclosure-code-n/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/bls-qcew-suppressed-zeros-disclosure-code-n.md">
+<meta property="og:title" content="Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up · Kickstand">
+<meta property="og:description" content="In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than z">
+<meta property="og:url" content="https://kickstand.fyi/problems/bls-qcew-suppressed-zeros-disclosure-code-n/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up",
+  "description": "In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do some BLS QCEW cells show zero or blank values for active industries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does BLS QCEW count self-employed workers or employed residents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can BLS QCEW numbers change after they are first published?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The U.S. Bureau of Labor Statistics finalizes a year's QCEW figures with the next year's first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · BLS Quarterly Census of Employment and Wages (QCEW)</p>
+  <h1>Why zeros in BLS QCEW often mean suppressed data—and why industry rows don&#x27;t add up</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages (QCEW), a zero-filled or blank cell often signals data suppression rather than zero employment. An N in the disclosure field denotes suppression, and BLS can also zero-fill a location quotient or change when a component is unavailable. Because published totals still include suppressed constituents, adding visible industries understates the published total. Check disclosure codes before analyzing numbers, mask N-flagged cells as missing, and use published totals or disclose partial coverage.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/bls-qcew/">Full bls-qcew case study (37 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../bls-qcew-suppressed-zeros-disclosure-code-n.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Check disclosure_code (and derived-field disclosure flags) on every row, converting N-flagged cells and unavailable zero-filled derived values to missing before aggregating.</li><li>Use published QCEW totals instead of summing visible industry rows, or explicitly disclose that your sum excludes suppressed constituents.</li><li>Force area FIPS and industry codes to character columns on load so numeric inference does not strip leading zeroes or break statewide lookups.</li><li>Label employment counts as UI-covered filled jobs at place of work for the pay period including the 12th of the month—not employed residents or self-employed workers.</li><li>Record the retrieval date and NAICS vintage, check BLS errata notices before comparing copies, and harmonize NAICS vintages before measuring growth across 2022 Q1.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://blsmon1.bls.gov/cew/questions-and-answers.htm">https://blsmon1.bls.gov/cew/questions-and-answers.htm</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do some BLS QCEW cells show zero or blank values for active industries?</h3><p>In QCEW, an N in the disclosure field denotes suppression, and suppressed cells can appear zero-filled or blank rather than representing zero employment. BLS can also zero-fill a location quotient or over-the-year change when a component is unavailable, so always check disclosure flags before analyzing the numbers.</p></div><div class="v2-faq__item"><h3>Does BLS QCEW count self-employed workers or employed residents?</h3><p>No. QCEW counts filled jobs at the place of work covered by unemployment insurance, with documented exclusions including self-employment. Because a worker holding two covered jobs can be counted twice, use a person-based source for counts of employed residents.</p></div><div class="v2-faq__item"><h3>Can BLS QCEW numbers change after they are first published?</h3><p>Yes. The U.S. Bureau of Labor Statistics finalizes a year&#x27;s QCEW figures with the next year&#x27;s first-quarter publication and also publishes errata notices when data files are corrected. Record the retrieval date and retain the original downloaded bytes to ensure replication.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>BLS Quarterly Census of Employment and Wages (QCEW)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCES Common Core of Data: mismatched rollups, negative codes, and stripped school IDs · Kickstand</title>
+<meta name="description" content="In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some stud">
+<link rel="canonical" href="https://kickstand.fyi/datasets/nces-ccd/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/nces-ccd.md">
+<meta property="og:title" content="NCES Common Core of Data: mismatched rollups, negative codes, and stripped school IDs · Kickstand">
+<meta property="og:description" content="In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some stud">
+<meta property="og:url" content="https://kickstand.fyi/datasets/nces-ccd/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "NCES Common Core of Data (CCD)",
+  "description": "In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.",
+  "url": "https://kickstand.fyi/datasets/nces-ccd/",
+  "sameAs": "https://nces.ed.gov/ccd/",
+  "creator": {
+    "@type": "Organization",
+    "name": "National Center for Education Statistics"
+  },
+  "keywords": [
+    "Education (National)",
+    "nces-ccd",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do summed NCES CCD school enrollment counts differ from district or state totals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some students served by a district are not assigned to any school in the CCD school universe, and some schools are operated by a state board instead of a local agency. In addition, the National Center for Education Statistics does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do negative numbers like -1, -2, and -9 mean in NCES CCD files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In historical CCD documentation from the National Center for Education Statistics, -1 marks an expected value that is missing, -2 means not applicable, and -9 marks a suppressed value. Never sum these codes raw or convert them blindly to zero; decode them before aggregation, keep the reason codes alongside parsed values, and report suppression coverage separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do NCES CCD totals get cut off or joins fail when loaded into spreadsheets or numeric columns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NCES warns that raw CCD files exceed Excel's sheet row limit, which can produce incomplete totals on import. Separately, 12-character NCESSCH school IDs and 7-character district IDs contain leading zeros—such as 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 slice—so numeric parsing strips the leading zero and breaks fixed-width joins. Use a database or dataframe reader (or ElSi for subtotals) and keep all identifiers as text."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Education (National) · National Center for Education Statistics · 34 cited notes</p>
+    <h1>NCES Common Core of Data: mismatched rollups, negative codes, and stripped school IDs</h1>
+    <p class="v2-lead">Education journalists, policy researchers, school funding nonprofits, and parents rely on the National Center for Education Statistics Common Core of Data (CCD) as the primary national directory and enrollment record for U.S. public schools and school districts. It underpins reporting on district enrollment trends, demographic shifts, and state-by-state public education comparisons.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>In the National Center for Education Statistics Common Core of Data (CCD), summing school-level enrollment can diverge from district and state totals. Some students served by a district are not assigned to any school in the school universe, some schools are operated by a state board instead of a local agency, and NCES does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/nces-ccd-summing-schools-for-district-state-totals/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://nces.ed.gov/ccd/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../nces-ccd.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many public school students were enrolled in our local school district this year?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent downloads the CCD school-level membership file, filters to the district, and sums enrollment across all school rows (trap nces-ccd-05). That rollup omits students served by the district who are not assigned to any school in the school universe, understating total district enrollment.</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>An Editor&#x27;s Receipt checks the CCD source level and flags that district enrollment was rolled up from the school universe instead of read from the district membership file (nces-ccd-05), prompting the analyst to switch to the LEA-level membership product before publication.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="nces-ccd-05">
+  <div class="v2-inline-meta"><strong>nces-ccd-05</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>District enrollment can exceed summed school totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Some students served by a school district are not assigned to any school in the CCD school universe. Summing school-level enrollment rows therefore produces a figure that can legitimately differ from the district&#x27;s actual enrollment count.</div>
+    <div><strong>What to do:</strong> Use the CCD district membership file for district totals instead of rolling up school-level rows.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp</a></div>
+</article><article class="v2-trap" id="nces-ccd-07">
+  <div class="v2-inline-meta"><strong>nces-ccd-07</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Official state totals require the State Nonfiscal Survey</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Aggregating micro-level school or district directory files to build statewide enrollment can diverge from official figures published by NCES.</div>
+    <div><strong>What to do:</strong> Use the CCD State Nonfiscal Survey product whenever reporting official state-level totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp</a></div>
+</article><article class="v2-trap" id="nces-ccd-03">
+  <div class="v2-inline-meta"><strong>nces-ccd-03</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Long-form membership files repeat school and district IDs</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> CCD membership tables are distributed in long form broken out by grade, sex, and race, so the same school or district identifier recurs across many rows. Joining or summing without filtering duplicates enrollment counts.</div>
+    <div><strong>What to do:</strong> Filter to the exact membership dimensions you need before joining tables or computing totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/ccd/quickfacts.asp">https://nces.ed.gov/ccd/quickfacts.asp</a></div>
+</article><article class="v2-trap" id="nces-ccd-11">
+  <div class="v2-inline-meta"><strong>nces-ccd-11</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Suppressed values coded as -9 distort totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> In historical CCD files, suppressed cells are replaced with the sentinel code -9. Summing those cells raw drags totals downward, while replacing them with zeros silently understates true counts.</div>
+    <div><strong>What to do:</strong> Decode and mark suppressed cells separately before aggregation, and report how much of the universe is suppressed.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf</a></div>
+</article><article class="v2-trap" id="nces-ccd-24">
+  <div class="v2-inline-meta"><strong>nces-ccd-24</strong> · probe · retrieved 2026-12-05</div>
+  <h3>Numeric parsing strips leading zeros from school IDs</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Twelve-character NCESSCH school identifiers frequently begin with leading zeros—for example, 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 directory slice. Parsing IDs as numbers drops the leading zero and breaks fixed-width joins.</div>
+    <div><strong>What to do:</strong> Read school and district identifiers as fixed-width text strings, and distinguish 12-character NCESSCH from the shorter school_id field.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/ccd/">https://nces.ed.gov/ccd/</a></div>
+</article><article class="v2-trap" id="nces-ccd-02">
+  <div class="v2-inline-meta"><strong>nces-ccd-02</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>School-year labels do not pin provisional file revisions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Provisional CCD releases advance through naming versions such as 1a, 1b, and later revisions under the same school-year label, so citing only a school year does not identify the exact bytes used.</div>
+    <div><strong>What to do:</strong> Record the exact filename, revision version, and file hash alongside the school year whenever pulling CCD files.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://nces.ed.gov/ccd/quickfacts.asp">https://nces.ed.gov/ccd/quickfacts.asp</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Match the CCD product level to your question: use district membership files for district totals, the State Nonfiscal Survey for official state totals, and check agency type for state-operated schools.</li><li>Record the exact filename, release stage (preliminary versus reviewed), provisional version (such as 1a or 1b), and file hash rather than citing only the school year.</li><li>Filter long-form membership files to the exact grade, sex, and race dimensions required before joining or summing so recurring school and district IDs do not duplicate counts.</li><li>Decode negative sentinel codes (-1 missing, -2 not applicable, -9 suppressed) before aggregation, and retain imputation and membership flags through every join.</li><li>Load CCD files with a database or dataframe reader rather than Excel, and keep 12-character NCESSCH school IDs and 7-character district IDs as text strings so leading zeros are preserved.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 34 cited notes for nces-ccd</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>nces-ccd-01</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Preliminary files precede full quality follow-up.</td><td>Record the release stage and compare against the reviewed file.</td><td><a href="https://nces.ed.gov/ccd/quickfacts.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-02</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Provisional naming can advance from 1a to 1b and later revisions.</td><td>Record filename, version, and hash.</td><td><a href="https://nces.ed.gov/ccd/quickfacts.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-03</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Membership is distributed in long form by grade, sex, and race.</td><td>Filter to the required membership dimensions before joining.</td><td><a href="https://nces.ed.gov/ccd/quickfacts.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-04</code></td><td><strong>Encoding glitches &amp; row-limit truncation</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>NCES warns that the files exceed Excel’s sheet row limit.</td><td>Use a database or dataframe reader, or request subtotals from ElSi.</td><td><a href="https://nces.ed.gov/ccd/quickfacts.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-05</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Some students served by a district are not assigned to any school in the school universe.</td><td>Use district membership for district totals.</td><td><a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-06</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Some schools are operated by a state board instead of a local agency.</td><td>Check the reporting agency type in the directory.</td><td><a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-07</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>NCES uses the State Nonfiscal Survey for official state totals.</td><td>Use the state product for official totals.</td><td><a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-08</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>NCES can impute or adjust unreported data.</td><td>Check flags and documentation when separating reported and derived data.</td><td><a href="https://nces.ed.gov/statprog/handbook/ccd_dataquality.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-09</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The historical file documents -1 as expected but missing.</td><td>Decode missing before aggregation.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-10</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The historical file documents -2 as not applicable.</td><td>Keep the reason code alongside the parsed value.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-11</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Suppressed values are replaced with -9.</td><td>Mark suppression separately and report coverage.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-12</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>A state-level imputation flag identifies reported versus imputed values and imputation method.</td><td>Keep flags through joins and summaries.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-13</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>NCES does not routinely impute at LEA and school levels.</td><td>Audit lower-level completeness independently.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-14</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>NCES documents a growth-rate method for some missing state items.</td><td>Check the imputation method when evaluating annual changes.</td><td><a href="https://nces.ed.gov/ccd/pdf/2016077_Documentation_062916.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-15</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>NCES links longitudinal ID crosswalks from its documentation.</td><td>Use the crosswalk when validating joins.</td><td><a href="https://nces.ed.gov/ccd/online_documentation.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-16</code></td><td><strong>Official docs, help desk, or FOIA route</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>NCES indexes a note about double counting BIE-reported schools.</td><td>Review the BIE note before summing.</td><td><a href="https://nces.ed.gov/ccd/online_documentation.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-17</code></td><td><strong>Official docs, help desk, or FOIA route</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>NCES documents changes to school and LEA level assignments.</td><td>Consult the assignment-change note for longitudinal grouping.</td><td><a href="https://nces.ed.gov/ccd/online_documentation.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-18</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The landing page separates school, LEA, and state directory products.</td><td>Choose the level and school year before downloading.</td><td><a href="https://nces.ed.gov/ccd/files.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-19</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>NCES points readers to a table generator as an alternative to large raw files.</td><td>Use ElSi when its columns and coverage suffice.</td><td><a href="https://nces.ed.gov/ccd/files.asp">publisher</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-20</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>EdBuild joins CCD with F33, SAIPE, and EDGE data and exposes exclusion options.</td><td>Record the selected exclusion option before reproducing results.</td><td><a href="https://rdrr.io/github/EdBuild/edbuildr/man/masterpull.html">community</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-21</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>A user reported that a grade 0:12 request omitted grade 0 present in the download.</td><td>Compare requested and returned grades and check the downloadable file.</td><td><a href="https://github.com/UrbanInstitute/education-data-package-r/issues/121">issue</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-22</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The R client can map codes to labelled factors.</td><td>Keep raw codes or apply the same labels to both sides.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-23</code></td><td><strong>Maintained loader or package</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>EdBuild pads district ID pairs to seven characters before join preparation.</td><td>Normalize both sides as seven-character strings.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-24</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>The Urban Institute Alabama 2022 directory slice returns 1,528 distinct 12-character NCESSCH values with leading zeros.</td><td>Keep school and district identifiers as text and distinguish NCESSCH from the shorter school_id.</td><td><a href="https://nces.ed.gov/ccd/">probe</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-01</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>EdBuild pads NCES district IDs to seven characters before preparing merged outputs.</td><td>Keep identifiers as strings with their documented width.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-02</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The Urban R and Stata clients follow returned next-page links until the response signals completion.</td><td>Consume server-provided next links to exhaustion.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-03</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The Urban R client warns in verbose mode if bound row count differs from API count.</td><td>Verify the sum of returned page rows against the API count.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-04</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>EdBuild&#x27;s district pull branches by year and constrains the supported period to 2013–2019.</td><td>Use a different loader for years outside the packaged period.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-05</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The learning-connection-time CCD loader preserves non-Reported membership flags and nulls their grade counts, including zero-valued manual adjustments.</td><td>Preserve the flag and inspect adjusted records separately.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-06</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The learning-connection-time CCD loader keeps a residual separately and skips unrecognized grade values.</td><td>Reconcile retained grades and the residual to the release total.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-07</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>EdBuild&#x27;s longitudinal master pull overwrites 2019 dFRL with NA before calculating FRL_rate.</td><td>Check the 2019 file and document the package-specific masking.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-08</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The Urban R client uses the requested years to filter URLs when multiple CSV files exist.</td><td>Validate the actual year column after reading the selected files.</td><td><a href="https://nces.ed.gov/ccd/">code</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-09</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>An Urban Institute issue reports zeros for 2022 LAUSD race-specific enrollment that the reporter expected to be missing.</td><td>Check the originating release and its flags before aggregating those zeros.</td><td><a href="https://github.com/UrbanInstitute/education-data-package-r/issues/116">issue</a> (2026-12-05)</td></tr><tr><td><code>nces-ccd-impl-10</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>An Urban R issue reports a CCD school directory query succeeding for 2015 but failing for 2017 or 2018.</td><td>Check year filters and audit the resulting year coverage.</td><td><a href="https://github.com/UrbanInstitute/education-data-package-r/issues/87">issue</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why do summed NCES CCD school enrollment counts differ from district or state totals?</h3><p>Some students served by a district are not assigned to any school in the CCD school universe, and some schools are operated by a state board instead of a local agency. In addition, the National Center for Education Statistics does not routinely impute missing values at the district or school level even when state totals are imputed. Use district membership files for district totals and the State Nonfiscal Survey for official state totals.</p></div><div class="v2-faq__item"><h3>What do negative numbers like -1, -2, and -9 mean in NCES CCD files?</h3><p>In historical CCD documentation from the National Center for Education Statistics, -1 marks an expected value that is missing, -2 means not applicable, and -9 marks a suppressed value. Never sum these codes raw or convert them blindly to zero; decode them before aggregation, keep the reason codes alongside parsed values, and report suppression coverage separately.</p></div><div class="v2-faq__item"><h3>Why do NCES CCD totals get cut off or joins fail when loaded into spreadsheets or numeric columns?</h3><p>NCES warns that raw CCD files exceed Excel&#x27;s sheet row limit, which can produce incomplete totals on import. Separately, 12-character NCESSCH school IDs and 7-character district IDs contain leading zeros—such as 1,528 distinct NCESSCH values in an Urban Institute Alabama 2022 slice—so numeric parsing strips the leading zero and breaks fixed-width joins. Use a database or dataframe reader (or ElSi for subtotals) and keep all identifiers as text.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>NCES Common Core of Data (CCD)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+nces-ccd&amp;body=Dataset%3A+nces-ccd%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

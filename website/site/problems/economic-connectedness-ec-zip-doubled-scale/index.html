@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share · Kickstand</title>
+<meta name="description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
+<link rel="canonical" href="https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale.md">
+<meta property="og:title" content="Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share · Kickstand">
+<meta property="og:description" content="In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES">
+<meta property="og:url" content="https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share",
+  "description": "In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Keep ec_zip on its published scale for comparisons and with ec_se_zip, or divide by two when expressing the underlying high-SES friend share on a 0–1 scale while retaining the privacy-noise caveat."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Read ZIP, county, and state identifiers as text, pad ZIP keys shorter than five characters to five digits, and verify join coverage against a 2010 ZCTA-compatible crosswalk."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Preserve suppressed cells as missing rather than zero, and check availability separately for connectedness metrics (at least 100 low-SES and 100 high-SES users) versus volunteering and cohesion metrics (at least 100 users)."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Keep the 2022 Atlas measure year separate from any crosswalk vintage year and verify the output year after every geographic join."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "State the primary sample definition (active U.S. Facebook users aged 25–44 with at least 100 U.S.-based friends and a residential ZIP as of May 28, 2022) when generalizing about residents."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why is economic connectedness (ec_zip) in the Social Capital Atlas twice the raw friend share?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Opportunity Insights defines ec_zip as the average of twice the high-SES friend share across low-SES people in a ZIP area. Keep the published scale for comparisons and when using ec_se_zip, or divide by two to report the underlying 0–1 share while retaining the privacy-noise caveat."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who is included in the Social Capital Atlas primary sample?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The primary sample consists of active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Reports should state this eligibility rather than describing estimates as representing all ages and social networks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do some ZIP areas disappear or show missing values when mapping the Social Capital Atlas?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two issues cause gaps: the 2022 Atlas ZIP CSV includes identifiers shorter than five characters that fail to join unless read as text and padded to five characters, and privacy thresholds withhold connectedness metrics below 100 low-SES and 100 high-SES users (and volunteering, clustering, and support ratios below 100 users). Keep missing cells separate from zero."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Social Capital Atlas (Opportunity Insights)</p>
+  <h1>Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>In the Social Capital Atlas published by Opportunity Insights, the economic connectedness measure ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area, rather than an unscaled 0–1 proportion. Reading ec_zip as a raw share doubles the implied percentage. Keep ec_zip on its published scale when comparing ZIP areas or pairing it with the published standard error ec_se_zip. If you express the underlying friend share on a 0–1 scale, divide ec_zip by two and retain the privacy-noise caveat.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/social-capital-atlas/">Full social-capital-atlas case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../economic-connectedness-ec-zip-doubled-scale.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Keep ec_zip on its published scale for comparisons and with ec_se_zip, or divide by two when expressing the underlying high-SES friend share on a 0–1 scale while retaining the privacy-noise caveat.</li><li>Read ZIP, county, and state identifiers as text, pad ZIP keys shorter than five characters to five digits, and verify join coverage against a 2010 ZCTA-compatible crosswalk.</li><li>Preserve suppressed cells as missing rather than zero, and check availability separately for connectedness metrics (at least 100 low-SES and 100 high-SES users) versus volunteering and cohesion metrics (at least 100 users).</li><li>Keep the 2022 Atlas measure year separate from any crosswalk vintage year and verify the output year after every geographic join.</li><li>State the primary sample definition (active U.S. Facebook users aged 25–44 with at least 100 U.S.-based friends and a residential ZIP as of May 28, 2022) when generalizing about residents.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf">https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf</a> (retrieved 2026-12-05).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why is economic connectedness (ec_zip) in the Social Capital Atlas twice the raw friend share?</h3><p>Opportunity Insights defines ec_zip as the average of twice the high-SES friend share across low-SES people in a ZIP area. Keep the published scale for comparisons and when using ec_se_zip, or divide by two to report the underlying 0–1 share while retaining the privacy-noise caveat.</p></div><div class="v2-faq__item"><h3>Who is included in the Social Capital Atlas primary sample?</h3><p>The primary sample consists of active U.S. Facebook users aged 25–44 with at least 100 U.S.-based Facebook friends and a residential ZIP as of May 28, 2022. Reports should state this eligibility rather than describing estimates as representing all ages and social networks.</p></div><div class="v2-faq__item"><h3>Why do some ZIP areas disappear or show missing values when mapping the Social Capital Atlas?</h3><p>Two issues cause gaps: the 2022 Atlas ZIP CSV includes identifiers shorter than five characters that fail to join unless read as text and padded to five characters, and privacy thresholds withhold connectedness metrics below 100 low-SES and 100 high-SES users (and volunteering, clustering, and support ratios below 100 users). Keep missing cells separate from zero.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Social Capital Atlas (Opportunity Insights)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+our-world-in-data-co2&amp;body=Dataset%3A+our-world-in-data-co2%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

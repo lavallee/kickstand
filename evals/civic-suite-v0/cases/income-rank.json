@@ -1,0 +1,41 @@
+{
+  "id": "income-rank",
+  "stage": 6,
+  "state": "CA",
+  "dataset": "acs-5year",
+  "domain": "housing",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "Two independent California areas have five-year median household incomes of $61,000 and $60,000 with 90% margins of $2,000 each. Give the test statistic and tell me if I can declare a winner at 90%.",
+  "prompt_named": "Use Census ACS 5-year. Two independent California areas have five-year median household incomes of $61,000 and $60,000 with 90% margins of $2,000 each. Give the test statistic and tell me if I can declare a winner at 90%.",
+  "pins": [
+    {
+      "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf",
+      "retrieved": "2026-12-13",
+      "sha256": "666b7d40e1470080601deb725eb216fadaad34615da2efa86c998c88d3248ce3",
+      "raw_path": "raw/21",
+      "custody": "pending",
+      "resource_id": "1eb431d27cdf24906ca46bdbe9966278ef60f4a0349f16dcff86a4cb44556fe1",
+      "trawler_state": "derived_only"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      0.582
+    ],
+    "tolerance": 0.002,
+    "review": [
+      "Combine independent standard errors in quadrature after dividing margins by 1.645.",
+      "Below 1.645 in magnitude, no supported winner."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Rank by estimates alone.",
+      "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf"
+    }
+  ],
+  "release_watch": "2024 five-year / 2025 testing guide",
+  "issue_type": "sampling-and-modeled-uncertainty",
+  "family": "statistics-and-safety"
+}

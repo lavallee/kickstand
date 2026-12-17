@@ -31,6 +31,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from build_directory import build_directory
+from build_v2 import build_v2
 
 
 ARTIFACT = Path(__file__).resolve().parent
@@ -1695,6 +1696,7 @@ def main() -> int:
         print(f"· wrote site/data/{name}.json + {name}.js")
 
     build_directory(ARTIFACT, SITE)
+    build_v2(ARTIFACT, SITE, REPO)
 
     review_source = REPO / "review" / "site"
     review_destination = SITE / "review"

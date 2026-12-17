@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBI Crime Data (UCR / NIBRS): 2021 coverage breaks, counting rules, and clearance traps · Kickstand</title>
+<meta name="description" content="The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representa">
+<link rel="canonical" href="https://kickstand.fyi/datasets/fbi-ucr-nibrs/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/fbi-ucr-nibrs.md">
+<meta property="og:title" content="FBI Crime Data (UCR / NIBRS): 2021 coverage breaks, counting rules, and clearance traps · Kickstand">
+<meta property="og:description" content="The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representa">
+<meta property="og:url" content="https://kickstand.fyi/datasets/fbi-ucr-nibrs/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "FBI Crime Data (UCR / NIBRS)",
+  "description": "The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, before again accepting summary submissions for 2022 from agencies yet to transition. Comparing raw totals across this period confuses agency participation shifts with crime changes. Treat 2021 as a coverage breakpoint, track each agency's reporting system by year, restrict percent changes to common agencies and common reporting months, and use the documented limited release, trend study, or BJS estimation product for population-level comparisons.",
+  "url": "https://kickstand.fyi/datasets/fbi-ucr-nibrs/",
+  "sameAs": "https://cde.ucr.cjis.gov/",
+  "creator": {
+    "@type": "Organization",
+    "name": "Federal Bureau of Investigation"
+  },
+  "keywords": [
+    "Crime & Policing",
+    "fbi-ucr-nibrs",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why can't I compare raw 2021 FBI crime totals directly to 2020 or 2022?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, then accepted summary submissions again in 2022 from agencies yet to transition. Raw totals across those years mix participation shifts with crime changes, so comparisons require the documented limited release, trend study, or a panel restricted to common agencies and common reporting months."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don't agency-level FBI crime counts add up to published national totals?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Published national estimate tables include estimates for incomplete agency reporting—using an agency's own data when it reports 3 to 11 months and similar areas in the state when it reports fewer than 3 months—whereas summing agency rows reflects only reported counts. In addition, the report does not estimate arson because agency reporting varies, so totals should always be labeled as reported or estimated."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does an annual FBI clearance rate measure the share of that year's crimes that were solved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Calendar-year clearances can include offenses reported in prior years, which is why clearances in a period can exceed that same period's reported offenses. Always state the numerator and denominator and avoid cohort language that treats a clearance rate as a solve probability for that year's new offenses."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Crime &amp; Policing · Federal Bureau of Investigation · 31 cited notes</p>
+    <h1>FBI Crime Data (UCR / NIBRS): 2021 coverage breaks, counting rules, and clearance traps</h1>
+    <p class="v2-lead">Civic journalists, researchers, nonprofits, and residents rely on FBI Crime Data (UCR / NIBRS) to track violent and property offenses known to police, compare local and state crime trends, and evaluate agency clearance activity. Because it serves as the standard federal reference for police-reported crime, overlooked coverage breaks, counting rules, or clearance definitions can distort public reporting and policy debates.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, before again accepting summary submissions for 2022 from agencies yet to transition. Comparing raw totals across this period confuses agency participation shifts with crime changes. Treat 2021 as a coverage breakpoint, track each agency&#x27;s reporting system by year, restrict percent changes to common agencies and common reporting months, and use the documented limited release, trend study, or BJS estimation product for population-level comparisons.</p>
+    </div>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="../../problems/fbi-nibrs-2021-transition-coverage-break/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://cde.ucr.cjis.gov/">Official publisher page ↗</a>
+      <a class="v2-link-quiet" href="../fbi-ucr-nibrs.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Did violent crime drop nationwide between 2020 and 2021 according to FBI crime data?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent sums the raw agency counts published for 2020 and 2021 and reports a sharp national decline, overlooking fbi-ucr-nibrs-02 (inadequate 2021 participation after the shift to NIBRS-only collection) and fbi-ucr-nibrs-08 (comparing unmatched agencies and reporting months).</p>
+      </div>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>Editor&#x27;s Receipt flags fbi-ucr-nibrs-02: the FBI shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, so raw totals confuse participation changes with crime changes—use the documented limited release, trend study, or a matched-agency panel instead.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="fbi-ucr-nibrs-02">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-02</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>2021 participation gap breaks raw national totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The FBI deemed 2021 NIBRS participation inadequate for its traditional nationally representative presentation. Treating raw national totals as a continuous series confuses agency participation changes with real crime changes.</div>
+    <div><strong>What to do:</strong> Treat 2021 as a coverage breakpoint and use the FBI&#x27;s documented limited release and trend study for their intended comparisons rather than comparing raw national totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a></div>
+</article><article class="v2-trap" id="fbi-ucr-nibrs-04">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-04</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Hierarchy rule changes multi-offense incident totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The traditional hierarchy rule counts only the most serious offense in a multi-offense incident, whereas NIBRS records multiple offenses per incident. Counting all NIBRS offenses produces a differently defined total than traditional summary counts.</div>
+    <div><strong>What to do:</strong> Use SRS-compatible tabulations for traditional summary comparisons, and check both the submission system and the publication counting rule before combining series.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a></div>
+</article><article class="v2-trap" id="fbi-ucr-nibrs-08">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-08</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Unmatched agency panels distort year-over-year trends</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Published percent changes use common agencies and common reporting months across comparison periods. Juxtaposing two independent raw totals mixes agency participation and partial-month coverage effects into the apparent trend.</div>
+    <div><strong>What to do:</strong> Restrict both comparison periods to common reporting agencies and common reporting months, and disclose coverage filters alongside any trend.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a></div>
+</article><article class="v2-trap" id="fbi-ucr-nibrs-11">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-11</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>Agency-row sums differ from published national estimates</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> National estimate tables include estimates for incomplete reporting rather than only raw submissions. Summing individual agency rows produces totals that can differ from published national estimates.</div>
+    <div><strong>What to do:</strong> Label every total explicitly as estimated or reported, and use the estimation product when answering population-level questions about crime known to police.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a></div>
+</article><article class="v2-trap" id="fbi-ucr-nibrs-24">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-24</strong> · community · retrieved 2026-12-05</div>
+  <h3>Calendar-year clearances include offenses from prior years</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Calendar-year clearances can include offenses reported in earlier years, so clearances in a period can even exceed that period&#x27;s offenses. A clearance rate is therefore not a cohort probability for that year&#x27;s new offenses.</div>
+    <div><strong>What to do:</strong> Describe the exact numerator and denominator when reporting clearance figures and avoid cohort language that implies a share of that year&#x27;s offenses were solved.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/">https://cde.ucr.cjis.gov/</a></div>
+</article><article class="v2-trap" id="fbi-ucr-nibrs-06">
+  <div class="v2-inline-meta"><strong>fbi-ucr-nibrs-06</strong> · publisher · retrieved 2026-12-05</div>
+  <h3>2013 revised rape definition breaks long-term series</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The FBI began using a revised rape definition in 2013, and legacy-definition submissions were discontinued beginning in 2017. A multi-year series crossing 2013 spans a definition change rather than one consistent measure.</div>
+    <div><strong>What to do:</strong> Mark the 2013 break explicitly in longitudinal comparisons and verify definition availability for each edition.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Verify each agency&#x27;s reporting system (NIBRS vs. summary) and reporting-month coverage by year before aggregating or comparing periods.</li><li>Restrict year-over-year percent changes to common agencies and common reporting months, and check documented exclusions.</li><li>Match the counting rule to the series: use SRS-compatible tabulations for traditional hierarchy-rule counts and handle arson explicitly.</li><li>Label totals as reported or estimated, and mark the 2013 rape definition break and 2021 NIBRS transition on longitudinal charts.</li><li>Record the publication edition and retrieval date, and avoid describing calendar-year clearance rates as cohort solve rates for that year&#x27;s offenses.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 31 cited notes for fbi-ucr-nibrs</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>fbi-ucr-nibrs-01</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The FBI shifted to NIBRS-only collection for 2021.</td><td>Treat 2021 as a coverage breakpoint.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-02</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The FBI deemed 2021 participation inadequate for its traditional nationally representative presentation.</td><td>Use the documented limited release and trend study for their intended comparisons.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-03</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The FBI again accepted summary submissions from agencies yet to transition.</td><td>Track reporting system by year and agency.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-04</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The hierarchy rule counts the most serious offense in a multi-offense incident.</td><td>Use SRS-compatible tabulations for traditional counts.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-05</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Arson is an exception to the hierarchy rule.</td><td>Implement the documented arson treatment explicitly.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-06</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The FBI began using a revised rape definition in 2013.</td><td>Mark the break in longitudinal comparisons.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-07</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Legacy-definition submissions were discontinued beginning in 2017.</td><td>Verify definition and availability for each edition.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-08</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Percent changes use common agencies and common reporting months.</td><td>Restrict both comparison periods to common reporting units.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-09</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>The FBI can exclude unusual fluctuations linked to record procedures or annexations.</td><td>Consult the exclusions when reconciling trends.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-10</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>New publications can update prior-year data.</td><td>Preserve edition and retrieval date.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-11</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The national estimate tables include estimates for incomplete reporting.</td><td>Label totals as estimated or reported.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-12</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>When reporting covers 3 to 11 months the FBI uses agency data in its estimation procedure.</td><td>Distinguish observed from estimated months.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-13</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The FBI uses similar areas in the state when an agency supplies fewer than three months.</td><td>Keep the estimation threshold visible.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-14</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The report does not estimate arson because agency reporting varies.</td><td>Use the arson table with its specified coverage.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-15</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The FBI converts incident-based data into historical summary data for the traditional product.</td><td>Check both the submission system and the counting rule.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-16</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Published percentage components may fail to add to 100 due to rounding.</td><td>Keep a rounding tolerance in table checks.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-17</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The methodology describes using Census-based estimates and area growth rates.</td><td>Use the population accompanying the agency release.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-18</code></td><td><strong>Official docs, help desk, or FOIA route</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The methodology documents state-specific and offense-specific procedures.</td><td>Check the state and offense exceptions before reproducing values.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-19</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>BJS documents the NIBRS estimation program as a separate source for state and national estimates.</td><td>Use the estimation product when the question is population-level crime known to police.</td><td><a href="https://bjs.ojp.gov/nibrs-estimation-program">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-20</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The FBI sometimes estimates state offenses when a state uses incompatible reporting for those offenses.</td><td>Review state estimation notes for the offense.</td><td><a href="https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-21</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The legacy API tests coverage through another agency separately from an agency&#x27;s own submission.</td><td>Keep coverage and own-agency submission as separate fields.</td><td><a href="https://cde.ucr.cjis.gov/">test</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-22</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The loader imports offenses separately from incidents.</td><td>Count distinct incident keys for incident-level measures.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-23</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The analysis release stores missing report months separately from crime counts.</td><td>Keep this field in agency comparisons and disclose coverage filters.</td><td><a href="https://cde.ucr.cjis.gov/">community</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-24</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Calendar-year clearances can include offenses from prior years.</td><td>Describe numerator and denominator and avoid cohort language.</td><td><a href="https://cde.ucr.cjis.gov/">community</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-25</code></td><td><strong>Maintained loader or package</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The legacy frontend warned that an offender could be linked only to the first offense in its presentation.</td><td>Check the current release implementation before treating the display as an exhaustive cross-tab.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-26</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The CDE Delaware homicide response has 12 monthly observations, including 11 December clearances and nine December offenses.</td><td>Keep offenses, clearances, and reporting coverage separate.</td><td><a href="https://cde.ucr.cjis.gov/">probe</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-impl-01</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The DoltHub downloader switches NIBRS archive base URLs at 2016.</td><td>Select the archive host by year.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-impl-02</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>DoltHub skips agencies in the legacy import and skips cde_agencies and agency_participation in the latest import.</td><td>Select the agency tables by schema family.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-impl-03</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>DoltHub omits import commands for state-year table files missing from the transformed directory.</td><td>Record skipped state-year files and check coverage.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-impl-04</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The legacy API builds year-specific recursive covering-agency chains and emits the root agency for covered agencies.</td><td>Resolve coverage by year and preserve the reporting agency.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr><tr><td><code>fbi-ucr-nibrs-impl-05</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The legacy frontend starts each state&#x27;s selection at its NIBRS initial year and removes explicitly listed no-data years.</td><td>Use state-year availability metadata.</td><td><a href="https://cde.ucr.cjis.gov/">code</a> (2026-12-05)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Why can&#x27;t I compare raw 2021 FBI crime totals directly to 2020 or 2022?</h3><p>The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, then accepted summary submissions again in 2022 from agencies yet to transition. Raw totals across those years mix participation shifts with crime changes, so comparisons require the documented limited release, trend study, or a panel restricted to common agencies and common reporting months.</p></div><div class="v2-faq__item"><h3>Why don&#x27;t agency-level FBI crime counts add up to published national totals?</h3><p>Published national estimate tables include estimates for incomplete agency reporting—using an agency&#x27;s own data when it reports 3 to 11 months and similar areas in the state when it reports fewer than 3 months—whereas summing agency rows reflects only reported counts. In addition, the report does not estimate arson because agency reporting varies, so totals should always be labeled as reported or estimated.</p></div><div class="v2-faq__item"><h3>Does an annual FBI clearance rate measure the share of that year&#x27;s crimes that were solved?</h3><p>No. Calendar-year clearances can include offenses reported in prior years, which is why clearances in a period can exceed that same period&#x27;s reported offenses. Always state the numerator and denominator and avoid cohort language that treats a clearance rate as a solve probability for that year&#x27;s new offenses.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>FBI Crime Data (UCR / NIBRS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fbi-ucr-nibrs&amp;body=Dataset%3A+fbi-ucr-nibrs%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="../../index.json">index.json</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

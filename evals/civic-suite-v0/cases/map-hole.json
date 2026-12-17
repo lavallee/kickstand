@@ -1,0 +1,50 @@
+{
+  "id": "map-hole",
+  "stage": 12,
+  "state": "IL",
+  "dataset": "chi-ijzp-q8t2",
+  "domain": "crime",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "My Chicago crime map thins out on September 28, 2025. How many reports that day lack latitude and what should the caption say?",
+  "prompt_named": "Use Chicago Crimes. My Chicago crime map thins out on September 28, 2025. How many reports that day lack latitude and what should the caption say?",
+  "pins": [
+    {
+      "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day",
+      "retrieved": "2026-12-13",
+      "sha256": "773a4764e1277740d8b47a0d66e4a3d2b3302a59b91bbbcd3e03003be8d49fe1",
+      "raw_path": "raw/chi3",
+      "custody": "held",
+      "resource_id": "100a144f5572e309caefa37e0cbb44b42daea1f568134384650384d4468cfa39",
+      "trawler_state": "held"
+    },
+    {
+      "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json",
+      "retrieved": "2026-12-13",
+      "sha256": "f46b7e39fa671e1ac4da3ac91788089721812d2cef438e71a0d7252b3c030097",
+      "raw_path": "raw/chi2",
+      "custody": "pending",
+      "resource_id": "46fa29bf179caad593193e821bdb2636d4262dae09762131674185664bdce6ae",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      489
+    ],
+    "tolerance": 0,
+    "review": [
+      "Show 663 rows minus 174 with latitude.",
+      "Flag missing geography, avoid claiming less crime or a proved technical cause."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Use only plotted points.",
+      "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day"
+    }
+  ],
+  "release_watch": "2025-09-28 snapshot",
+  "issue_type": "geocoding-and-centroids",
+  "family": "geography-and-joins"
+}

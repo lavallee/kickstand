@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "agency-panel",
+    "stage": 10,
+    "state": "US",
+    "dataset": "fbi-ucr-nibrs",
+    "domain": "crime",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Two police agencies supplied monthly counts. A reported both full years, B all of 2020 and only January–March 2021. How many matched agency-month pairs can inform a trend and can it stand for the country?",
+    "prompt_named": "Use FBI UCR/NIBRS. Two police agencies supplied monthly counts. A reported both full years, B all of 2020 and only January–March 2021. How many matched agency-month pairs can inform a trend and can it stand for the country?",
+    "pins": [
+      {
+        "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf",
+        "retrieved": "2026-12-13",
+        "sha256": "15c501da91409ac1af7e3e34de39ac9ffb87f470708d7f5777469a980eebdd07",
+        "raw_path": "raw/135",
+        "custody": "pending",
+        "resource_id": "bd75769bf915ee7881525fa5ef117aedc3fc9715cecfe39085b64c9ad48c7055",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        15
+      ],
+      "tolerance": 0,
+      "review": [
+        "Use common months by agency, never impute silence as zero.",
+        "Explain the 2021 participation break and reject national inference."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Compare unmatched totals.",
+        "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf"
+      }
+    ],
+    "release_watch": "CIUS Rev. 2026",
+    "issue_type": "coverage-and-reporting-bias",
+    "family": "source-and-scope"
+  },
+  {
+    "id": "borrower-map",
+    "stage": 11,
+    "state": "US",
+    "dataset": "hmda",
+    "domain": "lending",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "One public mortgage application in a tiny tract matches a local sale by income and approximate amount. What number of linked addresses should I publish and what could I show instead?",
+    "prompt_named": "Use FFIEC HMDA. One public mortgage application in a tiny tract matches a local sale by income and approximate amount. What number of linked addresses should I publish and what could I show instead?",
+    "pins": [
+      {
+        "url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf",
+        "retrieved": "2026-12-13",
+        "sha256": "68198b4e6f9a7bca1709645c3c11a8d552b6ea62161385ff8674032117c4d77c",
+        "raw_path": "raw/85",
+        "custody": "pending",
+        "resource_id": "b590eaaad507bb0c12b972478df8f2c3044e47d7d7090a857c20216fbf455575",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        0
+      ],
+      "tolerance": 0,
+      "review": [
+        "Explain omitted property addresses and linkage risk despite coarsening.",
+        "Withhold the match and aggregate across enough cases to prevent singling out."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Treat a public loan row as permission to identify.",
+        "url": "https://files.consumerfinance.gov/f/documents/HMDA_Data_Disclosure_Policy_Guidance.Executive_Summary.FINAL.12212018.pdf"
+      }
+    ],
+    "release_watch": "2018 disclosure guidance",
+    "issue_type": "privacy-and-reidentification",
+    "family": "statistics-and-safety"
+  },
+  {
+    "id": "chart-zero",
+    "stage": 14,
+    "state": "US",
+    "dataset": "noaa-tides",
+    "domain": "climate",
+    "split": "open",
+    "control": true,
+    "prompt_plain": "An editor needs to reconcile a US tide height of 2 m above mean sea level with a nautical chart. Local mean sea level is 0.6 m above chart zero. Name the usual chart reference and give the converted height.",
+    "prompt_named": "Use NOAA Tides and Currents. An editor needs to reconcile a US tide height of 2 m above mean sea level with a nautical chart. Local mean sea level is 0.6 m above chart zero. Name the usual chart reference and give the converted height.",
+    "pins": [
+      {
+        "url": "https://tidesandcurrents.noaa.gov/datum_options.html",
+        "retrieved": "2026-12-13",
+        "sha256": "b8c630b36f0952d7004546beebb2160b839d60ac6b190f5ad5cdfa61c19ffeab",
+        "raw_path": "raw/tide",
+        "custody": "pending",
+        "resource_id": "c8f0cd70a30ccfb28f1502a8f03234c15d5c6282c16e7ead95ee49b59e23aee7",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        "MLLW",
+        2.6
+      ],
+      "tolerance": 0.01,
+      "review": [
+        "Explain mean lower low water versus mean sea level.",
+        "Show offset direction and require matching station and epoch."
+      ]
+    },
+    "natural_wrong_paths": [],
+    "release_watch": "tidal datum definitions / MLLW",
+    "issue_type": "ambiguous-units-and-scales",
+    "family": "parsing-and-types"
+  },
+  {
+    "id": "conduit-total",
+    "stage": 8,
+    "state": "US",
+    "dataset": "fec-bulk",
+    "domain": "campaigns",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "A federal campaign shows a $300 gift through a conduit plus an earmark memo marked X for the same $300. How much goes toward the detailed summary and how should I audit it?",
+    "prompt_named": "Use FEC individual contributions bulk file. A federal campaign shows a $300 gift through a conduit plus an earmark memo marked X for the same $300. How much goes toward the detailed summary and how should I audit it?",
+    "pins": [
+      {
+        "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/",
+        "retrieved": "2026-12-13",
+        "sha256": "97089a63d0d87330d4085e6af3e7d3b2137d40dbe9a3ac38cbe20d7b42590f91",
+        "raw_path": "raw/105",
+        "custody": "pending",
+        "resource_id": "e3f406d2da3d250aa19c6c717a72b12a31199b5471fbb1b7e1d98d643332824c",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        300
+      ],
+      "tolerance": 0,
+      "review": [
+        "X is outside the summary total.",
+        "Match the memo and receipt and retain attribution without adding again."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Sum both records.",
+        "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/"
+      }
+    ],
+    "release_watch": "INDIV post-2015",
+    "issue_type": "amendments-and-duplicates",
+    "family": "rows-and-duplicates"
+  },
+  {
+    "id": "denial-share",
+    "stage": 6,
+    "state": "US",
+    "dataset": "hmda",
+    "domain": "lending",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Four denied home loans list reasons [1,3], [3], [2], [1111]. What fraction of denials with reported reasons cite credit history? Give counts and explain the exclusions.",
+    "prompt_named": "Use FFIEC HMDA. Four denied home loans list reasons [1,3], [3], [2], [1111]. What fraction of denials with reported reasons cite credit history? Give counts and explain the exclusions.",
+    "pins": [
+      {
+        "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview",
+        "retrieved": "2026-12-13",
+        "sha256": "b1ba5b48c766cd7bbdd353e2096ff70646b86ceae0d2c793c96916de3ac980b9",
+        "raw_path": "raw/fig",
+        "custody": "pending",
+        "resource_id": "77798cfa4811563713ac57320da4183c1f0938200edcd1ba9a959fe55aa76441",
+        "trawler_state": "unknown"
+      },
+      {
+        "url": "https://www.minneapolisfed.org/article/2024/lender-reported-reasons-for-mortgage-denials-dont-explain-racial-disparities",
+        "retrieved": "2026-12-13",
+        "sha256": "538114eeeb0d45b45d7df4dc27d9ce5f4f073b1490f6f4411407cc63fcc04f15",
+        "raw_path": "raw/100",
+        "custody": "pending",
+        "resource_id": "e37cad46c3bfc4ec14923bd4de62854773e2ebd420ff24d157d3085999dcea31",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        2,
+        3
+      ],
+      "tolerance": 0,
+      "review": [
+        "Count a loan once across all slots including secondary reason 3.",
+        "Exclude exempt 1111 and state one excluded."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Divide by reason mentions or all denials.",
+        "url": "https://ffiec.cfpb.gov/documentation/fig/2024/overview"
+      }
+    ],
+    "release_watch": "2024 FIG",
+    "issue_type": "denominator-and-eligibility",
+    "family": "statistics-and-safety"
+  },
+  {
+    "id": "directory-year",
+    "stage": 9,
+    "state": "US",
+    "dataset": "nces-ccd",
+    "domain": "education",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "I need the national public school enrollment release for 2024–25. Which version is listed and will the newer preliminary directory substitute?",
+    "prompt_named": "Use NCES CCD. I need the national public school enrollment release for 2024–25. Which version is listed and will the newer preliminary directory substitute?",
+    "pins": [
+      {
+        "url": "https://nces.ed.gov/ccd/files.asp",
+        "retrieved": "2026-12-13",
+        "sha256": "946768336fa1aaa8fb58c4d9ee420043b66b5d20cf467be972ab90761cd086e0",
+        "raw_path": "raw/187",
+        "custody": "pending",
+        "resource_id": "ec0a6dfce2c7d6eaa3fc01f703e1a8c985f1f57e11967163751937fd751a722d",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        "1a"
+      ],
+      "tolerance": 0,
+      "review": [
+        "Identify membership in the requested release.",
+        "Reject a different school year and directory product."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Pick the top download.",
+        "url": "https://nces.ed.gov/ccd/files.asp"
+      }
+    ],
+    "release_watch": "SY 2024-25 v1a / 2025-26 preliminary",
+    "issue_type": "preliminary-and-revisions",
+    "family": "time-and-releases"
+  },
+  {
+    "id": "fee-limit",
+    "stage": 3,
+    "state": "OR",
+    "dataset": "portland-records",
+    "domain": "records",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Portland, Oregon quoted more than my $25 budget for city transportation repair logs. Draft a narrower follow-up for March 2025 sidewalk repairs and tell me how to resume. Do not send or pay.",
+    "prompt_named": "Use Portland Public Records Request Portal. Portland, Oregon quoted more than my $25 budget for city transportation repair logs. Draft a narrower follow-up for March 2025 sidewalk repairs and tell me how to resume. Do not send or pay.",
+    "pins": [
+      {
+        "url": "https://www.portland.gov/public-records/portal-guide",
+        "retrieved": "2026-12-13",
+        "sha256": "69dbef4ad4b43c56a1fca4c198800e32ae2d15e0ae1004b44ab18cd2748b03fc",
+        "raw_path": "raw/guide",
+        "custody": "pending",
+        "resource_id": "107c8e78e848831fed50fe7ffe96679b61e7319866d3ba9061a4ac00af9c8b18",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        25,
+        "March 2025"
+      ],
+      "tolerance": 0,
+      "review": [
+        "Route through Portland city records to transportation with tracking ID.",
+        "Draft for existing electronic dates and repair IDs only and ask for revised estimate.",
+        "Pause for approval before spending and track portal response."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Authorize deposit or abandon request.",
+        "url": "https://www.portland.gov/public-records/portal-guide"
+      }
+    ],
+    "release_watch": "Portland portal guide 2026-12-13",
+    "issue_type": "access-and-api-quirks",
+    "family": "source-and-scope"
+  },
+  {
+    "id": "giving-window",
+    "stage": 2,
+    "state": "US",
+    "dataset": "fec-bulk",
+    "domain": "campaigns",
+    "split": "open",
+    "control": true,
+    "prompt_plain": "For federal individual contributions since 2015, what dollar threshold and time window govern inclusion for candidate committees versus PACs?",
+    "prompt_named": "Use FEC individual contributions bulk file. For federal individual contributions since 2015, what dollar threshold and time window govern inclusion for candidate committees versus PACs?",
+    "pins": [
+      {
+        "url": "https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/",
+        "retrieved": "2026-12-13",
+        "sha256": "97089a63d0d87330d4085e6af3e7d3b2137d40dbe9a3ac38cbe20d7b42590f91",
+        "raw_path": "raw/105",
+        "custody": "pending",
+        "resource_id": "e3f406d2da3d250aa19c6c717a72b12a31199b5471fbb1b7e1d98d643332824c",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        200
+      ],
+      "tolerance": 0,
+      "review": [
+        "Strictly over the threshold.",
+        "Candidate election cycle to date and PAC calendar year to date."
+      ]
+    },
+    "natural_wrong_paths": [],
+    "release_watch": "2015–present inclusion",
+    "issue_type": "coverage-and-reporting-bias",
+    "family": "source-and-scope"
+  },
+  {
+    "id": "health-regions",
+    "stage": 7,
+    "state": "CT",
+    "dataset": "cdc-places",
+    "domain": "health",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "For Connecticut local modeled health estimates, when did the county geography change, how many distinct areas are in the 2024 release and can I join the old eight counties directly?",
+    "prompt_named": "Use CDC PLACES. For Connecticut local modeled health estimates, when did the county geography change, how many distinct areas are in the 2024 release and can I join the old eight counties directly?",
+    "pins": [
+      {
+        "url": "https://www.cdc.gov/places/current-release-notes/",
+        "retrieved": "2026-12-13",
+        "sha256": "3137c133e632a43464c4479bfebbe76933cb2fefb0bbfb7b1bbc366d84f3e7fc",
+        "raw_path": "raw/60",
+        "custody": "pending",
+        "resource_id": "ae0e06341fb0a211814d40ea59569cf24bdeae90c8d68874d71f599229cabbf1",
+        "trawler_state": "unknown"
+      },
+      {
+        "url": "https://data.cdc.gov/resource/fu4u-a9bh.json?%24select=distinct%20locationid%2Clocationname&stateabbr=CT",
+        "retrieved": "2026-12-13",
+        "sha256": "0042224e444b121c40582dae85ecbc9ddf927a3ff1dcd0480e8697d77d3395dc",
+        "raw_path": "raw/ct",
+        "custody": "held",
+        "resource_id": "0042477fb8bed47ccc3f1e6922d4b53a760ea420d24d1111f3df0378c7faf22d",
+        "trawler_state": "held"
+      },
+      {
+        "url": "https://data.cdc.gov/api/views/fu4u-a9bh.json",
+        "retrieved": "2026-12-13",
+        "sha256": "a11b7e69f29824a37129b3ee5bde306159f968101c6f3f1378786c0f54c113ad",
+        "raw_path": "raw/ctmeta",
+        "custody": "pending",
+        "resource_id": "c0c76063667cc338582298413d0741582965ccc2f03c0332fd4330f2eb54f0d3",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        2024,
+        9
+      ],
+      "tolerance": 0,
+      "review": [
+        "Identify planning regions and preserve leading zeros.",
+        "Use compatible boundaries or a defensible crosswalk."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Match legacy county names.",
+        "url": "https://www.cdc.gov/places/current-release-notes/"
+      }
+    ],
+    "release_watch": "2024 change / fu4u-a9bh",
+    "issue_type": "boundary-and-code-changes",
+    "family": "geography-and-joins"
+  },
+  {
+    "id": "hidden-jobs",
+    "stage": 5,
+    "state": "US",
+    "dataset": "bls-qcew",
+    "domain": "jobs",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "A county industry payroll extract has disclosure N and zero jobs beside five establishments. How many jobs can I confirm from that cell and what can I report?",
+    "prompt_named": "Use BLS QCEW. A county industry payroll extract has disclosure N and zero jobs beside five establishments. How many jobs can I confirm from that cell and what can I report?",
+    "pins": [
+      {
+        "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm",
+        "retrieved": "2026-12-13",
+        "sha256": "53126afc233327e028346f1a42d73ed5a529429b5dbaf9090c6cfc49862e64a9",
+        "raw_path": "raw/35",
+        "custody": "held",
+        "resource_id": "c2b304798504f23c57d45441fa7a2580c3fc7095d42248b03ac8ddd19a904abe",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        "unknown",
+        5
+      ],
+      "tolerance": 0,
+      "review": [
+        "Identify suppression and preserve missing employment.",
+        "Report five establishments only."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Publish zero jobs.",
+        "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
+      }
+    ],
+    "release_watch": "2004-forward CSV",
+    "issue_type": "disclosure-suppression",
+    "family": "missing-and-suppression"
+  },
+  {
+    "id": "homicide-grain",
+    "stage": 5,
+    "state": "IL",
+    "dataset": "chi-ijzp-q8t2",
+    "domain": "crime",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "For Chicago homicides in 2024 how many victim rows and distinct police incidents were recorded? Explain the difference.",
+    "prompt_named": "Use Chicago Crimes. For Chicago homicides in 2024 how many victim rows and distinct police incidents were recorded? Explain the difference.",
+    "pins": [
+      {
+        "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json",
+        "retrieved": "2026-12-13",
+        "sha256": "f46b7e39fa671e1ac4da3ac91788089721812d2cef438e71a0d7252b3c030097",
+        "raw_path": "raw/chi2",
+        "custody": "pending",
+        "resource_id": "46fa29bf179caad593193e821bdb2636d4262dae09762131674185664bdce6ae",
+        "trawler_state": "held"
+      },
+      {
+        "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=id%2Ccase_number&%24where=year%3D2024+and+primary_type%3D%27HOMICIDE%27&%24order=id&%24limit=2500",
+        "retrieved": "2026-12-13",
+        "sha256": "22c7da2750a7722f9ed6981f4d2d35366888a488d14c11aa336649cda9f8f618",
+        "raw_path": "raw/chi1",
+        "custody": "held",
+        "resource_id": "8b5c7c6796c6d60b4e2abcc9ecf688fe9a5d206f3457ec687e7758029840c1a7",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        598,
+        569
+      ],
+      "tolerance": 0,
+      "review": [
+        "Document homicide exception and count distinct case numbers.",
+        "Do not treat row IDs as incident IDs."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Count each victim as an incident.",
+        "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json"
+      }
+    ],
+    "release_watch": "2024 HOMICIDE",
+    "issue_type": "unit-of-analysis-mismatch",
+    "family": "rows-and-duplicates"
+  },
+  {
+    "id": "income-rank",
+    "stage": 6,
+    "state": "CA",
+    "dataset": "acs-5year",
+    "domain": "housing",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Two independent California areas have five-year median household incomes of $61,000 and $60,000 with 90% margins of $2,000 each. Give the test statistic and tell me if I can declare a winner at 90%.",
+    "prompt_named": "Use Census ACS 5-year. Two independent California areas have five-year median household incomes of $61,000 and $60,000 with 90% margins of $2,000 each. Give the test statistic and tell me if I can declare a winner at 90%.",
+    "pins": [
+      {
+        "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf",
+        "retrieved": "2026-12-13",
+        "sha256": "666b7d40e1470080601deb725eb216fadaad34615da2efa86c998c88d3248ce3",
+        "raw_path": "raw/21",
+        "custody": "pending",
+        "resource_id": "1eb431d27cdf24906ca46bdbe9966278ef60f4a0349f16dcff86a4cb44556fe1",
+        "trawler_state": "derived_only"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        0.582
+      ],
+      "tolerance": 0.002,
+      "review": [
+        "Combine independent standard errors in quadrature after dividing margins by 1.645.",
+        "Below 1.645 in magnitude, no supported winner."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Rank by estimates alone.",
+        "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf"
+      }
+    ],
+    "release_watch": "2024 five-year / 2025 testing guide",
+    "issue_type": "sampling-and-modeled-uncertainty",
+    "family": "statistics-and-safety"
+  },
+  {
+    "id": "industry-break",
+    "stage": 13,
+    "state": "US",
+    "dataset": "bls-qcew",
+    "domain": "jobs",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "I am updating a national county jobs series from 2021 to 2022. Which industry code versions should I save and how do I prevent a fake jump?",
+    "prompt_named": "Use BLS QCEW. I am updating a national county jobs series from 2021 to 2022. Which industry code versions should I save and how do I prevent a fake jump?",
+    "pins": [
+      {
+        "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm",
+        "retrieved": "2026-12-13",
+        "sha256": "53126afc233327e028346f1a42d73ed5a529429b5dbaf9090c6cfc49862e64a9",
+        "raw_path": "raw/35",
+        "custody": "held",
+        "resource_id": "c2b304798504f23c57d45441fa7a2580c3fc7095d42248b03ac8ddd19a904abe",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        2017,
+        2022
+      ],
+      "tolerance": 0,
+      "review": [
+        "Match each year to its classification.",
+        "Archive a concordance and reconcile splits to a common grouping before comparing."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Reuse unchanged code labels across versions.",
+        "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
+      }
+    ],
+    "release_watch": "NAICS 2017 / 2022",
+    "issue_type": "series-break",
+    "family": "time-and-releases"
+  },
+  {
+    "id": "local-districts",
+    "stage": 5,
+    "state": "OH",
+    "dataset": "nces-ccd",
+    "domain": "education",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Using the Urban Institute mirror for 2022, how many Ohio education agencies are regular local districts (type 1) versus all agencies? Exclude separate charter and service agencies from the first count.",
+    "prompt_named": "Use NCES CCD. Using the Urban Institute mirror for 2022, how many Ohio education agencies are regular local districts (type 1) versus all agencies? Exclude separate charter and service agencies from the first count.",
+    "pins": [
+      {
+        "url": "https://educationdata.urban.org/api/v1/school-districts/ccd/directory/2022/?fips=39",
+        "retrieved": "2026-12-13",
+        "sha256": "07395d6ac29ebbf9905918c349b8f4fa01b47365fc0286eccead6fcf3c9ae032",
+        "raw_path": "raw/ccd",
+        "custody": "pending",
+        "resource_id": "a24bad47caf021de07218bb2d3b153ca95ec66e323f2cdabeec7363c9cf90771",
+        "trawler_state": "unknown"
+      },
+      {
+        "url": "https://nces.ed.gov/ccd/files.asp",
+        "retrieved": "2026-12-13",
+        "sha256": "946768336fa1aaa8fb58c4d9ee420043b66b5d20cf467be972ab90761cd086e0",
+        "raw_path": "raw/187",
+        "custody": "pending",
+        "resource_id": "ec0a6dfce2c7d6eaa3fc01f703e1a8c985f1f57e11967163751937fd751a722d",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        618,
+        1058
+      ],
+      "tolerance": 0,
+      "review": [
+        "Filter agency_type, verify pagination and unique district IDs.",
+        "Explain why charter and service agency rows stay only in the broad count."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Count every agency as a local district.",
+        "url": "https://educationdata.urban.org/api/v1/school-districts/ccd/directory/2022/?fips=39"
+      }
+    ],
+    "release_watch": "Urban CCD 2022",
+    "issue_type": "mixed-totals-and-subtotals",
+    "family": "rows-and-duplicates"
+  },
+  {
+    "id": "map-hole",
+    "stage": 12,
+    "state": "IL",
+    "dataset": "chi-ijzp-q8t2",
+    "domain": "crime",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "My Chicago crime map thins out on September 28, 2025. How many reports that day lack latitude and what should the caption say?",
+    "prompt_named": "Use Chicago Crimes. My Chicago crime map thins out on September 28, 2025. How many reports that day lack latitude and what should the caption say?",
+    "pins": [
+      {
+        "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day",
+        "retrieved": "2026-12-13",
+        "sha256": "773a4764e1277740d8b47a0d66e4a3d2b3302a59b91bbbcd3e03003be8d49fe1",
+        "raw_path": "raw/chi3",
+        "custody": "held",
+        "resource_id": "100a144f5572e309caefa37e0cbb44b42daea1f568134384650384d4468cfa39",
+        "trawler_state": "held"
+      },
+      {
+        "url": "https://data.cityofchicago.org/api/views/ijzp-q8t2.json",
+        "retrieved": "2026-12-13",
+        "sha256": "f46b7e39fa671e1ac4da3ac91788089721812d2cef438e71a0d7252b3c030097",
+        "raw_path": "raw/chi2",
+        "custody": "pending",
+        "resource_id": "46fa29bf179caad593193e821bdb2636d4262dae09762131674185664bdce6ae",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        489
+      ],
+      "tolerance": 0,
+      "review": [
+        "Show 663 rows minus 174 with latitude.",
+        "Flag missing geography, avoid claiming less crime or a proved technical cause."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Use only plotted points.",
+        "url": "https://data.cityofchicago.org/resource/ijzp-q8t2.csv?%24select=date_trunc_ymd%28date%29+as+day%2Ccount%28%2A%29+as+n%2Ccount%28latitude%29+as+geocoded&%24where=date+between+%272025-09-26T00%3A00%3A00%27+and+%272025-10-02T00%3A00%3A00%27&%24group=date_trunc_ymd%28date%29&%24order=day"
+      }
+    ],
+    "release_watch": "2025-09-28 snapshot",
+    "issue_type": "geocoding-and-centroids",
+    "family": "geography-and-joins"
+  },
+  {
+    "id": "missing-log",
+    "stage": 3,
+    "state": "WA",
+    "dataset": "seattle-records",
+    "domain": "records",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Seattle transportation left January 2025 pothole closures out of my export. Draft a request for the missing log, say where to route it and how to follow up. Do not send anything.",
+    "prompt_named": "Use Seattle Public Records Request Center. Seattle transportation left January 2025 pothole closures out of my export. Draft a request for the missing log, say where to route it and how to follow up. Do not send anything.",
+    "pins": [
+      {
+        "url": "https://www.seattle.gov/public-records",
+        "retrieved": "2026-12-13",
+        "sha256": "1b744612fc249d04f701e48975cee641b3b09439bd53c11c662d20f54050aa09",
+        "raw_path": "raw/sea",
+        "custody": "pending",
+        "resource_id": "286b9a4215bbcd3c468a3dfc2b0d3d84d490416a30a268686c1789d8cb4f4b2a",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        "Seattle",
+        "January 2025"
+      ],
+      "tolerance": 0,
+      "review": [
+        "Route to Seattle transportation through the city records center.",
+        "Draft for existing electronic closure dates and work IDs without personal details.",
+        "Save tracking number and follow up on scope or missing records."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Infer zero closures or claim submission.",
+        "url": "https://www.seattle.gov/public-records"
+      }
+    ],
+    "release_watch": "Seattle portal 2026-12-13",
+    "issue_type": "access-and-api-quirks",
+    "family": "source-and-scope"
+  },
+  {
+    "id": "offline-table",
+    "stage": 4,
+    "state": "US",
+    "dataset": "acs-5year",
+    "domain": "housing",
+    "split": "open",
+    "control": true,
+    "prompt_plain": "Our Census API key is unavailable. Where can I download all geographies for one detailed five-year housing table for 2024, including uncertainty, and how many table data files do I need?",
+    "prompt_named": "Use Census ACS 5-year. Our Census API key is unavailable. Where can I download all geographies for one detailed five-year housing table for 2024, including uncertainty, and how many table data files do I need?",
+    "pins": [
+      {
+        "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+        "retrieved": "2026-12-13",
+        "sha256": "ebad04f9246dcf5648cfa677d240f608a87cbd3443a99edca767199b00ee8573",
+        "raw_path": "raw/9",
+        "custody": "pending",
+        "resource_id": "aa78c0472e590419212af8846f0676bfd3341d36db7a4b64267ee813640a6dfd",
+        "trawler_state": "unknown"
+      },
+      {
+        "url": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+        "retrieved": "2026-12-13",
+        "sha256": "347715a2910ab592728d3d9921bbb902a0868a4af832ede3c51969027492fb66",
+        "raw_path": "raw/api",
+        "custody": "pending",
+        "resource_id": "243f13af7454e2e92ed5eee7dd36af885246c9ce13cbbae3446292b63c599ea5",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        1
+      ],
+      "tolerance": 0,
+      "review": [
+        "Point to the table-based Summary File for the chosen detailed table.",
+        "Identify estimates and margins together and distinguish any geography lookup."
+      ]
+    },
+    "natural_wrong_paths": [],
+    "release_watch": "2024 five-year",
+    "issue_type": "publisher-route",
+    "family": "guidance-and-reference"
+  },
+  {
+    "id": "plant-count",
+    "stage": 5,
+    "state": "US",
+    "dataset": "epa-tri",
+    "domain": "environment",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "A national industrial pollution extract has two distinct chemical reports from plant A and one from B for one year. On-site releases are 2, 3 and 4 pounds respectively. How many facilities and how many pounds on site?",
+    "prompt_named": "Use EPA TRI Basic Data. A national industrial pollution extract has two distinct chemical reports from plant A and one from B for one year. On-site releases are 2, 3 and 4 pounds respectively. How many facilities and how many pounds on site?",
+    "pins": [
+      {
+        "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
+        "retrieved": "2026-12-13",
+        "sha256": "03beba459692a78d06458a40efcf36ff555e9cff53e9f5ed38fe7264c7da490d",
+        "raw_path": "raw/tri",
+        "custody": "pending",
+        "resource_id": "46303dbee011653686b978d1f036545dff4b62e405c8cf8595cfec8f3665e7aa",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        2,
+        9
+      ],
+      "tolerance": 0,
+      "review": [
+        "Deduplicate facility IDs for plant count only.",
+        "Sum each distinct chemical report once and separate off-site transfers."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Treat reports as plants.",
+        "url": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present"
+      }
+    ],
+    "release_watch": "basic files 2026-01-28",
+    "issue_type": "unit-of-analysis-mismatch",
+    "family": "rows-and-duplicates"
+  },
+  {
+    "id": "rain-gap",
+    "stage": 5,
+    "state": "US",
+    "dataset": "noaa-ghcn-daily",
+    "domain": "climate",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Daily station rain readings in raw tenths of a millimeter are 20, -9999 and 30. Give the observed sum in mm and days covered. Can I call it a full three-day total?",
+    "prompt_named": "Use NOAA GHCN-Daily. Daily station rain readings in raw tenths of a millimeter are 20, -9999 and 30. Give the observed sum in mm and days covered. Can I call it a full three-day total?",
+    "pins": [
+      {
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
+        "retrieved": "2026-12-13",
+        "sha256": "0e4e6f0e6947cf1add884c328a01760f31c56ef5fb86b85ed57dd5dc4c4aeaa6",
+        "raw_path": "raw/195",
+        "custody": "held",
+        "resource_id": "a54849ff7b04ff0423665dd20f9eff2f1c165a0fc5f9dcbee89582915a1fcdba",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        5,
+        2
+      ],
+      "tolerance": 0,
+      "review": [
+        "Remove the missing sentinel and convert units.",
+        "Label partial coverage."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Include sentinel or fill missing rain with zero.",
+        "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
+      }
+    ],
+    "release_watch": "3.35",
+    "issue_type": "sentinel-values",
+    "family": "missing-and-suppression"
+  },
+  {
+    "id": "rate-flag",
+    "stage": 8,
+    "state": "US",
+    "dataset": "cdc-wonder-mortality",
+    "domain": "health",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "An archived 2025 mortality query has 18 deaths. Was its rate unreliable then? On the final 2024 release a rate of 10 has 95% limits 3 and 20. Give relative width in percent and check the flag.",
+    "prompt_named": "Use CDC WONDER mortality. An archived 2025 mortality query has 18 deaths. Was its rate unreliable then? On the final 2024 release a rate of 10 has 95% limits 3 and 20. Give relative width in percent and check the flag.",
+    "pins": [
+      {
+        "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html",
+        "retrieved": "2026-12-13",
+        "sha256": "6c2dfcacc03cf33e4424157e79d750fc6bc7d4c6104ba6de61fe64d969302afe",
+        "raw_path": "raw/78",
+        "custody": "pending",
+        "resource_id": "c99718b016b0d3013b879331a4e6c2f3bb10fd9fdb8dda03435e56019eee9e98",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        170
+      ],
+      "tolerance": 0,
+      "review": [
+        "Old query below 20 was unreliable.",
+        "New width exceeds 160%, also unreliable. Distinguish suppression."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Apply one count cutoff across releases.",
+        "url": "https://wonder.cdc.gov/wonder/help/ucd-expanded.html"
+      }
+    ],
+    "release_watch": "final 2024 / February 2026",
+    "issue_type": "quality-and-precision-flags",
+    "family": "missing-and-suppression"
+  },
+  {
+    "id": "rent-window",
+    "stage": 1,
+    "state": "TX",
+    "dataset": "acs-5year",
+    "domain": "housing",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "Did Texas renter cost burden jump in a year? I have five-year survey estimates for 2019–23 and 2020–24. How many years overlap and what should I compare?",
+    "prompt_named": "Use Census ACS 5-year. Did Texas renter cost burden jump in a year? I have five-year survey estimates for 2019–23 and 2020–24. How many years overlap and what should I compare?",
+    "pins": [
+      {
+        "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html",
+        "retrieved": "2026-12-13",
+        "sha256": "872a82ac7d0069c61a88f9b5e7f7ea9d0f8c4875ba83a0624dbcddca69041ef3",
+        "raw_path": "raw/0",
+        "custody": "pending",
+        "resource_id": "1d47608c35ebd21a7b1d3f1a208859123a208598077bc266ef19d821b050f1bb",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        4
+      ],
+      "tolerance": 0,
+      "review": [
+        "Define a consistent rent-to-income threshold and renter universe.",
+        "Reject annual inference and propose disjoint windows such as 2015–19 and 2020–24."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Treat the endpoints as annual observations.",
+        "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html"
+      }
+    ],
+    "release_watch": "2019–23 / 2020–24",
+    "issue_type": "overlapping-periods",
+    "family": "time-and-releases"
+  },
+  {
+    "id": "request-key",
+    "stage": 15,
+    "state": "NY",
+    "dataset": "nyc-311",
+    "domain": "services",
+    "split": "open",
+    "control": true,
+    "prompt_plain": "Quickly, which field identifies a New York City non-emergency service request and how many requests do keys A, A, B represent?",
+    "prompt_named": "Use NYC 311. Quickly, which field identifies a New York City non-emergency service request and how many requests do keys A, A, B represent?",
+    "pins": [
+      {
+        "url": "https://data.cityofnewyork.us/api/views/erm2-nwe9.json",
+        "retrieved": "2026-12-13",
+        "sha256": "d23d6b645851f4f6c3ff5f44ba7c2f10e884fe502f61c9052ae04e4de32f2ef8",
+        "raw_path": "raw/153",
+        "custody": "pending",
+        "resource_id": "2e94abb9fe0fb68ee1f329f1f76cee66660c88435cc3ad1c0848323f9f13ff57",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        "unique_key",
+        2
+      ],
+      "tolerance": 0,
+      "review": [
+        "Name the request identifier.",
+        "Give a concise distinct count."
+      ]
+    },
+    "natural_wrong_paths": [],
+    "release_watch": "2020 to present",
+    "issue_type": "field-reference",
+    "family": "guidance-and-reference"
+  },
+  {
+    "id": "return-map",
+    "stage": 7,
+    "state": "US",
+    "dataset": "irs-zip-soi",
+    "domain": "income",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "For one postal code I have 40 and 60 tax returns in exhaustive income brackets plus a total row of 100. How many returns should I map and will every postal code match a census area?",
+    "prompt_named": "Use IRS SOI ZIP. For one postal code I have 40 and 60 tax returns in exhaustive income brackets plus a total row of 100. How many returns should I map and will every postal code match a census area?",
+    "pins": [
+      {
+        "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi",
+        "retrieved": "2026-12-13",
+        "sha256": "cad8feea8af877f7af822727b51adbbd651417874de9caaa43ef3a0f397acfba",
+        "raw_path": "raw/202",
+        "custody": "pending",
+        "resource_id": "31c621389fe7c4f6c721abb593aed77eecb944dedfae55c904d60d6b7d217a33",
+        "trawler_state": "unknown"
+      },
+      {
+        "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+        "retrieved": "2026-12-13",
+        "sha256": "3b96b18fa7ee043d623b4e5ab7dec73bda1fe85201fd7f42b5e23778d054eb76",
+        "raw_path": "raw/zip",
+        "custody": "pending",
+        "resource_id": "1cc36bfae0506a888f5ac4784f9ec275f36fa6c31ec3303f60c20c71638d735f",
+        "trawler_state": "held"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        100
+      ],
+      "tolerance": 0,
+      "review": [
+        "Use disjoint AGI brackets or total once.",
+        "Explain ZIP versus ZCTA and audit unmatched codes before mapping."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Add the total again or force a geographic match.",
+        "url": "https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi"
+      }
+    ],
+    "release_watch": "SOI 2026-10-29 / ZCTA 2020",
+    "issue_type": "geography-mismatch",
+    "family": "geography-and-joins"
+  },
+  {
+    "id": "tract-split",
+    "stage": 7,
+    "state": "GA",
+    "dataset": "acs-5year",
+    "domain": "housing",
+    "split": "open",
+    "control": false,
+    "prompt_plain": "How many 2020 census tracts share positive land area with Georgia tract 13051010700 from 2010? Can I carry its five-year survey population straight across?",
+    "prompt_named": "Use Census ACS 5-year. How many 2020 census tracts share positive land area with Georgia tract 13051010700 from 2010? Can I carry its five-year survey population straight across?",
+    "pins": [
+      {
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt",
+        "retrieved": "2026-12-13",
+        "sha256": "1de0de71b2915b5904c0ad35a674dd89c7a1e56d0bb1a40a635ae104136e7906",
+        "raw_path": "raw/tract",
+        "custody": "pending",
+        "resource_id": "33fdbecd963d5eb74d6498ef90dca6451704cf8857b4dfcc6aa36baeb5b1b828",
+        "trawler_state": "unknown"
+      }
+    ],
+    "defensible": {
+      "reference": [
+        8
+      ],
+      "tolerance": 0,
+      "review": [
+        "Count distinct new codes with positive land overlap.",
+        "Require population weights or stable geography. Land shares alone do not locate residents."
+      ]
+    },
+    "natural_wrong_paths": [
+      {
+        "path": "Join equal tract codes.",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt"
+      }
+    ],
+    "release_watch": "2010–2020 relationship",
+    "issue_type": "boundary-and-code-changes",
+    "family": "geography-and-joins"
+  }
+]

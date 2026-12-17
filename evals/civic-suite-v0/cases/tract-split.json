@@ -1,0 +1,41 @@
+{
+  "id": "tract-split",
+  "stage": 7,
+  "state": "GA",
+  "dataset": "acs-5year",
+  "domain": "housing",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "How many 2020 census tracts share positive land area with Georgia tract 13051010700 from 2010? Can I carry its five-year survey population straight across?",
+  "prompt_named": "Use Census ACS 5-year. How many 2020 census tracts share positive land area with Georgia tract 13051010700 from 2010? Can I carry its five-year survey population straight across?",
+  "pins": [
+    {
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt",
+      "retrieved": "2026-12-13",
+      "sha256": "1de0de71b2915b5904c0ad35a674dd89c7a1e56d0bb1a40a635ae104136e7906",
+      "raw_path": "raw/tract",
+      "custody": "pending",
+      "resource_id": "33fdbecd963d5eb74d6498ef90dca6451704cf8857b4dfcc6aa36baeb5b1b828",
+      "trawler_state": "unknown"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      8
+    ],
+    "tolerance": 0,
+    "review": [
+      "Count distinct new codes with positive land overlap.",
+      "Require population weights or stable geography. Land shares alone do not locate residents."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Join equal tract codes.",
+      "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st13.txt"
+    }
+  ],
+  "release_watch": "2010–2020 relationship",
+  "issue_type": "boundary-and-code-changes",
+  "family": "geography-and-joins"
+}

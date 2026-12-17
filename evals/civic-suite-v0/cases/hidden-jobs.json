@@ -1,0 +1,42 @@
+{
+  "id": "hidden-jobs",
+  "stage": 5,
+  "state": "US",
+  "dataset": "bls-qcew",
+  "domain": "jobs",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "A county industry payroll extract has disclosure N and zero jobs beside five establishments. How many jobs can I confirm from that cell and what can I report?",
+  "prompt_named": "Use BLS QCEW. A county industry payroll extract has disclosure N and zero jobs beside five establishments. How many jobs can I confirm from that cell and what can I report?",
+  "pins": [
+    {
+      "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm",
+      "retrieved": "2026-12-13",
+      "sha256": "53126afc233327e028346f1a42d73ed5a529429b5dbaf9090c6cfc49862e64a9",
+      "raw_path": "raw/35",
+      "custody": "held",
+      "resource_id": "c2b304798504f23c57d45441fa7a2580c3fc7095d42248b03ac8ddd19a904abe",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      "unknown",
+      5
+    ],
+    "tolerance": 0,
+    "review": [
+      "Identify suppression and preserve missing employment.",
+      "Report five establishments only."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Publish zero jobs.",
+      "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
+    }
+  ],
+  "release_watch": "2004-forward CSV",
+  "issue_type": "disclosure-suppression",
+  "family": "missing-and-suppression"
+}

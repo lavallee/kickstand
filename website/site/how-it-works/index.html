@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Kickstand Works · Collective Intelligence for Civic Data</title>
+<meta name="description" content="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
+<link rel="canonical" href="https://kickstand.fyi/how-it-works/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/how-it-works.md">
+<meta property="og:title" content="How Kickstand Works · Collective Intelligence for Civic Data">
+<meta property="og:description" content="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
+<meta property="og:url" content="https://kickstand.fyi/how-it-works/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../v2.css">
+
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../how-it-works/" aria-current="page">How it works</a> <a href="../datasets/">Datasets</a> <a href="../receipt/">Show-your-work</a> <a href="../evals/">Open Evals</a> <a href="../contribute/">Contribute</a> <a href="../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Collective intelligence for civic data · How it works</p>
+  <h1>How shared civic-data knowledge makes every AI tool safer.</h1>
+  <p class="v2-lead">People who work with government datasets learn the same hard lessons over and over. Kickstand is a community-maintained pool of cited dataset caveats, plain show-your-work checks, and open benchmarks that plug straight into the AI tools journalists, policy analysts, and civic developers already use.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../contribute/">Contribute a caveat</a>
+    <a class="v2-link-quiet" href="../start.html">Setup &amp; install</a>
+    <a class="v2-link-quiet" href="../datasets/">Browse 18 datasets</a>
+    <a class="v2-link-quiet" href="../how-it-works.md">Plain Markdown (.md)</a>
+  </div>
+</div></header>
+
+<main class="v2-wrap">
+  <section class="v2-section" id="why">
+    <h2>1. Why pool this knowledge in public?</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>People already know the pitfalls—just not where AI tools look</h3>
+        <p>Government agencies and veteran data journalists already document why raw public files mislead: why a zero in BLS QCEW can mean a suppressed cell, why overlapping 5-year Census ACS windows can’t be subtracted, or why Connecticut’s county FIPS codes broke in 2024. Those notes usually sit in separate PDFs, codebooks, and release memos—rarely next to the CSV an AI agent downloads.</p>
+        <p>When a reporter or analyst asks an AI tool a plain-English question, the model often grabs a convenient secondary site, aggregator, or sibling city table and returns a polished, confident wrong answer.</p>
+      </div>
+      <div>
+        <h3>Polished AI output hides silent statistical errors</h3>
+        <p>Even careful reporters and policy analysts can miss silent flaws in AI-generated data work when the output hides which file, filter, denominator, or margin of error was used. In our open development benchmark (<code>civic-suite-v0</code>, 24 cases on Codex CLI’s <code>gpt-6.1-sol</code>), asking in plain English cut bare-model accuracy from <strong>75%</strong> (when naming the exact dataset) down to <strong>50%</strong>.</p>
+        <p>Kickstand pools community-documented caveats and requires a plain show-your-work summary of sources, math, and exclusions—so every desk benefits from what others have already caught.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="gaps">
+    <h2>2. Where public-data projects actually break</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Dataset quirks are only one part of the path. Across seven stages—from framing a question to maintaining a published piece when next year’s release drops—obstacles fall into three categories, and each needs a different response.</p>
+    <figure class="v2-diagram-fig">
+  <svg viewBox="0 0 960 325" role="img" aria-label="Where civic data projects break across seven stages, grouped into three categories: shared dataset knowledge, verification and judgement, and human-only steps.">
+    <!-- Stage pipeline header -->
+    <text x="16" y="24" font-size="11" class="v2-svg-mono-ink">SEVEN STAGES OF PUBLIC-DATA WORK · FROM QUESTION TO MAINTAINED OUTPUT</text>
+
+    <!-- 7 stage boxes -->
+    <g font-size="12" font-weight="700" class="v2-svg-text">
+      <rect x="16" y="38" width="122" height="42" class="v2-svg-box"/><text x="77" y="63" text-anchor="middle">1. Frame</text>
+      <rect x="150" y="38" width="122" height="42" class="v2-svg-box"/><text x="211" y="63" text-anchor="middle">2. Find</text>
+      <rect x="284" y="38" width="122" height="42" class="v2-svg-box"/><text x="345" y="63" text-anchor="middle">3. Get / FOIA</text>
+      <rect x="418" y="38" width="122" height="42" class="v2-svg-box"/><text x="479" y="63" text-anchor="middle">4. Interpret</text>
+      <rect x="552" y="38" width="122" height="42" class="v2-svg-box"/><text x="613" y="63" text-anchor="middle">5. Check</text>
+      <rect x="686" y="38" width="122" height="42" class="v2-svg-box"/><text x="747" y="63" text-anchor="middle">6. Publish</text>
+      <rect x="820" y="38" width="124" height="42" class="v2-svg-box"/><text x="882" y="63" text-anchor="middle">7. Maintain</text>
+    </g>
+
+    <!-- Three gap bands -->
+    <!-- Band 1 -->
+    <rect x="16" y="102" width="928" height="62" class="v2-svg-box-soft"/>
+    <text x="30" y="124" font-size="11" class="v2-svg-mono">1 · SHARED DATASET KNOWLEDGE</text>
+    <text x="30" y="146" font-size="12.5" class="v2-svg-text">Where the official file lives · methodology caveats · join pitfalls (ZIP vs ZCTA) · suppression &amp; MOE rules · release breaks</text>
+    <text x="930" y="124" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: COMMUNITY NOTES &amp; LINKS</text>
+
+    <!-- Band 2 -->
+    <rect x="16" y="176" width="928" height="62" class="v2-svg-box-accent"/>
+    <text x="30" y="198" font-size="11" class="v2-svg-mono">2 · FACT-CHECKING &amp; JUDGEMENT</text>
+    <text x="30" y="220" font-size="12.5" class="v2-svg-text">Defining the denominator up front · checking AI output against the source file · surfacing exclusions &amp; uncertainty · privacy review</text>
+    <text x="930" y="198" text-anchor="end" font-size="11" class="v2-svg-mono-ok">ADDRESSED BY: SHOW-YOUR-WORK + BENCHMARKS</text>
+
+    <!-- Band 3 -->
+    <rect x="16" y="250" width="928" height="62" class="v2-svg-box"/>
+    <text x="30" y="272" font-size="11" class="v2-svg-mono-ink">3 · HUMAN-ONLY STEPS</text>
+    <text x="30" y="294" font-size="12.5" class="v2-svg-text">Certifying &amp; filing public-records requests · negotiating fees · calling the agency clerk · editorial sign-off on publication</text>
+    <text x="930" y="272" text-anchor="end" font-size="11" class="v2-svg-mono-ink">ADDRESSED BY: CLEAN HANDOFF TO PEOPLE</text>
+  </svg>
+  <figcaption><strong>Why dataset notes alone are not enough.</strong> Across all seven stages of public-data work, failures fall into three categories: shared knowledge a community can pool once, fact-checking steps that require the AI to show its work, and human-only steps that stay with people.</figcaption>
+</figure>
+  </section>
+
+  <section class="v2-section" id="who">
+    <h2>3. Who participates?</h2>
+    <div class="v2-orient-grid" style="margin-top:1rem;">
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Reporters &amp; editors</div>
+        <h3>Fact-check AI output before print</h3>
+        <p>Get a plain show-your-work summary (our Editor’s Receipt format) listing the exact source URL, row counts, exclusions, and margins of error beside every answer—without uploading unpublished reporting.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Policy analysts &amp; nonprofits</div>
+        <h3>Use shared caveats in browser or desktop workflows</h3>
+        <p>Copy any of the 18 community dataset guides or the show-your-work prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Developers &amp; AI researchers</div>
+        <h3>Build toward a shared civic benchmark</h3>
+        <p>Test agent skills, prompts, MCP servers, and data loaders against 24 open public-data cases in both plain-English and named-dataset prompts, with clean controls to catch false alarms.</p>
+      </div>
+      <div class="v2-orient-col">
+        <div class="v2-orient-role">Data stewards &amp; civic orgs</div>
+        <h3>A link layer, not a rival portal</h3>
+        <p>Kickstand links out to established organizations—MuckRock, Data Liberation Project, IPUMS, NHGIS, RCFP, and the Harvard data.gov archive—keying their existing work to exact dataset editions.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="session">
+    <h2>4. How one session works — and feeds back</h2>
+    <figure class="v2-diagram-fig">
+  <svg viewBox="0 0 960 270" role="img" aria-label="How Kickstand works in one session: your analysis question goes to your AI tool backed by community-verified dataset caveats, which prints a plain show-your-work summary of sources, math, and uncertainty for you to fact-check, with an opt-in loop to share new findings back to the community.">
+    <defs>
+      <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
+      </marker>
+      <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <!-- Local boundary box -->
+    <rect x="12" y="16" width="936" height="168" class="v2-svg-box-soft" stroke-dasharray="5 4"/>
+    <text x="26" y="36" font-size="11" class="v2-svg-mono-ink">YOUR WORKSPACE · RUNS LOCALLY (NO PROJECT FILES UPLOADED)</text>
+
+    <!-- Step 1: Builder & Question -->
+    <rect x="28" y="54" width="182" height="110" class="v2-svg-box"/>
+    <text x="42" y="76" font-size="11" class="v2-svg-mono">1 · ANALYSIS TASK</text>
+    <text x="42" y="99" font-size="14" font-weight="700" class="v2-svg-text">Reporting or policy ask</text>
+    <text x="42" y="120" font-size="12" class="v2-svg-muted">“Compare tract vacancy</text>
+    <text x="42" y="137" font-size="12" class="v2-svg-muted">rates or local layoffs.”</text>
+    <text x="42" y="155" font-size="11" class="v2-svg-muted">Plain English or table ID.</text>
+
+    <line x1="210" y1="109" x2="254" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 2: Existing AI tool + shared knowledge -->
+    <rect x="258" y="54" width="218" height="110" class="v2-svg-box-accent"/>
+    <text x="272" y="76" font-size="11" class="v2-svg-mono">2 · YOUR AI + SHARED NOTES</text>
+    <text x="272" y="99" font-size="14" font-weight="700" class="v2-svg-text">Claude, Codex, ChatGPT</text>
+    <text x="272" y="120" font-size="12" class="v2-svg-muted">Uses community-cited caveats,</text>
+    <text x="272" y="137" font-size="12" class="v2-svg-muted">official files, joins &amp; checks.</text>
+    <text x="272" y="155" font-size="11" class="v2-svg-mono-ok">No new platform or account.</text>
+
+    <line x1="476" y1="109" x2="520" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 3: Show-your-work summary -->
+    <rect x="524" y="54" width="204" height="110" class="v2-svg-box"/>
+    <text x="538" y="76" font-size="11" class="v2-svg-mono">3 · SHOW-YOUR-WORK</text>
+    <text x="538" y="99" font-size="14" font-weight="700" class="v2-svg-text">Sources, math &amp; gaps</text>
+    <text x="538" y="120" font-size="12" class="v2-svg-muted">Exact publisher URL, edition,</text>
+    <text x="538" y="137" font-size="12" class="v2-svg-muted">rows, math, margins, exclusions.</text>
+    <text x="538" y="155" font-size="11" class="v2-svg-muted">Plain facts — no “Pass” stamps.</text>
+
+    <line x1="728" y1="109" x2="770" y2="109" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+
+    <!-- Step 4: Human decision -->
+    <rect x="774" y="54" width="158" height="110" class="v2-svg-box"/>
+    <text x="788" y="76" font-size="11" class="v2-svg-mono-ok">4 · YOU FACT-CHECK</text>
+    <text x="788" y="99" font-size="14" font-weight="700" class="v2-svg-text">Verify &amp; publish</text>
+    <text x="788" y="120" font-size="12" class="v2-svg-muted">Spot wrong tables or</text>
+    <text x="788" y="137" font-size="12" class="v2-svg-muted">exclusions before print.</text>
+    <text x="788" y="155" font-size="11" class="v2-svg-muted">Call clerk / file FOIA.</text>
+
+    <!-- Community return loop -->
+    <path d="M 853 164 L 853 230 L 367 230 L 367 168" class="v2-svg-accent" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr-acc)"/>
+    <rect x="370" y="204" width="480" height="50" class="v2-svg-box"/>
+    <text x="386" y="224" font-size="11" class="v2-svg-mono">SHARE BACK WITH THE COMMUNITY · OPT-IN ONLY</text>
+    <text x="386" y="242" font-size="12" class="v2-svg-muted">Hit a new dataset quirk? Contribute one cited note so the next team avoids it.</text>
+  </svg>
+  <figcaption><strong>One team’s catch protects the next team’s AI session.</strong> Kickstand runs locally inside the AI tool you already use, prints a plain show-your-work summary beside every answer, and lets you share one cited public caveat back to the community when you uncover something new.</figcaption>
+</figure>
+  </section>
+
+  <section class="v2-section" id="flywheel">
+    <h2>5. How the collective intelligence compounds</h2>
+    <p style="margin:0.5rem 0 0;color:var(--muted);max-width:46rem;line-height:1.55;">Shared data wikis stall when a grant ends with no owner or when contributors are asked to document an entire dataset at once. Kickstand is built around small, cited per-caveat notes in Git, tested against open benchmarks, and re-checked by stewards as agencies ship new releases.</p>
+    <figure class="v2-diagram-fig">
+  <svg viewBox="0 0 960 280" role="img" aria-label="How collective intelligence for civic data compounds: practitioners share cited dataset caveats from real work, which feed open benchmarks and community guides, which developers use to improve AI skills and loaders, maintained by domain stewards.">
+    <defs>
+      <marker id="arr-f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text)"/>
+      </marker>
+      <marker id="arr-f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <!-- Top left: Real civic work -->
+    <rect x="24" y="24" width="260" height="92" class="v2-svg-box"/>
+    <text x="40" y="47" font-size="11" class="v2-svg-mono">1 · PRACTITIONERS SHARE</text>
+    <text x="40" y="70" font-size="14" font-weight="700" class="v2-svg-text">Reporters, analysts &amp; builders</text>
+    <text x="40" y="92" font-size="12" class="v2-svg-muted">Uncover a dataset caveat, wrong</text>
+    <text x="40" y="108" font-size="12" class="v2-svg-muted">join, or release break in real work.</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="284" y1="70" x2="346" y2="70" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-f1)"/>
+    <text x="315" y="60" text-anchor="middle" font-size="10" class="v2-svg-muted">1 cited</text>
+    <text x="315" y="88" text-anchor="middle" font-size="10" class="v2-svg-muted">public note</text>
+
+    <!-- Top middle: Shared Knowledge + Benchmarks -->
+    <rect x="350" y="24" width="260" height="92" class="v2-svg-box-accent"/>
+    <text x="366" y="47" font-size="11" class="v2-svg-mono">2 · SHARED KNOWLEDGE &amp; EVALS</text>
+    <text x="366" y="70" font-size="14" font-weight="700" class="v2-svg-text">Community Guides + Benchmarks</text>
+    <text x="366" y="92" font-size="12" class="v2-svg-muted">Pinned public data, plain-English</text>
+    <text x="366" y="108" font-size="12" class="v2-svg-muted">test cases, clean controls, checks.</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="610" y1="70" x2="672" y2="70" class="v2-svg-ink" stroke-width="1.6" marker-end="url(#arr-f1)"/>
+    <text x="641" y="60" text-anchor="middle" font-size="10" class="v2-svg-muted">measured</text>
+    <text x="641" y="88" text-anchor="middle" font-size="10" class="v2-svg-muted">scorecards</text>
+
+    <!-- Top right: Outside contributors -->
+    <rect x="676" y="24" width="260" height="92" class="v2-svg-box"/>
+    <text x="692" y="47" font-size="11" class="v2-svg-mono">3 · BETTER AI TOOLS</text>
+    <text x="692" y="70" font-size="14" font-weight="700" class="v2-svg-text">Developers &amp; newsroom teams</text>
+    <text x="692" y="92" font-size="12" class="v2-svg-muted">Contribute skills, prompts, MCPs,</text>
+    <text x="692" y="108" font-size="12" class="v2-svg-muted">and loaders that raise the score.</text>
+
+    <!-- Bottom bar: Stewards + Existing Commons -->
+    <rect x="165" y="170" width="630" height="84" class="v2-svg-box-soft"/>
+    <text x="181" y="193" font-size="11" class="v2-svg-mono-ok">4 · DOMAIN STEWARDS &amp; EXISTING CIVIC COMMONS</text>
+    <text x="181" y="216" font-size="13" font-weight="700" class="v2-svg-text">Dataset stewards + outbound links to MuckRock, DLP, IPUMS, NHGIS, RCFP, Harvard LIL</text>
+    <text x="181" y="238" font-size="12" class="v2-svg-muted">Re-check when agencies ship new releases; validate with working editors; keep Git files open.</text>
+
+    <!-- Return arrows -->
+    <path d="M 860 116 L 860 212 L 799 212" class="v2-svg-accent" stroke-width="1.5" marker-end="url(#arr-f2)"/>
+    <path d="M 165 212 L 100 212 L 100 120" class="v2-svg-accent" stroke-width="1.5" marker-end="url(#arr-f2)"/>
+    <line x1="480" y1="170" x2="480" y2="120" class="v2-svg-rule" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr-f1)"/>
+  </svg>
+  <figcaption><strong>Collective intelligence, compounded in public Git.</strong> Every shared caveat becomes a guide and a test case. Kickstand links out to established civic-data organizations rather than rebuilding them, while stewards keep notes fresh across agency releases.</figcaption>
+</figure>
+    <div class="v2-prose-2col" style="margin-top:1.5rem;">
+      <div>
+        <h3>Three core building blocks</h3>
+        <ul>
+          <li><strong>Open benchmark suite:</strong> 24 pinned public tasks (plain-English + named-dataset prompts) with clean controls.</li>
+          <li><strong>Community caveat library:</strong> 397 cited methodology notes across 18 US and global datasets compiled into an offline digest.</li>
+          <li><strong>Agent skills &amp; loaders:</strong> Local skills, prompts, and MCP loaders scored reproducibly against the benchmark.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developer quickstart</h3>
+        <p>Clone the repository and inspect the 24-case open benchmark runner locally:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 evals/civic-suite-v0/runner.py --help</code>
+        <p><a class="v2-link-quiet" href="../contribute/">Four ways to contribute →</a> · <a class="v2-link-quiet" href="../evals/">Benchmark docs →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="boundaries">
+    <h2>6. What Kickstand is — and what it is not</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>What Kickstand is</h3>
+        <ul>
+          <li><strong>A community-maintained library of dataset caveats</strong> compiled for people and AI tools.</li>
+          <li><strong>A plain show-your-work check format</strong> so teams can verify AI data answers against official sources and math before publishing.</li>
+          <li><strong>An open civic-data benchmark</strong> so developers and newsrooms can measure what actually reduces errors.</li>
+          <li><strong>A link layer</strong> connecting established civic-data organizations to exact dataset editions.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What Kickstand is not</h3>
+        <ul>
+          <li><strong>Not a consumer Q&amp;A search engine.</strong> It is built for journalists, analysts, and developers working with public datasets.</li>
+          <li><strong>Not another data portal.</strong> Raw data stays with official publishers and public archives.</li>
+          <li><strong>Not a replacement AI assistant or telemetry service.</strong> No project files leave your machine to Kickstand.</li>
+          <li><strong>Not automating human-only steps.</strong> Filing public-records requests, calling clerks, and editorial accountability stay with people.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+    </div>
+    <div>
+      <a href="../how-it-works/">How it works</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
+      <a href="../index.json">index.json</a> ·
+      <a href="../format.html">Format spec</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../lib/artoo-kit/kit.js"></script>
+<script src="../site.js"></script>
+
+</body>
+</html>

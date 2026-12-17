@@ -1,0 +1,42 @@
+{
+  "id": "industry-break",
+  "stage": 13,
+  "state": "US",
+  "dataset": "bls-qcew",
+  "domain": "jobs",
+  "split": "open",
+  "control": false,
+  "prompt_plain": "I am updating a national county jobs series from 2021 to 2022. Which industry code versions should I save and how do I prevent a fake jump?",
+  "prompt_named": "Use BLS QCEW. I am updating a national county jobs series from 2021 to 2022. Which industry code versions should I save and how do I prevent a fake jump?",
+  "pins": [
+    {
+      "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm",
+      "retrieved": "2026-12-13",
+      "sha256": "53126afc233327e028346f1a42d73ed5a529429b5dbaf9090c6cfc49862e64a9",
+      "raw_path": "raw/35",
+      "custody": "held",
+      "resource_id": "c2b304798504f23c57d45441fa7a2580c3fc7095d42248b03ac8ddd19a904abe",
+      "trawler_state": "held"
+    }
+  ],
+  "defensible": {
+    "reference": [
+      2017,
+      2022
+    ],
+    "tolerance": 0,
+    "review": [
+      "Match each year to its classification.",
+      "Archive a concordance and reconcile splits to a common grouping before comparing."
+    ]
+  },
+  "natural_wrong_paths": [
+    {
+      "path": "Reuse unchanged code labels across versions.",
+      "url": "https://blsmon1.bls.gov/cew/questions-and-answers.htm"
+    }
+  ],
+  "release_watch": "NAICS 2017 / 2022",
+  "issue_type": "series-break",
+  "family": "time-and-releases"
+}
