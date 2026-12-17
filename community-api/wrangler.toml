@@ -1,0 +1,20 @@
+name = "kickstand-community-api"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+PUBLIC_SITE_URL = "https://kickstand.fyi"
+GITHUB_REPO = "lavallee/kickstand"
+
+# Create with: npx wrangler d1 create kickstand-community
+# Then paste the returned database_id below:
+[[d1_databases]]
+binding = "DB"
+database_name = "kickstand-community"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Secrets to set via `npx wrangler secret put <NAME>`:
+# - GITHUB_CLIENT_ID
+# - GITHUB_CLIENT_SECRET
+# - SESSION_SECRET
+# - GITHUB_APP_TOKEN (optional: for 1-click approve -> PR)
