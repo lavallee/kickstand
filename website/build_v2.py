@@ -165,13 +165,14 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · {total_datasets} US &amp; global datasets · {total_items} cited methodology notes.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · {total_datasets} live guides ({total_items} cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="{prefix}how-it-works/">How it works</a> ·
-      <a href="{prefix}llms.txt">llms.txt</a> ·
-      <a href="{prefix}index.json">index.json</a> ·
+      <a href="{prefix}datasets/">Dataset map</a> ·
+      <a href="{prefix}contribute/">Contribute</a> ·
       <a href="{prefix}format.html">Format spec</a> ·
+      <a href="{prefix}llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
     </div>
@@ -513,7 +514,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
           {''.join(ledger_rows)}
         </tbody>
       </table>
-      <p class="v2-footnote">Don’t see a dataset you work with, or spotted a caveat we missed? <a href="contribute/#caveat">Submit a 2-minute cited note (no code required) →</a> · <a href="problems/">Browse all {total_datasets} problem guides</a></p>
+      <p class="v2-footnote">Looking for another dataset? <a href="datasets/"><strong>Explore the full 164-dataset map (146 planned US datasets) →</strong></a> · <a href="contribute/#caveat">Submit a 2-minute caveat</a> · <a href="contribute/#spare-credits">Contribute with spare AI credits</a></p>
     </div>
   </section>
 
@@ -850,27 +851,272 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             md_lines += [f"**Q: {f['q']}**", f"A: {f['a']}", ""]
         (ds_root / f"{slug}.md").write_text("\n".join(md_lines), encoding="utf-8")
 
+    # 2b. Planned US dataset roadmap pages (146 top-of-funnel pages + .md mirrors)
+    roadmap_path = artifact_dir / "roadmap-data.json"
+    roadmap_all = json.loads(roadmap_path.read_text(encoding="utf-8")) if roadmap_path.is_file() else []
+    live_slugs = {cs["_dataset"]["slug"] for cs in studies}
+    planned_datasets = [r for r in roadmap_all if r["slug"] not in live_slugs]
+
+    prio_labels = {
+        "P1-next-wave": "Next Wave (P1)",
+        "P2-high-value": "High Value (P2)",
+        "P3-long-tail": "Long Tail (P3)",
+    }
+
+    map_rows = []
+    for cs in studies:
+        d = cs["_dataset"]
+        fam_labels = sorted({FAMILY_BY_SLUG[it["family"]]["label"] for it in d["items"] if it.get("family") in FAMILY_BY_SLUG})
+        blob = f"{d['title']} {d['slug']} {d['domain']} {d['publisher']} {cs['problem_title']} live {' '.join(fam_labels)}".lower()
+        map_rows.append(
+            f'<tr data-status="live" data-filter="{esc(blob)}">'
+            f'<td><a class="v2-ledger__title" href="{esc(d["slug"])}/">{esc(d["title"])}</a>'
+            f'<span class="v2-ledger__meta">{esc(d["domain"])} · {esc(d["publisher"])}</span></td>'
+            f'<td><strong style="color:var(--ok);">Live · {d["count"]} notes</strong></td>'
+            f'<td>{esc(cs["problem_title"])} <a href="{esc(d["slug"])}.md" class="v2-inline-meta">[.md]</a></td>'
+            f'</tr>'
+        )
+
+    for r in planned_datasets:
+        rslug = r["slug"]
+        sitemap_urls.append(f"{SITE_URL}/datasets/{rslug}/")
+        plabel = prio_labels.get(r.get("priority", ""), "Planned")
+        status_key = "p1" if r.get("priority") == "P1-next-wave" else "p2"
+        fam_labels = [FAMILY_BY_SLUG[f]["label"] for f in r.get("likely_v1_families", []) if f in FAMILY_BY_SLUG]
+        blob = f"{r['title']} {rslug} {r['domain']} {r['publisher']} {r.get('known_gotcha_hint','')} planned {plabel} {' '.join(fam_labels)}".lower()
+        map_rows.append(
+            f'<tr data-status="{status_key}" data-filter="{esc(blob)}">'
+            f'<td><a class="v2-ledger__title" href="{esc(rslug)}/">{esc(r["title"])}</a>'
+            f'<span class="v2-ledger__meta">{esc(r["domain"])} · {esc(r["publisher"])}</span></td>'
+            f'<td><span class="v2-inline-meta">Planned · {esc(plabel)}</span></td>'
+            f'<td>{esc(r.get("known_gotcha_hint", "")[:175])} <a href="{esc(rslug)}.md" class="v2-inline-meta">[.md]</a></td>'
+            f'</tr>'
+        )
+
+        cq = r.get("civic_questions", {})
+        fams_html = " · ".join(
+            f'<a href="../../format.html#{esc(f)}">{esc(FAMILY_BY_SLUG[f]["label"])}</a>'
+            for f in r.get("likely_v1_families", [])
+            if f in FAMILY_BY_SLUG
+        )
+        harvest_prompt = (
+            f"Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\\n"
+            f"Dataset: {r['title']} (`{rslug}`)\\n"
+            f"Publisher: {r['publisher']}\\n"
+            f"Official URL: {r['official_url']}\\n"
+            f"Initial lead to verify: {r.get('known_gotcha_hint', '')}\\n\\n"
+            f"Research ONLY official publisher docs, codebooks, release notes, and public loaders. "
+            f"Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) "
+            f"using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. "
+            f"Validate with: python3 scripts/workflow.py promote {rslug} notes.json"
+        )
+        copy_js = f"""<script>
+(function(){{
+  var btn = document.getElementById('copy-harvest-prompt');
+  if (!btn || !navigator.clipboard) return;
+  var txt = {json.dumps(harvest_prompt.replace("\\n", "\n"))};
+  btn.addEventListener('click', function(){{
+    navigator.clipboard.writeText(txt).then(function(){{
+      var orig = btn.textContent;
+      btn.textContent = 'Copied harvest prompt for {esc(rslug)} ✓';
+      setTimeout(function(){{ btn.textContent = orig; }}, 2200);
+    }});
+  }});
+}})();
+</script>"""
+
+        p_ds_body = f"""<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Planned · {esc(plabel)} · {esc(r['domain'])} · {esc(r['publisher'])}</p>
+    <h1>{esc(r['title'])}</h1>
+    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
+    <div class="v2-dateline" style="margin-bottom:1.1rem;">
+      <span><strong>Status:</strong> Planned ({esc(plabel)})</span>
+      <span><strong>Geography:</strong> {esc(r.get('geo_granularity', ''))}</span>
+      <span><strong>Cadence:</strong> {esc(r.get('cadence', ''))}</span>
+      <span><strong>Official source:</strong> <a href="{esc(r['official_url'])}">Publisher page ↗</a></span>
+    </div>
+    <div class="v2-actions">
+      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
+      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+{esc(rslug)}&amp;body=Dataset%3A+{esc(rslug)}%0AOfficial+publisher+URL%3A+{esc(r['official_url'])}%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-link-quiet" href="../{esc(rslug)}.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Civic questions this dataset helps answer</h2>
+    <div class="v2-workflow-grid" style="margin-top:1rem;">
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Data journalists</div>
+        <h3>Reporting &amp; accountability</h3>
+        <p>{esc(cq.get('journalist', ''))}</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
+        <h3>Planning &amp; research</h3>
+        <p>{esc(cq.get('analyst_nonprofit', ''))}</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Everyday &amp; AI users</div>
+        <h3>Local answers</h3>
+        <p>{esc(cq.get('ambient_ai', ''))}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Initial caveat lead to verify</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
+      <p>{esc(r.get('known_gotcha_hint', ''))}</p>
+    </div>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> {fams_html}</p>
+  </section>
+
+  <section class="v2-section">
+    <h2>Help move <code>{esc(rslug)}</code> from Planned → Live</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
+        <p>Already worked with {esc(r['title'])}? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+{esc(rslug)}&amp;body=Dataset%3A+{esc(rslug)}%0AOfficial+publisher+URL%3A+{esc(r['official_url'])}%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for {esc(rslug)} →</a></p>
+      </div>
+      <div>
+        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
+        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
+        <code class="v2-cmd">python3 scripts/workflow.py prompt {esc(rslug)}
+python3 scripts/workflow.py promote {esc(rslug)} notes.json</code>
+        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
+      </div>
+    </div>
+  </section>
+</main>"""
+
+        p_ds_dir = ds_root / rslug
+        p_ds_dir.mkdir(parents=True, exist_ok=True)
+        (p_ds_dir / "index.html").write_text(
+            page_shell(
+                title=f"{r['title']} (Planned) · Kickstand Dataset Map",
+                description=f"Planned Kickstand guide for {r['title']} ({r['publisher']}). Initial lead: {r.get('known_gotcha_hint','')[:140]}",
+                canonical_path=f"/datasets/{rslug}/",
+                prefix="../../",
+                current="datasets",
+                body=p_ds_body,
+                total_datasets=total_datasets,
+                total_items=total_items,
+                ld_blocks=[
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "Dataset",
+                        "name": r["title"],
+                        "description": r.get("known_gotcha_hint", ""),
+                        "url": f"{SITE_URL}/datasets/{rslug}/",
+                        "sameAs": r["official_url"],
+                        "creator": {"@type": "Organization", "name": r["publisher"]},
+                    }
+                ],
+                md_alt=f"/datasets/{rslug}.md",
+                extra_script=copy_js,
+            ),
+            encoding="utf-8",
+        )
+        (ds_root / f"{rslug}.md").write_text(
+            f"""# {r['title']} (`{rslug}`) — Planned
+
+- **Status:** Planned ({plabel})
+- **Publisher:** {r['publisher']} ({r['official_url']})
+- **Domain:** {r['domain']}
+- **Geography / Cadence:** {r.get('geo_granularity', '')} / {r.get('cadence', '')}
+- **Anticipated v1 issue families:** {', '.join(r.get('likely_v1_families', []))}
+
+## Initial caveat lead (unverified)
+{r.get('known_gotcha_hint', '')}
+
+## Civic questions this dataset answers
+- **Journalist:** {cq.get('journalist', '')}
+- **Policy / Nonprofit:** {cq.get('analyst_nonprofit', '')}
+- **Everyday / AI User:** {cq.get('ambient_ai', '')}
+
+## Contribute
+Run `python3 scripts/workflow.py prompt {rslug}` to generate a spare-AI-credits harvest prompt, or submit a 2-minute caveat at {SITE_URL}/contribute/.
+License: Guides & data CC BY 4.0 · Code MIT.
+""",
+            encoding="utf-8",
+        )
+
+    total_map = len(studies) + len(planned_datasets)
+    p1_count = sum(1 for r in planned_datasets if r.get("priority") == "P1-next-wave")
+    p2_count = len(planned_datasets) - p1_count
+    map_filter_js = """<script>
+(function(){
+  var input = document.getElementById('map-filter');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#dataset-map-table tbody tr'));
+  var count = document.getElementById('map-count');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('[data-status-filter]'));
+  var activeStatus = 'all';
+  function apply(){
+    var q = (input ? input.value.trim().toLowerCase() : '');
+    var shown = 0;
+    rows.forEach(function(r){
+      var st = r.getAttribute('data-status');
+      var okStatus = (activeStatus === 'all') || (st === activeStatus);
+      var okText = !q || r.getAttribute('data-filter').indexOf(q) !== -1;
+      var ok = okStatus && okText;
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (count) count.textContent = shown + ' of ' + rows.length + ' datasets';
+  }
+  if (input) input.addEventListener('input', apply);
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      activeStatus = b.getAttribute('data-status-filter');
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      apply();
+    });
+  });
+})();
+</script>"""
+
     (ds_root / "index.html").write_text(
         page_shell(
-            title=f"{total_datasets} Public Dataset Guides · Kickstand",
-            description=f"Cited caveats and pre-publication checks across {total_datasets} major US and global public datasets ({total_items} cited methodology notes).",
+            title=f"Public Civic Dataset Map ({total_map} Datasets) · Kickstand",
+            description=f"{total_datasets} live verified public-data guides ({total_items} cited notes) plus {len(planned_datasets)} planned US civic datasets across 15 domains ready for community caveats and spare-credit AI harvests.",
             canonical_path="/datasets/",
             prefix="../",
             current="datasets",
             body=f"""<header class="v2-hero"><div class="v2-wrap">
-  <p class="v2-eyebrow">{total_datasets} US &amp; global datasets · {total_items} cited methodology notes</p>
-  <h1>Public dataset guides</h1>
-  <p class="v2-lead">Every caveat below is tied to an official publisher page, codebook, or reproducible check. Each guide also ships as plain Markdown (<code>.md</code>) for people and AI tools.</p>
+  <p class="v2-eyebrow">{total_datasets} live guides ({total_items} cited notes) · {len(planned_datasets)} planned US datasets · CC BY 4.0</p>
+  <h1>Public civic dataset map</h1>
+  <p class="v2-lead">Browse all <strong>{total_map} datasets</strong> in Kickstand’s pipeline—{total_datasets} live verified guides plus {len(planned_datasets)} planned US datasets across 15 domains. Every planned page includes civic questions, an initial caveat lead, and a 1-click prompt for contributors with spare AI credits.</p>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../contribute/#spare-credits">Contribute with spare AI credits</a>
+    <a class="v2-link-quiet" href="../format.html">v1 Taxonomy (7 families, 25 types)</a>
+    <a class="v2-link-quiet" href="../contribute/">Contribution FAQ</a>
+  </div>
 </div></header>
 <main class="v2-wrap"><section class="v2-section">
-  <table class="v2-ledger">
-    <thead><tr><th>Dataset &amp; Publisher</th><th>Key takeaway</th><th style="text-align:right;">Notes</th></tr></thead>
-    <tbody>{''.join(ds_index_rows)}</tbody>
+  <div class="v2-filter-bar">
+    <input id="map-filter" class="v2-search" type="search" placeholder="Filter all {total_map} datasets by name, domain, publisher, or issue family…" aria-label="Filter dataset map">
+    <div class="v2-toggle" role="group" aria-label="Filter by status">
+      <button type="button" data-status-filter="all" aria-pressed="true">All ({total_map})</button>
+      <button type="button" data-status-filter="live" aria-pressed="false">Live ({total_datasets})</button>
+      <button type="button" data-status-filter="p1" aria-pressed="false">Next Wave P1 ({p1_count})</button>
+      <button type="button" data-status-filter="p2" aria-pressed="false">Planned P2–P3 ({p2_count})</button>
+    </div>
+    <span id="map-count" class="v2-inline-meta">{total_map} of {total_map} datasets</span>
+  </div>
+  <table class="v2-ledger" id="dataset-map-table">
+    <thead><tr><th>Dataset &amp; Publisher</th><th>Status</th><th>Key caveat / initial lead</th></tr></thead>
+    <tbody>{''.join(map_rows)}</tbody>
   </table>
 </section></main>""",
             total_datasets=total_datasets,
             total_items=total_items,
             md_alt="/llms.txt",
+            extra_script=map_filter_js,
         ),
         encoding="utf-8",
     )
@@ -1399,8 +1645,33 @@ See {SITE_URL}/contribute/ (or {SITE_URL}/contribute.md) for four ways to contri
     </div>
   </section>
 
+  <section class="v2-section" id="spare-credits">
+    <h2>2. Have spare AI credits? Run a 5-minute dataset harvest</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Turn unused quota into verified civic knowledge</h3>
+        <p>Have leftover weekly or monthly Claude, Codex, Gemini, or ChatGPT quota? Pick any of the <strong>{len(planned_datasets)} planned US datasets</strong> on the <a href="../datasets/">public dataset map</a>, copy its dataset-specific harvest prompt, and run it locally:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 scripts/workflow.py prompt epa-tri
+# Run prompt in your AI tool, save JSON array to notes.json:
+python3 scripts/workflow.py promote epa-tri notes.json</code>
+        <p><a class="v2-link-quiet" href="../datasets/">Browse all {len(planned_datasets)} planned US datasets →</a></p>
+      </div>
+      <div>
+        <h3>Recommended models &amp; reasoning levels</h3>
+        <p>Based on our multi-family benchmarks, here is what works best per credit:</p>
+        <ul>
+          <li><strong>Deep dataset harvesting (verifying codebooks, release breaks &amp; joins):</strong> Web-enabled frontier models at <strong>Medium–High reasoning</strong> (e.g., Claude Opus/Sonnet, OpenAI GPT-6.3 Astra / Codex, Gemini 4 Neon Medium–High).</li>
+          <li><strong>Single-caveat drafting &amp; JSON formatting:</strong> Fast models at <strong>Low–Medium reasoning</strong> (e.g., Claude Haiku/Sonnet, Gemini 4 Carbon, GPT-6 Luna) — paired with <code>workflow.py promote</code> to verify schema.</li>
+          <li><strong>Avoid for unverified harvesting:</strong> Small models without live web access (prone to stale years or guessed URLs). Always check that every <code>source_url</code> actually resolves.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="v2-section" id="eval-case">
-    <h2>2. Turn a real AI mistake into an open benchmark case</h2>
+    <h2>3. Turn a real AI mistake into an open benchmark case</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
         <h3>Why failure cases matter most</h3>
@@ -1421,7 +1692,7 @@ See {SITE_URL}/contribute/ (or {SITE_URL}/contribute.md) for four ways to contri
   </section>
 
   <section class="v2-section" id="steward">
-    <h2>3. Improve AI skills &amp; loaders — or steward a dataset</h2>
+    <h2>4. Improve AI skills &amp; loaders — or steward a dataset</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
         <h3>For developers &amp; AI researchers</h3>
@@ -1441,10 +1712,40 @@ python3 evals/civic-suite-v0/runner.py --help</code>
   </section>
 
   <section class="v2-section" id="privacy">
-    <h2>4. Privacy rule: public evidence only</h2>
+    <h2>5. Privacy rule &amp; open licensing (MIT + CC BY 4.0)</h2>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Keep private work private</p>
-      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts). Never submit unpublished reporting, confidential tips, or personal records.</p>
+      <p class="v2-direct-answer__label">Public evidence only · open forever</p>
+      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts)—never unpublished reporting, confidential tips, or personal records. All code, skills, and MCP servers are licensed under <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE"><strong>MIT</strong></a>; all dataset guides, caveats, taxonomy, and benchmark docs are licensed under <a href="https://creativecommons.org/licenses/by/4.0/"><strong>CC BY 4.0</strong></a>.</p>
+    </div>
+  </section>
+
+  <section class="v2-section" id="faq">
+    <h2>6. Contribution FAQ</h2>
+    <div class="v2-faq" style="margin-top:1rem;">
+      <div class="v2-faq__item">
+        <h3>Do I need to document an entire dataset to contribute?</h3>
+        <p>No. One single cited caveat (e.g., a suppressed zero, sentinel value, or release break) is a complete, high-value contribution.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>Can I use AI tools and spare subscription credits to help?</h3>
+        <p>Yes—encouraged! Use <code>python3 scripts/workflow.py prompt &lt;slug&gt;</code> (or the 1-click Copy button on any planned dataset page), make sure your model actually checks live official URLs, and validate the JSON output with <code>python3 scripts/workflow.py promote &lt;slug&gt; notes.json</code> before opening a PR.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>What counts as valid evidence?</h3>
+        <p>An official agency webpage, codebook/PDF, release note, errata notice, maintained open-source loader (pinned to repo + commit), or reproducible public probe. Secondary blog posts alone are not enough without the upstream publisher citation.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>How does Kickstand keep my newsroom’s unpublished work private?</h3>
+        <p>Kickstand’s skills, offline digest, and local MCP server run 100% on your machine with zero uploads. Contributions are explicit opt-in and include only public methodology evidence—never story drafts, sources, or private spreadsheets.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>What happens after I submit a caveat or harvest?</h3>
+        <p>Automated checks (<code>scripts/workflow.py validate</code> and <code>scripts/garden.py</code>) verify the Kickstand v1 schema and official URLs. Once reviewed, your note is merged into public Git, compiled into the offline digest and MCP server, and credited in the repo history.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>How are contributions licensed?</h3>
+        <p>Dual open license: software, skills, and scripts are <strong>MIT</strong>; dataset guides, caveats, taxonomy, and documentation are <strong>CC BY 4.0</strong> so any newsroom, nonprofit, university, or AI tool builder can freely reuse and redistribute them with attribution.</p>
+      </div>
     </div>
   </section>
 </main>"""

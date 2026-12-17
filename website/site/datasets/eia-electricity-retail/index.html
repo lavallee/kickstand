@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M) (Planned) · Kickstand Dataset Map</title>
+<meta name="description" content="Planned Kickstand guide for EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M) (U.S. Energy Information Administration (U.S. DOE)). Initial lead: In deregulated retail-choice states, bundled utilities, energy-only marketers, and delivery-only utilities appear in separate rows, so divid">
+<link rel="canonical" href="https://kickstand.fyi/datasets/eia-electricity-retail/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/eia-electricity-retail.md">
+<meta property="og:title" content="EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M) (Planned) · Kickstand Dataset Map">
+<meta property="og:description" content="Planned Kickstand guide for EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M) (U.S. Energy Information Administration (U.S. DOE)). Initial lead: In deregulated retail-choice states, bundled utilities, energy-only marketers, and delivery-only utilities appear in separate rows, so divid">
+<meta property="og:url" content="https://kickstand.fyi/datasets/eia-electricity-retail/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "EIA Electricity Retail Sales, Revenue & Average Price (Form EIA-861 / 861M)",
+  "description": "In deregulated retail-choice states, bundled utilities, energy-only marketers, and delivery-only utilities appear in separate rows, so dividing revenue by sales without separating delivery and energy charges misstates effective retail rates.",
+  "url": "https://kickstand.fyi/datasets/eia-electricity-retail/",
+  "sameAs": "https://www.eia.gov/electricity/data/eia861/",
+  "creator": {
+    "@type": "Organization",
+    "name": "U.S. Energy Information Administration (U.S. DOE)"
+  }
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Planned · Next Wave (P1) · Energy, Utilities &amp; Agriculture · U.S. Energy Information Administration (U.S. DOE)</p>
+    <h1>EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M)</h1>
+    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
+    <div class="v2-dateline" style="margin-bottom:1.1rem;">
+      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
+      <span><strong>Geography:</strong> Electric utility service territory (utility ID, state, customer sector)</span>
+      <span><strong>Cadence:</strong> Monthly (861M) and annual final (861)</span>
+      <span><strong>Official source:</strong> <a href="https://www.eia.gov/electricity/data/eia861/">Publisher page ↗</a></span>
+    </div>
+    <div class="v2-actions">
+      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
+      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+eia-electricity-retail&amp;body=Dataset%3A+eia-electricity-retail%0AOfficial+publisher+URL%3A+https://www.eia.gov/electricity/data/eia861/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-link-quiet" href="../eia-electricity-retail.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Civic questions this dataset helps answer</h2>
+    <div class="v2-workflow-grid" style="margin-top:1rem;">
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Data journalists</div>
+        <h3>Reporting &amp; accountability</h3>
+        <p>Which electric utilities raised residential electricity rates the fastest over the past five years?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
+        <h3>Planning &amp; research</h3>
+        <p>How do residential electricity prices and reliability metrics (SAIDI/SAIFI) compare between investor-owned utilities and rural co-ops?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Everyday &amp; AI users</div>
+        <h3>Local answers</h3>
+        <p>How does my electric utility&#x27;s average residential rate compare to the state and national average?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Initial caveat lead to verify</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
+      <p>In deregulated retail-choice states, bundled utilities, energy-only marketers, and delivery-only utilities appear in separate rows, so dividing revenue by sales without separating delivery and energy charges misstates effective retail rates.</p>
+    </div>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#statistics-and-safety">Statistical Validity &amp; Publication Safety</a></p>
+  </section>
+
+  <section class="v2-section">
+    <h2>Help move <code>eia-electricity-retail</code> from Planned → Live</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
+        <p>Already worked with EIA Electricity Retail Sales, Revenue &amp; Average Price (Form EIA-861 / 861M)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+eia-electricity-retail&amp;body=Dataset%3A+eia-electricity-retail%0AOfficial+publisher+URL%3A+https://www.eia.gov/electricity/data/eia861/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for eia-electricity-retail →</a></p>
+      </div>
+      <div>
+        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
+        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
+        <code class="v2-cmd">python3 scripts/workflow.py prompt eia-electricity-retail
+python3 scripts/workflow.py promote eia-electricity-retail notes.json</code>
+        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('copy-harvest-prompt');
+  if (!btn || !navigator.clipboard) return;
+  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: EIA Electricity Retail Sales, Revenue & Average Price (Form EIA-861 / 861M) (`eia-electricity-retail`)\nPublisher: U.S. Energy Information Administration (U.S. DOE)\nOfficial URL: https://www.eia.gov/electricity/data/eia861/\nInitial lead to verify: In deregulated retail-choice states, bundled utilities, energy-only marketers, and delivery-only utilities appear in separate rows, so dividing revenue by sales without separating delivery and energy charges misstates effective retail rates.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote eia-electricity-retail notes.json";
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(txt).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Copied harvest prompt for eia-electricity-retail ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>

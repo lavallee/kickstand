@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State &amp; County Jail Rosters [Local Archetype] (Planned) · Kickstand Dataset Map</title>
+<meta name="description" content="Planned Kickstand guide for State &amp; County Jail Rosters [Local Archetype] (County Sheriffs / NYU Public Safety Lab Jail Data Initiative). Initial lead: Daily roster scrapes capture point-in-time stock rather than flow, missing rapid same-day bookings and conflating multiple charges per perso">
+<link rel="canonical" href="https://kickstand.fyi/datasets/local-jail-rosters/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/local-jail-rosters.md">
+<meta property="og:title" content="State &amp; County Jail Rosters [Local Archetype] (Planned) · Kickstand Dataset Map">
+<meta property="og:description" content="Planned Kickstand guide for State &amp; County Jail Rosters [Local Archetype] (County Sheriffs / NYU Public Safety Lab Jail Data Initiative). Initial lead: Daily roster scrapes capture point-in-time stock rather than flow, missing rapid same-day bookings and conflating multiple charges per perso">
+<meta property="og:url" content="https://kickstand.fyi/datasets/local-jail-rosters/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "State & County Jail Rosters [Local Archetype]",
+  "description": "Daily roster scrapes capture point-in-time stock rather than flow, missing rapid same-day bookings and conflating multiple charges per person into separate rows without a stable person ID.",
+  "url": "https://kickstand.fyi/datasets/local-jail-rosters/",
+  "sameAs": "https://jaildatainitiative.org/",
+  "creator": {
+    "@type": "Organization",
+    "name": "County Sheriffs / NYU Public Safety Lab Jail Data Initiative"
+  }
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Planned · High Value (P2) · Crime, Policing &amp; Courts · County Sheriffs / NYU Public Safety Lab Jail Data Initiative</p>
+    <h1>State &amp; County Jail Rosters [Local Archetype]</h1>
+    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
+    <div class="v2-dateline" style="margin-bottom:1.1rem;">
+      <span><strong>Status:</strong> Planned (High Value (P2))</span>
+      <span><strong>Geography:</strong> Facility / county jail</span>
+      <span><strong>Cadence:</strong> Daily (scraped snapshots)</span>
+      <span><strong>Official source:</strong> <a href="https://jaildatainitiative.org/">Publisher page ↗</a></span>
+    </div>
+    <div class="v2-actions">
+      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
+      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+local-jail-rosters&amp;body=Dataset%3A+local-jail-rosters%0AOfficial+publisher+URL%3A+https://jaildatainitiative.org/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-link-quiet" href="../local-jail-rosters.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Civic questions this dataset helps answer</h2>
+    <div class="v2-workflow-grid" style="margin-top:1rem;">
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Data journalists</div>
+        <h3>Reporting &amp; accountability</h3>
+        <p>What share of people in our county jail are held pretrial on cash bail under $5,000?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
+        <h3>Planning &amp; research</h3>
+        <p>How do average lengths of stay and charge compositions differ between rural and urban county jails?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Everyday &amp; AI users</div>
+        <h3>Local answers</h3>
+        <p>How many people are held in my county jail today, and what are the most common booking charges?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Initial caveat lead to verify</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
+      <p>Daily roster scrapes capture point-in-time stock rather than flow, missing rapid same-day bookings and conflating multiple charges per person into separate rows without a stable person ID.</p>
+    </div>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#parsing-and-types">Parsing, Types &amp; Identifiers</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
+  </section>
+
+  <section class="v2-section">
+    <h2>Help move <code>local-jail-rosters</code> from Planned → Live</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
+        <p>Already worked with State &amp; County Jail Rosters [Local Archetype]? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+local-jail-rosters&amp;body=Dataset%3A+local-jail-rosters%0AOfficial+publisher+URL%3A+https://jaildatainitiative.org/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for local-jail-rosters →</a></p>
+      </div>
+      <div>
+        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
+        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
+        <code class="v2-cmd">python3 scripts/workflow.py prompt local-jail-rosters
+python3 scripts/workflow.py promote local-jail-rosters notes.json</code>
+        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('copy-harvest-prompt');
+  if (!btn || !navigator.clipboard) return;
+  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: State & County Jail Rosters [Local Archetype] (`local-jail-rosters`)\nPublisher: County Sheriffs / NYU Public Safety Lab Jail Data Initiative\nOfficial URL: https://jaildatainitiative.org/\nInitial lead to verify: Daily roster scrapes capture point-in-time stock rather than flow, missing rapid same-day bookings and conflating multiple charges per person into separate rows without a stable person ID.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote local-jail-rosters notes.json";
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(txt).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Copied harvest prompt for local-jail-rosters ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>

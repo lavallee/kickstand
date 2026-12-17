@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCC National Broadband Map (Broadband Data Collection) (Planned) · Kickstand Dataset Map</title>
+<meta name="description" content="Planned Kickstand guide for FCC National Broadband Map (Broadband Data Collection) (Federal Communications Commission (FCC)). Initial lead: Availability records are ISP-advertised maximum speeds rather than measured speeds, multiple technologies overlap per location ID, and the u">
+<link rel="canonical" href="https://kickstand.fyi/datasets/fcc-broadband-map/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/fcc-broadband-map.md">
+<meta property="og:title" content="FCC National Broadband Map (Broadband Data Collection) (Planned) · Kickstand Dataset Map">
+<meta property="og:description" content="Planned Kickstand guide for FCC National Broadband Map (Broadband Data Collection) (Federal Communications Commission (FCC)). Initial lead: Availability records are ISP-advertised maximum speeds rather than measured speeds, multiple technologies overlap per location ID, and the u">
+<meta property="og:url" content="https://kickstand.fyi/datasets/fcc-broadband-map/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "FCC National Broadband Map (Broadband Data Collection)",
+  "description": "Availability records are ISP-advertised maximum speeds rather than measured speeds, multiple technologies overlap per location ID, and the underlying CostQuest location fabric coordinates require a separate license to join.",
+  "url": "https://kickstand.fyi/datasets/fcc-broadband-map/",
+  "sameAs": "https://broadbandmap.fcc.gov/data-download/nationwide-data",
+  "creator": {
+    "@type": "Organization",
+    "name": "Federal Communications Commission (FCC)"
+  }
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/" aria-current="page">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Planned · Next Wave (P1) · Consumer, Finance &amp; Telecom · Federal Communications Commission (FCC)</p>
+    <h1>FCC National Broadband Map (Broadband Data Collection)</h1>
+    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
+    <div class="v2-dateline" style="margin-bottom:1.1rem;">
+      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
+      <span><strong>Geography:</strong> Broadband serviceable location (BSL), census block, county, state</span>
+      <span><strong>Cadence:</strong> Semi-annual (as of June 30 and December 31)</span>
+      <span><strong>Official source:</strong> <a href="https://broadbandmap.fcc.gov/data-download/nationwide-data">Publisher page ↗</a></span>
+    </div>
+    <div class="v2-actions">
+      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
+      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fcc-broadband-map&amp;body=Dataset%3A+fcc-broadband-map%0AOfficial+publisher+URL%3A+https://broadbandmap.fcc.gov/data-download/nationwide-data%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-link-quiet" href="../fcc-broadband-map.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>Civic questions this dataset helps answer</h2>
+    <div class="v2-workflow-grid" style="margin-top:1rem;">
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Data journalists</div>
+        <h3>Reporting &amp; accountability</h3>
+        <p>Which rural counties and low-income neighborhoods lack wired 100/20 Mbps broadband despite ISPs claiming coverage?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
+        <h3>Planning &amp; research</h3>
+        <p>How many unserved and underserved locations in our state are eligible for federal BEAD broadband infrastructure grants?</p>
+      </div>
+      <div class="v2-workflow-col">
+        <div class="v2-orient-role">Everyday &amp; AI users</div>
+        <h3>Local answers</h3>
+        <p>Which internet providers and maximum speeds are actually available at my address or in my town?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Initial caveat lead to verify</h2>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
+      <p>Availability records are ISP-advertised maximum speeds rather than measured speeds, multiple technologies overlap per location ID, and the underlying CostQuest location fabric coordinates require a separate license to join.</p>
+    </div>
+    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a></p>
+  </section>
+
+  <section class="v2-section">
+    <h2>Help move <code>fcc-broadband-map</code> from Planned → Live</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
+        <p>Already worked with FCC National Broadband Map (Broadband Data Collection)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fcc-broadband-map&amp;body=Dataset%3A+fcc-broadband-map%0AOfficial+publisher+URL%3A+https://broadbandmap.fcc.gov/data-download/nationwide-data%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for fcc-broadband-map →</a></p>
+      </div>
+      <div>
+        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
+        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
+        <code class="v2-cmd">python3 scripts/workflow.py prompt fcc-broadband-map
+python3 scripts/workflow.py promote fcc-broadband-map notes.json</code>
+        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('copy-harvest-prompt');
+  if (!btn || !navigator.clipboard) return;
+  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: FCC National Broadband Map (Broadband Data Collection) (`fcc-broadband-map`)\nPublisher: Federal Communications Commission (FCC)\nOfficial URL: https://broadbandmap.fcc.gov/data-download/nationwide-data\nInitial lead to verify: Availability records are ISP-advertised maximum speeds rather than measured speeds, multiple technologies overlap per location ID, and the underlying CostQuest location fabric coordinates require a separate license to join.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote fcc-broadband-map notes.json";
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(txt).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Copied harvest prompt for fcc-broadband-map ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2200);
+    });
+  });
+})();
+</script>
+</body>
+</html>

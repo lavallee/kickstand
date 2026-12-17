@@ -64,8 +64,33 @@
     </div>
   </section>
 
+  <section class="v2-section" id="spare-credits">
+    <h2>2. Have spare AI credits? Run a 5-minute dataset harvest</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Turn unused quota into verified civic knowledge</h3>
+        <p>Have leftover weekly or monthly Claude, Codex, Gemini, or ChatGPT quota? Pick any of the <strong>146 planned US datasets</strong> on the <a href="../datasets/">public dataset map</a>, copy its dataset-specific harvest prompt, and run it locally:</p>
+        <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
+cd kickstand
+python3 scripts/workflow.py prompt epa-tri
+# Run prompt in your AI tool, save JSON array to notes.json:
+python3 scripts/workflow.py promote epa-tri notes.json</code>
+        <p><a class="v2-link-quiet" href="../datasets/">Browse all 146 planned US datasets →</a></p>
+      </div>
+      <div>
+        <h3>Recommended models &amp; reasoning levels</h3>
+        <p>Based on our multi-family benchmarks, here is what works best per credit:</p>
+        <ul>
+          <li><strong>Deep dataset harvesting (verifying codebooks, release breaks &amp; joins):</strong> Web-enabled frontier models at <strong>Medium–High reasoning</strong> (e.g., Claude Opus/Sonnet, OpenAI GPT-6.3 Astra / Codex, Gemini 4 Neon Medium–High).</li>
+          <li><strong>Single-caveat drafting &amp; JSON formatting:</strong> Fast models at <strong>Low–Medium reasoning</strong> (e.g., Claude Haiku/Sonnet, Gemini 4 Carbon, GPT-6 Luna) — paired with <code>workflow.py promote</code> to verify schema.</li>
+          <li><strong>Avoid for unverified harvesting:</strong> Small models without live web access (prone to stale years or guessed URLs). Always check that every <code>source_url</code> actually resolves.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="v2-section" id="eval-case">
-    <h2>2. Turn a real AI mistake into an open benchmark case</h2>
+    <h2>3. Turn a real AI mistake into an open benchmark case</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
         <h3>Why failure cases matter most</h3>
@@ -86,7 +111,7 @@
   </section>
 
   <section class="v2-section" id="steward">
-    <h2>3. Improve AI skills &amp; loaders — or steward a dataset</h2>
+    <h2>4. Improve AI skills &amp; loaders — or steward a dataset</h2>
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
         <h3>For developers &amp; AI researchers</h3>
@@ -106,10 +131,40 @@ python3 evals/civic-suite-v0/runner.py --help</code>
   </section>
 
   <section class="v2-section" id="privacy">
-    <h2>4. Privacy rule: public evidence only</h2>
+    <h2>5. Privacy rule &amp; open licensing (MIT + CC BY 4.0)</h2>
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Keep private work private</p>
-      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts). Never submit unpublished reporting, confidential tips, or personal records.</p>
+      <p class="v2-direct-answer__label">Public evidence only · open forever</p>
+      <p>Every contribution to Kickstand must rely strictly on <strong>publicly accessible evidence</strong> (official government URLs, public codebooks, public release notes, or public data extracts)—never unpublished reporting, confidential tips, or personal records. All code, skills, and MCP servers are licensed under <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE"><strong>MIT</strong></a>; all dataset guides, caveats, taxonomy, and benchmark docs are licensed under <a href="https://creativecommons.org/licenses/by/4.0/"><strong>CC BY 4.0</strong></a>.</p>
+    </div>
+  </section>
+
+  <section class="v2-section" id="faq">
+    <h2>6. Contribution FAQ</h2>
+    <div class="v2-faq" style="margin-top:1rem;">
+      <div class="v2-faq__item">
+        <h3>Do I need to document an entire dataset to contribute?</h3>
+        <p>No. One single cited caveat (e.g., a suppressed zero, sentinel value, or release break) is a complete, high-value contribution.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>Can I use AI tools and spare subscription credits to help?</h3>
+        <p>Yes—encouraged! Use <code>python3 scripts/workflow.py prompt &lt;slug&gt;</code> (or the 1-click Copy button on any planned dataset page), make sure your model actually checks live official URLs, and validate the JSON output with <code>python3 scripts/workflow.py promote &lt;slug&gt; notes.json</code> before opening a PR.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>What counts as valid evidence?</h3>
+        <p>An official agency webpage, codebook/PDF, release note, errata notice, maintained open-source loader (pinned to repo + commit), or reproducible public probe. Secondary blog posts alone are not enough without the upstream publisher citation.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>How does Kickstand keep my newsroom’s unpublished work private?</h3>
+        <p>Kickstand’s skills, offline digest, and local MCP server run 100% on your machine with zero uploads. Contributions are explicit opt-in and include only public methodology evidence—never story drafts, sources, or private spreadsheets.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>What happens after I submit a caveat or harvest?</h3>
+        <p>Automated checks (<code>scripts/workflow.py validate</code> and <code>scripts/garden.py</code>) verify the Kickstand v1 schema and official URLs. Once reviewed, your note is merged into public Git, compiled into the offline digest and MCP server, and credited in the repo history.</p>
+      </div>
+      <div class="v2-faq__item">
+        <h3>How are contributions licensed?</h3>
+        <p>Dual open license: software, skills, and scripts are <strong>MIT</strong>; dataset guides, caveats, taxonomy, and documentation are <strong>CC BY 4.0</strong> so any newsroom, nonprofit, university, or AI tool builder can freely reuse and redistribute them with attribution.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -117,13 +172,14 @@ python3 evals/civic-suite-v0/runner.py --help</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 US &amp; global datasets · 397 cited methodology notes.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../how-it-works/">How it works</a> ·
-      <a href="../llms.txt">llms.txt</a> ·
-      <a href="../index.json">index.json</a> ·
+      <a href="../datasets/">Dataset map</a> ·
+      <a href="../contribute/">Contribute</a> ·
       <a href="../format.html">Format spec</a> ·
+      <a href="../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
     </div>
