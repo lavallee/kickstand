@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies (Federal Emergency Management Agency (FEMA)). Initial lead: Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties—missing unins">
+<title>OpenFEMA NFIP: 1,000-row API truncation, rounded coordinates, V2 deprecation, and unpaid claims · Kickstand</title>
+<meta name="description" content="OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 ">
 <link rel="canonical" href="https://kickstand.fyi/datasets/openfema-nfip/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/openfema-nfip.md">
-<meta property="og:title" content="OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies (Federal Emergency Management Agency (FEMA)). Initial lead: Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties—missing unins">
+<meta property="og:title" content="OpenFEMA NFIP: 1,000-row API truncation, rounded coordinates, V2 deprecation, and unpaid claims · Kickstand">
+<meta property="og:description" content="OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 ">
 <meta property="og:url" content="https://kickstand.fyi/datasets/openfema-nfip/">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
@@ -22,14 +22,53 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "OpenFEMA NFIP Redacted Flood Insurance Claims & Policies",
-  "description": "Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties—missing uninsured households and the growing private flood insurance market.",
+  "name": "OpenFEMA NFIP Redacted Claims & Policies",
+  "description": "OpenFEMA's National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts.",
   "url": "https://kickstand.fyi/datasets/openfema-nfip/",
-  "sameAs": "https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2",
+  "sameAs": "https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3",
   "creator": {
     "@type": "Organization",
-    "name": "Federal Emergency Management Agency (FEMA)"
-  }
+    "name": "FEMA"
+  },
+  "keywords": [
+    "Disasters & Climate",
+    "openfema-nfip",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do OpenFEMA NFIP claims measure total flood damage in a county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some NFIP claim payment amounts negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between `ratedFloodZone` and `floodZoneCurrent`?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "`ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -44,18 +83,16 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Disasters, Weather &amp; Insurance · Federal Emergency Management Agency (FEMA)</p>
-    <h1>OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Census tract, ZIP code, county, and rounded lat/lon (0.1 degree)</span>
-      <span><strong>Cadence:</strong> Monthly refresh</span>
-      <span><strong>Official source:</strong> <a href="https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">Disasters &amp; Climate · FEMA · 14 cited notes</p>
+    <h1>OpenFEMA NFIP: 1,000-row API truncation, rounded coordinates, V2 deprecation, and unpaid claims</h1>
+    <p class="v2-lead">Climate and housing journalists, insurance researchers, municipal emergency planners, and homeowners use OpenFEMA NFIP claims and policies to track flood payouts, repetitive-loss areas, and post-Risk Rating 2.0 insurance shifts.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+openfema-nfip&amp;body=Dataset%3A+openfema-nfip%0AOfficial+publisher+URL%3A+https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../openfema-nfip.md">Plain Markdown (.md)</a>
     </div>
   </div>
@@ -63,50 +100,98 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much has the National Flood Insurance Program paid out in claims outside official 100-year FEMA flood zones?</p>
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“A local newsroom asks: &#x27;How many flood claims were paid in our coastal county over the past decade, and what was the average payout outside the 100-year flood zone?&#x27;”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent calls the OpenFEMA API without pagination (getting only 1,000 rows), spatially joins rounded lat/lon coordinates to county polygons, averages `amountPaidOnBuildingClaim` across all rows including closed-without-payment claims, and omits contents and ICC payouts.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Where are NFIP policy counts dropping fastest following Risk Rating 2.0 premium adjustments?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>How many flood insurance claims have been paid in my ZIP code, and what was the average payout?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>The show-your-work check flags openfema-nfip-03, openfema-nfip-04, openfema-nfip-06, and openfema-nfip-07: pull the V3 bulk file, filter by `countyCode`, sum `netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount` across paid claims only, and distinguish `ratedFloodZone` from `floodZoneCurrent`.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="openfema-nfip-03">
+  <div class="v2-inline-meta"><strong>openfema-nfip-03</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>OpenFEMA API silently defaults to 1,000 rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> API requests return only 1,000 records when $top is omitted (capped at 10,000 per call) and report metadata count as 0 unless $count is requested, silently truncating multi-million-row datasets.</div>
+    <div><strong>What to do:</strong> Request $count and paginate with $top=10000/$skip for small slices, or download OpenFEMA full-dataset bulk files for statewide or multi-year totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fema.gov/about/openfema/api/getting-started">https://www.fema.gov/about/openfema/api/getting-started</a></div>
+</article><article class="v2-trap" id="openfema-nfip-02">
+  <div class="v2-inline-meta"><strong>openfema-nfip-02</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>FEMA deprecated V2 NFIP endpoints in favor of V3</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> FEMA froze NFIP Claims and Policies V2 data on June 1, 2026 and scheduled V2 endpoint removal in October 2026, replacing them with V3 (`NfipClaims`, `NfipPolicies`) and renamed fields like `ratedFloodZone`.</div>
+    <div><strong>What to do:</strong> Use the V3 endpoints and schema, map renamed columns explicitly, and do not splice V2 and V3 extracts into one series.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fema.gov/about/openfema/changelog">https://www.fema.gov/about/openfema/changelog</a></div>
+</article><article class="v2-trap" id="openfema-nfip-04">
+  <div class="v2-inline-meta"><strong>openfema-nfip-04</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Coordinates are rounded to 0.1 degrees (~7 miles)</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> To protect policyholder privacy, FEMA rounds latitude and longitude to one decimal place, so points routinely land in neighboring counties, states, or wrong flood zones.</div>
+    <div><strong>What to do:</strong> Aggregate by FEMA&#x27;s explicit state, countyCode, censusTract, or reportedZipCode columns instead of spatially joining coordinates.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://agents.floodsmart.gov/flood-maps-and-data/faqs-about-nfip-data">https://agents.floodsmart.gov/flood-maps-and-data/faqs-about-nfip-data</a></div>
+</article><article class="v2-trap" id="openfema-nfip-06">
+  <div class="v2-inline-meta"><strong>openfema-nfip-06</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Claims include closed-without-payment and error rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Every filed claim appears as a row—including claims below deductible or error-delete codes (98, 99)—so averaging across all rows drags down average payouts.</div>
+    <div><strong>What to do:</strong> Filter to rows with positive combined net payment (building + contents + ICC) for paid-claim counts and averages, and report unpaid claims separately.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3</a></div>
+</article><article class="v2-trap" id="openfema-nfip-08">
+  <div class="v2-inline-meta"><strong>openfema-nfip-08</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Policies table holds 80M+ transactions, not one row per active policy</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Counting raw policy rows double-counts renewals, undercounts multi-unit condo policies (RCBAP), and misreads cancel-and-rewrite code 03 as lost coverage.</div>
+    <div><strong>What to do:</strong> Filter `policyEffectiveDate &lt;= date &lt; policyTerminationDate`, sum `policyCount` for insured units, and exclude code 03 rewrites from policy-drop counts.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3">https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3</a></div>
+</article><article class="v2-trap" id="openfema-nfip-10">
+  <div class="v2-inline-meta"><strong>openfema-nfip-10</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Risk Rating 2.0 (April 2023) changed pricing and occupancy codes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Risk Rating 2.0 overhauled NFIP pricing and introduced two-digit `occupancyType` codes (11, 14, 16) alongside legacy code 1, so filtering only legacy code 1 drops newer single-family policies.</div>
+    <div><strong>What to do:</strong> Split trend analyses at April 1, 2023 and harmonize legacy and two-digit occupancy codes before tracking residential policy counts.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.fema.gov/flood-insurance/risk-rating">https://www.fema.gov/flood-insurance/risk-rating</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Use OpenFEMA V3 endpoints or full bulk files; never aggregate from an unpaginated API response (which silently caps at 1,000 rows).</li><li>Group by explicit state, countyCode, or censusGeoid (12-char block group FIPS stored as text)—never spatially join 0.1-degree rounded coordinates.</li><li>Sum netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount on positive-payout rows for paid averages; never add amountPaidOn fields on top.</li><li>For active policy snapshots, filter policyEffectiveDate &lt;= date &lt; policyTerminationDate, sum policyCount, and exclude cancellation code 03 rewrites.</li><li>Recode elevationDifference = 9999.0 to null, harmonize legacy and two-digit occupancyType codes, and label totals as NFIP-insured only (excluding uninsured and private flood losses).</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 14 cited notes for openfema-nfip</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>openfema-nfip-01</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>OpenFEMA NFIP datasets cover only National Flood Insurance Program policies and claims (including Write Your Own insurers); they exclude uninsured flood damage and private flood insurance.</td><td>Label all totals as NFIP-insured claims or policies, never total flood damage or total flood exposure.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-02</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>FEMA deprecated the NFIP Claims and Policies V2 endpoints (freezing V2 on June 1, 2026 and scheduling V2 removal in October 2026) in favor of V3 (`NfipClaims` and `NfipPolicies`), with field renames such as `floodZone` to `ratedFloodZone`.</td><td>Query the V3 dataset pages and endpoints, map renamed fields explicitly, and do not splice archived V2 rows with V3 rows into one time series.</td><td><a href="https://www.fema.gov/about/openfema/changelog">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-03</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>OpenFEMA API endpoints silently default to returning only 1,000 records when `$top` is omitted, cap `$top` at 10,000 records per request, and report metadata count as 0 unless `$count` is requested.</td><td>Always check `$count` and paginate with `$top=10000`/`$skip` for small filtered slices, or use OpenFEMA full-dataset bulk downloads for statewide or multi-year totals.</td><td><a href="https://www.fema.gov/about/openfema/api/getting-started">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-04</code></td><td><strong>Imprecise coordinates &amp; centroid snapping</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>To protect policyholder privacy, FEMA rounds latitude and longitude to one decimal place (~7 miles), so a point can fall in an adjacent county, state, or wrong flood zone.</td><td>Aggregate by FEMA&#x27;s explicit `state`, `countyCode`, `censusTract`, or `reportedZipCode` fields instead of spatially joining rounded coordinates.</td><td><a href="https://agents.floodsmart.gov/flood-maps-and-data/faqs-about-nfip-data">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-05</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>`ratedFloodZone` records the FIRM flood zone used when rating the policy, whereas `floodZoneCurrent` reflects the current map; legacy zone codes (A1–A30, V1–V30, B, C) were replaced by AE, VE, and X starting in 1986.</td><td>Choose rated vs. current zone intentionally, normalize legacy zone codes before grouping, and do not treat `floodZoneCurrent` as the zone in effect on a historical loss date.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-06</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Claims rows include claims closed without payment (e.g., damage below deductible, error-delete code 98, erroneous assignment code 99), not only paid claims.</td><td>For paid-claim counts and average paid payout, filter to rows with a positive combined net payment (building + contents + ICC) and report unpaid claims separately.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-07</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Claims include both `amountPaidOn...Claim` fields and separate `net...PaymentAmount` fields across building, contents, and ICC; `amountPaidOn` values can be negative when uncashed checks are reissued.</td><td>Sum `netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount` for net payouts; never add `amountPaidOn` fields on top, and preserve negative values as reversals.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-08</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The policies table holds 80M+ historical transactions rather than one row per active policy, and a single Residential Condominium Building Association Policy (RCBAP) row can insure many units (`policyCount`). Cancellation code `03` is a cancel-and-rewrite, not a drop in coverage.</td><td>For a point-in-time snapshot, filter `policyEffectiveDate &lt;= date &lt; policyTerminationDate`, sum `policyCount` for insured units, and exclude code `03` rewrites from policy-drop metrics.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-09</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>`policyCost` already includes the calculated premium, reserve fund assessment, federal policy fee, and HFIAA surcharge.</td><td>Use `policyCost` for total policyholder cost and `totalInsurancePremiumOfThePolicy` for premium-only comparisons; never add fees back onto `policyCost`.</td><td><a href="https://www.fema.gov/openfema-data-page/fima-nfip-redacted-policies-v2">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-10</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>FEMA fully implemented Risk Rating 2.0 on April 1, 2023, replacing legacy flood-zone-and-elevation pricing with individualized actuarial rates and introducing two-digit `occupancyType` codes (e.g., 11, 14, 16) alongside legacy code 1.</td><td>Split premium and policy-count trends at April 1, 2023 and map both legacy and two-digit `occupancyType` codes before building residential categories.</td><td><a href="https://www.fema.gov/flood-insurance/risk-rating">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-11</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>`elevationDifference` uses `9999.0` as a sentinel for not reported/not used, and `waterDepth` is documented in inches though FEMA notes some values were entered in feet.</td><td>Recode `9999.0` to null before averaging `elevationDifference`, and inspect extreme `waterDepth` outliers before assuming uniform inches.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-12</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>`censusGeoid` is a 12-character Census Block Group FIPS (not an 11-digit tract), and `reportedZipCode` is a 5-digit postal ZIP reported by insurers rather than a Census ZCTA.</td><td>Store both as text to keep leading zeros, take the first 11 characters of `censusGeoid` for tract joins, and use a ZIP-to-ZCTA crosswalk for Census demographics.</td><td><a href="https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-13</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Under Privacy Act redaction, OpenFEMA strips street addresses and personal identifiers and generalizes locations to tract, ZIP, and rounded coordinates, leaving low-volume rural areas sparse or partially redacted.</td><td>Restrict public NFIP analyses to well-populated counties, tracts, or ZIPs and audit missing geographic fields before ranking low-volume areas.</td><td><a href="https://catalog.data.gov/dataset/fima-nfip-redacted-claims-openfema">publisher</a> (2026-12-17)</td></tr><tr><td><code>openfema-nfip-14</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Building claim payments cover structure damage only and are stored separately from contents payouts and Increased Cost of Compliance (ICC) payouts.</td><td>Combine building, contents, and ICC payment columns (coercing nulls to zero) for total claim payouts, or explicitly label single-column metrics as building-only.</td><td><a href="https://www.hud.gov/sites/dfiles/CPD/documents/CDBG_DR_FEMA_Data_Def_Nationa_Flood_Insurance_Program_DOB_English.pdf">publisher</a> (2026-12-17)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Do OpenFEMA NFIP claims measure total flood damage in a county?</h3><p>No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded.</p></div><div class="v2-faq__item"><h3>Why are some NFIP claim payment amounts negative?</h3><p>Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts.</p></div><div class="v2-faq__item"><h3>What is the difference between `ratedFloodZone` and `floodZoneCurrent`?</h3><p>`ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date.</p></div></div>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties—missing uninsured households and the growing private flood insurance market.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>openfema-nfip</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with OpenFEMA NFIP Redacted Flood Insurance Claims &amp; Policies? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+openfema-nfip&amp;body=Dataset%3A+openfema-nfip%0AOfficial+publisher+URL%3A+https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for openfema-nfip →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt openfema-nfip
-python3 scripts/workflow.py promote openfema-nfip notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>OpenFEMA NFIP Redacted Claims &amp; Policies</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+openfema-nfip&amp;body=Dataset%3A+openfema-nfip%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,7 +199,7 @@ python3 scripts/workflow.py promote openfema-nfip notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -129,19 +214,6 @@ python3 scripts/workflow.py promote openfema-nfip notes.json</code>
 </footer>
 <script src="../../lib/artoo-kit/kit.js"></script>
 <script src="../../site.js"></script>
-<script>
-(function(){
-  var btn = document.getElementById('copy-harvest-prompt');
-  if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: OpenFEMA NFIP Redacted Flood Insurance Claims & Policies (`openfema-nfip`)\nPublisher: Federal Emergency Management Agency (FEMA)\nOfficial URL: https://www.fema.gov/openfema-data-page/fima-nfip-redacted-claims-v2\nInitial lead to verify: Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties\u2014missing uninsured households and the growing private flood insurance market.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote openfema-nfip notes.json";
-  btn.addEventListener('click', function(){
-    navigator.clipboard.writeText(txt).then(function(){
-      var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for openfema-nfip ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
-    });
-  });
-})();
-</script>
+
 </body>
 </html>

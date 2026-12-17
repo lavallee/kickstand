@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why HUD Fair Market Rents aren&#x27;t median asking rent—and why CBSA joins and API pulls silently break · Kickstand</title>
+<meta name="description" content="HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—">
+<link rel="canonical" href="https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks.md">
+<meta property="og:title" content="Why HUD Fair Market Rents aren&#x27;t median asking rent—and why CBSA joins and API pulls silently break · Kickstand">
+<meta property="og:description" content="HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—">
+<meta property="og:url" content="https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break",
+  "description": "HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—not median market asking rent—and local housing authorities can set voucher payment standards between 90% and 110% of FMR. On top of that, HUD splits large CBSAs into custom HUD Metro FMR Areas (HMFAs), uses town-level geographies in New England, caps SAFMRs at 150% of the parent FMR, and returns a polymorphic JSON `basicdata` field (with an `'MSA level'` summary row mixed into ZIP arrays) from its API. Join on full HUD area IDs, add utility allowances when comparing listings, filter out `'MSA level'`, and check effective-date reevaluation lists.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Describe FMRs as 40th-percentile recent-mover gross rents (shelter + utilities), not median market asking rents."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add local utility allowances to advertised rents and check the local PHA's payment standard (90%–110% of FMR) before counting affordable listings."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Import HUD area codes (`CBSAsub` / 10-char API entity IDs) as text, preserve HMFA splits, handle New England towns separately, and flag Connecticut's FY 2026 county-to-planning-region break."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "In API responses, always pass an explicit `year`, branch on `smallarea_status` (object vs. array), and exclude `zip_code = 'MSA level'` before aggregating ZIPs."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Check HUD reevaluation/effective-date lists and confirm you downloaded the official 40th-percentile FMR/SAFMR schedule (not hypothetical, unadjusted, or 50th-percentile files)."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are HUD Fair Market Rents the same as median market rent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Standard FMRs estimate the 40th percentile of gross rent (including tenant-paid utilities) paid by recent movers in standard-quality units, not median asking rent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Small Area FMRs (ZIP-level FMRs) apply nationwide?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. HUD publishes SAFMR tables broadly, but mandatory SAFMR use applies only in HUD-designated metro areas (other housing authorities may opt in). Check whether an area uses SAFMRs before applying ZIP-level ceilings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do consecutive FMR fiscal years lag rapid local rent spikes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FMRs start from 5-year ACS 2-bedroom gross-rent estimates ending three years before the fiscal year (e.g., FY 2027 uses 2020–2024 ACS) trended forward, so consecutive years share four overlapping ACS base years."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · HUD Fair Market Rents (FMR &amp; Small Area FMR)</p>
+  <h1>Why HUD Fair Market Rents aren&#x27;t median asking rent—and why CBSA joins and API pulls silently break</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—not median market asking rent—and local housing authorities can set voucher payment standards between 90% and 110% of FMR. On top of that, HUD splits large CBSAs into custom HUD Metro FMR Areas (HMFAs), uses town-level geographies in New England, caps SAFMRs at 150% of the parent FMR, and returns a polymorphic JSON `basicdata` field (with an `&#x27;MSA level&#x27;` summary row mixed into ZIP arrays) from its API. Join on full HUD area IDs, add utility allowances when comparing listings, filter out `&#x27;MSA level&#x27;`, and check effective-date reevaluation lists.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/hud-fmr/">Full hud-fmr case study (14 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Describe FMRs as 40th-percentile recent-mover gross rents (shelter + utilities), not median market asking rents.</li><li>Add local utility allowances to advertised rents and check the local PHA&#x27;s payment standard (90%–110% of FMR) before counting affordable listings.</li><li>Import HUD area codes (`CBSAsub` / 10-char API entity IDs) as text, preserve HMFA splits, handle New England towns separately, and flag Connecticut&#x27;s FY 2026 county-to-planning-region break.</li><li>In API responses, always pass an explicit `year`, branch on `smallarea_status` (object vs. array), and exclude `zip_code = &#x27;MSA level&#x27;` before aggregating ZIPs.</li><li>Check HUD reevaluation/effective-date lists and confirm you downloaded the official 40th-percentile FMR/SAFMR schedule (not hypothetical, unadjusted, or 50th-percentile files).</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.huduser.gov/portal/ongoing/Fair-Market-Rents.html">https://www.huduser.gov/portal/ongoing/Fair-Market-Rents.html</a> (retrieved 2026-12-17).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Are HUD Fair Market Rents the same as median market rent?</h3><p>No. Standard FMRs estimate the 40th percentile of gross rent (including tenant-paid utilities) paid by recent movers in standard-quality units, not median asking rent.</p></div><div class="v2-faq__item"><h3>Do Small Area FMRs (ZIP-level FMRs) apply nationwide?</h3><p>No. HUD publishes SAFMR tables broadly, but mandatory SAFMR use applies only in HUD-designated metro areas (other housing authorities may opt in). Check whether an area uses SAFMRs before applying ZIP-level ceilings.</p></div><div class="v2-faq__item"><h3>Why do consecutive FMR fiscal years lag rapid local rent spikes?</h3><p>FMRs start from 5-year ACS 2-bedroom gross-rent estimates ending three years before the fiscal year (e.g., FY 2027 uses 2020–2024 ACS) trended forward, so consecutive years share four overlapping ACS base years.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>HUD Fair Market Rents (FMR &amp; Small Area FMR)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+hud-fmr&amp;body=Dataset%3A+hud-fmr%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

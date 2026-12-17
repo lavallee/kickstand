@@ -12,7 +12,7 @@
 - [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json), [24 open cases JSON](https://kickstand.fyi/evals/civic-suite-v0.json))
 - [Machine-readable Catalog (JSON)](https://kickstand.fyi/index.json)
 
-## Civic Dataset Case Studies (18 datasets, 397 verified items)
+## Civic Dataset Case Studies (21 datasets, 439 verified items)
 - [US Census American Community Survey (ACS 5-Year)](https://kickstand.fyi/datasets/acs-5year.md) (48 items, Demographics & Housing): Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error
 - [BLS Quarterly Census of Employment and Wages (QCEW)](https://kickstand.fyi/datasets/bls-qcew.md) (37 items, Jobs & Wages): Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up
 - [FEC Campaign Finance Bulk Data](https://kickstand.fyi/datasets/fec-bulk.md) (36 items, Campaign Finance): Why summing FEC bulk contribution rows double-counts donations and still misses total receipts
@@ -31,6 +31,9 @@
 - [US Census International Trade Imports (HS)](https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs.md) (10 items, Trade & Tariffs): Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals
 - [Social Capital Atlas (Opportunity Insights)](https://kickstand.fyi/datasets/social-capital-atlas.md) (9 items, Economic Mobility): Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share
 - [Our World in Data CO₂ & Greenhouse Gas Emissions](https://kickstand.fyi/datasets/our-world-in-data-co2.md) (9 items, Climate & Emissions): Why summing Our World in Data CO₂ rows inflates global emissions totals
+- [EPA Toxics Release Inventory (TRI)](https://kickstand.fyi/datasets/epa-tri.md) (14 items, Environment & Health): Why summing raw EPA TRI pounds mixes grams with pounds, counts Form A blanks as zeros, and misranks health hazard
+- [OpenFEMA NFIP Redacted Claims & Policies](https://kickstand.fyi/datasets/openfema-nfip.md) (14 items, Disasters & Climate): Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages
+- [HUD Fair Market Rents (FMR & Small Area FMR)](https://kickstand.fyi/datasets/hud-fmr.md) (14 items, Housing & Real Estate): Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break
 
 ## Plain-Language Problem Guides
 - [Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error](https://kickstand.fyi/problems/acs-5year-overlapping-periods-margin-of-error.md)
@@ -51,3 +54,6 @@
 - [Why summing GEN_VAL_YR in U.S. Census HS import data inflates annual totals](https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting.md)
 - [Why Social Capital Atlas economic connectedness (ec_zip) is twice the raw friend share](https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale.md)
 - [Why summing Our World in Data CO₂ rows inflates global emissions totals](https://kickstand.fyi/problems/aggregate-rows-double-count-global-emissions.md)
+- [Why summing raw EPA TRI pounds mixes grams with pounds, counts Form A blanks as zeros, and misranks health hazard](https://kickstand.fyi/problems/epa-tri-mixed-units-form-a-zeros-unweighted-pounds.md)
+- [Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages](https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims.md)
+- [Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break](https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks.md)

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EPA Toxics Release Inventory (TRI) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for EPA Toxics Release Inventory (TRI) (U.S. Environmental Protection Agency). Initial lead: TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals wi">
+<title>EPA TRI: mixed grams and pounds, zero-filled Form A blanks, and unweighted chemical totals · Kickstand</title>
+<meta name="description" content="In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds a">
 <link rel="canonical" href="https://kickstand.fyi/datasets/epa-tri/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/epa-tri.md">
-<meta property="og:title" content="EPA Toxics Release Inventory (TRI) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for EPA Toxics Release Inventory (TRI) (U.S. Environmental Protection Agency). Initial lead: TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals wi">
+<meta property="og:title" content="EPA TRI: mixed grams and pounds, zero-filled Form A blanks, and unweighted chemical totals · Kickstand">
+<meta property="og:description" content="In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds a">
 <meta property="og:url" content="https://kickstand.fyi/datasets/epa-tri/">
 <meta property="og:type" content="website">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
@@ -23,13 +23,52 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "EPA Toxics Release Inventory (TRI)",
-  "description": "TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals with vastly different toxicities without RSEI hazard weighting.",
+  "description": "In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds are reported in grams while other chemicals are reported in pounds; blank or 'NA' fields and abbreviated Form A Certification Statements are zero-filled rather than measured zeros; TOTAL RELEASES already combines on-site and off-site totals; and chemical mass cannot be summed across chemicals as a measure of health hazard. Filter to Form R, check UNIT OF MEASURE, keep on-site and off-site totals separate, and apply EPA RSEI toxicity weights (or analyze chemicals individually) for risk comparisons.",
   "url": "https://kickstand.fyi/datasets/epa-tri/",
   "sameAs": "https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Environmental Protection Agency"
-  }
+  },
+  "keywords": [
+    "Environment & Health",
+    "epa-tri",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I rank the most dangerous local factories by summing total TRI pounds?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Raw TRI pounds measure chemical mass, not toxicity or exposure. EPA advises analyzing individual chemicals separately or using its Risk-Screening Environmental Indicators (RSEI) toxicity weights (and TEQ for dioxins) for hazard comparisons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "If a ZIP code has no TRI records, does that mean there is no industrial pollution?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. TRI only covers specific industrial sectors, facilities with 10 or more full-time employees, and listed chemicals above annual activity thresholds. Smaller plants, uncovered industries, and unlisted pollutants are absent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do EPA TRI Basic Data Files disagree with last year's TRI National Analysis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EPA continuously updates historical Basic Data Files when facilities file late reports, voluntary revisions, or withdrawals. Record the EPA processing cutoff date and pull all comparison years from the same vintage."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -44,18 +83,16 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Environment &amp; Pollution · U.S. Environmental Protection Agency</p>
-    <h1>EPA Toxics Release Inventory (TRI)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Facility point (lat/lon, county, ZIP, watershed)</span>
-      <span><strong>Cadence:</strong> Annual (preliminary release in summer, final in spring)</span>
-      <span><strong>Official source:</strong> <a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">Environment &amp; Health · U.S. Environmental Protection Agency · 14 cited notes</p>
+    <h1>EPA TRI: mixed grams and pounds, zero-filled Form A blanks, and unweighted chemical totals</h1>
+    <p class="v2-lead">Environmental journalists, public-health researchers, community advocates, and local planners use EPA TRI to track industrial chemical releases near neighborhoods, schools, and watersheds. Because it is one of the few national facility-level chemical release registries, it is frequently queried directly by reporters and AI assistants.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds are reported in grams while other chemicals are reported in pounds; blank or &#x27;NA&#x27; fields and abbreviated Form A Certification Statements are zero-filled rather than measured zeros; TOTAL RELEASES already combines on-site and off-site totals; and chemical mass cannot be summed across chemicals as a measure of health hazard. Filter to Form R, check UNIT OF MEASURE, keep on-site and off-site totals separate, and apply EPA RSEI toxicity weights (or analyze chemicals individually) for risk comparisons.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-tri&amp;body=Dataset%3A+epa-tri%0AOfficial+publisher+URL%3A+https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/epa-tri-mixed-units-form-a-zeros-unweighted-pounds/">#1 problem guide</a>
+      <a class="v2-link-quiet" href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../epa-tri.md">Plain Markdown (.md)</a>
     </div>
   </div>
@@ -63,50 +100,98 @@
 
 <main class="v2-wrap">
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which local industrial plants released the most carcinogenic air or water pollutants last year, and did their emissions rise?</p>
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“A local reporter asks: &#x27;Which industrial plant in our county released the most toxic pollution into the air and water near residents last year?&#x27;”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
+        <h3>What a bare AI tool gets wrong</h3>
+        <p>An unguided agent sums TOTAL RELEASES across all chemicals in the county, mixing dioxin grams with pounds, counting off-site transfers shipped out of county as local emissions, and ranking facilities by raw mass rather than toxicity.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How do cumulative toxic release volumes vary by racial and income demographics within three miles of reporting facilities?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What industrial chemical releases were reported near my ZIP code in the most recent year?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
+        <h3>What catches it before you publish</h3>
+        <p>The show-your-work check flags epa-tri-01, epa-tri-02, and epa-tri-07: filter to Form R and on-site air/water columns, separate or convert dioxin grams using UNIT OF MEASURE, and report chemical-specific mass or RSEI hazard weights instead of an unweighted all-chemical sum.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 6 caveats to know</h2>
+    <article class="v2-trap" id="epa-tri-01">
+  <div class="v2-inline-meta"><strong>epa-tri-01</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Raw pounds measure chemical mass, not health risk</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Chemical toxicity varies by orders of magnitude, so summing raw pounds across chemicals treats high-mass, lower-toxicity releases as worse than small releases of potent carcinogens.</div>
+    <div><strong>What to do:</strong> Analyze individual chemicals separately or apply EPA Risk-Screening Environmental Indicators (RSEI) toxicity weights (or TEQ for dioxins) instead of ranking facilities by unweighted total pounds.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-and-estimating-potential-risk">https://www.epa.gov/toxics-release-inventory-tri-program/tri-and-estimating-potential-risk</a></div>
+</article><article class="v2-trap" id="epa-tri-02">
+  <div class="v2-inline-meta"><strong>epa-tri-02</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Dioxins are reported in grams while other chemicals are in pounds</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Most TRI chemicals are reported in pounds, but dioxin and dioxin-like compounds are reported in grams in the exact same numeric columns.</div>
+    <div><strong>What to do:</strong> Check UNIT OF MEASURE before summing; divide dioxin grams by 453.59237 to convert to pounds or keep dioxins separate.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf">https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf</a></div>
+</article><article class="v2-trap" id="epa-tri-04">
+  <div class="v2-inline-meta"><strong>epa-tri-04</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Blank fields and Form A filings are zero-filled</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> TRI Basic Data Files insert zeroes wherever a quantity field was blank—including &#x27;NA&#x27; entries and every release field on abbreviated Form A Certification Statements.</div>
+    <div><strong>What to do:</strong> Filter to FORM TYPE = &#x27;R&#x27; for quantitative release totals and never treat Form A or blank-filled zeroes as verified zero emissions.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf">https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf</a></div>
+</article><article class="v2-trap" id="epa-tri-05">
+  <div class="v2-inline-meta"><strong>epa-tri-05</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Summary columns and separate federal/tribal downloads double-count</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> TOTAL RELEASES already equals ON-SITE RELEASE TOTAL plus OFF-SITE RELEASE TOTAL, and standard annual files already include federal and tribal-land facilities that EPA also offers as separate downloads.</div>
+    <div><strong>What to do:</strong> Use TOTAL RELEASES alone from the standard file (or sum mutually exclusive medium columns) and never append separate federal/tribal files.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present">https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present</a></div>
+</article><article class="v2-trap" id="epa-tri-06">
+  <div class="v2-inline-meta"><strong>epa-tri-06</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Off-site transfers between TRI plants get double-counted</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> When waste is shipped from one TRI-reporting plant to another, the sender reports an off-site transfer and the receiver reports on-site disposal or release of the same mass.</div>
+    <div><strong>What to do:</strong> Keep on-site releases and off-site transfers separate in county or state rollups, or use EPA&#x27;s double-counting-adjusted National Analysis totals.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/trinationalanalysis/tri-data-considerations">https://www.epa.gov/trinationalanalysis/tri-data-considerations</a></div>
+</article><article class="v2-trap" id="epa-tri-11">
+  <div class="v2-inline-meta"><strong>epa-tri-11</strong> · publisher · retrieved 2026-12-17</div>
+  <h3>Rule expansions create artificial spikes in multi-year trends</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> EPA added seven sectors in 1997, switched SIC to NAICS in 2006, changed POTW metal accounting in 2014, added natural gas processing in 2021, and removed PFAS de minimis exemptions.</div>
+    <div><strong>What to do:</strong> Restrict multi-year trend comparisons to chemicals and sectors with consistent reporting rules across the full window and annotate break years.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/toxics-release-inventory-tri-program/changes-tri-reporting-requirements-and-polyfluoroalkyl">https://www.epa.gov/toxics-release-inventory-tri-program/changes-tri-reporting-requirements-and-polyfluoroalkyl</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Filter FORM TYPE = &#x27;R&#x27; before computing quantitative release totals or averages so Form A certifications are not counted as measured zeros.</li><li>Check UNIT OF MEASURE (Pounds vs. Grams) and keep dioxins separate or convert grams to pounds explicitly before summing.</li><li>Use ON-SITE RELEASE TOTAL (or on-site air/water columns) for local proximity analyses; do not attribute off-site transfers to the sender&#x27;s neighborhood.</li><li>Never append separate federal/tribal downloads to the standard annual file or sum TOTAL RELEASES alongside component columns.</li><li>Record the EPA processing cutoff date, normalize HORIZONTAL DATUM before spatial buffers, and check rule-change break years before plotting multi-year trends.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 14 cited notes for epa-tri</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>epa-tri-01</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Raw TRI release weights measure chemical mass, not health risk: chemical toxicity varies by orders of magnitude, and health impact depends on exposure route and fate.</td><td>Analyze individual chemicals separately or apply EPA Risk-Screening Environmental Indicators (RSEI) toxicity weights (or TEQ for dioxins) instead of ranking facilities by unweighted total pounds.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-and-estimating-potential-risk">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-02</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Most TRI chemicals are reported in pounds, but dioxin and dioxin-like compounds are reported in grams in the same numeric quantity columns.</td><td>Check UNIT OF MEASURE (and CLASSIFICATION = DIOXIN) before summing; convert grams to pounds (divide by 453.59237) or analyze dioxins separately.</td><td><a href="https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-03</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>TRI is self-reported only by covered industry sectors with 10 or more full-time employees that exceed chemical activity thresholds (typically 25,000 lbs manufactured/processed or 10,000 lbs otherwise used, lower for PBT chemicals).</td><td>Label totals as reported TRI releases and never treat an absent facility or ZIP code as zero industrial pollution.</td><td><a href="https://www.epa.gov/trinationalanalysis/tri-data-considerations">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-04</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>TRI Basic Data Files insert zeroes wherever a quantity field was blank—including &#x27;NA&#x27; (not applicable), historical nonresponses, and every release field on abbreviated Form A Certification Statements.</td><td>Filter to FORM TYPE = &#x27;R&#x27; for quantitative release totals and do not treat Form A or blank-filled zeroes as verified zero emissions.</td><td><a href="https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-05</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>TOTAL RELEASES already equals ON-SITE RELEASE TOTAL plus OFF-SITE RELEASE TOTAL, and standard annual files already include federal and tribal-land facilities that EPA also publishes as separate downloads.</td><td>Use TOTAL RELEASES alone (or sum mutually exclusive medium columns) from the standard file; never append separate federal/tribal files or add Section 8 production-waste totals to release totals.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-06</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Aggregating both on-site releases and off-site transfers across facilities double-counts waste shipped from one TRI-reporting facility to another, because both sender and receiver report the same chemical mass.</td><td>Keep on-site releases and off-site transfers separate in geographic rollups, or use EPA&#x27;s double-counting-adjusted National Analysis totals.</td><td><a href="https://www.epa.gov/trinationalanalysis/tri-data-considerations">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-07</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Each row in TRI Basic Data Files is one facility-chemical form, not one facility, and TOTAL RELEASES includes off-site transfers that leave the facility&#x27;s neighborhood.</td><td>Count distinct facility IDs per reporting year for plant counts, and use ON-SITE RELEASE TOTAL (or air/water media columns) at facility coordinates for local proximity analyses.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/what-toxics-release-inventory">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-08</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>For releases under 1,000 pounds where exact figures are unavailable, facilities may submit range codes (A = 1–10, B = 11–499, C = 500–999 lbs) which EPA converts to midpoints (5, 250, and 750 lbs).</td><td>Check whether small facility totals cluster at 5, 250, or 750 lbs and avoid treating small year-over-year changes around those midpoints as precise emission trends.</td><td><a href="https://www.epa.gov/system/files/documents/2024-09/file_type_1a_1.pdf">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-09</code></td><td><strong>Imprecise coordinates &amp; centroid snapping</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Since RY 2005, EPA pulls facility latitude and longitude from the Facility Registry System (FRS), and HORIZONTAL DATUM can vary across NAD27, NAD83, and WGS84.</td><td>Normalize HORIZONTAL DATUM before running distance buffers or demographic overlaps, and treat facility coordinates as approximate.</td><td><a href="https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-10</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>EPA publishes preliminary data after the July 1 deadline and continuously updates historical Basic Data Files as facilities file late reports, revisions, or withdrawals, so downloads can differ from the archived TRI National Analysis.</td><td>Record the EPA processing cutoff date and refresh all comparison years from the same vintage when computing multi-year changes.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-11</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>TRI scope and reporting rules changed repeatedly: seven sectors were added in 1997, SIC switched to NAICS in RY 2006, POTW metal release accounting changed in RY 2014, natural gas processing was added in 2021, and PFAS de minimis exemptions were eliminated.</td><td>Restrict multi-year trends to chemicals and sectors with consistent reporting rules across the full window, and annotate regulatory break years.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/changes-tri-reporting-requirements-and-polyfluoroalkyl">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-12</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Under EPCRA Section 322, facilities can claim specific chemical identities as trade secrets, redacting the exact chemical name in public TRI records.</td><td>Check for trade-secret flags when summarizing named chemicals (such as specific carcinogens) and note redacted filings as an undercount caveat.</td><td><a href="https://www.epa.gov/system/files/documents/2026-04/ry_2025_rfi_final_3.24.26.pdf">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-13</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>EPA&#x27;s RSEI Hazard metric uses the higher of cancer and noncancer toxicity weights, so a top-ranked facility may reflect noncancer toxicity rather than cancer risk.</td><td>For cancer-specific rankings, use cancer-only toxicity weights for the relevant exposure route and label the metric explicitly.</td><td><a href="https://www.epa.gov/rsei/rsei-toxicity-weights">publisher</a> (2026-12-17)</td></tr><tr><td><code>epa-tri-14</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>TRI Basic Data Files include only roughly 100 summary columns from Form R and Form A, omitting detailed off-site transfer destinations and full waste-management breakdowns.</td><td>Use the multi-file TRI Basic Plus Data Files whenever you need complete off-site transfer destinations or detailed waste-management records.</td><td><a href="https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-plus-data-files-calendar-years-1987-present">publisher</a> (2026-12-17)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Can I rank the most dangerous local factories by summing total TRI pounds?</h3><p>No. Raw TRI pounds measure chemical mass, not toxicity or exposure. EPA advises analyzing individual chemicals separately or using its Risk-Screening Environmental Indicators (RSEI) toxicity weights (and TEQ for dioxins) for hazard comparisons.</p></div><div class="v2-faq__item"><h3>If a ZIP code has no TRI records, does that mean there is no industrial pollution?</h3><p>No. TRI only covers specific industrial sectors, facilities with 10 or more full-time employees, and listed chemicals above annual activity thresholds. Smaller plants, uncovered industries, and unlisted pollutants are absent.</p></div><div class="v2-faq__item"><h3>Why do EPA TRI Basic Data Files disagree with last year&#x27;s TRI National Analysis?</h3><p>EPA continuously updates historical Basic Data Files when facilities file late reports, voluntary revisions, or withdrawals. Record the EPA processing cutoff date and pull all comparison years from the same vintage.</p></div></div>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals with vastly different toxicities without RSEI hazard weighting.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#statistics-and-safety">Statistical Validity &amp; Publication Safety</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>epa-tri</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with EPA Toxics Release Inventory (TRI)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-tri&amp;body=Dataset%3A+epa-tri%0AOfficial+publisher+URL%3A+https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for epa-tri →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt epa-tri
-python3 scripts/workflow.py promote epa-tri notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>EPA Toxics Release Inventory (TRI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-tri&amp;body=Dataset%3A+epa-tri%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,7 +199,7 @@ python3 scripts/workflow.py promote epa-tri notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -129,19 +214,6 @@ python3 scripts/workflow.py promote epa-tri notes.json</code>
 </footer>
 <script src="../../lib/artoo-kit/kit.js"></script>
 <script src="../../site.js"></script>
-<script>
-(function(){
-  var btn = document.getElementById('copy-harvest-prompt');
-  if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: EPA Toxics Release Inventory (TRI) (`epa-tri`)\nPublisher: U.S. Environmental Protection Agency\nOfficial URL: https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present\nInitial lead to verify: TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals with vastly different toxicities without RSEI hazard weighting.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote epa-tri notes.json";
-  btn.addEventListener('click', function(){
-    navigator.clipboard.writeText(txt).then(function(){
-      var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for epa-tri ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
-    });
-  });
-})();
-</script>
+
 </body>
 </html>

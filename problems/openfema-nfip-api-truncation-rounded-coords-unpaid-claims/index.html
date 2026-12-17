@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages · Kickstand</title>
+<meta name="description" content="OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 ">
+<link rel="canonical" href="https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims.md">
+<meta property="og:title" content="Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages · Kickstand">
+<meta property="og:description" content="OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 ">
+<meta property="og:url" content="https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages",
+  "description": "OpenFEMA's National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Use OpenFEMA V3 endpoints or full bulk files; never aggregate from an unpaginated API response (which silently caps at 1,000 rows)."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Group by explicit state, countyCode, or censusGeoid (12-char block group FIPS stored as text)—never spatially join 0.1-degree rounded coordinates."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Sum netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount on positive-payout rows for paid averages; never add amountPaidOn fields on top."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For active policy snapshots, filter policyEffectiveDate <= date < policyTerminationDate, sum policyCount, and exclude cancellation code 03 rewrites."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Recode elevationDifference = 9999.0 to null, harmonize legacy and two-digit occupancyType codes, and label totals as NFIP-insured only (excluding uninsured and private flood losses)."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do OpenFEMA NFIP claims measure total flood damage in a county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are some NFIP claim payment amounts negative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between `ratedFloodZone` and `floodZoneCurrent`?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "`ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · OpenFEMA NFIP Redacted Claims &amp; Policies</p>
+  <h1>Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>OpenFEMA&#x27;s National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/openfema-nfip/">Full openfema-nfip case study (14 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../openfema-nfip-api-truncation-rounded-coords-unpaid-claims.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Use OpenFEMA V3 endpoints or full bulk files; never aggregate from an unpaginated API response (which silently caps at 1,000 rows).</li><li>Group by explicit state, countyCode, or censusGeoid (12-char block group FIPS stored as text)—never spatially join 0.1-degree rounded coordinates.</li><li>Sum netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount on positive-payout rows for paid averages; never add amountPaidOn fields on top.</li><li>For active policy snapshots, filter policyEffectiveDate &lt;= date &lt; policyTerminationDate, sum policyCount, and exclude cancellation code 03 rewrites.</li><li>Recode elevationDifference = 9999.0 to null, harmonize legacy and two-digit occupancyType codes, and label totals as NFIP-insured only (excluding uninsured and private flood losses).</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.fema.gov/about/openfema/api/getting-started">https://www.fema.gov/about/openfema/api/getting-started</a> (retrieved 2026-12-17).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Do OpenFEMA NFIP claims measure total flood damage in a county?</h3><p>No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded.</p></div><div class="v2-faq__item"><h3>Why are some NFIP claim payment amounts negative?</h3><p>Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts.</p></div><div class="v2-faq__item"><h3>What is the difference between `ratedFloodZone` and `floodZoneCurrent`?</h3><p>`ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>OpenFEMA NFIP Redacted Claims &amp; Policies</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+hud-fmr&amp;body=Dataset%3A+hud-fmr%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

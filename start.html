@@ -54,31 +54,31 @@ curl -fsSL https://kickstand.fyi/receipt/SKILL.md -o ~/.agents/skills/editors-re
       <div class="v2-compare__col">
         <h3>Plain Markdown digest (zero dependencies)</h3>
         <pre class="v2-code">curl -fsSL https://kickstand.fyi/llms-full.txt -o KICKSTAND.md</pre>
-        <p>Contains all 18 verified civic dataset case studies (397 public items) in one readable file. Drop it into any project workspace or agent context.</p>
+        <p>Contains all 21 verified civic dataset case studies (439 public items) in one readable file. Drop it into any project workspace or agent context.</p>
       </div>
       <div class="v2-compare__col">
         <h3>Local MCP server (Claude Code, Codex, Cursor)</h3>
         <pre class="v2-code">git clone https://github.com/lavallee/kickstand.git
 python3 kickstand/mcp/kickstand_mcp.py</pre>
-        <p>Zero-dependency stdio MCP server exposing all 18 datasets, 397 v1 caveats (searchable by family or keyword), and the show-your-work skill locally. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+        <p>Zero-dependency stdio MCP server exposing all 21 datasets, 439 v1 caveats (searchable by family or keyword), and the show-your-work skill locally. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section" id="sharing">
-    <h2>3. Automated upkeep, sharing &amp; privacy</h2>
+    <h2>3. Local AI, privacy &amp; automated upkeep</h2>
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Default guarantee</p>
-      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. If you pair public datasets with sensitive FOIA records, embargoed data, or unpublished tips, you can run Kickstand with <strong>local AI models</strong> (Ollama, LM Studio, llama.cpp): clear dataset instructions, show-your-work checks, and open evals give smaller offline models the domain guardrails they need so you can work confidently without sending a single row to a cloud provider.</p>
     </div>
-    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus (latest audit: <strong>107/110 unique official URLs reachable, 0 stale &gt;180 days</strong>). When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
+    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus. When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
   </section>
 </main>
 <footer class="site-foot">
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="how-it-works/">How it works</a> ·

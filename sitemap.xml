@@ -32,6 +32,9 @@
   <url><loc>https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/social-capital-atlas/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/our-world-in-data-co2/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/epa-tri/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/openfema-nfip/</loc></url>
+  <url><loc>https://kickstand.fyi/datasets/hud-fmr/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/acs-1year/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/decennial-census/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/census-pep/</loc></url>
@@ -39,7 +42,6 @@
   <url><loc>https://kickstand.fyi/datasets/census-lodes/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/irs-migration/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/census-tiger-line/</loc></url>
-  <url><loc>https://kickstand.fyi/datasets/hud-fmr/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/hud-pit/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/hud-picture-subsidized-households/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/hud-lihtc/</loc></url>
@@ -139,7 +141,6 @@
   <url><loc>https://kickstand.fyi/datasets/eeoc-charges-eeo1/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/hud-fheo-complaints/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/doj-crt-enforcement/</loc></url>
-  <url><loc>https://kickstand.fyi/datasets/epa-tri/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/epa-echo/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/epa-aqs/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/epa-airnow/</loc></url>
@@ -153,7 +154,6 @@
   <url><loc>https://kickstand.fyi/datasets/noaa-storm-events/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/noaa-co-ops/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/fema-disaster-declarations/</loc></url>
-  <url><loc>https://kickstand.fyi/datasets/openfema-nfip/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/fema-national-risk-index/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/fema-assistance-grants/</loc></url>
   <url><loc>https://kickstand.fyi/datasets/nifc-wildfire-perimeters/</loc></url>
@@ -196,4 +196,7 @@
   <url><loc>https://kickstand.fyi/problems/census-hs-imports-gen-val-yr-double-counting/</loc></url>
   <url><loc>https://kickstand.fyi/problems/economic-connectedness-ec-zip-doubled-scale/</loc></url>
   <url><loc>https://kickstand.fyi/problems/aggregate-rows-double-count-global-emissions/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/epa-tri-mixed-units-form-a-zeros-unweighted-pounds/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims/</loc></url>
+  <url><loc>https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks/</loc></url>
 </urlset>

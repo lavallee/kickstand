@@ -222,6 +222,42 @@
       "problem_url": "https://kickstand.fyi/problems/aggregate-rows-double-count-global-emissions/",
       "problem_title": "Why summing Our World in Data CO₂ rows inflates global emissions totals",
       "direct_answer": "Summing all rows in the Our World in Data CO₂ & Greenhouse Gas Emissions dataset inflates worldwide totals to several times the published figure because the legacy extraction includes aggregate emissions alongside entities for individual nations. To report a global total accurately, select the published World series directly rather than summing rows. When building a custom group total, explicitly define a set of mutually exclusive entities before summing so overlapping aggregate rows cannot inflate the result."
+    },
+    {
+      "slug": "epa-tri",
+      "title": "EPA Toxics Release Inventory (TRI)",
+      "publisher": "U.S. Environmental Protection Agency",
+      "domain": "Environment & Health",
+      "count": 14,
+      "url": "https://kickstand.fyi/datasets/epa-tri/",
+      "markdown": "https://kickstand.fyi/datasets/epa-tri.md",
+      "problem_url": "https://kickstand.fyi/problems/epa-tri-mixed-units-form-a-zeros-unweighted-pounds/",
+      "problem_title": "Why summing raw EPA TRI pounds mixes grams with pounds, counts Form A blanks as zeros, and misranks health hazard",
+      "direct_answer": "In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds are reported in grams while other chemicals are reported in pounds; blank or 'NA' fields and abbreviated Form A Certification Statements are zero-filled rather than measured zeros; TOTAL RELEASES already combines on-site and off-site totals; and chemical mass cannot be summed across chemicals as a measure of health hazard. Filter to Form R, check UNIT OF MEASURE, keep on-site and off-site totals separate, and apply EPA RSEI toxicity weights (or analyze chemicals individually) for risk comparisons."
+    },
+    {
+      "slug": "openfema-nfip",
+      "title": "OpenFEMA NFIP Redacted Claims & Policies",
+      "publisher": "FEMA",
+      "domain": "Disasters & Climate",
+      "count": 14,
+      "url": "https://kickstand.fyi/datasets/openfema-nfip/",
+      "markdown": "https://kickstand.fyi/datasets/openfema-nfip.md",
+      "problem_url": "https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims/",
+      "problem_title": "Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages",
+      "direct_answer": "OpenFEMA's National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts."
+    },
+    {
+      "slug": "hud-fmr",
+      "title": "HUD Fair Market Rents (FMR & Small Area FMR)",
+      "publisher": "U.S. Department of Housing and Urban Development",
+      "domain": "Housing & Real Estate",
+      "count": 14,
+      "url": "https://kickstand.fyi/datasets/hud-fmr/",
+      "markdown": "https://kickstand.fyi/datasets/hud-fmr.md",
+      "problem_url": "https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks/",
+      "problem_title": "Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break",
+      "direct_answer": "HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—not median market asking rent—and local housing authorities can set voucher payment standards between 90% and 110% of FMR. On top of that, HUD splits large CBSAs into custom HUD Metro FMR Areas (HMFAs), uses town-level geographies in New England, caps SAFMRs at 150% of the parent FMR, and returns a polymorphic JSON `basicdata` field (with an `'MSA level'` summary row mixed into ZIP arrays) from its API. Join on full HUD area IDs, add utility allowances when comparing listings, filter out `'MSA level'`, and check effective-date reevaluation lists."
     }
   ]
 }

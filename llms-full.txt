@@ -1,5 +1,5 @@
 # Kickstand — Full Public Digest (llms-full.txt)
-Generated from 18 verified civic datasets (397 public items).
+Generated from 21 verified civic datasets (439 public items).
 
 # US Census ACS 5-Year: overlapping periods, wide margins of error, and shifting tracts
 
@@ -1293,6 +1293,222 @@ A: No. Our World in Data states that the legacy GitHub files stopped updating at
 
 **Q: Why are many consumption_co2 values blank in 2023, and should blanks be filled with zero?**
 A: In the 2023 legacy CSV, 103 rows with territorial co2 values have no consumption_co2 value. Replacing those blanks with zero creates false differences between territorial and consumption accounting; instead, compare the two series on explicit matched coverage and report which entities were dropped.
+
+
+---
+
+# EPA TRI: mixed grams and pounds, zero-filled Form A blanks, and unweighted chemical totals
+
+- **Dataset:** EPA Toxics Release Inventory (TRI) (`epa-tri`)
+- **Publisher:** U.S. Environmental Protection Agency (https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present)
+- **Domain:** Environment & Health
+- **Verified public items:** 14
+- **Canonical URL:** https://kickstand.fyi/datasets/epa-tri/
+
+## Direct answer
+
+In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw release columns produces multiple silent errors: dioxin and dioxin-like compounds are reported in grams while other chemicals are reported in pounds; blank or 'NA' fields and abbreviated Form A Certification Statements are zero-filled rather than measured zeros; TOTAL RELEASES already combines on-site and off-site totals; and chemical mass cannot be summed across chemicals as a measure of health hazard. Filter to Form R, check UNIT OF MEASURE, keep on-site and off-site totals separate, and apply EPA RSEI toxicity weights (or analyze chemicals individually) for risk comparisons.
+
+## Worked scenario
+
+- **Question:** A local reporter asks: 'Which industrial plant in our county released the most toxic pollution into the air and water near residents last year?'
+- **Naive agent mistake:** An unguided agent sums TOTAL RELEASES across all chemicals in the county, mixing dioxin grams with pounds, counting off-site transfers shipped out of county as local emissions, and ranking facilities by raw mass rather than toxicity.
+- **Editor's Receipt check:** The show-your-work check flags epa-tri-01, epa-tri-02, and epa-tri-07: filter to Form R and on-site air/water columns, separate or convert dioxin grams using UNIT OF MEASURE, and report chemical-specific mass or RSEI hazard weights instead of an unweighted all-chemical sum.
+
+## Top verified traps
+
+### Raw pounds measure chemical mass, not health risk (`epa-tri-01`)
+- **What happens:** Chemical toxicity varies by orders of magnitude, so summing raw pounds across chemicals treats high-mass, lower-toxicity releases as worse than small releases of potent carcinogens.
+- **What to do:** Analyze individual chemicals separately or apply EPA Risk-Screening Environmental Indicators (RSEI) toxicity weights (or TEQ for dioxins) instead of ranking facilities by unweighted total pounds.
+- **Source:** https://www.epa.gov/toxics-release-inventory-tri-program/tri-and-estimating-potential-risk (publisher, retrieved 2026-12-17)
+
+### Dioxins are reported in grams while other chemicals are in pounds (`epa-tri-02`)
+- **What happens:** Most TRI chemicals are reported in pounds, but dioxin and dioxin-like compounds are reported in grams in the exact same numeric columns.
+- **What to do:** Check UNIT OF MEASURE before summing; divide dioxin grams by 453.59237 to convert to pounds or keep dioxins separate.
+- **Source:** https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf (publisher, retrieved 2026-12-17)
+
+### Blank fields and Form A filings are zero-filled (`epa-tri-04`)
+- **What happens:** TRI Basic Data Files insert zeroes wherever a quantity field was blank—including 'NA' entries and every release field on abbreviated Form A Certification Statements.
+- **What to do:** Filter to FORM TYPE = 'R' for quantitative release totals and never treat Form A or blank-filled zeroes as verified zero emissions.
+- **Source:** https://www.epa.gov/system/files/documents/2025-09/basic_data_files_documentation_august_2024.pdf (publisher, retrieved 2026-12-17)
+
+### Summary columns and separate federal/tribal downloads double-count (`epa-tri-05`)
+- **What happens:** TOTAL RELEASES already equals ON-SITE RELEASE TOTAL plus OFF-SITE RELEASE TOTAL, and standard annual files already include federal and tribal-land facilities that EPA also offers as separate downloads.
+- **What to do:** Use TOTAL RELEASES alone from the standard file (or sum mutually exclusive medium columns) and never append separate federal/tribal files.
+- **Source:** https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present (publisher, retrieved 2026-12-17)
+
+### Off-site transfers between TRI plants get double-counted (`epa-tri-06`)
+- **What happens:** When waste is shipped from one TRI-reporting plant to another, the sender reports an off-site transfer and the receiver reports on-site disposal or release of the same mass.
+- **What to do:** Keep on-site releases and off-site transfers separate in county or state rollups, or use EPA's double-counting-adjusted National Analysis totals.
+- **Source:** https://www.epa.gov/trinationalanalysis/tri-data-considerations (publisher, retrieved 2026-12-17)
+
+### Rule expansions create artificial spikes in multi-year trends (`epa-tri-11`)
+- **What happens:** EPA added seven sectors in 1997, switched SIC to NAICS in 2006, changed POTW metal accounting in 2014, added natural gas processing in 2021, and removed PFAS de minimis exemptions.
+- **What to do:** Restrict multi-year trend comparisons to chemicals and sectors with consistent reporting rules across the full window and annotate break years.
+- **Source:** https://www.epa.gov/toxics-release-inventory-tri-program/changes-tri-reporting-requirements-and-polyfluoroalkyl (publisher, retrieved 2026-12-17)
+
+## Agent & analyst checklist
+
+- Filter FORM TYPE = 'R' before computing quantitative release totals or averages so Form A certifications are not counted as measured zeros.
+- Check UNIT OF MEASURE (Pounds vs. Grams) and keep dioxins separate or convert grams to pounds explicitly before summing.
+- Use ON-SITE RELEASE TOTAL (or on-site air/water columns) for local proximity analyses; do not attribute off-site transfers to the sender's neighborhood.
+- Never append separate federal/tribal downloads to the standard annual file or sum TOTAL RELEASES alongside component columns.
+- Record the EPA processing cutoff date, normalize HORIZONTAL DATUM before spatial buffers, and check rule-change break years before plotting multi-year trends.
+
+## FAQs
+
+**Q: Can I rank the most dangerous local factories by summing total TRI pounds?**
+A: No. Raw TRI pounds measure chemical mass, not toxicity or exposure. EPA advises analyzing individual chemicals separately or using its Risk-Screening Environmental Indicators (RSEI) toxicity weights (and TEQ for dioxins) for hazard comparisons.
+
+**Q: If a ZIP code has no TRI records, does that mean there is no industrial pollution?**
+A: No. TRI only covers specific industrial sectors, facilities with 10 or more full-time employees, and listed chemicals above annual activity thresholds. Smaller plants, uncovered industries, and unlisted pollutants are absent.
+
+**Q: Why do EPA TRI Basic Data Files disagree with last year's TRI National Analysis?**
+A: EPA continuously updates historical Basic Data Files when facilities file late reports, voluntary revisions, or withdrawals. Record the EPA processing cutoff date and pull all comparison years from the same vintage.
+
+
+---
+
+# OpenFEMA NFIP: 1,000-row API truncation, rounded coordinates, V2 deprecation, and unpaid claims
+
+- **Dataset:** OpenFEMA NFIP Redacted Claims & Policies (`openfema-nfip`)
+- **Publisher:** FEMA (https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3)
+- **Domain:** Disasters & Climate
+- **Verified public items:** 14
+- **Canonical URL:** https://kickstand.fyi/datasets/openfema-nfip/
+
+## Direct answer
+
+OpenFEMA's National Flood Insurance Program (NFIP) claims and policies datasets have four traps that silently break flood analyses: API calls return only 1,000 rows by default unless paginated (and FEMA deprecated V2 endpoints in 2026 in favor of V3); latitude and longitude are rounded to 0.1 degrees (~7 miles) for privacy, placing points in the wrong county or flood zone; claims include closed-without-payment rows alongside both amountPaidOn and netPayment columns; and the policies table holds 80M+ historical transactions where one condo contract can insure many units. Use V3 bulk files, group by explicit county/tract codes, sum net payment fields on paid claims, and sum policyCount on active contracts.
+
+## Worked scenario
+
+- **Question:** A local newsroom asks: 'How many flood claims were paid in our coastal county over the past decade, and what was the average payout outside the 100-year flood zone?'
+- **Naive agent mistake:** An unguided agent calls the OpenFEMA API without pagination (getting only 1,000 rows), spatially joins rounded lat/lon coordinates to county polygons, averages `amountPaidOnBuildingClaim` across all rows including closed-without-payment claims, and omits contents and ICC payouts.
+- **Editor's Receipt check:** The show-your-work check flags openfema-nfip-03, openfema-nfip-04, openfema-nfip-06, and openfema-nfip-07: pull the V3 bulk file, filter by `countyCode`, sum `netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount` across paid claims only, and distinguish `ratedFloodZone` from `floodZoneCurrent`.
+
+## Top verified traps
+
+### OpenFEMA API silently defaults to 1,000 rows (`openfema-nfip-03`)
+- **What happens:** API requests return only 1,000 records when $top is omitted (capped at 10,000 per call) and report metadata count as 0 unless $count is requested, silently truncating multi-million-row datasets.
+- **What to do:** Request $count and paginate with $top=10000/$skip for small slices, or download OpenFEMA full-dataset bulk files for statewide or multi-year totals.
+- **Source:** https://www.fema.gov/about/openfema/api/getting-started (publisher, retrieved 2026-12-17)
+
+### FEMA deprecated V2 NFIP endpoints in favor of V3 (`openfema-nfip-02`)
+- **What happens:** FEMA froze NFIP Claims and Policies V2 data on June 1, 2026 and scheduled V2 endpoint removal in October 2026, replacing them with V3 (`NfipClaims`, `NfipPolicies`) and renamed fields like `ratedFloodZone`.
+- **What to do:** Use the V3 endpoints and schema, map renamed columns explicitly, and do not splice V2 and V3 extracts into one series.
+- **Source:** https://www.fema.gov/about/openfema/changelog (publisher, retrieved 2026-12-17)
+
+### Coordinates are rounded to 0.1 degrees (~7 miles) (`openfema-nfip-04`)
+- **What happens:** To protect policyholder privacy, FEMA rounds latitude and longitude to one decimal place, so points routinely land in neighboring counties, states, or wrong flood zones.
+- **What to do:** Aggregate by FEMA's explicit state, countyCode, censusTract, or reportedZipCode columns instead of spatially joining coordinates.
+- **Source:** https://agents.floodsmart.gov/flood-maps-and-data/faqs-about-nfip-data (publisher, retrieved 2026-12-17)
+
+### Claims include closed-without-payment and error rows (`openfema-nfip-06`)
+- **What happens:** Every filed claim appears as a row—including claims below deductible or error-delete codes (98, 99)—so averaging across all rows drags down average payouts.
+- **What to do:** Filter to rows with positive combined net payment (building + contents + ICC) for paid-claim counts and averages, and report unpaid claims separately.
+- **Source:** https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3 (publisher, retrieved 2026-12-17)
+
+### Policies table holds 80M+ transactions, not one row per active policy (`openfema-nfip-08`)
+- **What happens:** Counting raw policy rows double-counts renewals, undercounts multi-unit condo policies (RCBAP), and misreads cancel-and-rewrite code 03 as lost coverage.
+- **What to do:** Filter `policyEffectiveDate <= date < policyTerminationDate`, sum `policyCount` for insured units, and exclude code 03 rewrites from policy-drop counts.
+- **Source:** https://www.fema.gov/openfema-data-page/nfip-redacted-policies-v3 (publisher, retrieved 2026-12-17)
+
+### Risk Rating 2.0 (April 2023) changed pricing and occupancy codes (`openfema-nfip-10`)
+- **What happens:** Risk Rating 2.0 overhauled NFIP pricing and introduced two-digit `occupancyType` codes (11, 14, 16) alongside legacy code 1, so filtering only legacy code 1 drops newer single-family policies.
+- **What to do:** Split trend analyses at April 1, 2023 and harmonize legacy and two-digit occupancy codes before tracking residential policy counts.
+- **Source:** https://www.fema.gov/flood-insurance/risk-rating (publisher, retrieved 2026-12-17)
+
+## Agent & analyst checklist
+
+- Use OpenFEMA V3 endpoints or full bulk files; never aggregate from an unpaginated API response (which silently caps at 1,000 rows).
+- Group by explicit state, countyCode, or censusGeoid (12-char block group FIPS stored as text)—never spatially join 0.1-degree rounded coordinates.
+- Sum netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount on positive-payout rows for paid averages; never add amountPaidOn fields on top.
+- For active policy snapshots, filter policyEffectiveDate <= date < policyTerminationDate, sum policyCount, and exclude cancellation code 03 rewrites.
+- Recode elevationDifference = 9999.0 to null, harmonize legacy and two-digit occupancyType codes, and label totals as NFIP-insured only (excluding uninsured and private flood losses).
+
+## FAQs
+
+**Q: Do OpenFEMA NFIP claims measure total flood damage in a county?**
+A: No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded.
+
+**Q: Why are some NFIP claim payment amounts negative?**
+A: Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts.
+
+**Q: What is the difference between `ratedFloodZone` and `floodZoneCurrent`?**
+A: `ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date.
+
+
+---
+
+# HUD Fair Market Rents: 40th-percentile gross rent, split HMFAs, SAFMR caps, and API quirks
+
+- **Dataset:** HUD Fair Market Rents (FMR & Small Area FMR) (`hud-fmr`)
+- **Publisher:** U.S. Department of Housing and Urban Development (https://www.huduser.gov/portal/datasets/fmr.html)
+- **Domain:** Housing & Real Estate
+- **Verified public items:** 14
+- **Canonical URL:** https://kickstand.fyi/datasets/hud-fmr/
+
+## Direct answer
+
+HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th percentile of gross rent (shelter plus tenant-paid utilities) paid by recent movers—not median market asking rent—and local housing authorities can set voucher payment standards between 90% and 110% of FMR. On top of that, HUD splits large CBSAs into custom HUD Metro FMR Areas (HMFAs), uses town-level geographies in New England, caps SAFMRs at 150% of the parent FMR, and returns a polymorphic JSON `basicdata` field (with an `'MSA level'` summary row mixed into ZIP arrays) from its API. Join on full HUD area IDs, add utility allowances when comparing listings, filter out `'MSA level'`, and check effective-date reevaluation lists.
+
+## Worked scenario
+
+- **Question:** A housing advocate asks: 'What share of two-bedroom apartments advertised in our metro ZIP codes are affordable under HUD's Small Area Fair Market Rent?'
+- **Naive agent mistake:** An unguided agent pulls the HUD FMR API without a `year` parameter, includes the `'MSA level'` summary row in the ZIP average, compares advertised shelter rents directly to gross SAFMRs without utility allowances, and ignores that the local housing authority sets payment standards at 110% of SAFMR.
+- **Editor's Receipt check:** The show-your-work check flags hud-fmr-02, hud-fmr-09, hud-fmr-10, and hud-fmr-11: pin `year`, exclude `zip_code = 'MSA level'`, add utility allowances to asking rents, verify whether the metro uses SAFMRs, and apply the local PHA payment standard.
+
+## Top verified traps
+
+### FMRs are 40th-percentile recent-mover gross rents, not median asking rent (`hud-fmr-01`)
+- **What happens:** FMRs estimate the 40th percentile of gross rent paid by households that moved within 15 months in standard-quality units—a different statistic from median market rent or advertised listings.
+- **What to do:** Label FMRs explicitly as 40th-percentile recent-mover gross-rent estimates and do not equate them with median market rent.
+- **Source:** https://www.huduser.gov/portal/ongoing/Fair-Market-Rents.html (publisher, retrieved 2026-12-17)
+
+### FMRs include utilities and PHAs can set standards at 90%–110% of FMR (`hud-fmr-02`)
+- **What happens:** Comparing advertised apartment rents (which exclude utilities) directly to published FMRs overstates how many listings voucher holders can afford.
+- **What to do:** Add local utility allowances to shelter rents and look up the housing authority's actual payment standard (90%–110% of FMR) before counting affordable listings.
+- **Source:** https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27-Public-FMR-Methodology.pdf (publisher, retrieved 2026-12-17)
+
+### HUD splits large CBSAs into custom HUD Metro FMR Areas (HMFAs) (`hud-fmr-03`)
+- **What happens:** Joining FMR tables on bare 5-digit Census CBSA codes drops split HMFAs or assigns the wrong rent schedule to outlying counties (and New England uses sub-county towns).
+- **What to do:** Import HUD's full 16-character `CBSAsub` or 10-character API entity ID as text and handle New England at the town level.
+- **Source:** https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27-Public-FMR-Methodology.pdf (publisher, retrieved 2026-12-17)
+
+### The FMR API switches `basicdata` from object to array and mixes in `'MSA level'` (`hud-fmr-09`)
+- **What happens:** For county/metro queries, `basicdata` is a JSON object; for SAFMR metros, it becomes an array of ZIP objects that includes a summary row with `zip_code = 'MSA level'`.
+- **What to do:** Branch on `smallarea_status`, filter out `zip_code = 'MSA level'` before averaging ZIPs, and always pass an explicit `year` parameter.
+- **Source:** https://www.huduser.gov/portal/dataset/fmr-api.html (publisher, retrieved 2026-12-17)
+
+### SAFMRs are administratively capped at 150% and floored at 90% YoY (`hud-fmr-12`)
+- **What happens:** HUD caps SAFMRs at 150% of the parent metro FMR, limits annual drops to 10%, and falls back to neighboring ZCTAs or county ratios when local ACS samples are small.
+- **What to do:** Flag ZIP codes sitting at the 150% cap, state floor, or 10% annual decline—and check fallback flags—before treating SAFMRs as uncensored market rents.
+- **Source:** https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27-Public-SAFMR-Methodology.pdf (publisher, retrieved 2026-12-17)
+
+### Reevaluations and mid-year revisions override October 1 effective dates (`hud-fmr-08`)
+- **What happens:** Some areas remain on prior-year FMRs during reevaluation, HUD issues mid-year revised files, and the FMR page also hosts hypothetical and unadjusted look-alike tables.
+- **What to do:** Check HUD's effective-date and reevaluation tables for your study date, keep one version per area-year, and exclude hypothetical or unadjusted-rent files.
+- **Source:** https://www.huduser.gov/portal/datasets/fmr.html (publisher, retrieved 2026-12-17)
+
+## Agent & analyst checklist
+
+- Describe FMRs as 40th-percentile recent-mover gross rents (shelter + utilities), not median market asking rents.
+- Add local utility allowances to advertised rents and check the local PHA's payment standard (90%–110% of FMR) before counting affordable listings.
+- Import HUD area codes (`CBSAsub` / 10-char API entity IDs) as text, preserve HMFA splits, handle New England towns separately, and flag Connecticut's FY 2026 county-to-planning-region break.
+- In API responses, always pass an explicit `year`, branch on `smallarea_status` (object vs. array), and exclude `zip_code = 'MSA level'` before aggregating ZIPs.
+- Check HUD reevaluation/effective-date lists and confirm you downloaded the official 40th-percentile FMR/SAFMR schedule (not hypothetical, unadjusted, or 50th-percentile files).
+
+## FAQs
+
+**Q: Are HUD Fair Market Rents the same as median market rent?**
+A: No. Standard FMRs estimate the 40th percentile of gross rent (including tenant-paid utilities) paid by recent movers in standard-quality units, not median asking rent.
+
+**Q: Do Small Area FMRs (ZIP-level FMRs) apply nationwide?**
+A: No. HUD publishes SAFMR tables broadly, but mandatory SAFMR use applies only in HUD-designated metro areas (other housing authorities may opt in). Check whether an area uses SAFMRs before applying ZIP-level ceilings.
+
+**Q: Why do consecutive FMR fiscal years lag rapid local rent spikes?**
+A: FMRs start from 5-year ACS 2-bedroom gross-rent estimates ending three years before the fiscal year (e.g., FY 2027 uses 2020–2024 ACS) trended forward, so consecutive years share four overlapping ACS base years.
 
 
 ---
