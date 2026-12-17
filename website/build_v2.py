@@ -899,15 +899,22 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             for f in r.get("likely_v1_families", [])
             if f in FAMILY_BY_SLUG
         )
+        tax_by_fam = {fam: [] for fam in FAMILY_BY_SLUG}
+        for _islug, _imeta in ISSUE_TYPE_BY_SLUG.items():
+            tax_by_fam[_imeta["family"]].append(_islug)
+        tax_inline = "\\n".join(f"- {fam}: {', '.join(ts)}" for fam, ts in tax_by_fam.items())
         harvest_prompt = (
             f"Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\\n"
             f"Dataset: {r['title']} (`{rslug}`)\\n"
             f"Publisher: {r['publisher']}\\n"
             f"Official URL: {r['official_url']}\\n"
             f"Initial lead to verify: {r.get('known_gotcha_hint', '')}\\n\\n"
-            f"Research ONLY official publisher docs, codebooks, release notes, and public loaders. "
-            f"Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) "
-            f"using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. "
+            f"RESEARCH BUDGET (FOLLOW STRICTLY):\\n"
+            f"- Make at most 3 targeted web searches or page fetches on the official publisher domain.\\n"
+            f"- Do NOT download large PDFs or crawl more than 3 pages.\\n"
+            f"- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\\n\\n"
+            f"RULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\\n\\n"
+            f"VALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\\n{tax_inline}\\n\\n"
             f"Validate with: python3 scripts/workflow.py promote {rslug} notes.json"
         )
         copy_js = f"""<script>
@@ -1659,12 +1666,14 @@ python3 scripts/workflow.py promote epa-tri notes.json</code>
         <p><a class="v2-link-quiet" href="../datasets/">Browse all {len(planned_datasets)} planned US datasets →</a></p>
       </div>
       <div>
-        <h3>Recommended models &amp; reasoning levels</h3>
-        <p>Based on our multi-family benchmarks, here is what works best per credit:</p>
+        <h3>Tested models, reasoning levels &amp; prompts</h3>
+        <p>We benchmarked 6 model and reasoning lanes across 3 planned US datasets (EPA TRI, OpenFEMA NFIP, HUD FMR; 18 controlled runs):</p>
         <ul>
-          <li><strong>Deep dataset harvesting (verifying codebooks, release breaks &amp; joins):</strong> Web-enabled frontier models at <strong>Medium–High reasoning</strong> (e.g., Claude Opus/Sonnet, OpenAI GPT-6.3 Astra / Codex, Gemini 4 Neon Medium–High).</li>
-          <li><strong>Single-caveat drafting &amp; JSON formatting:</strong> Fast models at <strong>Low–Medium reasoning</strong> (e.g., Claude Haiku/Sonnet, Gemini 4 Carbon, GPT-6 Luna) — paired with <code>workflow.py promote</code> to verify schema.</li>
-          <li><strong>Avoid for unverified harvesting:</strong> Small models without live web access (prone to stale years or guessed URLs). Always check that every <code>source_url</code> actually resolves.</li>
+          <li><strong>Prompt rule (biggest lever):</strong> Always inline the 25 valid v1 slugs and set a <strong>3-search / no-PDF cap</strong> (<code>workflow.py prompt</code> and our Copy button now do this). Without a cap, 14 of 15 runs stalled browsing; with it, top lanes hit <strong>100% completion, 100% v1 schema validity, and 100% live official URLs</strong>.</li>
+          <li><strong>Fastest &amp; crispest prose:</strong> <strong>GPT-6.3 Astra</strong> (default medium) — 3/3 completed, 30/30 valid notes, 8/8 live official URLs, ~2.2 min/dataset.</li>
+          <li><strong>Broadest primary-source verification:</strong> <strong>Gemini 4 Neon (High)</strong> — 3/3 completed, 30/30 valid notes, <strong>21/21 distinct live official URLs</strong> (~7 official pages/dataset), ~3.2 min/dataset.</li>
+          <li><strong>Best low-cost / spare-credits lane:</strong> <strong>DeepSeek Flash (MiniMax Coding Plan)</strong> — 3/3 completed, 30/30 valid notes, 9/9 live official URLs, ~3.0 min/dataset; caught concrete codebook and changelog breaks (e.g., FEMA NFIP V2 deprecation).</li>
+          <li><strong>Reasoning-level tip on mid-tier models:</strong> On <strong>Gemini 4 Carbon</strong>, use <strong>Low reasoning</strong> (2/3 completed) rather than Medium (0/3 timed out past 4 min). Always run <code>workflow.py promote</code> before opening a PR.</li>
         </ul>
       </div>
     </div>

@@ -37,10 +37,21 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def format_taxonomy_cheatsheet() -> str:
+    by_fam: dict[str, list[str]] = {fam: [] for fam in FAMILY_BY_SLUG}
+    for slug, meta in ISSUE_TYPE_BY_SLUG.items():
+        by_fam[meta["family"]].append(slug)
+    lines = []
+    for fam, types in by_fam.items():
+        lines.append(f"- {fam}: {', '.join(types)}")
+    return "\n".join(lines)
+
+
 def build_harvest_prompt(ds: dict) -> str:
     today = dt.date.today().isoformat()
     fams = ", ".join(ds.get("likely_v1_families", []))
     cq = ds.get("civic_questions", {})
+    tax = format_taxonomy_cheatsheet()
     return f"""You are helping contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:
 
 Dataset: {ds['title']} (`{ds['slug']}`)
@@ -57,13 +68,21 @@ Example civic questions this dataset answers:
 
 TASK:
 Research ONLY official publisher documentation, codebooks, release notes, errata, and well-known public loaders for this dataset.
-Produce 8–15 high-impact, verified Kickstand v1 JSON notes in a single JSON array.
+Produce 8–10 high-impact, verified Kickstand v1 JSON notes in a single JSON array.
+
+RESEARCH BUDGET (FOLLOW STRICTLY):
+- Make at most 3 targeted web searches or page fetches on the official publisher domain.
+- Do NOT download large PDFs or crawl more than 3 pages.
+- Once you have 8–10 verified caveats with live official URLs, immediately output the JSON array.
 
 STRICT RULES:
 1. Public evidence ONLY. Every note MUST include a verbatim official `source_url` you actually checked today (`retrieved`: "{today}"). Never invent URLs or findings.
-2. Each note MUST use valid Kickstand v1 `family` and `issue_type` slugs (see https://kickstand.fyi/format.md).
+2. Every `family` and `issue_type` MUST come from the exact Kickstand v1 list below (and `issue_type` must belong to its listed `family`). Do NOT use a `kind` field.
 3. Focus on caveats that silently cause wrong numbers: suppressed zeros, sentinel codes, aggregate/subtotal double-counting, overlapping time windows, series breaks, boundary changes, unit/scale traps, API defaults, and missing confounders.
 4. Keep `observation` and `action` concise, plain English, and directly actionable.
+
+VALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):
+{tax}
 
 OUTPUT SCHEMA (JSON array):
 [
