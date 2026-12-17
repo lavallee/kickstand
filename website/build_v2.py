@@ -171,6 +171,7 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
     <div>
       <a href="{prefix}how-it-works/">How it works</a> ·
       <a href="{prefix}datasets/">Dataset map</a> ·
+      <a href="{prefix}consolidators/">Trusted consolidators</a> ·
       <a href="{prefix}problems/">Problem guides</a> ·
       <a href="{prefix}contribute/">Contribute</a> ·
       <a href="{prefix}format.html">Format spec</a> ·
@@ -2016,7 +2017,157 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         json.dumps(index_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
 
-    # 8. Copy OG card, publish /privacy/ trust anchor, robots.txt, IndexNow key & per-template sitemapindex
+    # 8. Trusted Civic Consolidators & Enrichers wayfinding directory (/consolidators/ + .md)
+    cons_path = artifact_dir / "consolidators-data.json"
+    consolidators = json.loads(cons_path.read_text(encoding="utf-8")) if cons_path.is_file() else []
+    cons_domains = sorted({c["domain"] for c in consolidators})
+    cons_rows = []
+    for c in consolidators:
+        st_label = "Active" if c["status"] == "active" else "Archived (historical)"
+        rel_links = " · ".join(
+            f'<a href="../datasets/{esc(rs)}/"><code>{esc(rs)}</code></a>' for rs in c.get("related_datasets", [])
+        )
+        rel_html = f'<div class="v2-inline-meta" style="margin-top:0.35rem;">Related Kickstand guides: {rel_links}</div>' if rel_links else ""
+        search_blob = f"{c['name']} {c['steward']} {c['domain']} {c['replaces_raw']} {c['what_it_does']} {c['caveats']}".lower()
+        cons_rows.append(
+            f'<tr data-domain="{esc(c["domain"])}" data-search="{esc(search_blob)}">'
+            f'<td><a class="v2-ledger__title" href="{esc(c["home_url"])}">{esc(c["name"])} ↗</a>'
+            f'<span class="v2-ledger__meta">{esc(c["domain"])} · {esc(c["steward"])} · {st_label}</span>'
+            f'<div class="v2-inline-meta" style="margin-top:0.35rem;"><a href="{esc(c["lineage_url"])}">Open code / provenance ↗</a></div>'
+            f'{rel_html}</td>'
+            f'<td><strong>Replaces raw:</strong> {esc(c["replaces_raw"])}<br><span style="color:var(--muted);">{esc(c["what_it_does"])}</span></td>'
+            f'<td><strong>Lineage:</strong> {esc(c["provenance"])}<br><span style="color:var(--muted);"><strong>Caveat:</strong> {esc(c["caveats"])}</span></td>'
+            f'</tr>'
+        )
+    cons_dom_opts = "".join(f'<option value="{esc(dm)}">{esc(dm)}</option>' for dm in cons_domains)
+    cons_filter_js = """<script>
+(function(){
+  var qEl = document.getElementById('cons-search');
+  var dEl = document.getElementById('cons-domain');
+  var cEl = document.getElementById('cons-count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#cons-table tbody tr'));
+  function apply(){
+    var q = (qEl.value || '').trim().toLowerCase();
+    var d = dEl.value;
+    var vis = 0;
+    rows.forEach(function(tr){
+      var ok = (!d || tr.dataset.domain === d) && (!q || (tr.dataset.search || '').indexOf(q) !== -1);
+      tr.style.display = ok ? '' : 'none';
+      if (ok) vis++;
+    });
+    cEl.textContent = vis + ' of ' + rows.length + ' trusted consolidators';
+  }
+  qEl.addEventListener('input', apply);
+  dEl.addEventListener('change', apply);
+})();
+</script>"""
+    cons_body = f"""<header class="v2-hero">
+  <div class="v2-wrap">
+    <p class="v2-eyebrow">Wayfinding · Open Lineage &amp; Provenance · {len(consolidators)} Vetted Projects</p>
+    <h1>Trusted civic-data consolidators &amp; enrichers</h1>
+    <p class="v2-lead">Before scraping 50 state portals or 3,000 county clerk PDFs—and instead of grabbing an opaque third-party aggregator—check whether a transparent civic project has already cleaned, normalized, and linked the data with open provenance back to primary public records.</p>
+    <div class="v2-actions">
+      <a class="v2-btn v2-btn--primary" href="#directory">Browse {len(consolidators)} projects</a>
+      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Consolidator%3A+%5Bproject+name%5D&amp;body=Project+name%3A%0AHome+URL%3A%0AOpen+code+%2F+lineage+URL%3A%0AWhat+fragmented+raw+sources+it+replaces%3A%0AKnown+caveats+or+lag%3A">Nominate a consolidator →</a>
+      <a class="v2-link-quiet" href="../consolidators.md">Plain Markdown (.md)</a>
+    </div>
+  </div>
+</header>
+
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>When to trust a consolidator (5-point provenance rubric)</h2>
+    <div class="v2-prose-2col" style="margin-top:1rem;">
+      <div>
+        <h3>Why consolidators beat both raw scraping and opaque aggregators</h3>
+        <ul>
+          <li><strong>1. Primary-source traceability:</strong> Every record traces back to named official agencies, filings, court dockets, or FOIA productions.</li>
+          <li><strong>2. Open transformation code or methodology:</strong> Public GitHub parsers, crosswalks, or codebooks show how raw records were cleaned and joined.</li>
+          <li><strong>3. Explicit scope, lag, and caveats:</strong> States plainly which jurisdictions or years are missing, delayed, or interpolated.</li>
+          <li><strong>4. Named stewardship &amp; honest status:</strong> Clear maintaining organization and whether the project is active or an archived historical corpus.</li>
+          <li><strong>5. Clear reuse terms &amp; bulk access:</strong> Documented license plus CSV, Parquet, GitHub, or API downloads usable with cloud or local AI.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Rule of thumb: consolidator first vs. raw agency</h3>
+        <p><strong>Start with a consolidator</strong> when your question spans multiple states, counties, or decades with shifting schemas (e.g., precinct elections → <em>OpenElections</em> / <em>MEDSL</em>; historical Census tracts → <em>IPUMS NHGIS</em>; multi-silo school data → <em>Urban Institute Education Data Portal</em>).</p>
+        <p><strong>Verify against the raw agency</strong> for current-week releases not yet ingested, or before publishing a high-stakes claim about one specific facility, official, or local race. Always cite <em>both</em> the consolidator version and its upstream primary government source in your show-your-work check.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-section" id="directory">
+    <div class="v2-section__head">
+      <h2>Vetted consolidators directory</h2>
+      <span id="cons-count" class="v2-inline-meta">{len(consolidators)} of {len(consolidators)} trusted consolidators</span>
+    </div>
+    <div class="v2-filter-bar" style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;">
+      <input id="cons-search" class="v2-search" type="search" placeholder="Search by topic or raw-data pain (e.g. elections, precinct, census, 990, eviction, policing, zoning)…" aria-label="Filter consolidators" style="flex:1 1 18rem;">
+      <select id="cons-domain" aria-label="Filter by domain" style="padding:0.55rem 0.75rem;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-size:0.9rem;">
+        <option value="">All domains ({len(cons_domains)})</option>
+        {cons_dom_opts}
+      </select>
+    </div>
+    <div class="v2-table-wrap">
+      <table class="v2-ledger" id="cons-table">
+        <thead>
+          <tr><th>Project, Steward &amp; Lineage</th><th>Fragmented Raw Sources Replaced</th><th>Provenance &amp; Key Caveats</th></tr>
+        </thead>
+        <tbody>
+          {''.join(cons_rows)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>"""
+    cons_dir = site_dir / "consolidators"
+    cons_dir.mkdir(parents=True, exist_ok=True)
+    (cons_dir / "index.html").write_text(
+        page_shell(
+            title=f"Trusted Civic-Data Consolidators & Enrichers ({len(consolidators)} Projects) · Kickstand",
+            description=f"Wayfinding directory of {len(consolidators)} transparent civic-data consolidation projects (OpenElections, IPUMS/NHGIS, MEDSL, OpenStates, ProPublica Nonprofits, etc.) with open lineage and provenance checks.",
+            canonical_path="/consolidators/",
+            prefix="../",
+            current="datasets",
+            body=cons_body,
+            total_datasets=total_datasets,
+            total_items=total_items,
+            ld_blocks=[
+                {
+                    "@context": "https://schema.org",
+                    "@type": "CollectionPage",
+                    "name": "Trusted Civic-Data Consolidators & Enrichers",
+                    "description": "Vetted civic-data consolidation and enrichment projects with verifiable open lineage back to primary public sources.",
+                    "url": f"{SITE_URL}/consolidators/",
+                    "isPartOf": {"@type": "WebSite", "name": "Kickstand", "url": f"{SITE_URL}/"},
+                }
+            ],
+            md_alt="/consolidators.md",
+            extra_script=cons_filter_js,
+        ),
+        encoding="utf-8",
+    )
+    cons_md = [
+        "# Trusted Civic-Data Consolidators & Enrichers",
+        "",
+        "Vetted projects that clean, normalize, and enrich fragmented government datasets with verifiable open lineage back to primary public records.",
+        "",
+    ]
+    for c in consolidators:
+        cons_md += [
+            f"## {c['name']} ({c['domain']} · {c['status']})",
+            f"- **Steward:** {c['steward']}",
+            f"- **Home:** {c['home_url']}",
+            f"- **Open lineage / code:** {c['lineage_url']}",
+            f"- **Replaces raw:** {c['replaces_raw']}",
+            f"- **What it does:** {c['what_it_does']}",
+            f"- **Provenance:** {c['provenance']}",
+            f"- **Caveats:** {c['caveats']}",
+            "",
+        ]
+    (site_dir / "consolidators.md").write_text("\n".join(cons_md), encoding="utf-8")
+
+    # 9. Copy OG card, publish /privacy/ trust anchor, robots.txt, IndexNow key & per-template sitemapindex
     og_src = artifact_dir / "og-card.png"
     if og_src.is_file():
         shutil.copy2(og_src, site_dir / "og-card.png")
@@ -2099,6 +2250,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         (f"{SITE_URL}/how-it-works/", "2026-12-17"),
         (f"{SITE_URL}/contribute/", "2026-12-17"),
         (f"{SITE_URL}/datasets/", "2026-12-17"),
+        (f"{SITE_URL}/consolidators/", "2026-12-17"),
         (f"{SITE_URL}/problems/", "2026-12-17"),
         (f"{SITE_URL}/receipt/", "2026-12-16"),
         (f"{SITE_URL}/evals/", "2026-12-16"),
