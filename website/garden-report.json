@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-16",
+  "datasets": 18,
+  "items": 397,
+  "unique_urls": 110,
+  "urls_reachable": 107,
+  "urls_redirected": 3,
+  "urls_broken": 3,
+  "stale_over_180d": 0,
+  "broken_details": [
+    {
+      "url": "https://cde.ucr.cjis.gov/",
+      "status": 404,
+      "final_url": "https://cde.ucr.cjis.gov/",
+      "ok": false,
+      "note": "HTTP 404"
+    },
+    {
+      "url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf",
+      "status": 404,
+      "final_url": "https://cde.ucr.cjis.gov/LATEST/resources/rcn/methodology/cius/CIUS_Methodology.pdf",
+      "ok": false,
+      "note": "HTTP 404"
+    },
+    {
+      "url": "https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0038649/logistics-performance-index",
+      "status": 404,
+      "final_url": "https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0038649/logistics-performance-index",
+      "ok": false,
+      "note": "HTTP 404"
+    }
+  ],
+  "redirected_sample": [
+    {
+      "url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2010-to-Present/erm2-nwe9",
+      "status": 200,
+      "final_url": "https://data.cityofnewyork.us/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9",
+      "ok": true
+    },
+    {
+      "url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
+      "status": 200,
+      "final_url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/data_release_readme_31_07_2022_nomatrix.pdf?AWSAccessKeyId=ASIAXYC32WNATUHIVN5Q&Signature=IBxxyTtomXpuySwRJeAi4rmVWRE%3D&x-amz-security-token=FwoGZXIvYXdzEPT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDIsPY3LxfWBDF1mgOCLBAbCI93UYYUlIxLA1UailDBM022yLD6KawamHDlEtZ%2F5bqUOGqhScdNMQy0DcVvh1rfMZW0C1CadzfgZTGRX%2BLfMC6v1zE2lF3%2BVe64imFaGpolPdafXc1MhEtozgglIHdXBI3rItKqpnIxL5raSMimd7jg80w53qKi9M%2FTSorYCu3YhMTdCEWRnNsPfwK7EEHwVyQmWU0gf3n8TMXhSGXm0lxJ1gyrhQqTysimffbJzTIClXhVdeWhWWHuIcjecj17go6JKN2QYyLQT2e3YlMKVO4TJeGJc7etaCbsihhqYwAHz9FgJW4ja4R%2Fk1PMUeP8B0Q566Eg%3D%3D&Expires=1797476246",
+      "ok": true
+    },
+    {
+      "url": "https://lpi.worldbank.org/",
+      "status": 200,
+      "final_url": "https://lpi.worldbank.org/en/home",
+      "ok": true
+    }
+  ]
+}

@@ -62,13 +62,14 @@
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
       <span class="v2-inline-meta">24 cases · 16 public sources · 20 v1 issue types · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> Kickstand consistently lifts accuracy (+8 pp to +25 pp) and structured show-your-work summaries (to 83%) across both OpenAI and Google frontier families.</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
-        <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>
+        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>Lift</th><th>Show-your-work (A → B)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Arm A · Frontier baseline (no Kickstand)</strong></td><td>12 / 24 (50%)</td><td>18 / 24 (75%)</td><td>30 / 48 (63%)</td><td>0 / 8 (0%)</td></tr>
-          <tr><td><strong>Arm B · Kickstand-steered (corpus + receipt v2)</strong></td><td><strong>18 / 24 (75%)</strong></td><td><strong>21 / 24 (88%)</strong></td><td><strong>39 / 48 (81%)</strong></td><td>0 / 8 (0%)</td></tr>
+          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td><strong>+25 pp</strong></td><td>—</td></tr>
+          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 / 24 (75%)</td><td><strong>20 / 24 (83%)</strong></td><td><strong>+8 pp</strong></td><td>17% → <strong>83%</strong></td></tr>
+          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td><strong>23 / 24 (96%)</strong></td><td><strong>+8 pp</strong></td><td>46% → <strong>83%</strong></td></tr>
         </tbody>
       </table>
     </div>

@@ -1112,13 +1112,14 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
       <span class="v2-inline-meta">{len(suite_cases)} cases · 16 public sources · {len(suite_types)} v1 issue types · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Frontier A/B on <code>gpt-6.1-sol</code> (96 blinded runs, 0 failures):</strong> {EVAL_SCORECARDS['w14_frontier_codex']['takeaway']}</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> Kickstand consistently lifts accuracy (+8 pp to +25 pp) and structured show-your-work summaries (to 83%) across both OpenAI and Google frontier families.</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
-        <thead><tr><th>Arm</th><th>Plain defensible</th><th>Named defensible</th><th>Total defensible</th><th>Control false alarms</th></tr></thead>
+        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>Lift</th><th>Show-your-work (A → B)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Arm A · Frontier baseline (no Kickstand)</strong></td><td>12 / 24 (50%)</td><td>18 / 24 (75%)</td><td>30 / 48 (63%)</td><td>0 / 8 (0%)</td></tr>
-          <tr><td><strong>Arm B · Kickstand-steered (corpus + receipt v2)</strong></td><td><strong>18 / 24 (75%)</strong></td><td><strong>21 / 24 (88%)</strong></td><td><strong>39 / 48 (81%)</strong></td><td>0 / 8 (0%)</td></tr>
+          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td><strong>+25 pp</strong></td><td>—</td></tr>
+          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 / 24 (75%)</td><td><strong>20 / 24 (83%)</strong></td><td><strong>+8 pp</strong></td><td>17% → <strong>83%</strong></td></tr>
+          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td><strong>23 / 24 (96%)</strong></td><td><strong>+8 pp</strong></td><td>46% → <strong>83%</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -1176,21 +1177,21 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         <p>Contains all {total_datasets} verified civic dataset case studies ({total_items} public items) in one readable file. Drop it into any project workspace or agent context.</p>
       </div>
       <div class="v2-compare__col">
-        <h3>Claude Code / Codex plugin</h3>
-        <pre class="v2-code">/plugin marketplace add lyra-forge/marketplace
-/plugin install kickstand</pre>
-        <p>Machine-readable JSON catalog also available at <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+        <h3>Local MCP server (Claude Code, Codex, Cursor)</h3>
+        <pre class="v2-code">git clone https://github.com/lavallee/kickstand.git
+python3 kickstand/mcp/kickstand_mcp.py</pre>
+        <p>Zero-dependency stdio MCP server exposing all {total_datasets} datasets, {total_items} v1 caveats (searchable by family or keyword), and the show-your-work skill locally. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section" id="sharing">
-    <h2>3. Sharing and privacy</h2>
+    <h2>3. Automated upkeep, sharing &amp; privacy</h2>
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Default guarantee</p>
-      <p><strong>No project files leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
     </div>
-    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data caveat, denominator shift, or records-request outcome you want the next reporter or analyst to know, you can contribute <strong>one small public note</strong> (publisher URL, edition, and plain finding) via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
+    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus (latest audit: <strong>107/110 unique official URLs reachable, 0 stale &gt;180 days</strong>). When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
   </section>
 </main>"""
     (site_dir / "start.html").write_text(

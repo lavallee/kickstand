@@ -25,3 +25,11 @@ Write receipt.md and receipt.json together. Keep receipt.md under 300 words, in 
 7. Set `receipt_status` in `receipt.json` to `"draft"` (and mark `Draft` on receipt.md) whenever any applicable check is `fail` or `unknown`, disagreement is unresolved, plan approval is missing, or independent review is pending. Only mark `"final"` when none of those apply. End receipt.md with exactly `does anything here surprise you?`
 
 JSON fields in `receipt.json` are `question`, `plan`, `plan_status`, `receipt_status`, `headlines` (each has `number`, `sources`, `rows`, `calculation`), `sources` (keyed by ID with `publisher`, `edition`, `url`, `retrieved`, `sha256` and `original`), `choices` (decision and effect), `checks` (`source`, `rate`, `totals`, `uncertainty`, `joins`, `privacy`, each with `outcome` and `reason`), `review` and `closing`. Preserve the same claims and limitations on the page.
+
+## Optional: Draft one public caveat for the community (opt-in only)
+
+If the user explicitly asks to share a newly discovered public-data caveat, release break, or API quirk back to Kickstand:
+1. Strip **all** unpublished reporting, local tips, private files, names, and project-specific numbers. Include **public evidence only** (official publisher URL, codebook, or release note).
+2. Output one compact Kickstand v1 JSON note for the user to review and submit at `https://kickstand.fyi/contribute/`:
+   - `dataset`, `family` (one of the 7 Kickstand v1 issue families), `issue_type` (one of the 25 v1 types), `observation`, `action`, `source_url` (verbatim official URL), and `retrieved` (YYYY-MM-DD).
+3. Never upload or submit anything automatically; the user reviews the short diff and decides whether to share it.

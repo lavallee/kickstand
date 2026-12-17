@@ -57,21 +57,21 @@ curl -fsSL https://kickstand.fyi/receipt/SKILL.md -o ~/.agents/skills/editors-re
         <p>Contains all 18 verified civic dataset case studies (397 public items) in one readable file. Drop it into any project workspace or agent context.</p>
       </div>
       <div class="v2-compare__col">
-        <h3>Claude Code / Codex plugin</h3>
-        <pre class="v2-code">/plugin marketplace add lyra-forge/marketplace
-/plugin install kickstand</pre>
-        <p>Machine-readable JSON catalog also available at <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+        <h3>Local MCP server (Claude Code, Codex, Cursor)</h3>
+        <pre class="v2-code">git clone https://github.com/lavallee/kickstand.git
+python3 kickstand/mcp/kickstand_mcp.py</pre>
+        <p>Zero-dependency stdio MCP server exposing all 18 datasets, 397 v1 caveats (searchable by family or keyword), and the show-your-work skill locally. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section" id="sharing">
-    <h2>3. Sharing and privacy</h2>
+    <h2>3. Automated upkeep, sharing &amp; privacy</h2>
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Default guarantee</p>
-      <p><strong>No project files leave your machine to Kickstand.</strong> All skills and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
     </div>
-    <p style="color:var(--muted);line-height:1.6;">When you uncover a new public-data caveat, denominator shift, or records-request outcome you want the next reporter or analyst to know, you can contribute <strong>one small public note</strong> (publisher URL, edition, and plain finding) via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
+    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus (latest audit: <strong>107/110 unique official URLs reachable, 0 stale &gt;180 days</strong>). When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
   </section>
 </main>
 <footer class="site-foot">
