@@ -514,7 +514,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
           {''.join(ledger_rows)}
         </tbody>
       </table>
-      <p class="v2-footnote">Looking for another dataset? <a href="datasets/"><strong>Explore the full 164-dataset map (146 planned US datasets) →</strong></a> · <a href="contribute/#caveat">Submit a 2-minute caveat</a> · <a href="contribute/#spare-credits">Contribute with spare AI credits</a></p>
+      <p class="v2-footnote">Looking for another dataset? <a href="datasets/"><strong>Explore the full {total_datasets + len(planned_datasets)}-dataset map ({len(planned_datasets)} planned US datasets) →</strong></a> · <a href="contribute/#caveat">Submit a 2-minute caveat</a> · <a href="contribute/#spare-credits">Contribute with spare AI credits</a></p>
     </div>
   </section>
 
@@ -1439,12 +1439,12 @@ python3 kickstand/mcp/kickstand_mcp.py</pre>
   </section>
 
   <section class="v2-section" id="sharing">
-    <h2>3. Automated upkeep, sharing &amp; privacy</h2>
+    <h2>3. Local AI, privacy &amp; automated upkeep</h2>
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Default guarantee</p>
-      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. Your AI provider sees only what you send to your own agent.</p>
+      <p><strong>No project files leave your machine to Kickstand.</strong> All skills, the local MCP server, and the offline digest run locally. If you pair public datasets with sensitive FOIA records, embargoed data, or unpublished tips, you can run Kickstand with <strong>local AI models</strong> (Ollama, LM Studio, llama.cpp): clear dataset instructions, show-your-work checks, and open evals give smaller offline models the domain guardrails they need so you can work confidently without sending a single row to a cloud provider.</p>
     </div>
-    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus (latest audit: <strong>107/110 unique official URLs reachable, 0 stale &gt;180 days</strong>). When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
+    <p style="color:var(--muted);line-height:1.6;">Automated link-and-freshness gardening (<code>scripts/garden.py</code>) checks all official publisher URLs across the corpus. When you uncover a new public-data caveat, denominator shift, or records-request outcome, your local agent can draft <strong>one small public note</strong> for your review via <a href="contribute/">our contributor guide</a>—with unpublished reporting and personal records left behind.</p>
   </section>
 </main>"""
     (site_dir / "start.html").write_text(
@@ -1564,6 +1564,7 @@ python3 evals/civic-suite-v0/runner.py --help</code>
         <ul>
           <li><strong>A community-maintained library of dataset caveats</strong> compiled for people and AI tools.</li>
           <li><strong>A plain show-your-work check format</strong> so teams can verify AI data answers against official sources and math before publishing.</li>
+          <li><strong>Guardrails for local AI</strong> — clear dataset instructions and open evals help people work confidently with smaller offline models (Ollama, LM Studio) when sensitive or embargoed files cannot leave their machine.</li>
           <li><strong>An open civic-data benchmark</strong> so developers and newsrooms can measure what actually reduces errors.</li>
           <li><strong>A link layer</strong> connecting established civic-data organizations to exact dataset editions.</li>
         </ul>

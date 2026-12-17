@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-16",
-  "datasets": 18,
-  "items": 397,
-  "unique_urls": 110,
-  "urls_reachable": 107,
+  "checked_at": "2026-12-17",
+  "datasets": 21,
+  "items": 439,
+  "unique_urls": 136,
+  "urls_reachable": 133,
   "urls_redirected": 3,
   "urls_broken": 3,
   "stale_over_180d": 0,
@@ -40,7 +40,7 @@
     {
       "url": "https://data.humdata.org/dataset/85ee8e10-0c66-4635-b997-79b6fad44c71/resource/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/download/data_release_readme_31_07_2022_nomatrix.pdf",
       "status": 200,
-      "final_url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/data_release_readme_31_07_2022_nomatrix.pdf?AWSAccessKeyId=ASIAXYC32WNATUHIVN5Q&Signature=IBxxyTtomXpuySwRJeAi4rmVWRE%3D&x-amz-security-token=FwoGZXIvYXdzEPT%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDIsPY3LxfWBDF1mgOCLBAbCI93UYYUlIxLA1UailDBM022yLD6KawamHDlEtZ%2F5bqUOGqhScdNMQy0DcVvh1rfMZW0C1CadzfgZTGRX%2BLfMC6v1zE2lF3%2BVe64imFaGpolPdafXc1MhEtozgglIHdXBI3rItKqpnIxL5raSMimd7jg80w53qKi9M%2FTSorYCu3YhMTdCEWRnNsPfwK7EEHwVyQmWU0gf3n8TMXhSGXm0lxJ1gyrhQqTysimffbJzTIClXhVdeWhWWHuIcjecj17go6JKN2QYyLQT2e3YlMKVO4TJeGJc7etaCbsihhqYwAHz9FgJW4ja4R%2Fk1PMUeP8B0Q566Eg%3D%3D&Expires=1797476246",
+      "final_url": "https://s3.us-east-1.amazonaws.com/hdx-production-filestore/resources/fbe5b0b9-e81c-41c7-a9f2-3ebf8212cf64/data_release_readme_31_07_2022_nomatrix.pdf?AWSAccessKeyId=ASIAXYC32WNAYTCORSVK&Signature=o%2BapK0ZSkx3JaUsQNl0F%2Btd%2B05Y%3D&x-amz-security-token=FwoGZXIvYXdzEP%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaDJ9f8ci4hCH8I%2BfG2CLBAVzawNuQTrQAcM1Hc74%2F0ViyhRJ2xUniY2Mi3FVD9C1T%2Bsd%2BHutx6q%2Bf%2BWVsLGQaPVSkaYDyH%2BYgED2Lk%2Fkfqm8UkFnSNogETgEsXI5XDwOUvgaEZMQ7GeUtlsN1p3ipoCjNtiVAyGEgWou9Y9iUMq3tLlzxSgLQyKcgX0Mv1KZ91E432mb8a2HW0KddgnkbQYlCX55OHC5A55l1MbppwId456Hob99T5SAl6RmdYpvHaJ2RkNw9q6Fipp3TEhPVKg4orciP2QYyLQyYj19XH4q90lnVpqi7lrqfzO%2FMepqJYShSi9EJvODWLHOMXOJchDROF%2BIiMw%3D%3D&Expires=1797517369",
       "ok": true
     },
     {

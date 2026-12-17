@@ -272,7 +272,7 @@
     ],
     "known_gotcha_hint": "FMRs represent the 40th percentile gross rent (including utilities) for recent movers—not median market asking rent—and HUD's custom Metro FMR Areas do not always match standard Census CBSAs.",
     "tam_breadth": "high",
-    "priority": "P1-next-wave",
+    "priority": "P0-live",
     "status": "top-of-funnel"
   },
   {
@@ -2779,7 +2779,7 @@
     ],
     "known_gotcha_hint": "TRI is self-reported only by covered industries above employee and chemical thresholds, so total pounds cannot be summed across chemicals with vastly different toxicities without RSEI hazard weighting.",
     "tam_breadth": "high",
-    "priority": "P1-next-wave",
+    "priority": "P0-live",
     "status": "top-of-funnel"
   },
   {
@@ -3124,7 +3124,7 @@
     ],
     "known_gotcha_hint": "Coordinates are intentionally truncated to 0.1 degrees (~7 miles) for privacy, and claims only reflect NFIP-insured properties—missing uninsured households and the growing private flood insurance market.",
     "tam_breadth": "high",
-    "priority": "P1-next-wave",
+    "priority": "P0-live",
     "status": "top-of-funnel"
   },
   {
