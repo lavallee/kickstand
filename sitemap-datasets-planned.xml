@@ -143,4 +143,11 @@
   <url><loc>https://kickstand.fyi/datasets/nrc-reactor-status/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usgs-pad-us/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usda-nass-census-ag/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/hud-income-limits/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/epa-nei/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/census-gazetteer/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/cdc-epht-heat/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/bts-latch/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/usda-nass-census/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kickstand.fyi/datasets/fed-h15-rates/</loc><lastmod>2026-12-17</lastmod></url>
 </urlset>

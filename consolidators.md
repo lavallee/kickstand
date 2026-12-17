@@ -173,6 +173,15 @@ Vetted projects that clean, normalize, and enrich fragmented government datasets
 - **Provenance:** Each sensor location stores the originating agency/provider, monitor grade (reference vs. low-cost sensor), units, and ingestion timestamps.
 - **Caveats:** Do not mix reference-grade regulatory monitors with uncalibrated low-cost sensors in the same trend; filter by `isMonitor` / sensor grade and check station uptime.
 
+## Google Data Commons (Cross-Domain Knowledge Graph · active)
+- **Steward:** Google (open-source Data Commons project)
+- **Home:** https://datacommons.org/
+- **Open lineage / code:** https://github.com/datacommonsorg/data
+- **Replaces raw:** Dozens of separate federal and international agency portals (Census, BLS, CDC, EPA, NOAA, FEMA, FBI, BEA, EIA, USDA, World Bank, WHO, UN, OECD) with incompatible place IDs and schemas
+- **What it does:** Consolidates and normalizes hundreds of public datasets into one open-source Schema.org knowledge graph with unified place identifiers (DCIDs), REST/Python APIs, and an MCP server.
+- **Provenance:** Every statistical series links to its upstream agency import pipeline and provenance record in the public `datacommonsorg/data` GitHub repository.
+- **Caveats:** Imports can lag the newest primary agency release and may flatten agency-specific nuance (such as ACS margins of error, BLS suppression flags, or FBI NIBRS participation breaks); use it for rapid cross-agency wayfinding and baselines, then spot-check primary agency files before publishing high-stakes claims.
+
 ## MuckRock & DocumentCloud (Newsroom & Public Records Commons · active)
 - **Steward:** MuckRock Foundation (501(c)(3))
 - **Home:** https://www.muckrock.com/
