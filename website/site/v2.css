@@ -839,3 +839,9 @@ details.v2-details summary {
   color: var(--muted);
   line-height: 1.5;
 }
+
+/* Long URLs and file names must wrap; tables scroll inside their own box instead. */
+.v2-wrap, .v2-foot { overflow-wrap: anywhere; }
+.v2-table { overflow-wrap: normal; }
+.v2-compare > *, .v2-hero__grid > * { min-width: 0; }
+.v2-code { max-width: 100%; overflow-x: auto; }
