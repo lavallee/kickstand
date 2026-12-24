@@ -1,0 +1,20 @@
+{
+ "headline": "Local unemployment (LAUS): most county rates are not seasonally adjusted",
+ "problem_title": "Why my county's unemployment rate jumps from one month to the next",
+ "problem_slug": "bls-laus-county-seasonal-adjustment",
+ "direct_answer": "Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angeles County, unadjusted figures show 13,000 more unemployed people in November 2026 than in October; the adjusted figures show 1,500 fewer. October 2025 was never collected, so no October 2026 yearly change can be calculated.",
+ "who_uses_it": "Local reporters, workforce boards and economic development staff following unemployment in counties and cities.",
+ "question": "Is my county's unemployment rate going up?",
+ "lead_note": "bls-laus-01",
+ "titles": {
+  "bls-laus-01": "Unadjusted monthly changes include normal seasonal swings",
+  "bls-laus-02": "October 2025 is missing, so counting back 12 rows fails",
+  "bls-laus-03": "Los Angeles County appears twice in the California file",
+  "bls-laus-04": "Past years are revised",
+  "bls-laus-05": "Averaging county rates does not give the state rate",
+  "bls-laus-06": "A mistyped series ID still returns \"succeeded\"",
+  "bls-laus-07": "Small-city rates are estimates, and 0% is not a real zero",
+  "bls-laus-08": "USDA's national county file stopped at 2023",
+  "bls-laus-09": "2025 annual averages rest on 11 months"
+ }
+}

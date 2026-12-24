@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why state wage figures for an occupation do not match BLS figures · Kickstand</title>
+<meta name="description" content="Take both sides of a pay comparison from BLS, or both from the same state file. California&#x27;s 2026 file puts nurses&#x27; mean pay at $74.27 an hour, against $72.25 i">
+<link rel="canonical" href="https://kickstand.fyi/problems/bls-oews-state-file-wage-mismatch/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/bls-oews-state-file-wage-mismatch.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why state wage figures for an occupation do not match BLS figures · Kickstand">
+<meta property="og:description" content="Take both sides of a pay comparison from BLS, or both from the same state file. California&#x27;s 2026 file puts nurses&#x27; mean pay at $74.27 an hour, against $72.25 i">
+<meta property="og:url" content="https://kickstand.fyi/problems/bls-oews-state-file-wage-mismatch/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why state wage figures for an occupation do not match BLS figures · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why state wage figures for an occupation do not match BLS figures · Kickstand">
+<meta name="twitter:description" content="Take both sides of a pay comparison from BLS, or both from the same state file. California&#x27;s 2026 file puts nurses&#x27; mean pay at $74.27 an hour, against $72.25 i">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why state wage figures for an occupation do not match BLS figures",
+  "description": "Take both sides of a pay comparison from BLS, or both from the same state file. California's 2026 file puts nurses' mean pay at $74.27 an hour, against $72.25 in the BLS May 2025 estimates. Set the state figure beside the national one and California nurses appear to earn 52.3% more; with BLS for both it is 48.2%. New York says it moves its wages to a later date; that California does so is our inference.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Mean hourly wage, registered nurses, United States, May 2025 is 48.76 dollars per hour."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: All jobs, California (2026 state file against BLS May 2025) is 18,213,700 jobs."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Take both sides of a comparison from BLS, or both from the same state file. Name the edition and the date the wages refer to."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Turn 0 into missing before any sort, average or filter on wages."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Keep one Wage Type. For a total, use the all-occupations row (code 000000 in 2026) instead of adding rows."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Before comparing editions, check that the code and title are the same, and add split occupations back together. Even then, treat the change as rough."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Check the area name before calling a figure \"Los Angeles County\". For the county alone, use California's Los Angeles-Long Beach-Glendale division."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much have nurses' wages risen over five years?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each edition pools three years of survey responses, and publishers say not to use it as a time series. Use instead: BLS Employment Cost Index for wage growth; Quarterly Census of Employment and Wages for local pay by industry"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do gig workers or self-employed contractors earn?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The survey covers employees only. Use instead: American Community Survey, class of worker; Census Nonemployer Statistics"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a named employer pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only area and occupation estimates are published. Use instead: Public payroll records for government employers"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Occupational Employment and Wage Statistics (OEWS)</p>
+  <h1>Why state wage figures for an occupation do not match BLS figures</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Take both sides of a pay comparison from BLS, or both from the same state file. California&#x27;s 2026 file puts nurses&#x27; mean pay at $74.27 an hour, against $72.25 in the BLS May 2025 estimates. Set the state figure beside the national one and California nurses appear to earn 52.3% more; with BLS for both it is 48.2%. New York says it moves its wages to a later date; that California does so is our inference.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/bls-oews/">Full bls-oews case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../bls-oews-state-file-wage-mismatch.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Mean hourly wage, registered nurses, United States, May 2025 is 48.76 dollars per hour.</li><li>Compare your total with the published one: All jobs, California (2026 state file against BLS May 2025) is 18,213,700 jobs.</li><li>Take both sides of a comparison from BLS, or both from the same state file. Name the edition and the date the wages refer to.</li><li>Turn 0 into missing before any sort, average or filter on wages.</li><li>Keep one Wage Type. For a total, use the all-occupations row (code 000000 in 2026) instead of adding rows.</li><li>Before comparing editions, check that the code and title are the same, and add split occupations back together. Even then, treat the change as rough.</li><li>Check the area name before calling a figure &quot;Los Angeles County&quot;. For the county alone, use California&#x27;s Los Angeles-Long Beach-Glendale division.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://data.ny.gov/api/views/gkgz-nw24/files/6aac0f06-0bd5-4da5-9413-634586fd61d2?download=true&amp;filename=NYSDOL_OEWS_Overview.pdf">https://data.ny.gov/api/views/gkgz-nw24/files/6aac0f06-0bd5-4da5-9413-634586fd61d2?download=true&amp;filename=NYSDOL_OEWS_Overview.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How much have nurses&#x27; wages risen over five years?</h3><p>Each edition pools three years of survey responses, and publishers say not to use it as a time series. Use instead: BLS Employment Cost Index for wage growth; Quarterly Census of Employment and Wages for local pay by industry</p></div><div class="v2-faq__item"><h3>What do gig workers or self-employed contractors earn?</h3><p>The survey covers employees only. Use instead: American Community Survey, class of worker; Census Nonemployer Statistics</p></div><div class="v2-faq__item"><h3>What does a named employer pay?</h3><p>Only area and occupation estimates are published. Use instead: Public payroll records for government employers</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Occupational Employment and Wage Statistics (OEWS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

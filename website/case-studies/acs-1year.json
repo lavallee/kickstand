@@ -1,0 +1,83 @@
+{
+  "slug": "acs-1year",
+  "headline": "ACS 1-year estimates: the bachelor's degree column moved in 2025",
+  "problem_slug": "acs-1year-bachelors-column-moved",
+  "problem_title": "Why the number of college graduates seems to collapse in 2025 ACS data",
+  "direct_answer": "Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor's degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor's degree or higher in 2025, add E020 through E023.",
+  "who_uses_it": "Reporters, planners and analysts who need last year's income, poverty or education for larger places.",
+  "top_traps": [
+    {
+      "id": "acs-1year-01",
+      "title": "The bachelor's degree column moved in 2025",
+      "what_happens": "Keep using column E022 for bachelor's degrees and 2025 shows 5,838,427 people; the correct 2025 column, E020, shows 53,224,312.",
+      "what_to_do": "Look up column numbers in the 2025 table shells file. For a bachelor's degree or higher in 2025, add E020 through E023.",
+      "source_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "acs-1year-02",
+      "title": "Most counties are missing from the 1-year files",
+      "what_happens": "Sum the counties in the 2025 file and you find 32,800,842 people in poverty; the national row says 39,264,183.",
+      "what_to_do": "Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.",
+      "source_url": "https://www.census.gov/programs-surveys/acs/guidance/estimates.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "acs-1year-03",
+      "title": "The 65,000 cutoff is not strict",
+      "what_happens": "Pick counties with 65,000 or more people in 2025 and you expect 845; the file has 852.",
+      "what_to_do": "Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.",
+      "source_url": "https://www2.census.gov/programs-surveys/acs/tech_docs/data_suppression/ACS_Data_Release_Rules.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "acs-1year-04",
+      "title": "Do not compare 1-year figures with 5-year figures",
+      "what_happens": "Subtract the 2020-2024 5-year median from the 2025 1-year median and US household income rose $4,046; against the 2024 1-year median it rose $3,176.",
+      "what_to_do": "Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.",
+      "source_url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "acs-1year-05",
+      "title": "Most county income drops are within the margin of error",
+      "what_happens": "Count every county whose median income figure is lower than in 2024, before inflation, and you report 234; only 10 fell by more than the combined margin of error.",
+      "what_to_do": "Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.",
+      "source_url": "https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-04.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many US adults 25 and over had a bachelor's degree as their highest degree in 2025?",
+    "naive_agent_mistake": "Keep using column E022 for bachelor's degrees and 2025 shows 5,838,427 people; the correct 2025 column, E020, shows 53,224,312.",
+    "receipt_check": "Look up column numbers in the 2025 table shells file. For a bachelor's degree or higher in 2025, add E020 through E023."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: US median household income, 2025 is 84,780 2025 dollars.",
+    "Compare your total with the published one: US adults 25 and over with a bachelor's degree or higher, 2025 is 37.4 percent.",
+    "Look up column numbers in the 2025 table shells file. For a bachelor's degree or higher in 2025, add E020 through E023.",
+    "Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.",
+    "Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.",
+    "Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.",
+    "Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins."
+  ],
+  "faqs": [
+    {
+      "q": "How does every county in my state compare?",
+      "a": "Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14. Use instead: ACS 5-year estimates; for county poverty and median income in a single year, SAIPE"
+    },
+    {
+      "q": "What is the official population of my city or county?",
+      "a": "The ACS is adjusted to match the population estimates and is meant for shares, averages and medians. Use instead: Census Population Estimates Program"
+    },
+    {
+      "q": "What happened in my county in 2020?",
+      "a": "No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC. Use instead: ACS 2016-2020 5-year estimates, described as a five-year average"
+    }
+  ]
+}

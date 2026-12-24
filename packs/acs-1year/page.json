@@ -1,0 +1,20 @@
+{
+ "headline": "ACS 1-year estimates: the bachelor's degree column moved in 2025",
+ "problem_title": "Why the number of college graduates seems to collapse in 2025 ACS data",
+ "problem_slug": "acs-1year-bachelors-column-moved",
+ "direct_answer": "Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor's degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor's degree or higher in 2025, add E020 through E023.",
+ "who_uses_it": "Reporters, planners and analysts who need last year's income, poverty or education for larger places.",
+ "question": "How many US adults 25 and over had a bachelor's degree as their highest degree in 2025?",
+ "lead_note": "acs-1year-01",
+ "titles": {
+  "acs-1year-01": "The bachelor's degree column moved in 2025",
+  "acs-1year-02": "Most counties are missing from the 1-year files",
+  "acs-1year-03": "The 65,000 cutoff is not strict",
+  "acs-1year-04": "Do not compare 1-year figures with 5-year figures",
+  "acs-1year-05": "Most county income drops are within the margin of error",
+  "acs-1year-06": "State rows include parts of states",
+  "acs-1year-07": "There is no standard 2020 release",
+  "acs-1year-08": "The health insurance question changed in 2025",
+  "acs-1year-09": "Some 2025 occupation codes are wrong"
+ }
+}

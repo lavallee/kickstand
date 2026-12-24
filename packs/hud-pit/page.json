@@ -1,0 +1,19 @@
+{
+ "headline": "HUD homeless counts: the 2021 total is not a full count",
+ "problem_title": "Why HUD data seems to show homelessness falling by a third in 2021",
+ "problem_slug": "hud-pit-2021-count-drop",
+ "direct_answer": "Use HUD's Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside because of COVID-19, so the total appears to fall 34.4% from 2020; the sheltered count fell 8.0%. This pack tested the 2007-2024 workbook from a copy on a private site, because HUD's site blocks plain downloads. HUD has since published 2025 data.",
+ "who_uses_it": "Reporters, service providers and local governments describing homelessness in an area on one night in January.",
+ "question": "Did homelessness really fall during the first year of the pandemic?",
+ "lead_note": "hud-pit-01",
+ "titles": {
+  "hud-pit-01": "The 2021 total leaves out many people living outside",
+  "hud-pit-02": "Total rows sit inside the data and double the sum",
+  "hud-pit-03": "\"Los Angeles City & County\" is not all of the county",
+  "hud-pit-04": "Kansas City is filed wholly under Missouri",
+  "hud-pit-05": "Some mergers look like sudden growth",
+  "hud-pit-06": "22 areas repeat their 2023 unsheltered number in 2024",
+  "hud-pit-07": "Race columns changed meaning in 2024",
+  "hud-pit-08": "Safe havens move between categories in HUD reports"
+ }
+}

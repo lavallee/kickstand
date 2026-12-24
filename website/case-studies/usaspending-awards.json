@@ -1,0 +1,83 @@
+{
+  "slug": "usaspending-awards",
+  "headline": "USAspending, Small Business Administration only, FY2025: loans show as $0",
+  "problem_slug": "usaspending-awards-sba-loans-show-zero-obligations",
+  "problem_title": "Why do Small Business Administration loans show $0 in USAspending obligations?",
+  "direct_answer": "This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data Archive, plus the separate contracts file. The obligation column adds up to $0 for its 7(a) loans, while the loans approved had a face value of $37.3 billion. Sum face_value_of_loan on new-award rows (action_type_code A1), and call the result loans approved, not government spending.",
+  "who_uses_it": "Reporters, analysts and small-business groups tracking SBA loans, grants and contracts.",
+  "top_traps": [
+    {
+      "id": "usaspending-awards-01",
+      "title": "SBA loans show $0 in the obligation column",
+      "what_happens": "Sum the obligation column for SBA's 7(a) loans and you get $0; the loans approved had a face value of $37.3 billion.",
+      "what_to_do": "For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.",
+      "source_url": "https://www.usaspending.gov/data/analyst-guide-download.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "usaspending-awards-02",
+      "title": "Later changes to SBA loans are separate rows",
+      "what_happens": "Sum face value over every SBA 7(a) row and you get $31.5 billion; new approvals (A1) come to $37.3 billion, matching SBA to the dollar.",
+      "what_to_do": "To match SBA's approval figures, keep only rows with action_type_code A1. Use all rows only when you want the net change during the year.",
+      "source_url": "https://www.usaspending.gov/data/analyst-guide-download.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "usaspending-awards-03",
+      "title": "SBA loans approved are not loans paid out",
+      "what_happens": "Report approvals as money lent and you say $37.3 billion; after same-year cancellations and changes, $33.2 billion of those approvals was left.",
+      "what_to_do": "Say approved, not made or received. Even the amount left after later changes is not money paid out. Changes made after September 30 are in the next year's file.",
+      "source_url": "https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "usaspending-awards-04",
+      "title": "Whole-contract totals repeat on every SBA contract row",
+      "what_happens": "Sum total_dollars_obligated and SBA's fiscal 2025 contracts look like $3.2 billion; the year's own commitments were $110.9 million.",
+      "what_to_do": "For one year's commitments, sum federal_action_obligation. Use a total_ column only after reducing the file to one row per award.",
+      "source_url": "https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "usaspending-awards-05",
+      "title": "Pandemic clawbacks push SBA's assistance total below zero",
+      "what_happens": "SBA's whole assistance file nets to -$237.5 million; without three closed pandemic programs it is $219.4 million.",
+      "what_to_do": "Keep the negatives in an official total, but separate the programs being closed out before describing what the agency awarded this year.",
+      "source_url": "https://www.usaspending.gov/data/analyst-guide-download.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many SBA 7(a) loans were approved in fiscal 2025, and for how much?",
+    "naive_agent_mistake": "Sum the obligation column for SBA's 7(a) loans and you get $0; the loans approved had a face value of $37.3 billion.",
+    "receipt_check": "For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: SBA 7(a) loans approved, fiscal year 2025 is 78,078 loans.",
+    "Compare your total with the published one: SBA 7(a) dollars approved, fiscal year 2025 is 37,287,816,200 dollars.",
+    "For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.",
+    "To match SBA's approval figures, keep only rows with action_type_code A1. Use all rows only when you want the net change during the year.",
+    "Say approved, not made or received. Even the amount left after later changes is not money paid out. Changes made after September 30 are in the next year's file.",
+    "For one year's commitments, sum federal_action_obligation. Use a total_ column only after reducing the file to one row per award.",
+    "Keep the negatives in an official total, but separate the programs being closed out before describing what the agency awarded this year."
+  ],
+  "faqs": [
+    {
+      "q": "Which subcontractors or local groups got the money in the end?",
+      "a": "The archive holds prime awards only. Neither file tested has a sub-award column. Use instead: The sub-award option in USAspending's Custom Award Data download."
+    },
+    {
+      "q": "How much was actually paid out this year?",
+      "a": "These rows record commitments. The outlay columns are lifetime totals for the whole award, repeated on each row. Use instead: USAspending account data (File C), or the Monthly Treasury Statement for agency totals."
+    },
+    {
+      "q": "What did SBA, or the whole government, spend in total?",
+      "a": "These files cover one agency's awards. They leave out other agencies, salaries and other spending that is not an award. Use instead: USAspending agency profile or Custom Account Data."
+    }
+  ]
+}

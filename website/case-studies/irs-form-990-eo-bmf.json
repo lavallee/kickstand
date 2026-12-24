@@ -1,0 +1,83 @@
+{
+  "slug": "irs-form-990-eo-bmf",
+  "headline": "IRS exempt organizations list: zero revenue rarely means no revenue",
+  "problem_slug": "irs-form-990-eo-bmf-zero-revenue",
+  "problem_title": "Why so many charities show zero revenue in the IRS exempt organizations file",
+  "direct_answer": "Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as \"amount not given\", and limit revenue statistics to FILING_REQ_CD 01.",
+  "who_uses_it": "Reporters, grant makers and nonprofit analysts looking up or counting tax-exempt organizations.",
+  "top_traps": [
+    {
+      "id": "irs-form-990-eo-bmf-01",
+      "title": "Zero revenue usually means a small postcard filer",
+      "what_happens": "Count REVENUE_AMT = 0 and you get 653,765 charities; only 1,218 of them are required to file Form 990 or 990-EZ, the returns this column is taken from.",
+      "what_to_do": "Treat zero as \"small, amount not given\" when FILING_REQ_CD is 02, and blank as \"not known\". For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.",
+      "source_url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "irs-form-990-eo-bmf-02",
+      "title": "Private foundations have no revenue figure",
+      "what_happens": "Keep rows with a revenue amount and 425 private foundations remain, about half of them showing zero; 120,978 have an asset amount on file.",
+      "what_to_do": "Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.",
+      "source_url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "irs-form-990-eo-bmf-03",
+      "title": "The list is not only charities",
+      "what_happens": "Count all rows as charities and you get 1,990,059; 501(c)(3) organizations number 1,664,429.",
+      "what_to_do": "Filter SUBSECTION = 03 before writing \"charities\". The code is text with a leading zero.",
+      "source_url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "irs-form-990-eo-bmf-04",
+      "title": "Local chapters have their own rows",
+      "what_happens": "Count every 501(c)(3) row and you get 1,664,429; leaving out subordinates of group rulings gives 1,426,945.",
+      "what_to_do": "Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.",
+      "source_url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "irs-form-990-eo-bmf-05",
+      "title": "Topic codes miss more than half of churches",
+      "what_happens": "Of the 294,188 organizations with FOUNDATION = 10 (church), a search for NTEE codes starting with X finds only 128,937.",
+      "what_to_do": "To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.",
+      "source_url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many charities had no revenue?",
+    "naive_agent_mistake": "Count REVENUE_AMT = 0 and you get 653,765 charities; only 1,218 of them are required to file Form 990 or 990-EZ, the returns this column is taken from.",
+    "receipt_check": "Treat zero as \"small, amount not given\" when FILING_REQ_CD is 02, and blank as \"not known\". For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Records in the file, December 2026 posting is 1,980,059 organizations.",
+    "Compare your total with the published one: 501(c)(3) organizations is 1,596,231 organizations.",
+    "Treat zero as \"small, amount not given\" when FILING_REQ_CD is 02, and blank as \"not known\". For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.",
+    "Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.",
+    "Filter SUBSECTION = 03 before writing \"charities\". The code is text with a leading zero.",
+    "Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.",
+    "To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank."
+  ],
+  "faqs": [
+    {
+      "q": "How much did a charity spend, or pay its executives?",
+      "a": "The file has only assets, income and revenue from the latest return. Use instead: IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page"
+    },
+    {
+      "q": "Which nonprofits lost their exemption?",
+      "a": "Revoked organizations are removed from the file. Use instead: IRS automatic revocation of exemption list, same bulk data page"
+    },
+    {
+      "q": "How many churches are there?",
+      "a": "Churches do not have to apply, and those that have not are absent. Use instead: U.S. Religion Census, which counts congregations by county for the religious groups that take part"
+    }
+  ]
+}

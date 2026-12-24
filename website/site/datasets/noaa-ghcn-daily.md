@@ -3,7 +3,7 @@
 - **Dataset:** NOAA Global Historical Climatology Network (GHCN-Daily) (`noaa-ghcn-daily`)
 - **Publisher:** NOAA NCEI (https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily)
 - **Domain:** Climate & Weather
-- **Verified public items:** 10
+- **Cited notes:** 10
 - **Canonical URL:** https://kickstand.fyi/datasets/noaa-ghcn-daily/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In NOAA NCEI's Global Historical Climatology Network (GHCN-Daily) fixed-width .d
 - **Naive agent mistake:** An unguided agent reads the station's fixed-width .dly records and averages all numeric slots for February without converting -9999 to missing (noaa-ghcn-daily/missing-value-sentinel), letting the -9999 sentinel values—including those in padded slots past the end of February—drag the average far below reality.
 - **Editor's Receipt check:** The Editor's Receipt flags that NOAA GHCN-Daily .dly records encode missing observations as -9999 and pad short months to 31 slots, requiring -9999 to be decoded as missing and invalid calendar days removed before any average is calculated.
 
-## Top verified traps
+## Top caveats
 
 ### Missing values encoded as -9999 (`noaa-ghcn-daily/missing-value-sentinel`)
 - **What happens:** In .dly station records, NOAA NCEI encodes missing observations as -9999 instead of blanks. If an analysis averages temperatures or sums precipitation without replacing -9999 first, the sentinel value dominates the summary.

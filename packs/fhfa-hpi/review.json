@@ -1,0 +1,33 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "US purchase-only adjusted change, 2025Q3 to 2026Q3, percent",
+   "yours": 2.52,
+   "pack": 2.52
+  },
+  {
+   "what": "Washington DC-MD division (47764), purchase-only, percent",
+   "yours": -4.9,
+   "pack": -4.9
+  },
+  {
+   "what": "Washington DC-MD division, all-transactions, percent",
+   "yours": -1.36,
+   "pack": -1.36
+  },
+  {
+   "what": "Whole Washington metro (47900), percent, from side-file index values",
+   "yours": -1.63,
+   "pack": -1.63
+  }
+ ],
+ "changes": [
+  "Note 04: base date corrected to January 1991 for the monthly purchase-only series.",
+  "Note 05: consequence reworded; the ranking reflects growth since the base date, not only the base date."
+ ],
+ "open": [
+  "The check figures come from FHFA's own report on the same estimates, so they confirm the filter, not the index."
+ ]
+}

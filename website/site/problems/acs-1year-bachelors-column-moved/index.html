@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the number of college graduates seems to collapse in 2025 ACS data · Kickstand</title>
+<meta name="description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
+<link rel="canonical" href="https://kickstand.fyi/problems/acs-1year-bachelors-column-moved/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/acs-1year-bachelors-column-moved.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why the number of college graduates seems to collapse in 2025 ACS data · Kickstand">
+<meta property="og:description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
+<meta property="og:url" content="https://kickstand.fyi/problems/acs-1year-bachelors-column-moved/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why the number of college graduates seems to collapse in 2025 ACS data · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why the number of college graduates seems to collapse in 2025 ACS data · Kickstand">
+<meta name="twitter:description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why the number of college graduates seems to collapse in 2025 ACS data",
+  "description": "Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor's degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor's degree or higher in 2025, add E020 through E023.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: US median household income, 2025 is 84,780 2025 dollars."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: US adults 25 and over with a bachelor's degree or higher, 2025 is 37.4 percent."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Look up column numbers in the 2025 table shells file. For a bachelor's degree or higher in 2025, add E020 through E023."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does every county in my state compare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14. Use instead: ACS 5-year estimates; for county poverty and median income in a single year, SAIPE"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the official population of my city or county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ACS is adjusted to match the population estimates and is meant for shares, averages and medians. Use instead: Census Population Estimates Program"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happened in my county in 2020?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC. Use instead: ACS 2016-2020 5-year estimates, described as a five-year average"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · American Community Survey 1-year estimates (table-based summary files)</p>
+  <h1>Why the number of college graduates seems to collapse in 2025 ACS data</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor&#x27;s degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/acs-1year/">Full acs-1year case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../acs-1year-bachelors-column-moved.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: US median household income, 2025 is 84,780 2025 dollars.</li><li>Compare your total with the published one: US adults 25 and over with a bachelor&#x27;s degree or higher, 2025 is 37.4 percent.</li><li>Look up column numbers in the 2025 table shells file. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</li><li>Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.</li><li>Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.</li><li>Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.</li><li>Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How does every county in my state compare?</h3><p>Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14. Use instead: ACS 5-year estimates; for county poverty and median income in a single year, SAIPE</p></div><div class="v2-faq__item"><h3>What is the official population of my city or county?</h3><p>The ACS is adjusted to match the population estimates and is meant for shares, averages and medians. Use instead: Census Population Estimates Program</p></div><div class="v2-faq__item"><h3>What happened in my county in 2020?</h3><p>No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC. Use instead: ACS 2016-2020 5-year estimates, described as a five-year average</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>American Community Survey 1-year estimates (table-based summary files)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

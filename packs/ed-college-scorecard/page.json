@@ -1,0 +1,20 @@
+{
+ "headline": "College Scorecard: campuses that share an ID repeat the same earnings data",
+ "problem_title": "Why College Scorecard totals come out twice as large as they should",
+ "problem_slug": "ed-college-scorecard-repeated-campus-earnings",
+ "direct_answer": "Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor's nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.",
+ "who_uses_it": "Reporters, researchers and college advisers comparing what former students earn and owe.",
+ "question": "How many bachelor's nursing graduates are in the College Scorecard earnings data?",
+ "lead_note": "ed-college-scorecard-01",
+ "titles": {
+  "ed-college-scorecard-01": "Field-of-study earnings repeat across campuses",
+  "ed-college-scorecard-02": "Institution earnings repeat across campuses too",
+  "ed-college-scorecard-03": "The newest yearly file has no earnings in it",
+  "ed-college-scorecard-04": "Suppressed values are now written PS, not PrivacySuppressed",
+  "ed-college-scorecard-05": "Most programs lack earnings, but most graduates are covered",
+  "ed-college-scorecard-06": "A plain average of Pell shares overstates the student share",
+  "ed-college-scorecard-07": "Earnings cover only federally aided former students who work",
+  "ed-college-scorecard-08": "Four-year earnings include some graduate students by mistake",
+  "ed-college-scorecard-09": "Net price at public colleges assumes in-state tuition"
+ }
+}

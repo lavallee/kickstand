@@ -1,0 +1,36 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Major disasters 2024: rows, and distinct disaster numbers",
+   "yours": "1,369 and 100",
+   "pack": "1,369 and 100"
+  },
+  {
+   "what": "Major disasters fiscal 2015-2024 with individual help: iaProgramDeclared only, and either flag",
+   "yours": "0 and 260 (58 COVID-19)",
+   "pack": "0 and 260"
+  },
+  {
+   "what": "The same for all years since 1953",
+   "yours": "iaProgramDeclared 1,328; ihProgramDeclared 640; either 1,797",
+   "pack": "not stated before"
+  },
+  {
+   "what": "Helene 2024 declarations",
+   "yours": "15 under one incident ID, 8 with 'Hurricane Helene' in the title",
+   "pack": "15 and 8"
+  }
+ ],
+ "changes": [
+  "Note 02: the zero is real, and holds for every major disaster declared after January 8, 2008, not just the ten years tested. The note now gives the dates each flag covers, warns that using only the newer flag fails for older disasters, and says 58 of the 260 were COVID-19.",
+  "Note 08: names the three states a title search misses.",
+  "Second check figure: says the source's unrounded figure may differ from 63.5.",
+  "DHS source: address and title updated; the old address now forwards to an archived page."
+ ],
+ "open": [
+  "FEMA's own web pages, including the page explaining the two flags, still refuse simple tools (HTTP 403). The home page link was not opened for that reason.",
+  "The flag says a program was opened for a disaster, not that every county or household got help."
+ ]
+}

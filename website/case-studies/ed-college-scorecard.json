@@ -1,0 +1,83 @@
+{
+  "slug": "ed-college-scorecard",
+  "headline": "College Scorecard: campuses that share an ID repeat the same earnings data",
+  "problem_slug": "ed-college-scorecard-repeated-campus-earnings",
+  "problem_title": "Why College Scorecard totals come out twice as large as they should",
+  "direct_answer": "Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor's nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.",
+  "who_uses_it": "Reporters, researchers and college advisers comparing what former students earn and owe.",
+  "top_traps": [
+    {
+      "id": "ed-college-scorecard-01",
+      "title": "Field-of-study earnings repeat across campuses",
+      "what_happens": "Sum EARN_COUNT_WNE_4YR over every bachelor's nursing row and you get 385,561; one row per OPEID6 gives 175,078, close to the file's own national figure of 177,924.",
+      "what_to_do": "Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.",
+      "source_url": "https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "ed-college-scorecard-02",
+      "title": "Institution earnings repeat across campuses too",
+      "what_happens": "Sum COUNT_WNE_P10 over all rows and you get 14.5 million; one row per OPEID6 gives 7.0 million.",
+      "what_to_do": "Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.",
+      "source_url": "https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "ed-college-scorecard-03",
+      "title": "The newest yearly file has no earnings in it",
+      "what_happens": "Open MERGED2025_26_PP.csv and 0 institutions have ten-year earnings; the most-recent file has 5,289.",
+      "what_to_do": "For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.",
+      "source_url": "https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "ed-college-scorecard-04",
+      "title": "Suppressed values are now written PS, not PrivacySuppressed",
+      "what_happens": "Search for \"PrivacySuppressed\" and you find 0 institutions; the current code PS marks 622.",
+      "what_to_do": "Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.",
+      "source_url": "https://collegescorecard.ed.gov/data/changelog/",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "ed-college-scorecard-05",
+      "title": "Most programs lack earnings, but most graduates are covered",
+      "what_happens": "Count programs and 62.0% of bachelor's rows lack earnings; weighted by degrees awarded it is 18.5%.",
+      "what_to_do": "When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.",
+      "source_url": "https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many bachelor's nursing graduates are in the College Scorecard earnings data?",
+    "naive_agent_mistake": "Sum EARN_COUNT_WNE_4YR over every bachelor's nursing row and you get 385,561; one row per OPEID6 gives 175,078, close to the file's own national figure of 177,924.",
+    "receipt_check": "Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Median change from four-year to five-year median earnings, across institutions with both is 1,187 dollars.",
+    "Compare your total with the published one: Institutions with both a four-year and a five-year median earnings figure is 3,929 institutions (six-digit OPEID).",
+    "Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.",
+    "Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.",
+    "For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.",
+    "Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.",
+    "When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing."
+  ],
+  "faqs": [
+    {
+      "q": "Which campus of a multi-campus college has the better earnings?",
+      "a": "Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus. Use instead: No campus-level earnings figure exists in this file. Report the figure as covering the whole college."
+    },
+    {
+      "q": "What do all graduates earn, including those who took no federal aid?",
+      "a": "Earnings cover only students who received federal grants or loans. Use instead: Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions."
+    },
+    {
+      "q": "How many students are enrolled in total?",
+      "a": "UGDS is degree-seeking undergraduates only. Use instead: IPEDS Fall Enrollment, file EF2023A."
+    }
+  ]
+}

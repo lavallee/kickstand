@@ -1,0 +1,82 @@
+{
+  "slug": "fhwa-nbi",
+  "headline": "National Bridge Inventory: culverts have their own rating and are easy to miss",
+  "problem_slug": "fhwa-nbi-poor-bridge-count-culverts",
+  "problem_title": "Why my count of poor bridges is lower than the National Bridge Inventory total",
+  "direct_answer": "Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration's site did not open for our tool. Poor does not mean closed or unsafe to cross.",
+  "who_uses_it": "Reporters, engineers and local officials checking bridge condition in a state or county.",
+  "top_traps": [
+    {
+      "id": "fhwa-nbi-01",
+      "title": "Culverts have their own condition rating",
+      "what_happens": "Use only the three bridge ratings and you get 38,188 poor bridges; adding the culvert rating gives the correct 41,685.",
+      "what_to_do": "Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.",
+      "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&section=490.409",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhwa-nbi-02",
+      "title": "\"Structurally deficient\" changed meaning in 2018",
+      "what_happens": "Apply the pre-2018 rule and you get 46,433 deficient bridges; the current rule gives 41,685.",
+      "what_to_do": "For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join 'poor' counts to older 'structurally deficient' counts as one series.",
+      "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&section=490.411",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhwa-nbi-03",
+      "title": "Federal measures weigh bridges by deck area",
+      "what_happens": "Divide poor bridges by all bridges on the National Highway System and you get 2.94%; by deck area, as the federal measure does, it is 4.04%. For all bridges it is 6.68% by count and 4.86% by area.",
+      "what_to_do": "Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.",
+      "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&section=490.409",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhwa-nbi-04",
+      "title": "A bridge in a state is not always owned by the state",
+      "what_happens": "Treat Iowa's poor bridges as the state agency's and you get 4,423; the state highway agency owns 26, and counties own 4,185.",
+      "what_to_do": "Filter on OWNER_022 before holding a state agency responsible.",
+      "source_url": "https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhwa-nbi-05",
+      "title": "Structure numbers repeat across states",
+      "what_happens": "Count distinct structure numbers and you get 569,864 bridges; with the state code it is 624,191 (the file has 624,193 rows, including two repeated pairs).",
+      "what_to_do": "Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.",
+      "source_url": "https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many bridges in my state are in poor condition?",
+    "naive_agent_mistake": "Use only the three bridge ratings and you get 38,188 poor bridges; adding the culvert rating gives the correct 41,685.",
+    "receipt_check": "Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Bridges in the national inventory is 624,193 bridges.",
+    "Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.",
+    "For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join 'poor' counts to older 'structurally deficient' counts as one series.",
+    "Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.",
+    "Filter on OWNER_022 before holding a state agency responsible.",
+    "Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text."
+  ],
+  "faqs": [
+    {
+      "q": "Is this bridge safe to cross, or about to collapse?",
+      "a": "'Poor' is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction. Use instead: The owner's latest inspection report"
+    },
+    {
+      "q": "How many footbridges, rail bridges or short culverts need repair?",
+      "a": "Every row in this file carries a highway and meets the 20-foot minimum. Use instead: The local public works, parks or railroad owner"
+    },
+    {
+      "q": "How many bridges got worse in the last year?",
+      "a": "One edition is one snapshot, and most bridges are not inspected every year. Use instead: Several yearly NBI editions matched on state and structure number, or FHWA's InfoBridge"
+    }
+  ]
+}

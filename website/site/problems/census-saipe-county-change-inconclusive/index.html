@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why most one-year changes in SAIPE county poverty rates are inconclusive · Kickstand</title>
+<meta name="description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
+<link rel="canonical" href="https://kickstand.fyi/problems/census-saipe-county-change-inconclusive/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/census-saipe-county-change-inconclusive.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why most one-year changes in SAIPE county poverty rates are inconclusive · Kickstand">
+<meta property="og:description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
+<meta property="og:url" content="https://kickstand.fyi/problems/census-saipe-county-change-inconclusive/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why most one-year changes in SAIPE county poverty rates are inconclusive · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why most one-year changes in SAIPE county poverty rates are inconclusive · Kickstand">
+<meta name="twitter:description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why most one-year changes in SAIPE county poverty rates are inconclusive",
+  "description": "Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: People in poverty, US, 2025 (sum of 3,143 counties) is 39,264,183 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Highest county median household income, 2025 (Loudoun County, Virginia) is 191,457 dollars."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For trends that cross 2022, show Connecticut as a state only, or start in 2022."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the poverty rate in my city, ZIP code or neighborhood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SAIPE covers only states, counties and school districts. Use instead: ACS 5-year table B17001"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many students enrolled in my district or charter school are poor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Estimates count children living inside the boundary, whether or not they attend the district's schools. Use instead: NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does poverty differ by race or education in my county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The files have only age groups and median household income. Use instead: ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Small Area Income and Poverty Estimates (SAIPE)</p>
+  <h1>Why most one-year changes in SAIPE county poverty rates are inconclusive</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/census-saipe/">Full census-saipe case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../census-saipe-county-change-inconclusive.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: People in poverty, US, 2025 (sum of 3,143 counties) is 39,264,183 people.</li><li>Compare your total with the published one: Highest county median household income, 2025 (Loudoun County, Virginia) is 191,457 dollars.</li><li>Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.</li><li>Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.</li><li>Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.</li><li>Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.</li><li>For trends that cross 2022, show Connecticut as a state only, or start in 2022.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html">https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>What is the poverty rate in my city, ZIP code or neighborhood?</h3><p>SAIPE covers only states, counties and school districts. Use instead: ACS 5-year table B17001</p></div><div class="v2-faq__item"><h3>How many students enrolled in my district or charter school are poor?</h3><p>Estimates count children living inside the boundary, whether or not they attend the district&#x27;s schools. Use instead: NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty.</p></div><div class="v2-faq__item"><h3>How does poverty differ by race or education in my county?</h3><p>The files have only age groups and median household income. Use instead: ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Small Area Income and Poverty Estimates (SAIPE)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

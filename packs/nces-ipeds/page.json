@@ -1,0 +1,18 @@
+{
+ "headline": "IPEDS: totals and subtotals share one file, so plain sums double or worse",
+ "problem_title": "Why IPEDS degree counts come out twice as high as the real total",
+ "problem_slug": "nces-ipeds-degree-totals-doubled",
+ "direct_answer": "Take the file for your survey from the Complete Data Files page and use the version ending in _rv, the final release. The degrees file stores the all-programs total as an ordinary row beside the detail. Sum every bachelor's row for 2022-23 and you get 4,164,318; the correct count is 1,985,762. Keep CIPCODE 99 and MAJORNUM 1.",
+ "who_uses_it": "Education reporters, college analysts and researchers studying enrollment, degrees and finances.",
+ "question": "How many bachelor's degrees did US colleges award in 2022-23?",
+ "lead_note": "nces-ipeds-01",
+ "titles": {
+  "nces-ipeds-01": "Degree totals sit in the same rows as the detail",
+  "nces-ipeds-02": "A parent campus can carry the spending of 22 campuses",
+  "nces-ipeds-03": "Some public universities are in the private nonprofit finance file",
+  "nces-ipeds-04": "The directory lists far more than degree-granting colleges",
+  "nces-ipeds-05": "Fall and 12-month enrollment are different counts",
+  "nces-ipeds-06": "The zip can hold an older provisional file beside the final one",
+  "nces-ipeds-07": "Each college has many overlapping enrollment rows"
+ }
+}

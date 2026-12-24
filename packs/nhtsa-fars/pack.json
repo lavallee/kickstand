@@ -1,0 +1,321 @@
+{
+ "slug": "nhtsa-fars",
+ "title": "Fatality Analysis Reporting System (FARS)",
+ "publisher": "National Highway Traffic Safety Administration (NHTSA)",
+ "home_url": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
+ "domain": "transportation safety",
+ "edition": "2023 Final File (released 2026-04-01), compared with the 2024 Annual Report File (released the same day)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.nhtsa.gov/file-downloads?p=nhtsa/downloads/FARS/",
+  "access": "open",
+  "steps": "Download https://static.nhtsa.gov/nhtsa/downloads/FARS/<year>/National/FARS<year>NationalCSV.zip. Inside, accident.csv has one row per fatal crash, person.csv one row per person involved, vehicle.csv one row per vehicle, and MIACC, MIDRVACC and MIPER hold NHTSA's filled-in blood alcohol values. Take the National file for US totals: it covers the 50 states and DC. Puerto Rico is not in it.",
+  "breaks": "The download listing page on www.nhtsa.gov returned HTTP 403 to a plain download tool, and static.nhtsa.gov does not list its folders (404). The direct zip addresses worked first time. NHTSA's report PDFs arrive with a few stray lines before the PDF header, so some tools do not recognise them until those are removed.",
+  "latest_check": "Read FARS<year>%20Release%20Notes.txt in the year's folder on static.nhtsa.gov. 'Annual file' means preliminary; 'final file' means finished. On 2026-12-24 the newest was 2024, preliminary, and the newest final was 2023. The same address is overwritten when the final file replaces the annual one, so keep your own copy and note the release date.",
+  "files": [
+   {
+    "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+    "saved": "raw/packs/nhtsa-fars/FARS2023NationalCSV.zip",
+    "sha256": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0",
+    "retrieved": "2026-12-24",
+    "bytes": 34174899
+   },
+   {
+    "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip",
+    "saved": "raw/packs/nhtsa-fars/FARS2024NationalCSV.zip",
+    "sha256": "5112727a8c0dc91ffee27ca05bddb073934f2d192ce4fae997da767dccdbe04f",
+    "retrieved": "2026-12-24",
+    "bytes": 32672161
+   }
+  ]
+ },
+ "shape": {
+  "grain": "accident.csv: one row per crash in which someone died. person.csv: one row per person involved, including survivors. vehicle.csv: one row per motor vehicle in transport.",
+  "keys": [
+   "ST_CASE (within one year)",
+   "VEH_NO",
+   "PER_NO"
+  ],
+  "read_as": "Latin-1 encoding, one header row, files in a folder inside the zip. Each code column has a ...NAME partner with the label. Unknowns are ordinary-looking numbers: AGE 998/999, HOUR 99, ALC_RES 995-999, LATITUDE 77.7777/88.8888/99.9999, LONGITUD 777.7777/888.8888/999.9999. ALC_RES is in thousandths (80 = .080); MIACC, MIDRVACC and MIPER are in hundredths (8 = .08).",
+  "rows": 37769
+ },
+ "answers": [
+  {
+   "question": "How many people died in traffic crashes, by state, county or month?",
+   "use": "accident.csv: sum FATALS grouped by STATE, COUNTY or MONTH. Count rows only if you want crashes."
+  },
+  {
+   "question": "How many pedestrians or cyclists were killed?",
+   "use": "person.csv: INJ_SEV = 4 (killed), with PER_TYP = 5 for pedestrians, or 6 and 7 for cyclists."
+  },
+  {
+   "question": "How many deaths involved a drunk driver?",
+   "use": "MIDRVACC.CSV joined to accident.csv on ST_CASE. For each of A1 to A10, sum FATALS where the value is 8 or more, then average the ten totals."
+  },
+  {
+   "question": "How many deaths involved speeding?",
+   "use": "vehicle.csv: find ST_CASE values where any vehicle has SPEEDREL 2, 3, 4 or 5, then sum FATALS once per crash."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How dangerous is this road or city overall, including injuries?",
+   "why": "Only crashes with a death are here. The survivors listed are people who were in a fatal crash.",
+   "instead": "The state's crash database, or NHTSA's Crash Report Sampling System for national injury estimates"
+  },
+  {
+   "question": "How many people died in any vehicle incident, including driveways, parking lots and later deaths?",
+   "why": "FARS needs a road open to the public and a death within 30 days.",
+   "instead": "CDC WONDER death certificate data; NHTSA's Non-Traffic Surveillance program for off-road incidents"
+  },
+  {
+   "question": "What was the final US death toll for 2024?",
+   "why": "The 2024 file opened here is the preliminary annual file.",
+   "instead": "The 2024 Final File once NHTSA releases it"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Traffic deaths, 50 states and DC, 2023 (final)",
+   "probe_key": "deaths_2023",
+   "computed": 41025,
+   "published": 41025,
+   "unit": "people",
+   "source": "s1",
+   "quote": "The final fatality count in motor vehicle traffic crashes for 2023 was 41,025, updated from 40,901",
+   "difference": ""
+  },
+  {
+   "what": "Deaths in crashes with a driver at or above .08 alcohol, 2023",
+   "probe_key": "alcohol_deaths_imputed_2023",
+   "computed": 12381.6,
+   "published": 12382,
+   "unit": "people",
+   "source": "s1",
+   "quote": "Alcohol-Impaired-Driving Fatalities 12,382 11,904",
+   "difference": "NHTSA rounds the average of the ten estimates; ours is 12,381.6 before rounding."
+  },
+  {
+   "what": "Speeding-related deaths, 2023",
+   "probe_key": "speeding_deaths_2023",
+   "computed": 11913,
+   "published": 11913,
+   "unit": "people",
+   "source": "s1",
+   "quote": "speeding-related fatalities decreased 5.2 percent, from 11,913 in 2023 to 11,288 in 2024",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "original_download": "raw/packs/nhtsa-fars/813791.pdf",
+   "original_sha256": "341caa7b4a6cdb9d2dad6c9422a5c6c51d1302aef8a87cd22a8d4475a9a03e8e",
+   "saved_note": "Copy with the upload-form bytes before the PDF header removed; nothing else changed",
+   "id": "s1",
+   "title": "Overview of Motor Vehicle Traffic Crashes in 2024 (DOT HS 813 791) (saved copy without the stray lines before the PDF header)",
+   "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791",
+   "saved": "raw/packs/nhtsa-fars/813791.trimmed.pdf",
+   "sha256": "9fa6876a588a812674723b92f1114f8a7fd0edf646063fcdde7b67fd3f371913",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "original_download": "raw/packs/nhtsa-fars/manual_813794.pdf",
+   "original_sha256": "210bc33d0572147bf695a39d5261e75158d88b269221e18e460b23d0504cc574",
+   "saved_note": "Copy with the upload-form bytes before the PDF header removed; nothing else changed",
+   "id": "s2",
+   "title": "FARS Analytical User's Manual, 1975-2024 (DOT HS 813 794) (saved copy without the stray lines before the PDF header)",
+   "url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794",
+   "saved": "raw/packs/nhtsa-fars/manual_813794.trimmed.pdf",
+   "sha256": "499d2b1578c3544dee5487a7c643dc79cc8b1c5d7f1658725618504783ecc5a6",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "FARS 2023 release notes",
+   "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/FARS2023%20Release%20Notes.txt",
+   "saved": "raw/packs/nhtsa-fars/release_notes_2023.txt",
+   "sha256": "ab4300e89f9763545c9a93394762992a340d586c58e8e46c7f202d929e82a030",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "FARS 2024 release notes",
+   "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/FARS2024%20Release%20Notes.txt",
+   "saved": "raw/packs/nhtsa-fars/release_notes_2024.txt",
+   "sha256": "766ce1146fd5d0b063ff7db6c16ec8bef30a92815b7c29183dd01197c8877c1d",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "nhtsa-fars-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "FATALS is the death count for the whole crash. After accident.csv is joined to vehicle.csv or person.csv, the same count sits on every vehicle or person row.",
+   "action": "Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.",
+   "consequence": "Crashes with several vehicles are counted several times, so multi-vehicle crash types look far deadlier than they are.",
+   "source": "s2",
+   "quote": "ST_CASE should be used to merge the Vehicle data file with the Accident data file.",
+   "tested": {
+    "wrong_key": "fatals_summed_after_vehicle_join_2023",
+    "wrong": 64946,
+    "right_key": "deaths_2023",
+    "right": 41025,
+    "unit": "deaths, 2023",
+    "says": "Sum FATALS after joining crashes to vehicles and you get 64,946 deaths; the correct figure is 41,025."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nhtsa-fars-02",
+   "family": "statistics-and-safety",
+   "issue_type": "sampling-and-modeled-uncertainty",
+   "observation": "Most people in FARS have no alcohol test value. NHTSA fills the gaps with ten estimated values per driver, and its published drunk-driving deaths use those estimates.",
+   "action": "Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.",
+   "consequence": "Counting only drivers with a measured result of .08 or more misses about four in ten of the deaths NHTSA attributes to drunk driving.",
+   "source": "s1",
+   "quote": "Estimates of alcohol-impaired driving are generated using BAC values reported to FARS and BAC values imputed when they are not reported.",
+   "tested": {
+    "wrong_key": "alcohol_deaths_measured_only_2023",
+    "wrong": 7424,
+    "right_key": "alcohol_deaths_imputed_2023",
+    "right": 12381.6,
+    "unit": "deaths, 2023",
+    "says": "Count deaths only where a driver's measured result was .08 or more and you get 7,424; NHTSA's method gives 12,381.6, which it prints as 12,382."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "nhtsa-fars-03",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "The manual describes the filled-in alcohol values as running from 0 to 0.94, but the 2023 and 2024 CSV files store whole hundredths: 8 means .08, and the 2023 maximum is 94.",
+   "action": "Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.",
+   "consequence": "A cut-off of 0.08 counts every driver with any alcohol at all as drunk.",
+   "source": "s2",
+   "quote": "The 10 values are actual values of BAC that can have values in the BAC range (0 - 0.94).",
+   "tested": {
+    "wrong_key": "alcohol_deaths_imputed_cut_at_0_08_2023",
+    "wrong": 14520.5,
+    "right_key": "alcohol_deaths_imputed_2023",
+    "right": 12381.6,
+    "unit": "deaths, 2023",
+    "says": "Apply the legal limit as 0.08, as the manual implies, and you get 14,520.5 deaths; with the limit as 8 you get 12,381.6."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nhtsa-fars-04",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "The newest year is always a preliminary Annual Report File, and some fields are much emptier in it. ALC_RES is 'Not Reported' for 16,467 people in the 2024 annual file against 9,179 in the 2023 final file. Hispanic origin is unknown for 7,080 of the dead against 3,083.",
+   "action": "Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.",
+   "consequence": "Missing paperwork looks like progress: coded Hispanic deaths drop 33.7% from 2023 to 2024 while the unknowns more than double.",
+   "source": "s1",
+   "quote": "The additional time between the ARF and the Final File provides the opportunity for submission of important variable data requiring outside sources, which may lead to changes in the final counts.",
+   "tested": {
+    "wrong_key": "change_pct_alcohol_measured_only",
+    "wrong": -12.4,
+    "right_key": "change_pct_alcohol_imputed",
+    "right": -3.9,
+    "unit": "percent change, 2023 to 2024",
+    "says": "Compare measured drunk-driver deaths across the two files and they fall 12.4%; with NHTSA's method the fall is 3.9%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nhtsa-fars-05",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "The speeding flag is on the vehicle, but NHTSA counts everyone killed in a crash where any driver was speeding, including people in other vehicles and on foot.",
+   "action": "Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.",
+   "consequence": "Adding up deaths inside the speeding vehicles leaves out the people they hit.",
+   "source": "s1",
+   "quote": "A speeding-related fatality is any fatality that occurs in a speeding-related crash.",
+   "tested": {
+    "wrong_key": "speeding_deaths_in_speeding_vehicle_2023",
+    "wrong": 9247,
+    "right_key": "speeding_deaths_2023",
+    "right": 11913,
+    "unit": "deaths, 2023",
+    "says": "Sum DEATHS on the speeding vehicles and you get 9,247; the figure NHTSA publishes, 11,913, counts everyone killed in those crashes."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "nhtsa-fars-06",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "PEDS in accident.csv is not pedestrian deaths. It counts everyone outside a vehicle who was involved, hurt or not, including cyclists.",
+   "action": "Count person.csv rows with PER_TYP = 5 and INJ_SEV = 4.",
+   "consequence": "Pedestrian deaths are overstated by about a quarter.",
+   "source": "s2",
+   "quote": "This represents the number of forms created for people not in motor vehicles.",
+   "tested": {
+    "wrong_key": "peds_column_sum_2023",
+    "wrong": 9349,
+    "right_key": "pedestrian_deaths_2023",
+    "right": 7367,
+    "unit": "people, 2023",
+    "says": "Sum PEDS and you get 9,349; pedestrians killed were 7,367, matching NHTSA's table."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "nhtsa-fars-07",
+   "family": "parsing-and-types",
+   "issue_type": "corrupted-identifiers",
+   "observation": "ST_CASE numbers restart every year. 34,856 of the 36,297 case numbers in 2024 also appear in 2023, for unrelated crashes.",
+   "action": "Add a YEAR column to every table before stacking years, and join on YEAR plus ST_CASE.",
+   "consequence": "The join runs without an error and attaches people to crashes from the wrong year.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "two_year_deaths_join_st_case_only",
+    "wrong": 155908,
+    "right_key": "two_year_deaths_join_st_case_and_year",
+    "right": 80279,
+    "unit": "deaths, 2023 and 2024 combined",
+    "says": "Stack two years and join people to crashes on ST_CASE alone and you get 155,908 deaths; adding YEAR gives the correct 80,279."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "nhtsa-fars-08",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "Unknown ages are stored as 998 and 999. The same pattern affects HOUR (99) and coordinates (77.7777, 88.8888 and 99.9999), which plot as points far from the crash.",
+   "action": "Turn the codes into blanks before averaging or mapping: AGE 998 and up, HOUR 99, LATITUDE above 72.",
+   "consequence": "A handful of coded rows shifts the average: 153 of 41,025 people killed in 2023 have an unknown age.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "mean_age_killed_raw_2023",
+    "wrong": 47.99,
+    "right_key": "mean_age_killed_known_2023",
+    "right": 44.44,
+    "unit": "years, average age of people killed in 2023",
+    "says": "Average AGE as stored and you get 47.99; leaving out the unknown codes gives 44.44."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "nhtsa-fars-09",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "A death counts only if the crash was on a road open to the public and the person died within 30 days. In 2023, 5,295 of the dead had a recorded survival time of a day or more; the longest recorded was 718 hours.",
+   "action": "State the definition when comparing with death certificates, police tallies or other countries.",
+   "consequence": "Totals from death certificates will not match, and the gap is not an error in either source.",
+   "source": "s1",
+   "quote": "trafficway customarily open to the public and must result in the death of a vehicle occupant or a nonoccupant within 30 days of the crash",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "Only the national CSV files for 2023 and 2024 were opened. Codes and columns change between years; earlier files were not checked.",
+  "The 2023 Annual Report File has been overwritten at its address, so its 40,901 deaths come from NHTSA's report, not from a file we opened.",
+  "The Puerto Rico file was not downloaded.",
+  "Drug test results, race and vehicle decoding files were not examined.",
+  "Why so many alcohol results and Hispanic-origin codes are missing in the 2024 annual file was not investigated, nor whether the final file will fill them."
+ ]
+}

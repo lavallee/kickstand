@@ -1,0 +1,18 @@
+{
+ "headline": "USAspending, Small Business Administration only, FY2025: loans show as $0",
+ "problem_title": "Why do Small Business Administration loans show $0 in USAspending obligations?",
+ "problem_slug": "usaspending-awards-sba-loans-show-zero-obligations",
+ "direct_answer": "This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data Archive, plus the separate contracts file. The obligation column adds up to $0 for its 7(a) loans, while the loans approved had a face value of $37.3 billion. Sum face_value_of_loan on new-award rows (action_type_code A1), and call the result loans approved, not government spending.",
+ "who_uses_it": "Reporters, analysts and small-business groups tracking SBA loans, grants and contracts.",
+ "question": "How many SBA 7(a) loans were approved in fiscal 2025, and for how much?",
+ "lead_note": "usaspending-awards-01",
+ "titles": {
+  "usaspending-awards-01": "SBA loans show $0 in the obligation column",
+  "usaspending-awards-02": "Later changes to SBA loans are separate rows",
+  "usaspending-awards-03": "SBA loans approved are not loans paid out",
+  "usaspending-awards-04": "Whole-contract totals repeat on every SBA contract row",
+  "usaspending-awards-05": "Pandemic clawbacks push SBA's assistance total below zero",
+  "usaspending-awards-06": "An SBA contractor's address is not where the work is done",
+  "usaspending-awards-07": "SBA's top disaster borrower is thousands of redacted names"
+ }
+}

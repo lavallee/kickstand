@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CMS Open Payments (Sunshine Act) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for CMS Open Payments (Sunshine Act) (Centers for Medicare &amp; Medicaid Services (CMS)). Initial lead: General, research, and ownership payments live in separate files with different schemas, covered recipient types expanded in 2021 to include">
+<title>CMS Open Payments: a third of the general payments total did not go to physicians · Kickstand</title>
+<meta name="description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
 <link rel="canonical" href="https://kickstand.fyi/datasets/cms-open-payments/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/cms-open-payments.md">
-<meta property="og:title" content="CMS Open Payments (Sunshine Act) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for CMS Open Payments (Sunshine Act) (Centers for Medicare &amp; Medicaid Services (CMS)). Initial lead: General, research, and ownership payments live in separate files with different schemas, covered recipient types expanded in 2021 to include">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="CMS Open Payments: a third of the general payments total did not go to physicians · Kickstand">
+<meta property="og:description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
 <meta property="og:url" content="https://kickstand.fyi/datasets/cms-open-payments/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CMS Open Payments: a third of the general payments total did not go to physicians · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CMS Open Payments: a third of the general payments total did not go to physicians · Kickstand">
+<meta name="twitter:description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "CMS Open Payments (Sunshine Act)",
-  "description": "General, research, and ownership payments live in separate files with different schemas, covered recipient types expanded in 2021 to include NPs and PAs, and disputed or delayed-publication records revise prior years.",
+  "name": "CMS Open Payments (industry payments to doctors and teaching hospitals)",
+  "description": "Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.",
   "url": "https://kickstand.fyi/datasets/cms-open-payments/",
-  "sameAs": "https://openpaymentsdata.cms.gov/",
+  "sameAs": "https://www.cms.gov/priorities/key-initiatives/open-payments",
   "creator": {
     "@type": "Organization",
     "name": "Centers for Medicare & Medicaid Services (CMS)"
-  }
+  },
+  "keywords": [
+    "health",
+    "cms-open-payments",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Did the payments change what this doctor prescribes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper. Use instead: Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is this doctor's total income from industry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years. Use instead: No public total exists; use the doctor's own journal or employer disclosures alongside this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did companies pay registered nurses, pharmacists or patient groups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only. Use instead: IRS Form 990 filings for nonprofit groups; there is no national file for the others."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CMS Open Payments (industry payments to doctors and teaching hospitals)",
+      "item": "https://kickstand.fyi/datasets/cms-open-payments/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Health &amp; Healthcare · Centers for Medicare &amp; Medicaid Services (CMS)</p>
-    <h1>CMS Open Payments (Sunshine Act)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Recipient (NPI / teaching hospital), ZIP, state</span>
-      <span><strong>Cadence:</strong> Annual (published June 30, refreshed in January)</span>
-      <span><strong>Official source:</strong> <a href="https://openpaymentsdata.cms.gov/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">health · Centers for Medicare &amp; Medicaid Services (CMS) · 9 cited notes, 8 tried on the real file</p>
+    <h1>CMS Open Payments: a third of the general payments total did not go to physicians</h1>
+    <p class="v2-lead">Reporters, researchers, patients and hospital compliance staff use it to see what drug and device companies gave doctors and teaching hospitals.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cms-open-payments&amp;body=Dataset%3A+cms-open-payments%0AOfficial+publisher+URL%3A+https://openpaymentsdata.cms.gov/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/cms-open-payments-total-is-not-all-doctors/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.cms.gov/priorities/key-initiatives/open-payments">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../cms-open-payments.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Download https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip (1.2 GB). It holds three data files and a README: OP_DTL_GNRL (general payments such as meals, fees and royalties, 9.2 GB unpacked), OP_DTL_RSRCH (research) and OP_DTL_OWNRSHP (ownership stakes). For &#x27;payments to doctors&#x27; start with GNRL. Do NOT treat OWNRSHP as payments. In the file name, PGYR is the year payments were made and P06302026 is the publication date. The data.gov pages for 2025 general, research and ownership data link to the same CSVs one by one.</p>
+    <p><strong>What went wrong when we tried:</strong> openpaymentsdata.cms.gov, the normal search and download site, returned 403 Access Denied to a plain tool identifier on every page tried, including its dataset list. download.cms.gov, which holds the files, was open, and data.gov listed the addresses. A guessed file name returned 404, so take the exact name from data.gov.</p>
+    <p><strong>Is it the latest?</strong> CMS publishes a new year by 30 June and refreshes it the following January. Check &#x27;Last Modified&#x27; and the program year on https://www.cms.gov/priorities/key-initiatives/open-payments/data, and the P-date in the file name. The file opened here is the first publication of 2025; the refresh had not appeared on the pages read.</p>
+    <p><strong>Tested edition:</strong> Program year 2025, first publication of 30 June 2026. General file: one row per payment, or per group of similar payments, from one company to one recipient. Rows do not equal individual payments; see Number_of_Payments_Included_in_Total_Amount. The file we opened has 16,131,856 rows.</p>
+    <p><strong>Reading it:</strong> Comma-separated, one header row, quoted fields. Read NPI, profile ID, CCN, ZIP, NDC and Record_ID as text. Dates are MM/DD/YYYY; amounts are plain dollars. Blanks mean not applicable. The general file has 16.1 million rows, and Excel stops at 1,048,576. Load only the columns you need.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,204,513,778 bytes, sha256 03e143773654…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much did pharmaceutical and device makers pay local physicians and teaching hospitals for speaking, consulting, and meals?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Companies making payments, all three files, program year 2025</td><td class="v2-ledger__num">1,833</td><td class="v2-ledger__num"><a href="https://www.cms.gov/priorities/key-initiatives/open-payments/data">1,833</a></td><td>companies</td><td>Match</td></tr><tr><td>Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators)</td><td class="v2-ledger__num">667,898</td><td class="v2-ledger__num"><a href="https://www.cms.gov/priorities/key-initiatives/open-payments/data">667,898</a></td><td>physicians</td><td>Match</td></tr><tr><td>General payments, program year 2025<br><span class=v2-inline-meta>CMS prints the figure rounded; the computed total rounds to it.</span></td><td class="v2-ledger__num">3,923,550,962.8</td><td class="v2-ledger__num"><a href="https://www.cms.gov/priorities/key-initiatives/open-payments/data">3,920,000,000</a></td><td>US dollars</td><td>Within 0.5%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How much did companies pay a particular doctor in 2025, not counting research?</strong> OP_DTL_GNRL, filter Covered_Recipient_NPI or Covered_Recipient_Profile_ID, sum Total_Amount_of_Payment_USDollars, split by Nature_of_Payment_or_Transfer_of_Value.</li><li><strong>Which companies paid doctors the most, and for what?</strong> OP_DTL_GNRL, Covered_Recipient_Type = &#x27;Covered Recipient Physician&#x27;, group by Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID and Nature_of_Payment_or_Transfer_of_Value.</li><li><strong>Which research payments name this doctor?</strong> OP_DTL_RSRCH, match the ID against Covered_Recipient_Profile_ID and all five Principal_Investigator_N_Profile_ID columns. Describe the result as research funding associated with the doctor, not income.</li><li><strong>How much was spent on payments linked to a drug?</strong> OP_DTL_GNRL, match the name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns, and count each row once.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How much did drug and device companies pay doctors last year?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Sum the general file and call it payments to doctors and you get $3.92 billion; physicians received $2.62 billion.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Is there a correlation between industry payments to specialists and prescribing volume for newly launched drugs?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>Has my doctor or local hospital received payments from drug or medical device companies?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Filter Covered_Recipient_Type before writing &#x27;paid to doctors&#x27;. Report teaching hospitals separately, and check whether one payment drives a change between years.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="cms-open-payments-02">
+  <div class="v2-inline-meta"><strong>cms-open-payments-02</strong> · probe · retrieved 2026-12-24</div>
+  <h3>The general payments total includes hospitals and other practitioners</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the general file and call it payments to doctors and you get $3.92 billion; physicians received $2.62 billion.</div>
+    <div><strong>What to do:</strong> Filter Covered_Recipient_Type before writing &#x27;paid to doctors&#x27;. Report teaching hospitals separately, and check whether one payment drives a change between years.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip</a></div>
+</article><article class="v2-trap" id="cms-open-payments-01">
+  <div class="v2-inline-meta"><strong>cms-open-payments-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Research money names the doctor but is paid to institutions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Search only the recipient columns and you find $62.5 million in research payments to physicians; add the investigator columns and $9.31 billion names a physician, counting each payment once. Over 99 percent of the $9.31 billion was paid to someone else, mostly institutions.</div>
+    <div><strong>What to do:</strong> Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf">https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf</a></div>
+</article><article class="v2-trap" id="cms-open-payments-03">
+  <div class="v2-inline-meta"><strong>cms-open-payments-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The $14.67 billion headline includes the value of ownership stakes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Add all three files and you get $14.67 billion &#x27;paid&#x27;; general and research payments together are $13.42 billion.</div>
+    <div><strong>What to do:</strong> For money paid, add the general and research files only. Report ownership separately as the value of interests held.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.cms.gov/priorities/key-initiatives/open-payments/data">https://www.cms.gov/priorities/key-initiatives/open-payments/data</a></div>
+</article><article class="v2-trap" id="cms-open-payments-04">
+  <div class="v2-inline-meta"><strong>cms-open-payments-04</strong> · probe · retrieved 2026-12-24</div>
+  <h3>A drug can be in any of five product columns</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Search only the first product column for Rybelsus and you get $1.40 million; searching all five gives $3.04 million.</div>
+    <div><strong>What to do:</strong> Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip</a></div>
+</article><article class="v2-trap" id="cms-open-payments-05">
+  <div class="v2-inline-meta"><strong>cms-open-payments-05</strong> · probe · retrieved 2026-12-24</div>
+  <h3>Adding up drug totals counts the same payment more than once</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Stack the five product columns and sum, and product-linked general payments total $3.11 billion; counting each payment once gives $2.39 billion.</div>
+    <div><strong>What to do:</strong> A drug&#x27;s total can be given as &#x27;payments that mention it&#x27;. Do not add drug totals together; for a group of drugs, count each Record_ID once.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Companies making payments, all three files, program year 2025 is 1,833 companies.</li><li>Compare your total with the published one: Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators) is 667,898 physicians.</li><li>Filter Covered_Recipient_Type before writing &#x27;paid to doctors&#x27;. Report teaching hospitals separately, and check whether one payment drives a change between years.</li><li>Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.</li><li>For money paid, add the general and research files only. Report ownership separately as the value of interests held.</li><li>Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.</li><li>A drug&#x27;s total can be given as &#x27;payments that mention it&#x27;. Do not add drug totals together; for a group of drugs, count each Record_ID once.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for cms-open-payments</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>cms-open-payments-01</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Research payments usually name an institution as the recipient and put the doctor in one of five principal investigator columns. In 2025 only $62.5 million was paid to physicians directly. Another $9.25 billion names a physician as an investigator, and nearly all of it was paid to hospitals, universities, research companies and other organizations.</td><td>Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.</td><td><a href="https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-02</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The general file mixes physicians, advanced practitioners and teaching hospitals. In 2025 hospitals took $1.03 billion of $3.92 billion, and royalties to one hospital, the Hospital of the University of Pennsylvania, were $541 million of that.</td><td>Filter Covered_Recipient_Type before writing &#x27;paid to doctors&#x27;. Report teaching hospitals separately, and check whether one payment drives a change between years.</td><td><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-03</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>CMS&#x27;s headline of $14.67 billion for 2025 adds the ownership file&#x27;s Value_of_Interest, $1.25 billion. That is what a stake is worth, not money paid during the year.</td><td>For money paid, add the general and research files only. Report ownership separately as the value of interests held.</td><td><a href="https://www.cms.gov/priorities/key-initiatives/open-payments/data">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-04</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>A payment can be linked to up to five products, each in its own column. A drug can sit in any of the five, and Rybelsus is only in slot 2 or later in more than half of its rows. Spelling case also varies: no 2025 general payment row writes it RYBELSUS in capitals.</td><td>Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.</td><td><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-05</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>When a payment lists several products, the file gives one amount and no split. In 2025, 2.3 million general payment rows name two or more products.</td><td>A drug&#x27;s total can be given as &#x27;payments that mention it&#x27;. Do not add drug totals together; for a group of drugs, count each Record_ID once.</td><td><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-06</code></td><td><strong>Inconsistent names &amp; missing join keys</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Hospital names are not standardized. Dana-Farber appears three ways under one Medicare number (CCN 220162), differing only in capital letters, while &#x27;Good Samaritan Hospital&#x27; covers five different hospitals.</td><td>Group by Teaching_Hospital_CCN, stored as text, and use the name only as a label.</td><td><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-07</code></td><td><strong>Inconsistent names &amp; missing join keys</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>A parent company can report through several legal entities, each with its own ID. Novo Nordisk has four in the 2025 general file, and the foreign parent paid more than the US company, mostly one $55 million acquisition payment to a physician.</td><td>List every entity containing the parent&#x27;s name, and check known subsidiaries with different names (such as Janssen for Johnson &amp; Johnson). State which ones you added.</td><td><a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-08</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>CMS&#x27;s data dictionary describes Recipient_Zip_Code as a 9-digit ZIP, but the column mixes five-digit ZIPs and ZIP+4; 6.8 million of the 16.1 million general rows have the longer form.</td><td>Compare the first five characters, read as text.</td><td><a href="https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cms-open-payments-09</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The June file is a first publication. Records that companies delete between the end of May and the end of December stay in it and disappear in the January refresh. This pack uses the June 2026 file.</td><td>Before publishing a named doctor&#x27;s or company&#x27;s figure, check whether a refreshed file is out and look the record up again. Quote the publication date from the file name.</td><td><a href="https://www.cms.gov/files/document/open-payments-program-year-2025-data-publication-tutorial.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Did the payments change what this doctor prescribes?</h3><p>The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper. Use instead: Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause.</p></div><div class="v2-faq__item"><h3>What is this doctor&#x27;s total income from industry?</h3><p>Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years. Use instead: No public total exists; use the doctor&#x27;s own journal or employer disclosures alongside this.</p></div><div class="v2-faq__item"><h3>How much did companies pay registered nurses, pharmacists or patient groups?</h3><p>Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only. Use instead: IRS Form 990 filings for nonprofit groups; there is no national file for the others.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only program year 2025 was opened, so differences from earlier years were not measured.</li><li>Whether 403 responses from openpaymentsdata.cms.gov depend on the tool identifier or on the network address was not tested; no workaround was attempted.</li><li>The separate Covered Recipient Profile Supplement file was not opened.</li><li>CMS prints totals but not breakdowns by product, hospital or company on the pages read, so the figures in the tested notes have no published counterpart.</li><li>Product totals rely on names as typed by companies; misspellings were not searched for.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/cms-open-payments">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>General, research, and ownership payments live in separate files with different schemas, covered recipient types expanded in 2021 to include NPs and PAs, and disputed or delayed-publication records revise prior years.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>cms-open-payments</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with CMS Open Payments (Sunshine Act)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cms-open-payments&amp;body=Dataset%3A+cms-open-payments%0AOfficial+publisher+URL%3A+https://openpaymentsdata.cms.gov/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for cms-open-payments →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt cms-open-payments
-python3 scripts/workflow.py promote cms-open-payments notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>CMS Open Payments (industry payments to doctors and teaching hospitals)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cms-open-payments&amp;body=Dataset%3A+cms-open-payments%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote cms-open-payments notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote cms-open-payments notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: CMS Open Payments (Sunshine Act) (`cms-open-payments`)\nPublisher: Centers for Medicare & Medicaid Services (CMS)\nOfficial URL: https://openpaymentsdata.cms.gov/\nInitial lead to verify: General, research, and ownership payments live in separate files with different schemas, covered recipient types expanded in 2021 to include NPs and PAs, and disputed or delayed-publication records revise prior years.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote cms-open-payments notes.json";
+  var txt = "Kickstand (2026). \"CMS Open Payments (industry payments to doctors and teaching hospitals): 9 cited public-data notes.\" https://kickstand.fyi/datasets/cms-open-payments/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for cms-open-payments ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

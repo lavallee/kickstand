@@ -1,0 +1,19 @@
+{
+ "headline": "Consumer Price Index: October 2025 is missing and breaks 12-month math",
+ "problem_title": "Why my 12-month CPI inflation rate does not match the published one",
+ "problem_slug": "bls-cpi-october-2025-missing",
+ "direct_answer": "Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.",
+ "who_uses_it": "Reporters, contract and benefits staff, and analysts who adjust dollar amounts for inflation.",
+ "question": "What was inflation over the past 12 months?",
+ "lead_note": "bls-cpi-01",
+ "titles": {
+  "bls-cpi-01": "October 2025 is missing, so counting back 12 rows fails",
+  "bls-cpi-03": "Long API requests drop the newest years",
+  "bls-cpi-04": "Index points are not percent",
+  "bls-cpi-05": "Use adjusted data for monthly changes, unadjusted for yearly",
+  "bls-cpi-06": "Social Security raises use CPI-W, not the headline CPI",
+  "bls-cpi-07": "Seasonally adjusted values are revised for five years",
+  "bls-cpi-08": "Metro index levels do not rank cities by cost",
+  "bls-cpi-09": "Most metro areas are priced every other month"
+ }
+}

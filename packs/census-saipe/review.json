@@ -1,0 +1,36 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Counties with a higher poverty rate in 2025",
+   "yours": 1207,
+   "pack": 1207
+  },
+  {
+   "what": "Of those, beyond the combined margin (integer arithmetic)",
+   "yours": 31,
+   "pack": 31
+  },
+  {
+   "what": "People in poverty, sum of counties",
+   "yours": 39264179,
+   "pack": 39264179
+  },
+  {
+   "what": "Total population summed over districts",
+   "yours": 364164425,
+   "pack": 364164425
+  }
+ ],
+ "changes": [
+  "not_for: Common Core of Data has free and reduced-price lunch counts, not counts of poor students, so the wording was corrected; named the exact ACS tables; dropped the unsourced 'state education department counts'.",
+  "Check figures: removed a guess about rounding and said what the map does and does not print.",
+  "Note 02: the margin-of-error method matches the Census Bureau's formula and worked example, and 31 reproduced in exact integer arithmetic. Added that the other rises are inconclusive, not disproved.",
+  "Note 06: district boundaries are updated for each year's estimates, so the 22 percent typical change is not all noise."
+ ],
+ "open": [
+  "The 31 counties were not matched to an official one-year list, because the Census Bureau publishes none for 2024 to 2025 that we found.",
+  "Why the spreadsheet includes Puerto Rico is not explained in the layout file or the district page."
+ ]
+}

@@ -378,6 +378,12 @@ def num(v) -> str:
     return f"{v:,}" if isinstance(v, (int, float)) else str(v)
 
 
+def agreement(c: dict) -> str:
+    """How far the file's figure is from the published one; over half a percent is not a usable check."""
+    gap = abs(c["computed"] - c["published"]) / abs(c["published"])
+    return "Match" if gap == 0 else "Within 0.5%" if gap <= 0.005 else "Does not match"
+
+
 def pack_html(p: dict) -> tuple[str, str]:
     """(sections shown before the caveats, section shown after them) for a dataset we downloaded and tested."""
     r, sh = p["route"], p["shape"]
@@ -387,14 +393,14 @@ def pack_html(p: dict) -> tuple[str, str]:
     )
     figs = "".join(
         f'<tr><td>{esc(c["what"])}{("<br><span class=v2-inline-meta>" + esc(c["difference"]) + "</span>") if c.get("difference") else ""}</td>'
-        f'<td class="v2-ledger__num">{num(c["computed"])}</td><td class="v2-ledger__num"><a href="{esc(c["published_url"])}">{num(c["published"])}</a></td><td>{esc(c["unit"])}</td></tr>'
+        f'<td class="v2-ledger__num">{num(c["computed"])}</td><td class="v2-ledger__num"><a href="{esc(c["published_url"])}">{num(c["published"])}</a></td><td>{esc(c["unit"])}</td><td>{agreement(c)}</td></tr>'
         for c in p["check_figures"]
     )
     check = f"""<section class="v2-section">
     <h2>Check your total</h2>
-    <p>If you loaded the file correctly, you should land on these numbers.</p>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
     <div class="v2-table-wrap"><table class="v2-table">
-      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th></tr></thead><tbody>{figs}</tbody></table></div>
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody>{figs}</tbody></table></div>
   </section>""" if figs else ""
     uses = "".join(f'<li><strong>{esc(a["question"])}</strong> {esc(a["use"])}</li>' for a in p["answers"])
     before = f"""<section class="v2-section" id="get-the-file">
@@ -428,7 +434,7 @@ def pack_md(p: dict) -> list[str]:
     out += [f"- **File:** {f['url']} (fetched {f['retrieved']}, sha256 {f['sha256']})" for f in r["files"]] + [""]
     if p["check_figures"]:
         out += ["## Check your total", ""] + [
-            f"- {c['what']}: {num(c['computed'])} {c['unit']} from the file; {num(c['published'])} published at {c['published_url']}." + (f" {c['difference']}" if c.get("difference") else "")
+            f"- {c['what']}: {num(c['computed'])} {c['unit']} from the file; {num(c['published'])} published at {c['published_url']}. {agreement(c)}." + (f" {c['difference']}" if c.get("difference") else "")
             for c in p["check_figures"]] + [""]
     out += ["## Questions it can answer", ""] + [f"- {a['question']} {a['use']}" for a in p["answers"]] + [""]
     out += ["## What it cannot answer", ""] + [f"- {n['question']} {n['why']} Use instead: {n['instead']}" for n in p["not_for"]] + [""]
@@ -848,13 +854,13 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     <p class="v2-q" style="margin-top:0.5rem;">“{esc(ws['question'])}”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
-        <h3>What a bare AI tool gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>{"The easy mistake" if slug in packs else "Without these caveats"}</strong></div>
+        <h3>{"What goes wrong" if slug in packs else "What a bare AI tool gets wrong"}</h3>
         <p>{esc(ws['naive_agent_mistake'])}</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
-        <h3>What catches it before you publish</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>{"The fix" if slug in packs else "With a show-your-work check"}</strong></div>
+        <h3>{"What to do" if slug in packs else "What catches it before you publish"}</h3>
         <p>{esc(ws['receipt_check'])}</p>
       </div>
     </div>
@@ -978,8 +984,8 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             "## Worked scenario",
             "",
             f"- **Question:** {ws['question']}",
-            f"- **Naive agent mistake:** {ws['naive_agent_mistake']}",
-            f"- **Editor's Receipt check:** {ws['receipt_check']}",
+            f"- **{'Easy mistake' if slug in packs else 'Naive agent mistake'}:** {ws['naive_agent_mistake']}",
+            f"- **{'What to do' if slug in packs else 'Editor'+chr(39)+'s Receipt check'}:** {ws['receipt_check']}",
             "",
             "## Top caveats",
             "",

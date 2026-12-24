@@ -1,0 +1,348 @@
+{
+ "slug": "bls-laus",
+ "title": "Local Area Unemployment Statistics (LAUS)",
+ "publisher": "U.S. Bureau of Labor Statistics with state workforce agencies",
+ "home_url": "https://www.bls.gov/lau/",
+ "domain": "Jobs and unemployment",
+ "edition": "California monthly file dated 2026-12-18 (through November 2026, preliminary, 2025 benchmark), plus 25 BLS series for 2017-2026",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/LAUCN360610000000003",
+  "access": "bot-blocked",
+  "steps": "The start page is one working example: the Manhattan unemployment rate, which opens in a browser. Any county or larger city, by script: POST {\"seriesid\":[\"LAUCN360610000000003\"],\"startyear\":\"2017\",\"endyear\":\"2026\"} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. A county ID is LAUCN + 5-digit county FIPS + eight zeros + a two-digit measure (03 rate, 04 unemployed, 06 labor force), 20 characters in all. A city ID is LAUCT + 7-digit place code + six zeros + the measure. LASST and LAUST are state series, adjusted and unadjusted. All counties and places in California: the monthly CSV at https://data.ca.gov/dataset/local-area-unemployment-statistics-laus. The second CSV on that page holds only seasonally adjusted metro areas, so do not take it for counties. All U.S. counties, yearly: the USDA Economic Research Service workbook, but it stopped at 2023 when we downloaded it.",
+  "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (la.area_type). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The BLS API v1, data.ca.gov and ers.usda.gov all worked. California's own labor market site (labormarketinfo.edd.ca.gov) failed certificate checks, so we did not use it.",
+  "latest_check": "The newest month is preliminary: footnote code P in the API, Status = Preliminary in the California file. Some county series in the API end a month before the state series. California's Benchmark column shows which yearly revision you have (2025 here).",
+  "files": [
+   {
+    "url": "https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv",
+    "saved": "raw/packs/bls-laus/ca-laus-monthly.csv",
+    "sha256": "1492a07d0cb71ba9e1a54753a2d3ee5934df6d7eaac034c757697965272a6668",
+    "bytes": 24893265,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://publish.data.ca.gov/dataset/74b655ae-6158-41ab-81ef-a02984a17cc1/resource/0d49b0b6-a012-4041-82cb-acebd0d3e8b4/download/laborforceandunemployment_annual_20261124.csv",
+    "saved": "raw/packs/bls-laus/ca-laus-annual.csv",
+    "sha256": "aaeb8eae8b97ddedd030cbc46aee391db52e233b1e27e683d0008e90935ecdca",
+    "bytes": 1633120,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "saved": "raw/packs/bls-laus/api-laus-2017-2026.json",
+    "sha256": "5aebc76403b6a14552f7ea62d4d3512917e7e233d51292ee7bfe8e0963cef323",
+    "bytes": 255699,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "saved": "raw/packs/bls-laus/api-laus-short-id.json",
+    "sha256": "6807e573150edcbff13156493db358c7ef8c4f06d175c7c4d51eae16204cfd1c",
+    "bytes": 2139,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.ers.usda.gov/media/5494/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.xlsx?v=15768",
+    "saved": "raw/packs/bls-laus/ers-unemployment.xlsx",
+    "sha256": "a997974255a85d8ef5d37d3e1a38719f12feff6225c6c1bf8aed974a62811fe3",
+    "bytes": 2888683,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "California monthly file: one row per area, month and seasonal-adjustment status",
+  "keys": [
+   "Area Name",
+   "Area Type",
+   "Date_Numeric",
+   "Seasonally Adjusted(Y/N)"
+  ],
+  "read_as": "UTF-8 CSV with one header row. No area codes, only names. Date_Numeric is MM/YYYY text. Counts are mostly rounded to hundreds, rates are percent. There are no rows at all for October 2025. In the BLS API that month is \"-\".",
+  "rows": 229048
+ },
+ "answers": [
+  {
+   "question": "What is my county's unemployment rate, and is it better than a year ago?",
+   "use": "API series LAUCN + county FIPS + 0000000003, comparing the same month in both years. In the California file: Area Type = County, Seasonally Adjusted(Y/N) = N."
+  },
+  {
+   "question": "How many people are out of work in my city?",
+   "use": "API series LAUCT + place code + 00000004, or the California file with Area Type = Sub-County Place. It counts residents, wherever they work."
+  },
+  {
+   "question": "Which county has the highest unemployment this year?",
+   "use": "California annual file, Area Type = County, latest Year, sorted by Unemployment Rate. Yearly averages avoid seasonal farm and tourism swings."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How many jobs are in my county, or how many did employers add?",
+   "why": "LAUS counts residents by where they live, not jobs by where they are.",
+   "instead": "BLS Quarterly Census of Employment and Wages for counties; Current Employment Statistics for metro areas"
+  },
+  {
+   "question": "What is the unemployment rate for Black or young workers in my city?",
+   "why": "The files we opened have no age, sex, race or education columns.",
+   "instead": "American Community Survey 5-year estimates"
+  },
+  {
+   "question": "How many people are collecting unemployment benefits?",
+   "why": "Unemployed people here include many who do not receive benefits.",
+   "instead": "Your state workforce agency's unemployment insurance claims data"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Unemployment rate, Bronx County, October 2026, not seasonally adjusted (API value against New York's release)",
+   "probe_key": "api_bronx_oct_2026",
+   "computed": 6.7,
+   "published": 6.7,
+   "unit": "percent",
+   "source": "s1",
+   "quote": "Bronx 6.7%  Onondaga 3.1%",
+   "difference": ""
+  },
+  {
+   "what": "Unemployment rate, New York County (Manhattan), October 2026, not seasonally adjusted (API value against New York's release)",
+   "probe_key": "api_manhattan_oct_2026",
+   "computed": 4.5,
+   "published": 4.5,
+   "unit": "percent",
+   "source": "s1",
+   "quote": "New York 4.5% Yates 2.3%",
+   "difference": ""
+  },
+  {
+   "what": "Unemployed residents, Los Angeles County, November 2026, preliminary (California file against BLS API)",
+   "probe_key": "la_unemployed_nov_2026",
+   "computed": 243500,
+   "published": 243506,
+   "unit": "people",
+   "source": "s2",
+   "quote": "\"value\":\"243506\"",
+   "difference": "California rounds its counts to the nearest hundred; BLS gives the unrounded estimate."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "New York State Department of Labor, Preliminary October 2026 Area Unemployment Rates",
+   "url": "https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates",
+   "saved": "raw/packs/bls-laus/ny-area-rates-2026-10.pdf",
+   "sha256": "a8133b8f220b1f19b3e595069d25057c77e86a6aa2d436945d86b8c7176b3627",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "BLS API response, 25 LAUS and national series",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "saved": "raw/packs/bls-laus/api-laus-2017-2026.json",
+   "sha256": "5aebc76403b6a14552f7ea62d4d3512917e7e233d51292ee7bfe8e0963cef323",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "California Open Data description of the LAUS files",
+   "url": "https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus",
+   "saved": "raw/packs/bls-laus/ca-laus-package.json",
+   "sha256": "2b80e20219e26fab481b7bcec4fa5de4e9fcd7b0935c55a1b2ce94103fa3899b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "South Dakota Department of Labor and Regulation, benchmarking article, January 2024",
+   "url": "https://dlr.sd.gov/lmic/lb/program_and_resource_overviews/lbart_jan2024_benchmarking.aspx",
+   "saved": "raw/packs/bls-laus/sd-benchmarking.html",
+   "sha256": "8007cea0e71773ea2f0c3672784d0623b8b02ab6b391a6026ea18ce85b113367",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "USDA Economic Research Service, County-level Data Sets documentation",
+   "url": "https://www.ers.usda.gov/data-products/county-level-data-sets/documentation",
+   "saved": "raw/packs/bls-laus/ers-documentation.html",
+   "sha256": "0cc4f813f0287047dbe63033b4585a7afbc50291ab8453ab9bd3b5de6e2e27bd",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "USDA Economic Research Service, County-level Data Sets download page",
+   "url": "https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data",
+   "saved": "raw/packs/bls-laus/ers-download-page.html",
+   "sha256": "5908ec98e361ef1133bcb58c1aa2c610126b599a968ed6161a64cd059d5c9316",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "BLS API response to a county ID with one zero missing",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "saved": "raw/packs/bls-laus/api-laus-short-id.json",
+   "sha256": "6807e573150edcbff13156493db358c7ef8c4f06d175c7c4d51eae16204cfd1c",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "title": "BLS access-denied page",
+   "url": "https://www.bls.gov/lau/",
+   "saved": "raw/packs/bls-laus/bls-403.html",
+   "sha256": "1b301dab91cd0c63248be1ab5254af47e4bdba51631f5121e275cdaddf58d926",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "bls-laus-01",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "Most county figures are not seasonally adjusted. The California file has both versions for Los Angeles County, and they tell different stories for November 2026 (preliminary): the unadjusted rate rose from 4.6 to 4.9 while the adjusted rate stayed at 4.6.",
+   "action": "Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.",
+   "consequence": "A normal seasonal swing gets reported as thousands of people losing work.",
+   "source": "s1",
+   "quote": "the most valid comparisons with this type of data are year-to-year comparisons of the same month",
+   "tested": {
+    "wrong_key": "la_unemployed_change_nov_2026_nsa",
+    "wrong": 13000,
+    "right_key": "la_unemployed_change_nov_2026_sa",
+    "right": -1500,
+    "unit": "people, change in unemployed residents of Los Angeles County, October to November 2026",
+    "says": "The unadjusted rows show 13,000 more unemployed people in one month; seasonally adjusted, there were 1,500 fewer."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-laus-02",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "October 2025 does not exist: the household survey was not collected during the shutdown. The API shows \"-\". The California file simply has no rows for that month, so nothing warns you.",
+   "action": "Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.",
+   "consequence": "Year-over-year changes from November 2025 to October 2026 are measured over 13 months.",
+   "source": "s1",
+   "quote": "not collected for October 2025 due to a lapse in appropriations and were not collected retroactively",
+   "tested": {
+    "wrong_key": "la_yoy_sep_2026_shift12",
+    "wrong": -1.7,
+    "right_key": "la_yoy_sep_2026",
+    "right": -1.4,
+    "unit": "percentage points, change in the Los Angeles County rate, September 2025 to September 2026",
+    "says": "Count back 12 rows and the rate fell 1.7 points; matched to September 2025 it fell 1.4 points."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-laus-03",
+   "family": "rows-and-duplicates",
+   "issue_type": "amendments-and-duplicates",
+   "observation": "Los Angeles County appears twice every month in the California file, once unadjusted and once adjusted. It is the only county that does.",
+   "action": "Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.",
+   "consequence": "The biggest county is counted twice, so the state total is inflated by about a quarter.",
+   "source": "s3",
+   "quote": "Seasonal data is available in this file for the Los Angeles-Long Beach-Glendale Metropolitan Division only.",
+   "tested": {
+    "wrong_key": "county_sum_oct_2026_all_rows",
+    "wrong": 1191020,
+    "right_key": "county_sum_oct_2026_nsa",
+    "right": 958920,
+    "unit": "unemployed people, California counties, October 2026",
+    "says": "Add up every county row and you get 1,191,020 unemployed; with unadjusted rows only it is 958,920, close to the state's 959,300."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-laus-04",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "Past years change. The 2023 rate differs between a USDA workbook dated January 2025 and today's California file in 49 of 58 counties, by 0.3 points or more in 20 of them.",
+   "action": "Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.",
+   "consequence": "The apparent change over time mixes real change with revision.",
+   "source": "s4",
+   "quote": "Data for substate areas are also readjusted as needed to sum to the latest statewide estimates of employment and unemployment.",
+   "tested": {
+    "wrong_key": "alameda_change_mixed",
+    "wrong": 0.6,
+    "right_key": "alameda_change_same_vintage",
+    "right": 0.9,
+    "unit": "percentage points, change in the Alameda County annual rate, 2023 to 2025",
+    "says": "Set the new 2025 rate against the older 2023 figure and Alameda County rose 0.6 points; with both years from the current file it rose 0.9."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-laus-05",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "A plain average of county rates gives a county of a few hundred workers the same weight as Los Angeles.",
+   "action": "Add up unemployed people and labor force across the counties, then divide.",
+   "consequence": "Regional rates come out too high where small rural counties have high unemployment, as in California.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "mean_county_rate_oct_2026",
+    "wrong": 5.7,
+    "right_key": "state_rate_oct_2026",
+    "right": 4.9,
+    "unit": "percent, California, October 2026, not seasonally adjusted",
+    "says": "Average the 58 county rates and you get 5.7%; the state rate is 4.9%."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-laus-06",
+   "family": "source-and-scope",
+   "issue_type": "access-and-api-quirks",
+   "observation": "BLS series IDs must be the exact length. A Los Angeles County ID with one zero missing still returned REQUEST_SUCCEEDED, with an empty list and a line in the message field.",
+   "action": "Check that the ID has 20 characters, and treat an empty data list as an error.",
+   "consequence": "A mistyped ID looks like a county with no data.",
+   "source": "s7",
+   "quote": "Series does not exist for Series LAUCN06037000000003",
+   "tested": {
+    "wrong_key": "short_id_months",
+    "wrong": 0,
+    "right_key": "full_id_months",
+    "right": 11,
+    "unit": "months returned for 2026, Los Angeles County rate",
+    "says": "The ID with a missing zero returns 0 months; the correct ID returns 11."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-laus-07",
+   "family": "statistics-and-safety",
+   "issue_type": "sampling-and-modeled-uncertainty",
+   "observation": "City and town figures are not surveyed directly. They are split out of larger areas. The California file goes down to 934 places, and 67 of them show 0% unemployment for October 2026; none has a labor force above 2,700.",
+   "action": "Avoid ranking small places. State the labor force beside the rate, and treat 0% as a product of rounding or estimation.",
+   "consequence": "A \"towns with no unemployment\" story would be about rounding and estimation.",
+   "source": "s3",
+   "quote": "Estimates for cities are prepared using disaggregation techniques based on inputs from the ACS, annual population estimates, and current UI data.",
+   "support": "partial"
+  },
+  {
+   "id": "bls-laus-08",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "USDA offers the easiest national county file, but on 2026-12-24 its download page still linked a 2000-23 workbook while its documentation page described data through 2025.",
+   "action": "Read the last year in the file itself. For 2024 onward, use the BLS API or the state's own file.",
+   "consequence": "You would publish figures that are two years old and since revised.",
+   "source": "s6",
+   "quote": "Unemployment and median household income for the United States, States, and counties, 2000–23",
+   "support": "supported"
+  },
+  {
+   "id": "bls-laus-09",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "Annual averages for 2025 rest on 11 months, because October is missing.",
+   "action": "Add a footnote to 2025 annual figures, and do not present small 2024-2025 differences as findings.",
+   "consequence": "A county with a strong October season gets a slightly distorted 2025 average.",
+   "source": "s5",
+   "quote": "Data for 2025 are based on an 11-month average due to impacts from the Federal government shutdown in 2025",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "We did not open the LAUS bulk files, area code list or methodology on bls.gov because they refused the tool.",
+  "Every whole-file test uses California. Other states' files may be laid out differently.",
+  "The revision test compares a USDA workbook dated 31 January 2025 with the current California file. It covers all changes between those dates, and we did not separate their causes.",
+  "The API returned a limited sample of counties and cities (25 series in one request), not every area."
+ ]
+}

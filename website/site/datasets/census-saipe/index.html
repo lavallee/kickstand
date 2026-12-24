@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Census Small Area Income and Poverty Estimates (SAIPE) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for Census Small Area Income and Poverty Estimates (SAIPE) (U.S. Census Bureau). Initial lead: SAIPE estimates are model-based combinations of ACS, IRS tax returns, and SNAP data—not direct survey counts—so they differ from ACS 5-year ">
+<title>SAIPE poverty estimates: most one-year county changes are inconclusive · Kickstand</title>
+<meta name="description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
 <link rel="canonical" href="https://kickstand.fyi/datasets/census-saipe/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/census-saipe.md">
-<meta property="og:title" content="Census Small Area Income and Poverty Estimates (SAIPE) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for Census Small Area Income and Poverty Estimates (SAIPE) (U.S. Census Bureau). Initial lead: SAIPE estimates are model-based combinations of ACS, IRS tax returns, and SNAP data—not direct survey counts—so they differ from ACS 5-year ">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="SAIPE poverty estimates: most one-year county changes are inconclusive · Kickstand">
+<meta property="og:description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
 <meta property="og:url" content="https://kickstand.fyi/datasets/census-saipe/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SAIPE poverty estimates: most one-year county changes are inconclusive · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SAIPE poverty estimates: most one-year county changes are inconclusive · Kickstand">
+<meta name="twitter:description" content="Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Betwee">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Census Small Area Income and Poverty Estimates (SAIPE)",
-  "description": "SAIPE estimates are model-based combinations of ACS, IRS tax returns, and SNAP data—not direct survey counts—so they differ from ACS 5-year tables and carry wide confidence intervals for small school districts.",
+  "name": "Small Area Income and Poverty Estimates (SAIPE)",
+  "description": "Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.",
   "url": "https://kickstand.fyi/datasets/census-saipe/",
   "sameAs": "https://www.census.gov/programs-surveys/saipe.html",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Census Bureau"
-  }
+  },
+  "keywords": [
+    "poverty and income",
+    "census-saipe",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the poverty rate in my city, ZIP code or neighborhood?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SAIPE covers only states, counties and school districts. Use instead: ACS 5-year table B17001"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many students enrolled in my district or charter school are poor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Estimates count children living inside the boundary, whether or not they attend the district's schools. Use instead: NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does poverty differ by race or education in my county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The files have only age groups and median household income. Use instead: ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Small Area Income and Poverty Estimates (SAIPE)",
+      "item": "https://kickstand.fyi/datasets/census-saipe/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Safety Net &amp; Nonprofits · U.S. Census Bureau</p>
-    <h1>Census Small Area Income and Poverty Estimates (SAIPE)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> National, state, county, school district</span>
-      <span><strong>Cadence:</strong> Annual (released December for prior year)</span>
-      <span><strong>Official source:</strong> <a href="https://www.census.gov/programs-surveys/saipe.html">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">poverty and income · U.S. Census Bureau · 8 cited notes, 6 tried on the real file</p>
+    <h1>SAIPE poverty estimates: most one-year county changes are inconclusive</h1>
+    <p class="v2-lead">Reporters, school officials and local analysts who need poverty figures for small counties and school districts.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-saipe&amp;body=Dataset%3A+census-saipe%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/saipe.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/census-saipe-county-change-inconclusive/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.census.gov/programs-surveys/saipe.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../census-saipe.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>For counties and states, take est25all.txt (or est25all.xls, which has column headings) from saipe/datasets/2025/2025-state-and-county/. For school districts, take ussd25.txt from saipe/datasets/2025/2025-school-districts/. est25us.txt has states only, and files such as est25-al.txt hold one state. The text files have no headings, so use the layout files under saipe/technical-documentation/file-layouts/.</p>
+    <p><strong>What went wrong when we tried:</strong> All files downloaded from www2.census.gov with a plain tool name and no key. The layout text gives state file names as est25_[STATE].txt, but the real names use a hyphen, as in est25-ak.txt. The 2024 district folder has a CSV (ussd24.csv); the 2025 folder had only TXT and XLS.</p>
+    <p><strong>Is it the latest?</strong> Look for the highest year in https://www2.census.gov/programs-surveys/saipe/datasets/. On 2026-12-24 it was 2025. State and county files were posted 2026-12-10; the national district files were posted again on 2026-12-15, so record your download date.</p>
+    <p><strong>Tested edition:</strong> 2025 estimates (released December 2026). County file: one row for the US, each state and each county, all in one file. District file: one row per school district. The file we opened has 3,196 rows.</p>
+    <p><strong>Reading it:</strong> The row count is for est25all.txt; ussd25.txt has 13,119 rows. Both are fixed-width with no header, so slice by the positions in the layout file, not by spaces. Read codes as text and pad the county code to three digits (it is written as 1, not 001). A period means no estimate: Kalawao County, Hawaii, has none. The columns for children under 5 are filled only for the US and states.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt">https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 846,940 bytes, sha256 0a52f2bd461a…</span></li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.txt">https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,731,708 bytes, sha256 f73ed8d83c6a…</span></li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.xls">https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.xls</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,859,584 bytes, sha256 a4f507eade3e…</span></li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24all.txt">https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24all.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 846,940 bytes, sha256 f49df1828732…</span></li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-state-and-county/est21all.txt">https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-state-and-county/est21all.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 846,675 bytes, sha256 f72a5e3a3fb9…</span></li><li><a href="https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/ussd24.txt">https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/ussd24.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,733,292 bytes, sha256 c2dfef8866bd…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 4,589,997 bytes, sha256 b7fa5700818e…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,071,735 bytes, sha256 4f5a499d851e…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which counties and school districts saw the sharpest single-year increases in child poverty after pandemic aid expired?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>People in poverty, US, 2025 (sum of 3,143 counties)<br><span class=v2-inline-meta>Four lower than the ACS 1-year national figure, which is also the national row in the SAIPE file. We did not confirm the cause.</span></td><td class="v2-ledger__num">39,264,179</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat">39,264,183</a></td><td>people</td><td>Within 0.5%</td></tr><tr><td>Highest county median household income, 2025 (Loudoun County, Virginia)<br><span class=v2-inline-meta>No difference. The map prints 191,457 as the top of its highest class; the county name comes from the data file.</span></td><td class="v2-ledger__num">191,457</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/saipe/visualizations/2026/2025-highlights/mp1_25.pdf">191,457</a></td><td>dollars</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What is the poverty rate in my county, whatever its size?</strong> est25all.txt, positions 35-38 for the rate and 40-48 for its 90 percent interval.</li><li><strong>What is median household income in a small county for a single year?</strong> est25all.txt, positions 134-139, with the interval in 141-153.</li><li><strong>How many school-age children in my district are in poverty?</strong> ussd25.txt, positions 101-108, for children ages 5 to 17 living inside the district boundary.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Did poverty rise in my county last year?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Compare the 2024 and 2025 rates directly and poverty rose in 1,207 counties; in only 31 was the rise larger than the combined margin of error. The other rises are inconclusive, not disproved.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How do Title I child poverty counts compare across school districts within our state?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is the current median household income and child poverty rate in my county or school district?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="census-saipe-02">
+  <div class="v2-inline-meta"><strong>census-saipe-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most one-year county changes are inconclusive</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Compare the 2024 and 2025 rates directly and poverty rose in 1,207 counties; in only 31 was the rise larger than the combined margin of error. The other rises are inconclusive, not disproved.</div>
+    <div><strong>What to do:</strong> Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html">https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html</a></div>
+</article><article class="v2-trap" id="census-saipe-01">
+  <div class="v2-inline-meta"><strong>census-saipe-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>School district populations overlap</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum total population over all school districts and the US has 364,164,425 people; the 2025 population estimate is 341,784,857.</div>
+    <div><strong>What to do:</strong> Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html">https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html</a></div>
+</article><article class="v2-trap" id="census-saipe-03">
+  <div class="v2-inline-meta"><strong>census-saipe-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The &quot;all&quot; file mixes US, state and county rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the poverty column over the whole file and you get 117,792,548 people; the national figure is 39,264,183.</div>
+    <div><strong>What to do:</strong> Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt">https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt</a></div>
+</article><article class="v2-trap" id="census-saipe-04">
+  <div class="v2-inline-meta"><strong>census-saipe-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The district spreadsheet includes Puerto Rico; the text file does not</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the spreadsheet and 7,614,241 school-age children are in poverty; the national SAIPE figure for the 50 states and DC is 7,448,175.</div>
+    <div><strong>What to do:</strong> Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt">https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt</a></div>
+</article><article class="v2-trap" id="census-saipe-05">
+  <div class="v2-inline-meta"><strong>census-saipe-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Connecticut&#x27;s county codes changed in 2022</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Keep only counties that match the 2021 file and 38,933,937 people are in poverty in 2025; all counties together have 39,264,179.</div>
+    <div><strong>What to do:</strong> For trends that cross 2022, show Connecticut as a state only, or start in 2022.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/estimation-changes/2022-change.html">https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/estimation-changes/2022-change.html</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: People in poverty, US, 2025 (sum of 3,143 counties) is 39,264,183 people.</li><li>Compare your total with the published one: Highest county median household income, 2025 (Loudoun County, Virginia) is 191,457 dollars.</li><li>Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.</li><li>Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.</li><li>Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.</li><li>Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.</li><li>For trends that cross 2022, show Connecticut as a state only, or start in 2022.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for census-saipe</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>census-saipe-01</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>School districts overlap. Where an area has separate elementary and high school districts, each district&#x27;s total population includes the same residents. Children ages 5 to 17 are divided between the districts, but total population is not.</td><td>Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.</td><td><a href="https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-02</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>County estimates come from a statistical model and carry 90 percent intervals. One-year changes are usually smaller than those intervals.</td><td>Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.</td><td><a href="https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-03</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The file named &quot;all&quot; holds the national row, 51 state rows and 3,144 county rows together, and has no column that names the level.</td><td>Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.</td><td><a href="https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-04</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The two versions of the 2025 national district file differ. The spreadsheet ends with a row for Puerto Rico, and the text file has no such row. The layout file does not mention it.</td><td>Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.</td><td><a href="https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-05</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Connecticut changed from eight counties to nine planning regions with the 2022 estimates. No Connecticut code in the 2021 file appears in the 2025 file.</td><td>For trends that cross 2022, show Connecticut as a state only, or start in 2022.</td><td><a href="https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/estimation-changes/2022-change.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-06</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>District files have no intervals, and the Census Bureau offers no way to test change between years. In districts of up to 2,500 people, the typical 2024 to 2025 change in the number of poor children was 22 percent, up or down.</td><td>Do not report a one-year change for a single district as a trend. For level estimates, the Census Bureau&#x27;s guidance page gives typical errors by district size, but they come from the 2009 method.</td><td><a href="https://www.census.gov/programs-surveys/saipe/guidance/cautions.html">publisher</a> (2026-12-24)</td></tr><tr><td><code>census-saipe-07</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Dividing the district file&#x27;s poor children by its children ages 5 to 17 does not give the official rate. The top counts only children related to the householder; the bottom counts all children.</td><td>Call the result a ratio or share, and use the county file when a published rate is needed. Nationally the gap is small.</td><td><a href="https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-saipe-08</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>District figures count children who live inside the boundary, including those in private school or not enrolled. They leave out children who attend from elsewhere.</td><td>Do not divide by enrollment or compare directly with free-lunch counts. Keep both the top and the bottom of any rate from SAIPE.</td><td><a href="https://www.census.gov/programs-surveys/saipe/about/faq.html">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>What is the poverty rate in my city, ZIP code or neighborhood?</h3><p>SAIPE covers only states, counties and school districts. Use instead: ACS 5-year table B17001</p></div><div class="v2-faq__item"><h3>How many students enrolled in my district or charter school are poor?</h3><p>Estimates count children living inside the boundary, whether or not they attend the district&#x27;s schools. Use instead: NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty.</p></div><div class="v2-faq__item"><h3>How does poverty differ by race or education in my county?</h3><p>The files have only age groups and median household income. Use instead: ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>The national SAIPE figures equal the ACS 1-year figures exactly in 2025, so the first check confirms the county file adds up but is not independent evidence about poverty.</li><li>The Census Bureau publishes a list of significant county changes for 2007 to 2025 only; the 31 counties here come from its approximate method and were not matched to an official one-year list.</li><li>How district IDs match NCES district codes was not tested.</li><li>What changed when the district files were posted again on 2026-12-15 is not known.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/census-saipe">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>SAIPE estimates are model-based combinations of ACS, IRS tax returns, and SNAP data—not direct survey counts—so they differ from ACS 5-year tables and carry wide confidence intervals for small school districts.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#statistics-and-safety">Statistical Validity &amp; Publication Safety</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>census-saipe</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with Census Small Area Income and Poverty Estimates (SAIPE)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-saipe&amp;body=Dataset%3A+census-saipe%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/saipe.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for census-saipe →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt census-saipe
-python3 scripts/workflow.py promote census-saipe notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Small Area Income and Poverty Estimates (SAIPE)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-saipe&amp;body=Dataset%3A+census-saipe%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote census-saipe notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote census-saipe notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: Census Small Area Income and Poverty Estimates (SAIPE) (`census-saipe`)\nPublisher: U.S. Census Bureau\nOfficial URL: https://www.census.gov/programs-surveys/saipe.html\nInitial lead to verify: SAIPE estimates are model-based combinations of ACS, IRS tax returns, and SNAP data\u2014not direct survey counts\u2014so they differ from ACS 5-year tables and carry wide confidence intervals for small school districts.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote census-saipe notes.json";
+  var txt = "Kickstand (2026). \"Small Area Income and Poverty Estimates (SAIPE): 8 cited public-data notes.\" https://kickstand.fyi/datasets/census-saipe/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for census-saipe ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

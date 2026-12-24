@@ -3,7 +3,7 @@
 - **Dataset:** BLS Quarterly Census of Employment and Wages (QCEW) (`bls-qcew`)
 - **Publisher:** U.S. Bureau of Labor Statistics (https://www.bls.gov/cew/)
 - **Domain:** Jobs & Wages
-- **Verified public items:** 37
+- **Cited notes:** 37
 - **Canonical URL:** https://kickstand.fyi/datasets/bls-qcew/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the U.S. Bureau of Labor Statistics Quarterly Census of Employment and Wages 
 - **Naive agent mistake:** An unguided agent sums the county's visible manufacturing subsector rows and reports two subsectors as having zero jobs—falling into bls-qcew-06 by treating N-flagged suppressed cells as real zeros and bls-qcew-05 by summing visible rows instead of reading the published manufacturing total.
 - **Editor's Receipt check:** Editor's Receipt flags bls-qcew-06 and bls-qcew-05: rows with disclosure code N are suppressed rather than zero, and the published manufacturing sector total already includes those suppressed subsectors—use the published sector total and label the N-flagged subsectors as suppressed.
 
-## Top verified traps
+## Top caveats
 
 ### Disclosure code N marks suppressed cells, not zeros (`bls-qcew-06`)
 - **What happens:** An N in the disclosure field denotes a suppressed cell, yet the numeric field can appear zero-filled or blank. Treating those entries as real zeros distorts local employment counts and growth rates.

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why did CFPB consumer complaints grow 11-fold from 2021 to 2025? · Kickstand</title>
+<meta name="description" content="Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporti">
+<link rel="canonical" href="https://kickstand.fyi/problems/cfpb-consumer-complaints-credit-reporting-drives-growth/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/cfpb-consumer-complaints-credit-reporting-drives-growth.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why did CFPB consumer complaints grow 11-fold from 2021 to 2025? · Kickstand">
+<meta property="og:description" content="Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporti">
+<meta property="og:url" content="https://kickstand.fyi/problems/cfpb-consumer-complaints-credit-reporting-drives-growth/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why did CFPB consumer complaints grow 11-fold from 2021 to 2025? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why did CFPB consumer complaints grow 11-fold from 2021 to 2025? · Kickstand">
+<meta name="twitter:description" content="Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporti">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?",
+  "description": "Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporting they grew 3.4-fold. Count credit reporting separately, using all three of its product labels. Complaint texts are no longer in this file; the CFPB keeps earlier ones in a separate archive in its FOIA reading room.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Complaints received in 2025 that companies closed with an explanation or relief is 5,416,600 complaints."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Show credit reporting separately, and compute trends for other products without it."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For complaint texts, download the CFPB's narratives archive, which has the old layout and ends in August 2026. Say that it covers only people who agreed to publish their account."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Map old and new labels to one group before counting over time. For credit reporting, take every Product that starts with \"Credit reporting\". The 2017 to 2023 label also includes about 5,000 credit repair complaints."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Work out relief rates within one product, or at least without credit reporting."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "List every Company value that matches the current name, former names and merged companies, then decide which to include and say so."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which bank treats customers worst?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Complaints are not a sample of customers, and large companies get more of them. Use instead: Compare within one product and divide by a size measure such as accounts or deposits, or use CFPB enforcement actions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What did consumers say happened?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CFPB announced on August 14, 2026 that it would stop publishing complaint texts here, and its September 2026 release notes say they have been removed. Use instead: The CFPB's own archive of previously published complaints, in its FOIA reading room (https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/). It ends in August 2026 and includes only texts people agreed to publish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many complaints did the CFPB receive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Complaints sent to other regulators, judged not actionable, or returned by companies as fraudulent are not published. For 2025 the CFPB reported about 6,635,400 received; this file has 5,442,901. Use instead: The CFPB's Consumer Response Annual Report."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Consumer Complaint Database</p>
+  <h1>Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporting they grew 3.4-fold. Count credit reporting separately, using all three of its product labels. Complaint texts are no longer in this file; the CFPB keeps earlier ones in a separate archive in its FOIA reading room.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/cfpb-consumer-complaints/">Full cfpb-consumer-complaints case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../cfpb-consumer-complaints-credit-reporting-drives-growth.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Complaints received in 2025 that companies closed with an explanation or relief is 5,416,600 complaints.</li><li>Show credit reporting separately, and compute trends for other products without it.</li><li>For complaint texts, download the CFPB&#x27;s narratives archive, which has the old layout and ends in August 2026. Say that it covers only people who agreed to publish their account.</li><li>Map old and new labels to one group before counting over time. For credit reporting, take every Product that starts with &quot;Credit reporting&quot;. The 2017 to 2023 label also includes about 5,000 credit repair complaints.</li><li>Work out relief rates within one product, or at least without credit reporting.</li><li>List every Company value that matches the current name, former names and merged companies, then decide which to include and say so.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf">https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Which bank treats customers worst?</h3><p>Complaints are not a sample of customers, and large companies get more of them. Use instead: Compare within one product and divide by a size measure such as accounts or deposits, or use CFPB enforcement actions.</p></div><div class="v2-faq__item"><h3>What did consumers say happened?</h3><p>The CFPB announced on August 14, 2026 that it would stop publishing complaint texts here, and its September 2026 release notes say they have been removed. Use instead: The CFPB&#x27;s own archive of previously published complaints, in its FOIA reading room (https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/). It ends in August 2026 and includes only texts people agreed to publish.</p></div><div class="v2-faq__item"><h3>How many complaints did the CFPB receive?</h3><p>Complaints sent to other regulators, judged not actionable, or returned by companies as fraudulent are not published. For 2025 the CFPB reported about 6,635,400 received; this file has 5,442,901. Use instead: The CFPB&#x27;s Consumer Response Annual Report.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Consumer Complaint Database</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

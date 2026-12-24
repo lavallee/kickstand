@@ -1,0 +1,83 @@
+{
+  "slug": "bls-laus",
+  "headline": "Local unemployment (LAUS): most county rates are not seasonally adjusted",
+  "problem_slug": "bls-laus-county-seasonal-adjustment",
+  "problem_title": "Why my county's unemployment rate jumps from one month to the next",
+  "direct_answer": "Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angeles County, unadjusted figures show 13,000 more unemployed people in November 2026 than in October; the adjusted figures show 1,500 fewer. October 2025 was never collected, so no October 2026 yearly change can be calculated.",
+  "who_uses_it": "Local reporters, workforce boards and economic development staff following unemployment in counties and cities.",
+  "top_traps": [
+    {
+      "id": "bls-laus-01",
+      "title": "Unadjusted monthly changes include normal seasonal swings",
+      "what_happens": "The unadjusted rows show 13,000 more unemployed people in one month; seasonally adjusted, there were 1,500 fewer.",
+      "what_to_do": "Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.",
+      "source_url": "https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-laus-02",
+      "title": "October 2025 is missing, so counting back 12 rows fails",
+      "what_happens": "Count back 12 rows and the rate fell 1.7 points; matched to September 2025 it fell 1.4 points.",
+      "what_to_do": "Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.",
+      "source_url": "https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-laus-03",
+      "title": "Los Angeles County appears twice in the California file",
+      "what_happens": "Add up every county row and you get 1,191,020 unemployed; with unadjusted rows only it is 958,920, close to the state's 959,300.",
+      "what_to_do": "Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.",
+      "source_url": "https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-laus-04",
+      "title": "Past years are revised",
+      "what_happens": "Set the new 2025 rate against the older 2023 figure and Alameda County rose 0.6 points; with both years from the current file it rose 0.9.",
+      "what_to_do": "Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.",
+      "source_url": "https://dlr.sd.gov/lmic/lb/program_and_resource_overviews/lbart_jan2024_benchmarking.aspx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-laus-05",
+      "title": "Averaging county rates does not give the state rate",
+      "what_happens": "Average the 58 county rates and you get 5.7%; the state rate is 4.9%.",
+      "what_to_do": "Add up unemployed people and labor force across the counties, then divide.",
+      "source_url": "https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Is my county's unemployment rate going up?",
+    "naive_agent_mistake": "The unadjusted rows show 13,000 more unemployed people in one month; seasonally adjusted, there were 1,500 fewer.",
+    "receipt_check": "Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Unemployment rate, Bronx County, October 2026, not seasonally adjusted (API value against New York's release) is 6.7 percent.",
+    "Compare your total with the published one: Unemployment rate, New York County (Manhattan), October 2026, not seasonally adjusted (API value against New York's release) is 4.5 percent.",
+    "Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.",
+    "Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.",
+    "Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.",
+    "Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.",
+    "Add up unemployed people and labor force across the counties, then divide."
+  ],
+  "faqs": [
+    {
+      "q": "How many jobs are in my county, or how many did employers add?",
+      "a": "LAUS counts residents by where they live, not jobs by where they are. Use instead: BLS Quarterly Census of Employment and Wages for counties; Current Employment Statistics for metro areas"
+    },
+    {
+      "q": "What is the unemployment rate for Black or young workers in my city?",
+      "a": "The files we opened have no age, sex, race or education columns. Use instead: American Community Survey 5-year estimates"
+    },
+    {
+      "q": "How many people are collecting unemployment benefits?",
+      "a": "Unemployed people here include many who do not receive benefits. Use instead: Your state workforce agency's unemployment insurance claims data"
+    }
+  ]
+}

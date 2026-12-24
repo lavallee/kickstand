@@ -1,0 +1,453 @@
+{
+ "slug": "acs-1year",
+ "title": "American Community Survey 1-year estimates (table-based summary files)",
+ "publisher": "U.S. Census Bureau",
+ "home_url": "https://www.census.gov/programs-surveys/acs.html",
+ "domain": "demographics, income and housing",
+ "edition": "2025 1-year estimates (summary files posted 2026-10-29)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+  "access": "open",
+  "steps": "Open acs/summary_file/2025/table-based-SF/data/1YRData/ on www2.census.gov and take the single file for your table, such as acsdt1y2025-b19013.dat for median household income. Get column meanings from ACS20251YR_Table_Shells.txt and place names from Geos20251YR.txt in the documentation folder. Do not take files from 5YRData (names start acsdt5y), and do not download 1YRData.zip (519 MB) unless you need every table.",
+  "breaks": "All files downloaded from www2.census.gov with a plain tool name and no key. The Census API was not used because it needs a key. The file listing holds only B and C tables; the 1-year Supplemental Estimates (K tables, areas of 20,000 or more) are not there. The 2020 experimental tables are Excel files in a separate folder, acs/experimental/2020/data/.",
+  "latest_check": "The highest year folder under https://www2.census.gov/programs-surveys/acs/summary_file/ that contains 1YRData is the newest. On 2026-12-24 that was 2025, and the 2025 folder had no 5-year data yet. These are final estimates, but check the errata page: note 153 affects 2025 occupation tables.",
+  "files": [
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b01003.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2025-b01003.dat",
+    "sha256": "e069f662055361efed54caed3541942dd14eaa4eaa1f72598eca2daa2258101a",
+    "bytes": 242468,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b15003.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2025-b15003.dat",
+    "sha256": "94d9ebf2e30d56278c81fe4d62cc30473c3be9e61a9b93bcba12ece068416480",
+    "bytes": 1786808,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2025-b17001.dat",
+    "sha256": "b7fa5700818ea97d979ca609f1a3a3ec16b05b45fc5235803e4abe7a0d9048b0",
+    "bytes": 4589997,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2025-b19013.dat",
+    "sha256": "02ec6db775bb5781868cca68526f2adf2081ef611c5b5f52efa8105facc9f403",
+    "bytes": 226482,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b15003.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2024-b15003.dat",
+    "sha256": "0c933281d2c2e673ae9750bb901f4ac30311416d54c70c72a7b05fd14c572202",
+    "bytes": 1857136,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b19013.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2024-b19013.dat",
+    "sha256": "f78748dc0221551890494e08d8239d7aecbfff9777e96a18d24f5df6a570cd86",
+    "bytes": 224344,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/1YRData/acsdt1y2019-b19013.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2019-b19013.dat",
+    "sha256": "b80816f67e41358e8372eadbd789957a146dffdbc58d95ff73f287a2cc2c4860",
+    "bytes": 216722,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b19013.dat",
+    "saved": "raw/packs/acs-1year/acsdt1y2021-b19013.dat",
+    "sha256": "fe172b34d6fa8272013a8f597ebcdbaa7c3ff0773ac01c5d22024a718bc10cd7",
+    "bytes": 217231,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat",
+    "saved": "raw/packs/acs-1year/acsdt5y2024-b17001.dat",
+    "sha256": "707adda8aaff136382f4fe0858617d09062da48b1a3d2ab2e9a1047def09b531",
+    "bytes": 118607125,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+    "saved": "raw/packs/acs-1year/acsdt5y2024-b19013.dat",
+    "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+    "bytes": 17917916,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/experimental/2020/data/XK201902.xlsx",
+    "saved": "raw/packs/acs-1year/XK201902.xlsx",
+    "sha256": "647067fbe34004c4cbf4ec475991ffe5a3ec4385cf990626c2116181f302e56a",
+    "bytes": 18694,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "saved": "raw/packs/acs-1year/co-est2025-alldata.csv",
+    "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+    "bytes": 2071735,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt",
+    "saved": "raw/packs/acs-1year/Geos20251YR.txt",
+    "sha256": "c8e9250ae8d2632bff4c9e800e5880722ea2cbd899a81c3ef071165fea13e387",
+    "bytes": 1070561,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt",
+    "saved": "raw/packs/acs-1year/ACS20251YR_Table_Shells.txt",
+    "sha256": "ff33ade0dad19e66d86027604bcef5f41bbfe1a77ac494735a9f36d693491799",
+    "bytes": 7242343,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per geographic area, and one file per table. Estimates are in columns ending _E001, _E002 and so on; margins of error (90 percent) are in matching _M columns.",
+  "keys": [
+   "GEO_ID"
+  ],
+  "rows": 8200,
+  "read_as": "The row count is for B01003; some tables have fewer rows. Files are pipe-delimited with one header row. Read GEO_ID as text. Large negative numbers are codes, not data: -555555555 in a margin column means the estimate is controlled and the margin can be treated as zero, and -666666666 in an estimate means too few sample cases. A median household income of 250001 means $250,000 or more."
+ },
+ "answers": [
+  {
+   "question": "What was median household income in my large county or city last year?",
+   "use": "acsdt1y2025-b19013.dat, B19013_E001 and B19013_M001, for GEO_ID 0500000US plus the county code or 1600000US plus the place code."
+  },
+  {
+   "question": "What share of people in my state are in poverty?",
+   "use": "acsdt1y2025-b17001.dat, B17001_E002 divided by B17001_E001, for GEO_ID 0400000US plus the state code."
+  },
+  {
+   "question": "Which large counties changed since last year?",
+   "use": "The same table from the 2025 and 2024 1YRData folders, counting only differences larger than the combined margin of error."
+  },
+  {
+   "question": "What share of adults have a bachelor's degree or higher in 2025?",
+   "use": "acsdt1y2025-b15003.dat, B15003_E020 through B15003_E023 divided by B15003_E001. These column numbers are for 2025 only."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How does every county in my state compare?",
+   "why": "Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14.",
+   "instead": "ACS 5-year estimates; for county poverty and median income in a single year, SAIPE"
+  },
+  {
+   "question": "What is the official population of my city or county?",
+   "why": "The ACS is adjusted to match the population estimates and is meant for shares, averages and medians.",
+   "instead": "Census Population Estimates Program"
+  },
+  {
+   "question": "What happened in my county in 2020?",
+   "why": "No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC.",
+   "instead": "ACS 2016-2020 5-year estimates, described as a five-year average"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "US median household income, 2025",
+   "probe_key": "us_median_income_1y2025",
+   "computed": 84780,
+   "published": 84780,
+   "unit": "2025 dollars",
+   "source": "s1",
+   "quote": "GCT1901,0100000US,United States,\"84,780\",+/-215",
+   "difference": ""
+  },
+  {
+   "what": "US adults 25 and over with a bachelor's degree or higher, 2025",
+   "probe_key": "pct_bachelors_or_higher_2025",
+   "computed": 37.4,
+   "published": 37.4,
+   "unit": "percent",
+   "source": "s2",
+   "quote": "GCT1502,0100000US,United States,37.4,+/-0.1",
+   "difference": ""
+  },
+  {
+   "what": "US population, 2025",
+   "probe_key": "us_population",
+   "computed": 341784859,
+   "published": 341784857,
+   "unit": "people",
+   "source": "s3",
+   "quote": "331516113 331578104 332100166 333996304 336755052 340003797 341784857",
+   "difference": "The ACS file is 2 people above the official population estimate it is adjusted to. We did not confirm the cause."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "2025 ACS 1-year Geographic Comparison Table GCT1901: median household income",
+   "url": "https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1901.csv",
+   "saved": "raw/packs/acs-1year/GCT1901.csv",
+   "sha256": "33a1e15c5b12147aae99a5c1343035e5376ac9e4b3c309cf01800bc65b320229",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "2025 ACS 1-year Geographic Comparison Table GCT1502: bachelor's degree",
+   "url": "https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1502.csv",
+   "saved": "raw/packs/acs-1year/GCT1502.csv",
+   "sha256": "00d639af4467203d5ee3add359e840cbf62de1884ddb2e07a46552966d45abe7",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Population Estimates Program, NST-EST2025-POP, January 2026",
+   "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx",
+   "saved": "raw/packs/acs-1year/NST-EST2025-POP.xlsx",
+   "sha256": "20a556d397a46b484dcc78785482a16d06dbf9159e67971fa69b1244b09c7559",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "User note: Change to the Educational Attainment Question in the 2025 ACS",
+   "url": "https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-02.html",
+   "saved": "raw/packs/acs-1year/user-note-2026-02.html",
+   "sha256": "53c2c094f99d644aa650a75d889d3c74895bdfbd8e6bcf1f51e39390a94f5cfe",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "Using 1-Year or 5-Year American Community Survey Data",
+   "url": "https://www.census.gov/programs-surveys/acs/guidance/estimates.html",
+   "saved": "raw/packs/acs-1year/estimates-guidance.html",
+   "sha256": "c75159a483fa9122aff3e8c5a5491ebb024bd934c20ecb90b83dcdfdd80dd9b6",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "ACS Data Release Rules",
+   "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/data_suppression/ACS_Data_Release_Rules.pdf",
+   "saved": "raw/packs/acs-1year/ACS_Data_Release_Rules.pdf",
+   "sha256": "7fdf15e7c8378e0ea682afc33f4a8c7faf926d5c17b478faed9cef152150a372",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "Comparing ACS Data",
+   "url": "https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html",
+   "saved": "raw/packs/acs-1year/comparing.html",
+   "sha256": "fb387be45fab8bf0138bc45b2bdf5a61f71fc65c76b02cc94c26367302950378",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "title": "User note: Impacts of the Lapse in Federal Appropriations on Data Collection",
+   "url": "https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-04.html",
+   "saved": "raw/packs/acs-1year/user-note-2026-04.html",
+   "sha256": "8af7253679a25a52fd59c5b79cfcdbceab2ec9ce0427294b0f62e335ccaa8fdb",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "title": "2025 ACS 1-year count of published areas by summary level and component",
+   "url": "https://www2.census.gov/programs-surveys/acs/geography/areas_published/ACS_2025_1-Year_Geocount.xlsx",
+   "saved": "raw/packs/acs-1year/ACS_2025_1-Year_Geocount.xlsx",
+   "sha256": "e17f90050849a36b5c77cecacf39a5c0c603961321f909361abdd45860cb1890",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s10",
+   "title": "User note: Change to the Health Insurance Question in the 2025 ACS",
+   "url": "https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-01.html",
+   "saved": "raw/packs/acs-1year/user-note-2026-01.html",
+   "sha256": "920fcdc7b6f88618b65ab65d151cdc33267c79c125e5154b3e5b71d917892f3b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s11",
+   "title": "Errata Note 153: Occupation Coding Error in 2025 ACS 1-Year",
+   "url": "https://www.census.gov/programs-surveys/acs/technical-documentation/errata/153.html",
+   "saved": "raw/packs/acs-1year/errata-153.html",
+   "sha256": "64582f2de9f36d3dbc1327b3a68da20d0268f7a3b9c69b73c24658079085f9fe",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s12",
+   "title": "2025 ACS 1-year table shells",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt",
+   "saved": "raw/packs/acs-1year/ACS20251YR_Table_Shells.txt",
+   "sha256": "ff33ade0dad19e66d86027604bcef5f41bbfe1a77ac494735a9f36d693491799",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s13",
+   "title": "2024 ACS 1-year table shells",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/documentation/ACS20241YR_Table_Shells.txt",
+   "saved": "raw/packs/acs-1year/ACS20241YR_Table_Shells.txt",
+   "sha256": "2e4d8a460131be19ca06e87bb478e12ccb4dd44892369245049ee0e463454ad4",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "acs-1year-01",
+   "family": "time-and-releases",
+   "issue_type": "schema-and-layout-drift",
+   "observation": "The 2025 1-year table B15003 has 23 columns, not 25, because three categories below first grade were merged into one. Every level from first grade up moved down two numbers. B15003_E022 is bachelor's degree in the 2024 table shells and professional school degree in the 2025 table shells.",
+   "action": "Look up column numbers in the 2025 table shells file. For a bachelor's degree or higher in 2025, add E020 through E023.",
+   "consequence": "Code that reads only E022 runs without an error and reports a much smaller group as college graduates. Code that adds E022 through E025 asks for two columns that no longer exist.",
+   "source": "s12",
+   "quote": "B15003|22.0|1|B15003_022|Professional school degree",
+   "tested": {
+    "wrong_key": "b15003_e022_2025_professional",
+    "wrong": 5838427,
+    "right_key": "b15003_e020_2025_bachelors",
+    "right": 53224312,
+    "unit": "people",
+    "says": "Keep using column E022 for bachelor's degrees and 2025 shows 5,838,427 people; the correct 2025 column, E020, shows 53,224,312."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-02",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Counties under about 65,000 people are absent, with no row or marker to show it. The 2025 files hold 852 of 3,144 US counties. In the 2020-2024 5-year data the missing counties have a higher poverty rate (14.7 percent) than the included ones (12.1 percent).",
+   "action": "Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.",
+   "consequence": "County maps and rankings leave out most smaller counties, and sums of counties fall short.",
+   "source": "s5",
+   "quote": "Data for areas with populations of 65,000+",
+   "tested": {
+    "wrong_key": "people_in_poverty_summed_over_counties_in_file",
+    "wrong": 32800842,
+    "right_key": "us_people_in_poverty",
+    "right": 39264183,
+    "unit": "people",
+    "says": "Sum the counties in the 2025 file and you find 32,800,842 people in poverty; the national row says 39,264,183."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-03",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The 65,000 cutoff is not strict. An area published the year before stays in if it is within 5 percent of the threshold. Seven counties under 65,000 are in the 2025 files, the smallest with 62,987 people.",
+   "action": "Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.",
+   "consequence": "A population filter wrongly tells people in seven counties that they have no data. Areas near the line can also enter or leave between years.",
+   "source": "s6",
+   "quote": "if a geography's population dropped to between 61,750 and 65,000 people and was published the year prior, it would be included.",
+   "tested": {
+    "wrong_key": "counties_with_pep_2025_pop_65000_or_more",
+    "wrong": 845,
+    "right_key": "counties_in_1year_file",
+    "right": 852,
+    "unit": "counties",
+    "says": "Pick counties with 65,000 or more people in 2025 and you expect 845; the file has 852."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-04",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "The newest 5-year file averages 2020 to 2024 in 2024 dollars, while the newest 1-year file covers 2025 alone in 2025 dollars. They look like consecutive releases but measure different things.",
+   "action": "Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.",
+   "consequence": "Using a 5-year figure as \"last year\" overstates change when incomes are rising.",
+   "source": "s7",
+   "quote": "Only compare 1-year estimates with 1-year estimates, and 5-year estimates with 5-year estimates.",
+   "tested": {
+    "wrong_key": "income_change_1y2025_minus_5y2024",
+    "wrong": 4046,
+    "right_key": "income_change_1y2025_minus_1y2024",
+    "right": 3176,
+    "unit": "dollars, not adjusted for inflation",
+    "says": "Subtract the 2020-2024 5-year median from the 2025 1-year median and US household income rose $4,046; against the 2024 1-year median it rose $3,176."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "acs-1year-05",
+   "family": "statistics-and-safety",
+   "issue_type": "sampling-and-modeled-uncertainty",
+   "observation": "The 2025 lapse in federal funding stopped data collection for six weeks and margins of error grew. The national median income margin went from $128 to $215, and the typical county margin was 13 percent wider than in 2024.",
+   "action": "Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.",
+   "consequence": "Most apparent one-year county declines are within sampling error.",
+   "source": "s8",
+   "quote": "as a result there are noticeable impacts to response rates as well as the margins of error for all estimates.",
+   "tested": {
+    "wrong_key": "counties_income_lower_in_2025",
+    "wrong": 234,
+    "right_key": "counties_income_lower_in_2025_beyond_moe",
+    "right": 10,
+    "unit": "counties",
+    "says": "Count every county whose median income figure is lower than in 2024, before inflation, and you report 234; only 10 fell by more than the combined margin of error."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-06",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The files mix whole areas with parts of areas, such as the urban, rural or metropolitan part of a state. Of 8,200 rows, 7,507 are whole areas. The part is shown by characters 6 and 7 of GEO_ID.",
+   "action": "Match the full prefix, 0400000US for states, not just the summary level 040. Drop Puerto Rico (72) when the total should match the United States row.",
+   "consequence": "A filter on summary level alone counts each state's residents several times.",
+   "source": "s9",
+   "quote": "State; In Metropolitan or Micropolitan Statistical Area",
+   "tested": {
+    "wrong_key": "state_sum_by_summary_level",
+    "wrong": 1734666567,
+    "right_key": "state_sum_whole_states_only",
+    "right": 341784859,
+    "unit": "people",
+    "says": "Sum all rows with summary level 040 and the population is 1,734,666,567; the 50 states and DC sum to 341,784,859."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-07",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "There is no standard 2020 1-year release. The experimental 2020 tables look usable: US median household income of $67,340 falls neatly between $65,712 in 2019 and $69,717 in 2021. They were weighted by a different method.",
+   "action": "Leave a gap at 2020 in 1-year charts and say why. Do not fill it with the experimental figure or with a 5-year average.",
+   "consequence": "A line drawn through 2020 presents a change of method as a real change.",
+   "source": "s7",
+   "quote": "Data users should not compare 2020 ACS 1-year experimental estimates with any other data.",
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-08",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "The health insurance question and its processing changed in 2025. The Census Bureau left 2021 to 2024 health insurance figures out of its own 2025 comparison profile.",
+   "action": "Do not present the change from 2024 to 2025 in insurance coverage or type as a trend without explaining the new question.",
+   "consequence": "An apparent change in Medicaid or privately bought coverage between 2024 and 2025 may come from the new wording and processing, not from people's coverage.",
+   "source": "s10",
+   "quote": "the Census Bureau recommends data users compare health insurance estimates to previous years with caution.",
+   "support": "partial"
+  },
+  {
+   "id": "acs-1year-09",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "Some 2025 occupation codes are wrong. Coders used outdated education categories, which moved some highly educated workers into occupations that require less education. Registered nurses, accountants and some physicians are among the listed occupations.",
+   "action": "Check errata note 153 before comparing any detailed occupation with earlier years.",
+   "consequence": "An apparent change in one of the listed occupations in 2025, up or down, may be a coding error.",
+   "source": "s11",
+   "quote": "As a result, occupations with high educational attainment requirements were coded to occupations with a lower educational attainment requirement.",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "The health insurance and occupation tables were not opened, so the size of those two breaks was not measured.",
+  "The 1-year Supplemental Estimates were not downloaded.",
+  "The 2025 significance count uses the standard approximate formula and is in dollars not adjusted for inflation.",
+  "The release rules document used for the 5 percent rule predates the 2025 changes; user note 2026-06 says the 65,000 threshold is unchanged but does not mention the 5 percent rule. The seven counties found in the file are consistent with it.",
+  "The first two check figures come from other tables of the same survey. They confirm the columns were read correctly, not that the estimates are accurate."
+ ]
+}

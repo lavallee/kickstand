@@ -1,0 +1,83 @@
+{
+  "slug": "epa-sdwis",
+  "headline": "EPA drinking water data: only about one in ten violations is health-based",
+  "problem_slug": "epa-sdwis-most-violations-are-not-health-based",
+  "problem_title": "Why does EPA data show so many drinking water violations?",
+  "direct_answer": "Download SDWA_latest_downloads.zip from EPA's ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA's annual report, because the file does not reproduce it.",
+  "who_uses_it": "Reporters, water advocates and state analysts use it to look up the violation record of a public water system.",
+  "top_traps": [
+    {
+      "id": "epa-sdwis-03",
+      "title": "Most violations are missed tests or paperwork, not health standards",
+      "what_happens": "Treat every violation as unsafe water and the file has 5,417,898; 566,840 of them, about one in ten, are health-based.",
+      "what_to_do": "Use IS_HEALTH_BASED_IND='Y' for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.",
+      "source_url": "https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "epa-sdwis-01",
+      "title": "One violation can fill up to 90 rows",
+      "what_happens": "Count the rows and the file has 15,550,611 violations; it has 5,417,898.",
+      "what_to_do": "Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.",
+      "source_url": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "epa-sdwis-02",
+      "title": "Violation numbers repeat across water systems",
+      "what_happens": "Count distinct VIOLATION_ID and the file has 2,332,390 violations; with PWSID it has 5,417,898.",
+      "what_to_do": "Always use PWSID and VIOLATION_ID together to count or join.",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "epa-sdwis-04",
+      "title": "Two thirds of the systems listed are no longer active",
+      "what_happens": "Count rows and the country has 434,757 water systems; 143,024 are active.",
+      "what_to_do": "Filter PWS_ACTIVITY_CODE='A' before counting systems or adding anything up.",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "epa-sdwis-05",
+      "title": "Most public water systems do not supply homes",
+      "what_happens": "Count active systems as utilities and there are 143,024; 49,342 are community systems.",
+      "what_to_do": "Filter PWS_TYPE_CODE='CWS' for questions about utilities or household water.",
+      "source_url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Has my town's water system broken a health standard?",
+    "naive_agent_mistake": "Treat every violation as unsafe water and the file has 5,417,898; 566,840 of them, about one in ten, are health-based.",
+    "receipt_check": "Use IS_HEALTH_BASED_IND='Y' for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Public water systems active in calendar year 2023 is 148,541 water systems.",
+    "Compare your total with the published one: Water systems with any violation in 2023 is 40,982 water systems.",
+    "Use IS_HEALTH_BASED_IND='Y' for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.",
+    "Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.",
+    "Always use PWSID and VIOLATION_ID together to count or join.",
+    "Filter PWS_ACTIVITY_CODE='A' before counting systems or adding anything up.",
+    "Filter PWS_TYPE_CODE='CWS' for questions about utilities or household water."
+  ],
+  "faqs": [
+    {
+      "q": "Is the water at my address safe to drink today?",
+      "a": "It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting. Use instead: The utility's annual Consumer Confidence Report, or a test of the tap"
+    },
+    {
+      "q": "Which neighborhoods does a system serve?",
+      "a": "The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete. Use instead: EPA Community Water System Service Area Boundaries"
+    },
+    {
+      "q": "What share of the population has bad water?",
+      "a": "Wholesale and retail systems both count the same people, so populations cannot be added. Use instead: Report the number of systems, or people served by each named system"
+    }
+  ]
+}

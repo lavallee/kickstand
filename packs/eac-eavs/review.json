@@ -1,0 +1,38 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "F1d alone; F1d plus F1g (pandas)",
+   "yours": "21,866,550; 46,846,449",
+   "pack": "21,866,550; 46,846,449"
+  },
+  {
+   "what": "Poll workers, D7a without codes",
+   "yours": "772,433",
+   "pack": "772,433"
+  },
+  {
+   "what": "Unreturned notice share, matched states",
+   "yours": "68.88% (32 states)",
+   "pack": "68.9% (32 states)"
+  },
+  {
+   "what": "Jurisdictions with no number in B1a",
+   "yours": "1,288; 739 without Maine and North Dakota",
+   "pack": "1,288; report prints 739"
+  }
+ ],
+ "changes": [
+  "Note 02: F1d and F1g confirmed as the right items by the survey form and the report's own formula. Corrected a false detail: California does not show 0 in F1d, all 58 counties hold the code -88. The old probe turned that into 0.",
+  "Note 02: added Vermont's exception and the three states missing from the published 46.8 million.",
+  "Note 05: 66 is described as matches within this file; action now covers padding and city rows such as Danville, Illinois.",
+  "Note 07: names the seven states and territories with no number.",
+  "Poll worker entries: Washington uses no poll workers, so it is not simply missing.",
+  "Added the survey form as a source."
+ ],
+ "open": [
+  "Mail totals from F1 (46.8 million) and from C8a (47.6 million) differ mainly because of Iowa and Montana; the remaining state differences were not explained.",
+  "Some California counties say military and overseas ballots are also in their mail count, so the exclusion is not perfect."
+ ]
+}

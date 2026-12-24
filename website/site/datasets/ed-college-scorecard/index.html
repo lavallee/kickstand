@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>U.S. Department of Education College Scorecard (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for U.S. Department of Education College Scorecard (U.S. Department of Education). Initial lead: Earnings and debt metrics cover only Title IV federal financial aid recipients—not all students—and are frequently reported at the 6-digit O">
+<title>College Scorecard: campuses that share an ID repeat the same earnings data · Kickstand</title>
+<meta name="description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
 <link rel="canonical" href="https://kickstand.fyi/datasets/ed-college-scorecard/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/ed-college-scorecard.md">
-<meta property="og:title" content="U.S. Department of Education College Scorecard (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for U.S. Department of Education College Scorecard (U.S. Department of Education). Initial lead: Earnings and debt metrics cover only Title IV federal financial aid recipients—not all students—and are frequently reported at the 6-digit O">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="College Scorecard: campuses that share an ID repeat the same earnings data · Kickstand">
+<meta property="og:description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
 <meta property="og:url" content="https://kickstand.fyi/datasets/ed-college-scorecard/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="College Scorecard: campuses that share an ID repeat the same earnings data · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="College Scorecard: campuses that share an ID repeat the same earnings data · Kickstand">
+<meta name="twitter:description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "U.S. Department of Education College Scorecard",
-  "description": "Earnings and debt metrics cover only Title IV federal financial aid recipients—not all students—and are frequently reported at the 6-digit OPEID level, which merges branch campuses that have distinct UNITIDs.",
+  "name": "College Scorecard: institution and field-of-study files",
+  "description": "Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor's nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.",
   "url": "https://kickstand.fyi/datasets/ed-college-scorecard/",
   "sameAs": "https://collegescorecard.ed.gov/data/",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Department of Education"
-  }
+  },
+  "keywords": [
+    "education",
+    "ed-college-scorecard",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which campus of a multi-campus college has the better earnings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus. Use instead: No campus-level earnings figure exists in this file. Report the figure as covering the whole college."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do all graduates earn, including those who took no federal aid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earnings cover only students who received federal grants or loans. Use instead: Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many students are enrolled in total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UGDS is degree-seeking undergraduates only. Use instead: IPEDS Fall Enrollment, file EF2023A."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "College Scorecard: institution and field-of-study files",
+      "item": "https://kickstand.fyi/datasets/ed-college-scorecard/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Education · U.S. Department of Education</p>
-    <h1>U.S. Department of Education College Scorecard</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Institution (UNITID / OPEID), field-of-study (CIP), state</span>
-      <span><strong>Cadence:</strong> Annual</span>
-      <span><strong>Official source:</strong> <a href="https://collegescorecard.ed.gov/data/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">education · U.S. Department of Education · 9 cited notes, 6 tried on the real file</p>
+    <h1>College Scorecard: campuses that share an ID repeat the same earnings data</h1>
+    <p class="v2-lead">Reporters, researchers and college advisers comparing what former students earn and owe.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor&#x27;s nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+ed-college-scorecard&amp;body=Dataset%3A+ed-college-scorecard%0AOfficial+publisher+URL%3A+https://collegescorecard.ed.gov/data/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/ed-college-scorecard-repeated-campus-earnings/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://collegescorecard.ed.gov/data/">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../ed-college-scorecard.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>On the Download the Data page take &quot;Most Recent Institution-Level Data&quot; for one row per college, or &quot;Most Recent Data by Field of Study&quot; for one row per college, program and credential. Take the 536 MB &quot;All Data Files&quot; zip only for a time series. Do not use its newest yearly file (MERGED2025_26_PP.csv) for earnings: that column has no values yet.</p>
+    <p><strong>What went wrong when we tried:</strong> Nothing was blocked. File names carry a release date, so links break at each update: the undated name Most-Recent-Cohorts-Institution.csv returned 404 on both the current download host and the older ed-public-download.app.cloud.gov host. Start from the page, not a saved link.</p>
+    <p><strong>Is it the latest?</strong> The download page prints &quot;This data was last updated&quot;; the Change Log says what changed. For the year behind each column, read the Most_Recent_Inst_Cohort_Map sheet of the data dictionary: one row of the most-recent file mixes years.</p>
+    <p><strong>Tested edition:</strong> Most recent cohorts: institution file dated November 2, 2026; field-of-study file dated October 15, 2026. Institution file: one row per UNITID (a campus or reporting unit). Field-of-study file: one row per UNITID, OPEID6, four-digit CIPCODE and CREDLEV (223,587 rows). The file we opened has 6,272 rows.</p>
+    <p><strong>Reading it:</strong> Read everything as text, then convert. OPEID, OPEID6 and CIPCODE have leading zeros. &quot;PS&quot; means suppressed for privacy and &quot;NA&quot; means not available; both appear inside numeric columns. The row count here is the institution file.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip">https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 24,209,950 bytes, sha256 4c31be45bb6d…</span></li><li><a href="https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip">https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 33,857,926 bytes, sha256 d42cd9ec5ffb…</span></li><li><a href="https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip">https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 561,612,763 bytes, sha256 ec66842e4c78…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which for-profit and nonprofit degree programs leave graduates with median debt exceeding their post-graduation earnings?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Median change from four-year to five-year median earnings, across institutions with both</td><td class="v2-ledger__num">1,187.0</td><td class="v2-ledger__num"><a href="https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf">1,187</a></td><td>dollars</td><td>Match</td></tr><tr><td>Institutions with both a four-year and a five-year median earnings figure<br><span class=v2-inline-meta>One fewer than published. We grouped the most-recent file by OPEID6; the Department may have used a slightly different institution list. We did not identify the missing one.</span></td><td class="v2-ledger__num">3,928</td><td class="v2-ledger__num"><a href="https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf">3,929</a></td><td>institutions (six-digit OPEID)</td><td>Within 0.5%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What do former students of this college earn?</strong> Institution file, MD_EARN_WNE_P10 (ten years after entry) or MD_EARN_WNE_5YR (five years after completing). Say that it covers federally aided students who were working and not enrolled, and that all campuses sharing an OPEID6 show the same figure.</li><li><strong>What do graduates of a given major at this college earn, and how much did they borrow?</strong> Field-of-study file, filter UNITID, CIPCODE (four digits, no dot) and CREDLEV (3 = bachelor&#x27;s); EARN_MDN_5YR and DEBT_ALL_STGP_EVAL_MDN.</li><li><strong>What share of undergraduates get Pell Grants, across a group of colleges?</strong> Institution file, PCTPELL weighted by UGDS. UGDS counts degree-seeking undergraduates only, so this is an approximation.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many bachelor&#x27;s nursing graduates are in the College Scorecard earnings data?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Sum EARN_COUNT_WNE_4YR over every bachelor&#x27;s nursing row and you get 385,561; one row per OPEID6 gives 175,078, close to the file&#x27;s own national figure of 177,924.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How do median earnings four years after completion vary by major and institution type for federal aid recipients?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What do graduates of this university typically earn and how much student debt do they carry?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="ed-college-scorecard-01">
+  <div class="v2-inline-meta"><strong>ed-college-scorecard-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Field-of-study earnings repeat across campuses</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum EARN_COUNT_WNE_4YR over every bachelor&#x27;s nursing row and you get 385,561; one row per OPEID6 gives 175,078, close to the file&#x27;s own national figure of 177,924.</div>
+    <div><strong>What to do:</strong> Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf">https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf</a></div>
+</article><article class="v2-trap" id="ed-college-scorecard-02">
+  <div class="v2-inline-meta"><strong>ed-college-scorecard-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Institution earnings repeat across campuses too</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum COUNT_WNE_P10 over all rows and you get 14.5 million; one row per OPEID6 gives 7.0 million.</div>
+    <div><strong>What to do:</strong> Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf</a></div>
+</article><article class="v2-trap" id="ed-college-scorecard-03">
+  <div class="v2-inline-meta"><strong>ed-college-scorecard-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The newest yearly file has no earnings in it</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Open MERGED2025_26_PP.csv and 0 institutions have ten-year earnings; the most-recent file has 5,289.</div>
+    <div><strong>What to do:</strong> For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf</a></div>
+</article><article class="v2-trap" id="ed-college-scorecard-04">
+  <div class="v2-inline-meta"><strong>ed-college-scorecard-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Suppressed values are now written PS, not PrivacySuppressed</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Search for &quot;PrivacySuppressed&quot; and you find 0 institutions; the current code PS marks 622.</div>
+    <div><strong>What to do:</strong> Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://collegescorecard.ed.gov/data/changelog/">https://collegescorecard.ed.gov/data/changelog/</a></div>
+</article><article class="v2-trap" id="ed-college-scorecard-05">
+  <div class="v2-inline-meta"><strong>ed-college-scorecard-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most programs lack earnings, but most graduates are covered</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count programs and 62.0% of bachelor&#x27;s rows lack earnings; weighted by degrees awarded it is 18.5%.</div>
+    <div><strong>What to do:</strong> When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf">https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Median change from four-year to five-year median earnings, across institutions with both is 1,187 dollars.</li><li>Compare your total with the published one: Institutions with both a four-year and a five-year median earnings figure is 3,929 institutions (six-digit OPEID).</li><li>Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.</li><li>Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.</li><li>For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.</li><li>Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.</li><li>When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for ed-college-scorecard</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>ed-college-scorecard-01</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>In the field-of-study file, earnings and debt are calculated for the whole six-digit OPEID and copied onto each campus that offers the program. 9,974 of the 223,587 rows repeat another row&#x27;s OPEID6, program and credential.</td><td>Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.</td><td><a href="https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-02</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The institution file has the same problem: campuses that share an OPEID6 carry the same earnings median and the same student count.</td><td>Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.</td><td><a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-03</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The newest yearly file, MERGED2025_26_PP.csv, has all the earnings and enrollment columns but no values in them. The latest ten-year earnings sit in the 2022-23 file and in the most-recent file.</td><td>For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.</td><td><a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-04</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Since May 6, 2024 suppressed values are written &quot;PS&quot; and unavailable values &quot;NA&quot;. Older code and tutorials look for &quot;PrivacySuppressed&quot; and &quot;NULL&quot;.</td><td>Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.</td><td><a href="https://collegescorecard.ed.gov/data/changelog/">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-05</code></td><td><strong>Suppressed cells disguised as zeros or blanks</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Most bachelor&#x27;s programs in the field-of-study file have no five-year earnings figure (nearly all are marked PS, a few NA), but they are mostly small ones: the median program without a figure awarded 4 degrees, against 31 for those with one.</td><td>When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.</td><td><a href="https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-06</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Each row is a college, and many are very small. A plain average of a rate across rows is an average of colleges, not of students.</td><td>Weight PCTPELL and similar rates by enrollment (UGDS) when the question is about students.</td><td><a href="https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>ed-college-scorecard-07</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Earnings cover only students who received federal grants or loans, and only those working and not enrolled in the year measured. People with no earnings are left out of the median.</td><td>Write &quot;federally aided former students who were working&quot;, not &quot;graduates&quot;, and check PCTPELL and PCTFLOAN to see how much of a college that covers.</td><td><a href="https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>ed-college-scorecard-08</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>The four-year earnings columns in the 2022-23 institution data include some graduate students by mistake. The most-recent file still carries a four-year column.</td><td>For undergraduate earnings after completion at a college with graduate programs, prefer MD_EARN_WNE_5YR. The Department found little overall effect, but in a small number of colleges most of the four-year cohort were graduate students.</td><td><a href="https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>ed-college-scorecard-09</code></td><td><strong>Missing context / confounders</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>For public colleges, NPT4_PUB is the net price for first-time, full-time, aided students who pay in-state tuition.</td><td>Do not quote it as the price for out-of-state, part-time or unaided students.</td><td><a href="https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Which campus of a multi-campus college has the better earnings?</h3><p>Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus. Use instead: No campus-level earnings figure exists in this file. Report the figure as covering the whole college.</p></div><div class="v2-faq__item"><h3>What do all graduates earn, including those who took no federal aid?</h3><p>Earnings cover only students who received federal grants or loans. Use instead: Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions.</p></div><div class="v2-faq__item"><h3>How many students are enrolled in total?</h3><p>UGDS is degree-seeking undergraduates only. Use instead: IPEDS Fall Enrollment, file EF2023A.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only the most-recent files and the 2022-23 and later yearly files were opened; older yearly files were not checked.</li><li>The errata table does not say how it defined institutions that offer graduate programs. Using HIGHDEG = 4 we match its median change for that group ($1,103) but not its count (we get more).</li><li>We could not measure how far earnings of aided students differ from earnings of all students; the file has no figures for unaided students.</li><li>PCTPELL and UGDS come from different IPEDS surveys and years, so the weighted Pell share is approximate.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/ed-college-scorecard">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Earnings and debt metrics cover only Title IV federal financial aid recipients—not all students—and are frequently reported at the 6-digit OPEID level, which merges branch campuses that have distinct UNITIDs.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>ed-college-scorecard</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with U.S. Department of Education College Scorecard? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+ed-college-scorecard&amp;body=Dataset%3A+ed-college-scorecard%0AOfficial+publisher+URL%3A+https://collegescorecard.ed.gov/data/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for ed-college-scorecard →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt ed-college-scorecard
-python3 scripts/workflow.py promote ed-college-scorecard notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>College Scorecard: institution and field-of-study files</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+ed-college-scorecard&amp;body=Dataset%3A+ed-college-scorecard%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote ed-college-scorecard notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote ed-college-scorecard notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: U.S. Department of Education College Scorecard (`ed-college-scorecard`)\nPublisher: U.S. Department of Education\nOfficial URL: https://collegescorecard.ed.gov/data/\nInitial lead to verify: Earnings and debt metrics cover only Title IV federal financial aid recipients\u2014not all students\u2014and are frequently reported at the 6-digit OPEID level, which merges branch campuses that have distinct UNITIDs.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote ed-college-scorecard notes.json";
+  var txt = "Kickstand (2026). \"College Scorecard: institution and field-of-study files: 9 cited public-data notes.\" https://kickstand.fyi/datasets/ed-college-scorecard/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for ed-college-scorecard ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

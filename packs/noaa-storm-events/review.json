@@ -1,0 +1,37 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Property damage 2023, million dollars",
+   "yours": "16,630.24",
+   "pack": "16,630.24"
+  },
+  {
+   "what": "Direct deaths 2023; on forecast-zone rows",
+   "yours": "1,056; 844",
+   "pack": "1,056; 844"
+  },
+  {
+   "what": "Direct deaths 2024; heat; Arizona",
+   "yours": "774; 250; 157",
+   "pack": "774; 250; 157"
+  },
+  {
+   "what": "2023 zone rows matching a county code",
+   "yours": "13,636, of which 1,516 also match the county name",
+   "pack": "13,636, all called coincidental"
+  }
+ ],
+ "changes": [
+  "2024 check figure: found that the bulk file has no Phoenix office heat rows after June 2024 (318 rows and 323 deaths in the same months of 2023). The explanation now rests on that, is labelled as inferred, and says the other 31 deaths are unexplained. New probe keys added.",
+  "Note 06: dropped 'coincidentally'; 1,516 of the 13,636 zone rows share the county's name, mostly in Oklahoma.",
+  "Note 07: episodes are set per forecast office, so 414 is not a count of storms; action and test wording corrected.",
+  "Note 04: the claim that annual totals follow the direct column is limited to 2023, the year where they agree."
+ ],
+ "open": [
+  "Do not publish a 2024 or 2025 heat-death total from the bulk file without the Phoenix warning.",
+  "NOAA was not asked about the missing entries.",
+  "Both check sources come from the same Storm Data reports, so they test the file and the arithmetic, not whether deaths were fully reported."
+ ]
+}

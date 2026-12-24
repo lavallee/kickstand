@@ -1,0 +1,305 @@
+{
+ "slug": "ed-college-scorecard",
+ "retrieved": "2026-12-24",
+ "title": "College Scorecard: institution and field-of-study files",
+ "publisher": "U.S. Department of Education",
+ "home_url": "https://collegescorecard.ed.gov/data/",
+ "domain": "education",
+ "edition": "Most recent cohorts: institution file dated November 2, 2026; field-of-study file dated October 15, 2026",
+ "route": {
+  "start_page": "https://collegescorecard.ed.gov/data/",
+  "access": "open",
+  "steps": "On the Download the Data page take \"Most Recent Institution-Level Data\" for one row per college, or \"Most Recent Data by Field of Study\" for one row per college, program and credential. Take the 536 MB \"All Data Files\" zip only for a time series. Do not use its newest yearly file (MERGED2025_26_PP.csv) for earnings: that column has no values yet.",
+  "breaks": "Nothing was blocked. File names carry a release date, so links break at each update: the undated name Most-Recent-Cohorts-Institution.csv returned 404 on both the current download host and the older ed-public-download.app.cloud.gov host. Start from the page, not a saved link.",
+  "latest_check": "The download page prints \"This data was last updated\"; the Change Log says what changed. For the year behind each column, read the Most_Recent_Inst_Cohort_Map sheet of the data dictionary: one row of the most-recent file mixes years.",
+  "files": [
+   {
+    "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip",
+    "saved": "raw/packs/ed-college-scorecard/Most-Recent-Cohorts-Institution_11022026.zip",
+    "sha256": "4c31be45bb6defc17a972a8084a88d3d7ba4a4044884ea9529c03c7570a7305d",
+    "bytes": 24209950,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+    "saved": "raw/packs/ed-college-scorecard/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+    "sha256": "d42cd9ec5ffb4868e0f87f988fdbe10dc6c78adf427f9f6e5026a706d715be06",
+    "bytes": 33857926,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip",
+    "saved": "raw/packs/ed-college-scorecard/College_Scorecard_Raw_Data_11022026.zip",
+    "sha256": "ec66842e4c788a77818b81f23f2262020127d0524cc7132cf96e3207da463ec7",
+    "bytes": 561612763,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "Institution file: one row per UNITID (a campus or reporting unit). Field-of-study file: one row per UNITID, OPEID6, four-digit CIPCODE and CREDLEV (223,587 rows).",
+  "keys": [
+   "UNITID"
+  ],
+  "rows": 6272,
+  "read_as": "Read everything as text, then convert. OPEID, OPEID6 and CIPCODE have leading zeros. \"PS\" means suppressed for privacy and \"NA\" means not available; both appear inside numeric columns. The row count here is the institution file."
+ },
+ "answers": [
+  {
+   "question": "What do former students of this college earn?",
+   "use": "Institution file, MD_EARN_WNE_P10 (ten years after entry) or MD_EARN_WNE_5YR (five years after completing). Say that it covers federally aided students who were working and not enrolled, and that all campuses sharing an OPEID6 show the same figure."
+  },
+  {
+   "question": "What do graduates of a given major at this college earn, and how much did they borrow?",
+   "use": "Field-of-study file, filter UNITID, CIPCODE (four digits, no dot) and CREDLEV (3 = bachelor's); EARN_MDN_5YR and DEBT_ALL_STGP_EVAL_MDN."
+  },
+  {
+   "question": "What share of undergraduates get Pell Grants, across a group of colleges?",
+   "use": "Institution file, PCTPELL weighted by UGDS. UGDS counts degree-seeking undergraduates only, so this is an approximation."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Which campus of a multi-campus college has the better earnings?",
+   "why": "Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus.",
+   "instead": "No campus-level earnings figure exists in this file. Report the figure as covering the whole college."
+  },
+  {
+   "question": "What do all graduates earn, including those who took no federal aid?",
+   "why": "Earnings cover only students who received federal grants or loans.",
+   "instead": "Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions."
+  },
+  {
+   "question": "How many students are enrolled in total?",
+   "why": "UGDS is degree-seeking undergraduates only.",
+   "instead": "IPEDS Fall Enrollment, file EF2023A."
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Median change from four-year to five-year median earnings, across institutions with both",
+   "probe_key": "median_change_4yr_to_5yr",
+   "published": 1187,
+   "unit": "dollars",
+   "source": "s4",
+   "quote": "4,433 5,587 3,505 -853 1,187 3,009 5,075 6,785 3,862",
+   "difference": "",
+   "computed": 1187.0
+  },
+  {
+   "what": "Institutions with both a four-year and a five-year median earnings figure",
+   "probe_key": "both_4yr_5yr_institutions",
+   "published": 3929,
+   "unit": "institutions (six-digit OPEID)",
+   "source": "s4",
+   "quote": "All 3,929 881 4,433 5,587 3,505",
+   "difference": "One fewer than published. We grouped the most-recent file by OPEID6; the Department may have used a slightly different institution list. We did not identify the missing one.",
+   "computed": 3928
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Technical documentation: institution-level data (October 2026)",
+   "url": "https://collegescorecard.ed.gov/files/InstitutionDataDocumentation.pdf",
+   "saved": "raw/packs/ed-college-scorecard/InstitutionDataDocumentation.pdf",
+   "sha256": "d4f69b6e7b72464507d3f303c5724749689fbf58a034534ad24f37e65ef75770",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Technical documentation: field of study data files (October 2026)",
+   "url": "https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf",
+   "saved": "raw/packs/ed-college-scorecard/FieldOfStudyDataDocumentation.pdf",
+   "sha256": "2afd04a36d884be04082ed450af060cdbe7d3a35d674c07c10c1c5b3dff3ba43",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "College Scorecard change log",
+   "url": "https://collegescorecard.ed.gov/data/changelog/",
+   "saved": "raw/packs/ed-college-scorecard/changelog.html",
+   "sha256": "65b2dc57eade0c9d3fde1f373b7ec6d080eb54dd52faf2032f9bf09ae53a07a4",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Data errata: graduate students inadvertently included in undergraduate earnings",
+   "url": "https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf",
+   "saved": "raw/packs/ed-college-scorecard/GraduateStudentsEarningsErrata.pdf",
+   "sha256": "0b810b90bf1c6c8da0ffa20ddb2e1e3cf3076be16416759ed4f9fb759b11375b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "College Scorecard data dictionary",
+   "url": "https://collegescorecard.ed.gov/files/CollegeScorecardDataDictionary.xlsx",
+   "saved": "raw/packs/ed-college-scorecard/CollegeScorecardDataDictionary.xlsx",
+   "sha256": "8d258487f252aedc8c87bace61556446d49245bfe374734548bd861118e5cc4c",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "Download the Data page",
+   "url": "https://collegescorecard.ed.gov/data/",
+   "saved": "raw/packs/ed-college-scorecard/data.html",
+   "sha256": "ccdd5b0eda6373e61667817b86170f77817083b815ec841693101cec957ad728",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "unknowns": [
+  "Only the most-recent files and the 2022-23 and later yearly files were opened; older yearly files were not checked.",
+  "The errata table does not say how it defined institutions that offer graduate programs. Using HIGHDEG = 4 we match its median change for that group ($1,103) but not its count (we get more).",
+  "We could not measure how far earnings of aided students differ from earnings of all students; the file has no figures for unaided students.",
+  "PCTPELL and UGDS come from different IPEDS surveys and years, so the weighted Pell share is approximate."
+ ],
+ "notes": [
+  {
+   "id": "ed-college-scorecard-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "In the field-of-study file, earnings and debt are calculated for the whole six-digit OPEID and copied onto each campus that offers the program. 9,974 of the 223,587 rows repeat another row's OPEID6, program and credential.",
+   "action": "Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.",
+   "consequence": "Large multi-campus chains are counted many times, so national program counts and averages are inflated.",
+   "source": "s2",
+   "quote": "data calculated at the aggregated OPEID6-level are repeated across any branches that offer those fields of study",
+   "tested": {
+    "wrong_key": "bsn_grads_sum_rows",
+    "wrong": 385561,
+    "right_key": "bsn_grads_sum_opeid6",
+    "right": 175078,
+    "unit": "bachelor's nursing graduates working and not enrolled four years out",
+    "says": "Sum EARN_COUNT_WNE_4YR over every bachelor's nursing row and you get 385,561; one row per OPEID6 gives 175,078, close to the file's own national figure of 177,924."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "ed-college-scorecard-02",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "The institution file has the same problem: campuses that share an OPEID6 carry the same earnings median and the same student count.",
+   "action": "Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.",
+   "consequence": "Student counts roughly double, and averages lean toward chains with many campuses.",
+   "source": "s1",
+   "quote": "OPEID are all assigned the same sum or (student-weighted) average outcome or median outcome for students across all branches of the institution",
+   "tested": {
+    "wrong_key": "earn10_students_sum_rows",
+    "wrong": 14546855,
+    "right_key": "earn10_students_sum_opeid6",
+    "right": 7026086,
+    "unit": "former students counted in ten-year earnings",
+    "says": "Sum COUNT_WNE_P10 over all rows and you get 14.5 million; one row per OPEID6 gives 7.0 million."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "ed-college-scorecard-03",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "The newest yearly file, MERGED2025_26_PP.csv, has all the earnings and enrollment columns but no values in them. The latest ten-year earnings sit in the 2022-23 file and in the most-recent file.",
+   "action": "For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.",
+   "consequence": "Picking the file with the latest year in its name makes it look as if no college reports earnings.",
+   "source": "s1",
+   "quote": "Data may be missing for all institutions because of seasonality in the underlying data source, because of a lag in the release of the underlying data",
+   "tested": {
+    "wrong_key": "merged2025_earn10_numeric",
+    "wrong": 0,
+    "right_key": "earn10_numeric",
+    "right": 5289,
+    "unit": "institutions with a ten-year earnings figure",
+    "says": "Open MERGED2025_26_PP.csv and 0 institutions have ten-year earnings; the most-recent file has 5,289."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "ed-college-scorecard-04",
+   "family": "missing-and-suppression",
+   "issue_type": "disclosure-suppression",
+   "observation": "Since May 6, 2024 suppressed values are written \"PS\" and unavailable values \"NA\". Older code and tutorials look for \"PrivacySuppressed\" and \"NULL\".",
+   "action": "Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.",
+   "consequence": "Old code finds no suppressed values, and the leftover PS text stops the column from being read as numbers.",
+   "source": "s3",
+   "quote": "the text string has been changed from “PrivacySuppressed” to “PS”",
+   "tested": {
+    "wrong_key": "earn10_privacysuppressed_text",
+    "wrong": 0,
+    "right_key": "earn10_ps",
+    "right": 622,
+    "unit": "institutions with suppressed ten-year earnings",
+    "says": "Search for \"PrivacySuppressed\" and you find 0 institutions; the current code PS marks 622."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "ed-college-scorecard-05",
+   "family": "missing-and-suppression",
+   "issue_type": "disclosure-suppression",
+   "observation": "Most bachelor's programs in the field-of-study file have no five-year earnings figure (nearly all are marked PS, a few NA), but they are mostly small ones: the median program without a figure awarded 4 degrees, against 31 for those with one.",
+   "action": "When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.",
+   "consequence": "Counting programs alone makes the data look far emptier than it is for the typical graduate.",
+   "source": "s2",
+   "quote": "Any debt or earnings data points suppressed for privacy are indicated by the “PS” data code.",
+   "tested": {
+    "wrong_key": "ba_programs_no_5yr_earnings_pct",
+    "wrong": 62.0,
+    "right_key": "ba_awards_no_5yr_earnings_pct",
+    "right": 18.5,
+    "unit": "percent without a five-year earnings figure",
+    "says": "Count programs and 62.0% of bachelor's rows lack earnings; weighted by degrees awarded it is 18.5%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "ed-college-scorecard-06",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Each row is a college, and many are very small. A plain average of a rate across rows is an average of colleges, not of students.",
+   "action": "Weight PCTPELL and similar rates by enrollment (UGDS) when the question is about students.",
+   "consequence": "Small colleges, where Pell shares run higher (52% on average at colleges with 500 or fewer undergraduates), pull the average up by almost nine points.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "pell_share_simple_mean_pct",
+    "wrong": 45.4,
+    "right_key": "pell_share_weighted_pct",
+    "right": 36.6,
+    "unit": "percent of undergraduates with Pell Grants",
+    "says": "Average PCTPELL across colleges and you get 45.4%; weighted by enrollment it is 36.6%."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "ed-college-scorecard-07",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Earnings cover only students who received federal grants or loans, and only those working and not enrolled in the year measured. People with no earnings are left out of the median.",
+   "action": "Write \"federally aided former students who were working\", not \"graduates\", and check PCTPELL and PCTFLOAN to see how much of a college that covers.",
+   "consequence": "At colleges where few students take federal aid, the figure can describe a small and unrepresentative group.",
+   "source": "s1",
+   "quote": "individuals who were federally aided and who are employed but not enrolled",
+   "support": "supported"
+  },
+  {
+   "id": "ed-college-scorecard-08",
+   "family": "missing-and-suppression",
+   "issue_type": "quality-and-precision-flags",
+   "observation": "The four-year earnings columns in the 2022-23 institution data include some graduate students by mistake. The most-recent file still carries a four-year column.",
+   "action": "For undergraduate earnings after completion at a college with graduate programs, prefer MD_EARN_WNE_5YR. The Department found little overall effect, but in a small number of colleges most of the four-year cohort were graduate students.",
+   "consequence": "A college with large master's or professional programs may show undergraduate earnings that partly belong to its graduate students.",
+   "source": "s4",
+   "quote": "The code error only impacts 4-year measurement calculations in the 2022-23 data file.",
+   "support": "partial"
+  },
+  {
+   "id": "ed-college-scorecard-09",
+   "family": "source-and-scope",
+   "issue_type": "omitted-variables",
+   "observation": "For public colleges, NPT4_PUB is the net price for first-time, full-time, aided students who pay in-state tuition.",
+   "action": "Do not quote it as the price for out-of-state, part-time or unaided students.",
+   "consequence": "Out-of-state families would be shown a price that does not apply to them.",
+   "source": "s5",
+   "quote": "For public institutions, this metric is limited to full-time, first-time, degree/certificate-seeking undergraduates who pay in-state tuition and receive Title IV aid.",
+   "support": "supported"
+  }
+ ]
+}

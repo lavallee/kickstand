@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USAspending.gov Federal Awards &amp; Contracts (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for USAspending.gov Federal Awards &amp; Contracts (U.S. Department of the Treasury, Bureau of the Fiscal Service). Initial lead: Transaction rows include negative de-obligations and modifications, prime-award dollars appear at state-capital pass-through offices rather ">
+<title>USAspending, Small Business Administration only, FY2025: loans show as $0 · Kickstand</title>
+<meta name="description" content="This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data">
 <link rel="canonical" href="https://kickstand.fyi/datasets/usaspending-awards/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/usaspending-awards.md">
-<meta property="og:title" content="USAspending.gov Federal Awards &amp; Contracts (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for USAspending.gov Federal Awards &amp; Contracts (U.S. Department of the Treasury, Bureau of the Fiscal Service). Initial lead: Transaction rows include negative de-obligations and modifications, prime-award dollars appear at state-capital pass-through offices rather ">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="USAspending, Small Business Administration only, FY2025: loans show as $0 · Kickstand">
+<meta property="og:description" content="This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data">
 <meta property="og:url" content="https://kickstand.fyi/datasets/usaspending-awards/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="USAspending, Small Business Administration only, FY2025: loans show as $0 · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="USAspending, Small Business Administration only, FY2025: loans show as $0 · Kickstand">
+<meta name="twitter:description" content="This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "USAspending.gov Federal Awards & Contracts",
-  "description": "Transaction rows include negative de-obligations and modifications, prime-award dollars appear at state-capital pass-through offices rather than final subrecipient locations, and award ceilings differ from actual outlays.",
+  "name": "USAspending award data archive: Small Business Administration only, fiscal year 2025",
+  "description": "This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data Archive, plus the separate contracts file. The obligation column adds up to $0 for its 7(a) loans, while the loans approved had a face value of $37.3 billion. Sum face_value_of_loan on new-award rows (action_type_code A1), and call the result loans approved, not government spending.",
   "url": "https://kickstand.fyi/datasets/usaspending-awards/",
   "sameAs": "https://www.usaspending.gov/download_center/award_data_archive",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Department of the Treasury, Bureau of the Fiscal Service"
-  }
+  },
+  "keywords": [
+    "government spending",
+    "usaspending-awards",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which subcontractors or local groups got the money in the end?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The archive holds prime awards only. Neither file tested has a sub-award column. Use instead: The sub-award option in USAspending's Custom Award Data download."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much was actually paid out this year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These rows record commitments. The outlay columns are lifetime totals for the whole award, repeated on each row. Use instead: USAspending account data (File C), or the Monthly Treasury Statement for agency totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What did SBA, or the whole government, spend in total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These files cover one agency's awards. They leave out other agencies, salaries and other spending that is not an award. Use instead: USAspending agency profile or Custom Account Data."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "USAspending award data archive: Small Business Administration only, fiscal year 2025",
+      "item": "https://kickstand.fyi/datasets/usaspending-awards/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Government Spending &amp; Operations · U.S. Department of the Treasury, Bureau of the Fiscal Service</p>
-    <h1>USAspending.gov Federal Awards &amp; Contracts</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Recipient and place-of-performance ZIP, county, congressional district, state</span>
-      <span><strong>Cadence:</strong> Daily / monthly agency DATA Act submissions</span>
-      <span><strong>Official source:</strong> <a href="https://www.usaspending.gov/download_center/award_data_archive">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">government spending · U.S. Department of the Treasury, Bureau of the Fiscal Service · 7 cited notes, 7 tried on the real file</p>
+    <h1>USAspending, Small Business Administration only, FY2025: loans show as $0</h1>
+    <p class="v2-lead">Reporters, analysts and small-business groups tracking SBA loans, grants and contracts.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>This page covers one agency, the Small Business Administration, for fiscal year 2025, not the whole government. Use its Full assistance file from the Award Data Archive, plus the separate contracts file. The obligation column adds up to $0 for its 7(a) loans, while the loans approved had a face value of $37.3 billion. Sum face_value_of_loan on new-award rows (action_type_code A1), and call the result loans approved, not government spending.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+usaspending-awards&amp;body=Dataset%3A+usaspending-awards%0AOfficial+publisher+URL%3A+https://www.usaspending.gov/download_center/award_data_archive%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/usaspending-awards-sba-loans-show-zero-obligations/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.usaspending.gov/download_center/award_data_archive">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../usaspending-awards.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>In the Award Data Archive choose the agency, the award type and the fiscal year, then take the file with Full in its name. Contracts and assistance (grants, loans, direct payments) are separate files, and you need both for an agency total. Do not take the Delta file, which is not a single year&#x27;s data. A fiscal year runs from October 1 of the year before to September 30.</p>
+    <p><strong>What went wrong when we tried:</strong> The archive page is built by JavaScript, so a plain download of it returns an empty shell, and the storage folder itself returns 403. What worked was asking the public API for the file list: POST {&quot;agency&quot;:66,&quot;fiscal_year&quot;:2025,&quot;type&quot;:&quot;assistance&quot;} to https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/ and downloading the address it returns. No key is needed. The agency number there is the API&#x27;s own id (66), not the agency code (073).</p>
+    <p><strong>Is it the latest?</strong> The date in the file name is the build date, so ask the API again for the current name rather than reusing an old link. On December 24, 2026 the newest files for this agency were dated December 6, 2026, and the CSV files inside them December 10.</p>
+    <p><strong>Tested edition:</strong> Small Business Administration (agency 073), fiscal year 2025, Full archive files dated December 6, 2026: assistance (main file) and contracts. One row per transaction: the first action on an award, or one later change to it. The row count is for the assistance file; the contracts file has 973 rows. The file we opened has 285,540 rows.</p>
+    <p><strong>Reading it:</strong> Read codes, ZIPs and award ids as text. One header row, UTF-8. Roll up to awards with assistance_award_unique_key or contract_award_unique_key. For loans, dollars are in face_value_of_loan and original_loan_subsidy_cost, and federal_action_obligation adds up to zero.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 42,137,607 bytes, sha256 974d6f56dc38…</span></li><li><a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Contracts_Full_20261206.zip">https://files.usaspending.gov/award_data_archive/FY2025_073_Contracts_Full_20261206.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 335,950 bytes, sha256 a55f0b7ad0fd…</span></li><li><a href="https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/">https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/</a> <span class="v2-inline-meta">fetched 2026-12-24, 601 bytes, sha256 0bf07ddc9fa4…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which private contractors received the largest no-bid federal contract modifications in our state this year?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>SBA 7(a) loans approved, fiscal year 2025</td><td class="v2-ledger__num">78,078</td><td class="v2-ledger__num"><a href="https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx">78,078</a></td><td>loans</td><td>Match</td></tr><tr><td>SBA 7(a) dollars approved, fiscal year 2025</td><td class="v2-ledger__num">37,287,816,200.0</td><td class="v2-ledger__num"><a href="https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx">37,287,816,200</a></td><td>dollars</td><td>Match</td></tr><tr><td>SBA 504 dollars approved, fiscal year 2025</td><td class="v2-ledger__num">7,804,172,000.0</td><td class="v2-ledger__num"><a href="https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx">7,804,172,000</a></td><td>dollars</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How much did the Small Business Administration (SBA) commit in grants and contracts in fiscal 2025?</strong> Sum federal_action_obligation over all rows, negatives included, in SBA&#x27;s assistance and contracts files. Show pandemic clawbacks separately (cfda_number 59.072, 59.075 and 59.078). Loans are not in this total: report their cost from original_loan_subsidy_cost. This is one agency, not the whole government.</li><li><strong>How many SBA 7(a) or 504 loans were approved, and for how much?</strong> Assistance file: action_type_code = A1 and cfda_number 59.012 plus 59.054 for 7(a), or 59.041 for 504. Count rows and sum face_value_of_loan.</li><li><strong>What does the government expect SBA&#x27;s loans to cost?</strong> SBA assistance file: sum original_loan_subsidy_cost for the program you want. It is an estimate, excludes administrative costs, and can be negative, as it is for 7(a) and 504 this year.</li><li><strong>Which SBA contractors do work in my state?</strong> SBA contracts file: filter primary_place_of_performance_state_code, not recipient_state_code. Other agencies&#x27; contracts are in their own files.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many SBA 7(a) loans were approved in fiscal 2025, and for how much?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Sum the obligation column for SBA&#x27;s 7(a) loans and you get $0; the loans approved had a face value of $37.3 billion.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How much federal grant funding reached rural counties versus urban counties under recent infrastructure laws?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>How much federal contract and grant money flowed into my county or congressional district last year?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="usaspending-awards-01">
+  <div class="v2-inline-meta"><strong>usaspending-awards-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>SBA loans show $0 in the obligation column</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the obligation column for SBA&#x27;s 7(a) loans and you get $0; the loans approved had a face value of $37.3 billion.</div>
+    <div><strong>What to do:</strong> For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">https://www.usaspending.gov/data/analyst-guide-download.pdf</a></div>
+</article><article class="v2-trap" id="usaspending-awards-02">
+  <div class="v2-inline-meta"><strong>usaspending-awards-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Later changes to SBA loans are separate rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum face value over every SBA 7(a) row and you get $31.5 billion; new approvals (A1) come to $37.3 billion, matching SBA to the dollar.</div>
+    <div><strong>What to do:</strong> To match SBA&#x27;s approval figures, keep only rows with action_type_code A1. Use all rows only when you want the net change during the year.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">https://www.usaspending.gov/data/analyst-guide-download.pdf</a></div>
+</article><article class="v2-trap" id="usaspending-awards-03">
+  <div class="v2-inline-meta"><strong>usaspending-awards-03</strong> · probe · retrieved 2026-12-24</div>
+  <h3>SBA loans approved are not loans paid out</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Report approvals as money lent and you say $37.3 billion; after same-year cancellations and changes, $33.2 billion of those approvals was left.</div>
+    <div><strong>What to do:</strong> Say approved, not made or received. Even the amount left after later changes is not money paid out. Changes made after September 30 are in the next year&#x27;s file.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip</a></div>
+</article><article class="v2-trap" id="usaspending-awards-04">
+  <div class="v2-inline-meta"><strong>usaspending-awards-04</strong> · probe · retrieved 2026-12-24</div>
+  <h3>Whole-contract totals repeat on every SBA contract row</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum total_dollars_obligated and SBA&#x27;s fiscal 2025 contracts look like $3.2 billion; the year&#x27;s own commitments were $110.9 million.</div>
+    <div><strong>What to do:</strong> For one year&#x27;s commitments, sum federal_action_obligation. Use a total_ column only after reducing the file to one row per award.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip</a></div>
+</article><article class="v2-trap" id="usaspending-awards-05">
+  <div class="v2-inline-meta"><strong>usaspending-awards-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Pandemic clawbacks push SBA&#x27;s assistance total below zero</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> SBA&#x27;s whole assistance file nets to -$237.5 million; without three closed pandemic programs it is $219.4 million.</div>
+    <div><strong>What to do:</strong> Keep the negatives in an official total, but separate the programs being closed out before describing what the agency awarded this year.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">https://www.usaspending.gov/data/analyst-guide-download.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: SBA 7(a) loans approved, fiscal year 2025 is 78,078 loans.</li><li>Compare your total with the published one: SBA 7(a) dollars approved, fiscal year 2025 is 37,287,816,200 dollars.</li><li>For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.</li><li>To match SBA&#x27;s approval figures, keep only rows with action_type_code A1. Use all rows only when you want the net change during the year.</li><li>Say approved, not made or received. Even the amount left after later changes is not money paid out. Changes made after September 30 are in the next year&#x27;s file.</li><li>For one year&#x27;s commitments, sum federal_action_obligation. Use a total_ column only after reducing the file to one row per award.</li><li>Keep the negatives in an official total, but separate the programs being closed out before describing what the agency awarded this year.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 7 cited notes for usaspending-awards</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>usaspending-awards-01</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>In SBA&#x27;s file, loans carry nothing in federal_action_obligation. Their size is in face_value_of_loan, and their expected cost to the government is in original_loan_subsidy_cost.</td><td>For loan programs, report face value as lending and subsidy cost as cost, each under its own name. Never add face value to grant or contract dollars.</td><td><a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-02</code></td><td><strong>Amended filings, memo rows &amp; duplicate records</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Later changes are separate rows with their own positive or negative amounts, and many belong to loans approved in earlier years. SBA&#x27;s 7(a) program has 107,507 rows but 78,078 approvals.</td><td>To match SBA&#x27;s approval figures, keep only rows with action_type_code A1. Use all rows only when you want the net change during the year.</td><td><a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-03</code></td><td><strong>Missing context / confounders</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Approved does not mean lent. Of the 78,078 SBA 7(a) loans approved in the year, 10,652 were cut to zero by later rows in the same file.</td><td>Say approved, not made or received. Even the amount left after later changes is not money paid out. Changes made after September 30 are in the next year&#x27;s file.</td><td><a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-04</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Some columns are totals for the whole award, repeated on each of its rows. In SBA&#x27;s contracts file these include total_dollars_obligated and potential_total_value_of_award.</td><td>For one year&#x27;s commitments, sum federal_action_obligation. Use a total_ column only after reducing the file to one row per award.</td><td><a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-05</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Negative rows are cancelled commitments, often from earlier years. On August 18, 2025 alone, SBA recorded 71,473 rows reversing pandemic disaster advances, so its assistance obligations for the year sum to less than zero.</td><td>Keep the negatives in an official total, but separate the programs being closed out before describing what the agency awarded this year.</td><td><a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-06</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>A contract carries two locations: the company&#x27;s legal address and where most of the work is done. One Georgia company accounts for almost all of Georgia&#x27;s SBA contract dollars, and its rows all list Washington, DC as the place of work.</td><td>Use the primary_place_of_performance columns for where work happens and the recipient columns for where the company is based, and say which you used.</td><td><a href="https://www.usaspending.gov/data/analyst-guide-download.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>usaspending-awards-07</code></td><td><strong>Small-cell disclosure &amp; accidental PII</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>SBA loans and payments to individuals share one stand-in recipient name, REDACTED DUE TO PII. It covers 51,803 rows here, mostly disaster loans.</td><td>Remove that name before ranking recipients or counting distinct ones, and report it as a separate line.</td><td><a href="https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Which subcontractors or local groups got the money in the end?</h3><p>The archive holds prime awards only. Neither file tested has a sub-award column. Use instead: The sub-award option in USAspending&#x27;s Custom Award Data download.</p></div><div class="v2-faq__item"><h3>How much was actually paid out this year?</h3><p>These rows record commitments. The outlay columns are lifetime totals for the whole award, repeated on each row. Use instead: USAspending account data (File C), or the Monthly Treasury Statement for agency totals.</p></div><div class="v2-faq__item"><h3>What did SBA, or the whole government, spend in total?</h3><p>These files cover one agency&#x27;s awards. They leave out other agencies, salaries and other spending that is not an award. Use instead: USAspending agency profile or Custom Account Data.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only one agency and one fiscal year were tested, so none of these amounts describe the whole government. SBA is mostly loans; an agency made up of contracts or grants will show different sizes for these mistakes. Defense contract data was not tested.</li><li>The published check covers loans only. No outside total was found for SBA&#x27;s grants or contracts for the year, so those totals are not independently confirmed.</li><li>SBA&#x27;s news release of September 30, 2025 gives rounded, slightly lower loan counts (77,600 and 6,750). It was issued before the year closed; the year-end report matches the file exactly.</li><li>The Analyst&#x27;s Guide says agencies rarely update loan records after the first report. SBA does so often in this file; other lenders were not checked.</li><li>Sub-award files, outlays and the Delta file were not downloaded or tested.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/usaspending-awards">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Transaction rows include negative de-obligations and modifications, prime-award dollars appear at state-capital pass-through offices rather than final subrecipient locations, and award ceilings differ from actual outlays.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>usaspending-awards</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with USAspending.gov Federal Awards &amp; Contracts? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+usaspending-awards&amp;body=Dataset%3A+usaspending-awards%0AOfficial+publisher+URL%3A+https://www.usaspending.gov/download_center/award_data_archive%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for usaspending-awards →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt usaspending-awards
-python3 scripts/workflow.py promote usaspending-awards notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>USAspending award data archive: Small Business Administration only, fiscal year 2025</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+usaspending-awards&amp;body=Dataset%3A+usaspending-awards%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote usaspending-awards notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote usaspending-awards notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: USAspending.gov Federal Awards & Contracts (`usaspending-awards`)\nPublisher: U.S. Department of the Treasury, Bureau of the Fiscal Service\nOfficial URL: https://www.usaspending.gov/download_center/award_data_archive\nInitial lead to verify: Transaction rows include negative de-obligations and modifications, prime-award dollars appear at state-capital pass-through offices rather than final subrecipient locations, and award ceilings differ from actual outlays.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote usaspending-awards notes.json";
+  var txt = "Kickstand (2026). \"USAspending award data archive: Small Business Administration only, fiscal year 2025: 7 cited public-data notes.\" https://kickstand.fyi/datasets/usaspending-awards/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for usaspending-awards ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

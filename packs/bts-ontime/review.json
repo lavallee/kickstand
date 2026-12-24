@@ -1,0 +1,33 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Flights, reporting / marketing table",
+   "yours": "623037 / 686950",
+   "pack": "623037 / 686950"
+  },
+  {
+   "what": "American flights, reporting / marketing",
+   "yours": "91166 / 184717",
+   "pack": "91166 / 184717"
+  },
+  {
+   "what": "On time, reporting, percent",
+   "yours": 79.46,
+   "pack": 79.46
+  },
+  {
+   "what": "Flights 180 or more minutes late, ArrDelay only",
+   "yours": 6998,
+   "pack": 6998
+  }
+ ],
+ "changes": [
+  "No numbers or wording changed. The January 2026 figures in note 03 and the 2017 and 2018 figures in note 06 were read in the saved BTS pages."
+ ],
+ "open": [
+  "Only October 2026 was opened, a month with few cancellations.",
+  "Whether BTS revises past months is unchecked."
+ ]
+}

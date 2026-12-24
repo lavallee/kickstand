@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why so many charities show zero revenue in the IRS exempt organizations file · Kickstand</title>
+<meta name="description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
+<link rel="canonical" href="https://kickstand.fyi/problems/irs-form-990-eo-bmf-zero-revenue/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/irs-form-990-eo-bmf-zero-revenue.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why so many charities show zero revenue in the IRS exempt organizations file · Kickstand">
+<meta property="og:description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
+<meta property="og:url" content="https://kickstand.fyi/problems/irs-form-990-eo-bmf-zero-revenue/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why so many charities show zero revenue in the IRS exempt organizations file · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why so many charities show zero revenue in the IRS exempt organizations file · Kickstand">
+<meta name="twitter:description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why so many charities show zero revenue in the IRS exempt organizations file",
+  "description": "Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as \"amount not given\", and limit revenue statistics to FILING_REQ_CD 01.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Records in the file, December 2026 posting is 1,980,059 organizations."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: 501(c)(3) organizations is 1,596,231 organizations."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Treat zero as \"small, amount not given\" when FILING_REQ_CD is 02, and blank as \"not known\". For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter SUBSECTION = 03 before writing \"charities\". The code is text with a leading zero."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much did a charity spend, or pay its executives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has only assets, income and revenue from the latest return. Use instead: IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which nonprofits lost their exemption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Revoked organizations are removed from the file. Use instead: IRS automatic revocation of exemption list, same bulk data page"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many churches are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Churches do not have to apply, and those that have not are absent. Use instead: U.S. Religion Census, which counts congregations by county for the religious groups that take part"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · IRS Exempt Organizations Business Master File extract (EO BMF)</p>
+  <h1>Why so many charities show zero revenue in the IRS exempt organizations file</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as &quot;amount not given&quot;, and limit revenue statistics to FILING_REQ_CD 01.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/irs-form-990-eo-bmf/">Full irs-form-990-eo-bmf case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../irs-form-990-eo-bmf-zero-revenue.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Records in the file, December 2026 posting is 1,980,059 organizations.</li><li>Compare your total with the published one: 501(c)(3) organizations is 1,596,231 organizations.</li><li>Treat zero as &quot;small, amount not given&quot; when FILING_REQ_CD is 02, and blank as &quot;not known&quot;. For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.</li><li>Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.</li><li>Filter SUBSECTION = 03 before writing &quot;charities&quot;. The code is text with a leading zero.</li><li>Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.</li><li>To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How much did a charity spend, or pay its executives?</h3><p>The file has only assets, income and revenue from the latest return. Use instead: IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page</p></div><div class="v2-faq__item"><h3>Which nonprofits lost their exemption?</h3><p>Revoked organizations are removed from the file. Use instead: IRS automatic revocation of exemption list, same bulk data page</p></div><div class="v2-faq__item"><h3>How many churches are there?</h3><p>Churches do not have to apply, and those that have not are absent. Use instead: U.S. Religion Census, which counts congregations by county for the religious groups that take part</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>IRS Exempt Organizations Business Master File extract (EO BMF)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

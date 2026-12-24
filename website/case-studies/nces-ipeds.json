@@ -1,0 +1,79 @@
+{
+  "slug": "nces-ipeds",
+  "headline": "IPEDS: totals and subtotals share one file, so plain sums double or worse",
+  "problem_slug": "nces-ipeds-degree-totals-doubled",
+  "problem_title": "Why IPEDS degree counts come out twice as high as the real total",
+  "direct_answer": "Take the file for your survey from the Complete Data Files page and use the version ending in _rv, the final release. The degrees file stores the all-programs total as an ordinary row beside the detail. Sum every bachelor's row for 2022-23 and you get 4,164,318; the correct count is 1,985,762. Keep CIPCODE 99 and MAJORNUM 1.",
+  "who_uses_it": "Education reporters, college analysts and researchers studying enrollment, degrees and finances.",
+  "top_traps": [
+    {
+      "id": "nces-ipeds-01",
+      "title": "Degree totals sit in the same rows as the detail",
+      "what_happens": "Filter to bachelor's and sum CTOTALT and you get 4,164,318; the total row for first majors gives 1,985,762.",
+      "what_to_do": "For degrees awarded, use CIPCODE = 99 and MAJORNUM = 1. For one subject, drop CIPCODE 99 and decide whether to include second majors.",
+      "source_url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A_Dict.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nces-ipeds-02",
+      "title": "A parent campus can carry the spending of 22 campuses",
+      "what_happens": "Divide Penn State main campus expenses by its own enrollment and you get $161,917; using all 22 campuses the figure covers gives $91,929. Both include hospital spending.",
+      "what_to_do": "Before dividing money by students, use PRCH_F and IDX_F in the FLAGS file to add up enrollment for every campus the parent reports for. Match the years: 2022-23 finance goes with fall 2022 enrollment. Check hospital spending (F2E091) before calling the result a cost of education.",
+      "source_url": "https://nces.ed.gov/ipeds/complete-data-files/FLAGS2023_Dict.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nces-ipeds-03",
+      "title": "Some public universities are in the private nonprofit finance file",
+      "what_happens": "Use F1A alone and public institutions spent $464.9 billion; adding the public ones in F2 gives $481.4 billion.",
+      "what_to_do": "For public institutions, combine F1A and F2 and filter on CONTROL = 1 from the HD file. The column names differ: F1C191 and F2E131.",
+      "source_url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F2_Dict.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nces-ipeds-04",
+      "title": "The directory lists far more than degree-granting colleges",
+      "what_happens": "Count rows in HD2023 and you get 6,163; degree-granting colleges in the 50 states and DC number 3,908.",
+      "what_to_do": "To match published college counts and totals, keep DEGGRANT = 1, PSET4FLG 1 or 3, and FIPS 56 or below. Older guides say PSET4FLG = 1 only.",
+      "source_url": "https://nces.ed.gov/ipeds/complete-data-files/HD2023_Dict.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nces-ipeds-05",
+      "title": "Fall and 12-month enrollment are different counts",
+      "what_happens": "Use 12-month 2022-23 enrollment as if it were the fall count and you get 25.3 million; fall 2023 is 19.7 million. Part of the gap is the different year.",
+      "what_to_do": "Use the fall count to compare with most published totals. Use the 12-month count for colleges with rolling starts, and name which one you used.",
+      "source_url": "https://nces.ed.gov/ipeds/complete-data-files/EFFY2023_Dict.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many bachelor's degrees did US colleges award in 2022-23?",
+    "naive_agent_mistake": "Filter to bachelor's and sum CTOTALT and you get 4,164,318; the total row for first majors gives 1,985,762.",
+    "receipt_check": "For degrees awarded, use CIPCODE = 99 and MAJORNUM = 1. For one subject, drop CIPCODE 99 and decide whether to include second majors."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Fall 2023 enrollment, degree-granting institutions, 50 states and DC (provisional file) is 19,039,584 students.",
+    "Compare your total with the published one: Fall 2023 enrollment of women, same institutions (provisional file) is 10,973,084 students.",
+    "For degrees awarded, use CIPCODE = 99 and MAJORNUM = 1. For one subject, drop CIPCODE 99 and decide whether to include second majors.",
+    "Before dividing money by students, use PRCH_F and IDX_F in the FLAGS file to add up enrollment for every campus the parent reports for. Match the years: 2022-23 finance goes with fall 2022 enrollment. Check hospital spending (F2E091) before calling the result a cost of education.",
+    "For public institutions, combine F1A and F2 and filter on CONTROL = 1 from the HD file. The column names differ: F1C191 and F2E131.",
+    "To match published college counts and totals, keep DEGGRANT = 1, PSET4FLG 1 or 3, and FIPS 56 or below. Older guides say PSET4FLG = 1 only.",
+    "Use the fall count to compare with most published totals. Use the 12-month count for colleges with rolling starts, and name which one you used."
+  ],
+  "faqs": [
+    {
+      "q": "What do graduates earn?",
+      "a": "IPEDS collects nothing on earnings. Use instead: College Scorecard"
+    },
+    {
+      "q": "What is the latest enrollment, this term?",
+      "a": "The newest fall file on December 24, 2026 is provisional fall 2024. Use instead: National Student Clearinghouse Research Center, Clearinghouse Enrollment Insights"
+    }
+  ]
+}

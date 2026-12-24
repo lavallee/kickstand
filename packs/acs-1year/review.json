@@ -1,0 +1,45 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "B15003_E022 for the US, 2024 (bachelor's)",
+   "yours": 52233014,
+   "pack": 52233014
+  },
+  {
+   "what": "B15003_E022 for the US, 2025 (professional school)",
+   "yours": 5838427,
+   "pack": 5838427
+  },
+  {
+   "what": "B15003_E020 for the US, 2025 (bachelor's)",
+   "yours": 53224312,
+   "pack": 53224312
+  },
+  {
+   "what": "Counties with lower income in 2025",
+   "yours": 234,
+   "pack": 234
+  },
+  {
+   "what": "Of those, beyond the combined margin",
+   "yours": 10,
+   "pack": 10
+  },
+  {
+   "what": "Counties in the file under 65,000 people",
+   "yours": 7,
+   "pack": 7
+  }
+ ],
+ "changes": [
+  "Note 01 (B15003_E022): confirmed line by line in the 2024 and 2025 table shells and both data headers. Now cites the 2025 shells, with the 2024 shells added as a source. Corrected 'every education level moved' (only first grade and up) and the claim that all reused code runs without an error.",
+  "Notes 08 and 09: consequences no longer imply a direction of change that was not measured.",
+  "Check figures: removed a guess about rounding and noted that two of the three come from the same survey."
+ ],
+ "open": [
+  "Seven counties under 65,000 were also in the 2024 file, which fits the 5 percent rule; the rule document predates 2025.",
+  "The column change was checked for the 2024 and 2025 1-year files only. How the 2021-2025 5-year file will number B15003 is not known."
+ ]
+}

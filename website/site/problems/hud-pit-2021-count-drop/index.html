@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why HUD data seems to show homelessness falling by a third in 2021 · Kickstand</title>
+<meta name="description" content="Use HUD&#x27;s Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside bec">
+<link rel="canonical" href="https://kickstand.fyi/problems/hud-pit-2021-count-drop/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/hud-pit-2021-count-drop.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why HUD data seems to show homelessness falling by a third in 2021 · Kickstand">
+<meta property="og:description" content="Use HUD&#x27;s Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside bec">
+<meta property="og:url" content="https://kickstand.fyi/problems/hud-pit-2021-count-drop/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why HUD data seems to show homelessness falling by a third in 2021 · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why HUD data seems to show homelessness falling by a third in 2021 · Kickstand">
+<meta name="twitter:description" content="Use HUD&#x27;s Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside bec">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why HUD data seems to show homelessness falling by a third in 2021",
+  "description": "Use HUD's Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside because of COVID-19, so the total appears to fall 34.4% from 2020; the sheltered count fell 8.0%. This pack tested the 2007-2024 workbook from a copy on a private site, because HUD's site blocks plain downloads. HUD has since published 2025 data.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: People homeless, US and territories, January 2024 is 771,480 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: People homeless as reported, US and territories, January 2021 is 380,657 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Keep only rows whose CoC Number looks like AA-000 (allow a trailing \"a\" for MO-604a). In the state workbook keep two-letter codes only."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Look for neighbouring CoCs inside the same county before giving a county figure, and check the local agency's own county total. For Los Angeles County add the four CoCs."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the companion state workbook for state totals. Do not group CoC rows by the code prefix. Missouri and Kansas were the only states where the two disagreed in the 2020, 2021 and 2024 sheets."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Before a trend, list codes missing from any year and use the \"CoC Mergers\" sheet to add predecessors to the surviving code. Do not rely on its year column to pick the first merged sheet."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many people were homeless at any time in the year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This is a count on a single night. Use instead: HUD's AHAR Part 2, which gives estimates over a full year"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many homeless people are there in my city or county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rows are CoC areas, which can be smaller or larger than a county or cover most of a state. Use instead: The local CoC's own count report"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many children are doubled up with relatives or in motels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The count covers shelters, transitional housing, safe havens and places not meant for living. Use instead: School district homeless student counts under the McKinney-Vento Act (U.S. Department of Education)"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · HUD Point-in-Time (PIT) homeless counts by Continuum of Care</p>
+  <h1>Why HUD data seems to show homelessness falling by a third in 2021</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use HUD&#x27;s Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside because of COVID-19, so the total appears to fall 34.4% from 2020; the sheltered count fell 8.0%. This pack tested the 2007-2024 workbook from a copy on a private site, because HUD&#x27;s site blocks plain downloads. HUD has since published 2025 data.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/hud-pit/">Full hud-pit case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../hud-pit-2021-count-drop.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: People homeless, US and territories, January 2024 is 771,480 people.</li><li>Compare your total with the published one: People homeless as reported, US and territories, January 2021 is 380,657 people.</li><li>Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only.</li><li>Keep only rows whose CoC Number looks like AA-000 (allow a trailing &quot;a&quot; for MO-604a). In the state workbook keep two-letter codes only.</li><li>Look for neighbouring CoCs inside the same county before giving a county figure, and check the local agency&#x27;s own county total. For Los Angeles County add the four CoCs.</li><li>Use the companion state workbook for state totals. Do not group CoC rows by the code prefix. Missouri and Kansas were the only states where the two disagreed in the 2020, 2021 and 2024 sheets.</li><li>Before a trend, list codes missing from any year and use the &quot;CoC Mergers&quot; sheet to add predecessors to the surviving code. Do not rely on its year column to pick the first merged sheet.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2021.pdf">https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2021.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How many people were homeless at any time in the year?</h3><p>This is a count on a single night. Use instead: HUD&#x27;s AHAR Part 2, which gives estimates over a full year</p></div><div class="v2-faq__item"><h3>How many homeless people are there in my city or county?</h3><p>Rows are CoC areas, which can be smaller or larger than a county or cover most of a state. Use instead: The local CoC&#x27;s own count report</p></div><div class="v2-faq__item"><h3>How many children are doubled up with relatives or in motels?</h3><p>The count covers shelters, transitional housing, safe havens and places not meant for living. Use instead: School district homeless student counts under the McKinney-Vento Act (U.S. Department of Education)</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>HUD Point-in-Time (PIT) homeless counts by Continuum of Care</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

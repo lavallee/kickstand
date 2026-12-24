@@ -1,0 +1,34 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "12-month change, September 2026, percent (unrounded 3.738)",
+   "yours": 3.7,
+   "pack": 3.7
+  },
+  {
+   "what": "Counting back to August 2025, percent (unrounded 4.002)",
+   "yours": 4.0,
+   "pack": 4.0
+  },
+  {
+   "what": "CPI-W third-quarter average 2026",
+   "yours": 328.746,
+   "pack": 328.746
+  },
+  {
+   "what": "April 2026 inflation, BLS / reprint",
+   "yours": "3.8 / 2.9",
+   "pack": "3.8 / 2.9"
+  }
+ ],
+ "changes": [
+  "Note 02: \"typing error\" and \"misprint\" removed. It is now an apparent discrepancy between two sources, with the date of the table and the fact that the agency was not asked.",
+  "Note 01: four of the 25 series have no October 2025 row at all; added.",
+  "Start page changed: the bare API address returns HTTP 415 when opened, so the route now starts at a working example link."
+ ],
+ "open": [
+  "Hold note 02 off the public page, or ask California DIR first: the table can be corrected at any time."
+ ]
+}

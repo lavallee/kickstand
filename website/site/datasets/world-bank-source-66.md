@@ -3,7 +3,7 @@
 - **Dataset:** World Bank Logistics Performance Index (LPI) (`world-bank-source-66`)
 - **Publisher:** World Bank (https://lpi.worldbank.org/)
 - **Domain:** Global Trade
-- **Verified public items:** 12
+- **Cited notes:** 12 (2 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/world-bank-source-66/
 
 ## Direct answer
@@ -16,7 +16,7 @@ When fetching the World Bank Logistics Performance Index (LPI) from the World Ba
 - **Naive agent mistake:** An agent averages all non-null overall LPI scores in each edition without aligning economy codes (world-bank-source-66/overall-score-coverage-changes), comparing 160 economies in 2018 against 139 economies in 2023 and reporting the change in sample coverage as a change in average country performance.
 - **Editor's Receipt check:** The Editor's Receipt records sourceid=66, verifies that collected rows match the API total across all pages, reports each edition's non-null count (160 in 2018 vs. 139 in 2023), and confirms the comparison average is restricted to common economy codes.
 
-## Top verified traps
+## Top caveats
 
 ### Unqualified API pulls silently return the wrong World Bank database (`world-bank-source-66/explicit-source`)
 - **What happens:** The World Bank API requires a source ID query parameter to target a specific source, and WBGAPI defaults to database 2. An unqualified LPI request can silently return the World Development Indicators version with a different row count.

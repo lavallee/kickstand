@@ -1,0 +1,354 @@
+{
+ "slug": "census-saipe",
+ "title": "Small Area Income and Poverty Estimates (SAIPE)",
+ "publisher": "U.S. Census Bureau",
+ "home_url": "https://www.census.gov/programs-surveys/saipe.html",
+ "domain": "poverty and income",
+ "edition": "2025 estimates (released December 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.census.gov/data/datasets/2025/demo/saipe/2025-state-and-county.html",
+  "access": "open",
+  "steps": "For counties and states, take est25all.txt (or est25all.xls, which has column headings) from saipe/datasets/2025/2025-state-and-county/. For school districts, take ussd25.txt from saipe/datasets/2025/2025-school-districts/. est25us.txt has states only, and files such as est25-al.txt hold one state. The text files have no headings, so use the layout files under saipe/technical-documentation/file-layouts/.",
+  "breaks": "All files downloaded from www2.census.gov with a plain tool name and no key. The layout text gives state file names as est25_[STATE].txt, but the real names use a hyphen, as in est25-ak.txt. The 2024 district folder has a CSV (ussd24.csv); the 2025 folder had only TXT and XLS.",
+  "latest_check": "Look for the highest year in https://www2.census.gov/programs-surveys/saipe/datasets/. On 2026-12-24 it was 2025. State and county files were posted 2026-12-10; the national district files were posted again on 2026-12-15, so record your download date.",
+  "files": [
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+    "saved": "raw/packs/census-saipe/est25all.txt",
+    "sha256": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+    "bytes": 846940,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.txt",
+    "saved": "raw/packs/census-saipe/ussd25.txt",
+    "sha256": "f73ed8d83c6ab8868bf21e7868707d531b3681dfaf0eeb7f84fbd3e0080cfd13",
+    "bytes": 1731708,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.xls",
+    "saved": "raw/packs/census-saipe/ussd25.xls",
+    "sha256": "a4f507eade3e6d0fdaa6332b0bd6e0717ed3468c89b4d5a87ee70eb05c246037",
+    "bytes": 1859584,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24all.txt",
+    "saved": "raw/packs/census-saipe/est24all.txt",
+    "sha256": "f49df1828732ae06c2700d939fd77ced0d1a15ccc23621c67cc9c48680d344dc",
+    "bytes": 846940,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-state-and-county/est21all.txt",
+    "saved": "raw/packs/census-saipe/est21all.txt",
+    "sha256": "f72a5e3a3fb96e2a32dad955cce3c0575eee4e5aa26fabd0076b1f6fa8c22fb0",
+    "bytes": 846675,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/ussd24.txt",
+    "saved": "raw/packs/census-saipe/ussd24.txt",
+    "sha256": "c2dfef8866bd9e5b48654d181b2c7d9a73ad22ceb8d52fd443848928ada6f975",
+    "bytes": 1733292,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+    "saved": "raw/packs/census-saipe/acsdt1y2025-b17001.dat",
+    "sha256": "b7fa5700818ea97d979ca609f1a3a3ec16b05b45fc5235803e4abe7a0d9048b0",
+    "bytes": 4589997,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "saved": "raw/packs/census-saipe/co-est2025-alldata.csv",
+    "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+    "bytes": 2071735,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "County file: one row for the US, each state and each county, all in one file. District file: one row per school district.",
+  "keys": [
+   "State FIPS code",
+   "County FIPS code, or district ID"
+  ],
+  "rows": 3196,
+  "read_as": "The row count is for est25all.txt; ussd25.txt has 13,119 rows. Both are fixed-width with no header, so slice by the positions in the layout file, not by spaces. Read codes as text and pad the county code to three digits (it is written as 1, not 001). A period means no estimate: Kalawao County, Hawaii, has none. The columns for children under 5 are filled only for the US and states."
+ },
+ "answers": [
+  {
+   "question": "What is the poverty rate in my county, whatever its size?",
+   "use": "est25all.txt, positions 35-38 for the rate and 40-48 for its 90 percent interval."
+  },
+  {
+   "question": "What is median household income in a small county for a single year?",
+   "use": "est25all.txt, positions 134-139, with the interval in 141-153."
+  },
+  {
+   "question": "How many school-age children in my district are in poverty?",
+   "use": "ussd25.txt, positions 101-108, for children ages 5 to 17 living inside the district boundary."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "What is the poverty rate in my city, ZIP code or neighborhood?",
+   "why": "SAIPE covers only states, counties and school districts.",
+   "instead": "ACS 5-year table B17001"
+  },
+  {
+   "question": "How many students enrolled in my district or charter school are poor?",
+   "why": "Estimates count children living inside the boundary, whether or not they attend the district's schools.",
+   "instead": "NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty."
+  },
+  {
+   "question": "How does poverty differ by race or education in my county?",
+   "why": "The files have only age groups and median household income.",
+   "instead": "ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "People in poverty, US, 2025 (sum of 3,143 counties)",
+   "probe_key": "poor_sum_counties",
+   "computed": 39264179,
+   "published": 39264183,
+   "unit": "people",
+   "source": "s1",
+   "quote": "0100000US|333843162|25873|39264183|277365",
+   "difference": "Four lower than the ACS 1-year national figure, which is also the national row in the SAIPE file. We did not confirm the cause."
+  },
+  {
+   "what": "Highest county median household income, 2025 (Loudoun County, Virginia)",
+   "probe_key": "highest_county_income",
+   "computed": 191457,
+   "published": 191457,
+   "unit": "dollars",
+   "source": "s2",
+   "quote": "121,712 to 191,457",
+   "difference": "No difference. The map prints 191,457 as the top of its highest class; the county name comes from the data file."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "2025 ACS 1-year table B17001, poverty status",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+   "saved": "raw/packs/census-saipe/acsdt1y2025-b17001.dat",
+   "sha256": "b7fa5700818ea97d979ca609f1a3a3ec16b05b45fc5235803e4abe7a0d9048b0",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "SAIPE map: Median Household Income of the Total Population by County, 2025",
+   "url": "https://www2.census.gov/programs-surveys/saipe/visualizations/2026/2025-highlights/mp1_25.pdf",
+   "saved": "raw/packs/census-saipe/mp1_25.pdf",
+   "sha256": "a434ac3d53dc184654f80a5c63216c0e1ef5ffdbaa52c396b0f6386f9155c9f3",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "2010 - 2025 Overview of School District Estimates",
+   "url": "https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html",
+   "saved": "raw/packs/census-saipe/overview-school-district.html",
+   "sha256": "95371d49a0f9a8fa4f76eb3d26378e149cc922a97f4e22d3eace94e313933401",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Guidance for Making Year-to-Year Comparisons of SAIPE Estimates",
+   "url": "https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html",
+   "saved": "raw/packs/census-saipe/comparisons.html",
+   "sha256": "3ac148485997ba6730a10a5565169625dfad6fd8d7bbe733f67af82a565c9ffc",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "2025 SAIPE state and county file layout",
+   "url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt",
+   "saved": "raw/packs/census-saipe/est-layout25.txt",
+   "sha256": "0e1e1b5109a34b93163c8bfec073700a81d61d38618d11c4aa59cbee8258c021",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "Estimation Procedure Changes for the 2022 Estimates",
+   "url": "https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/estimation-changes/2022-change.html",
+   "saved": "raw/packs/census-saipe/change-2022.html",
+   "sha256": "a6223078a7016d7c4a7c5af55393acfb29eff65235a2a487bee98caec06effb2",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "General Cautions About Comparing Estimates",
+   "url": "https://www.census.gov/programs-surveys/saipe/guidance/cautions.html",
+   "saved": "raw/packs/census-saipe/cautions.html",
+   "sha256": "e9742a1d46eb1c2804c5cb2efca616ddc960d2c743fe972000ac8052396cf29d",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "title": "SAIPE FAQs",
+   "url": "https://www.census.gov/programs-surveys/saipe/about/faq.html",
+   "saved": "raw/packs/census-saipe/faq.html",
+   "sha256": "2eceee619abeaf57175d49e31c6cbadbe10d508c81307049b1ca57391cd51824",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "title": "2025 SAIPE school district file layout",
+   "url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt",
+   "saved": "raw/packs/census-saipe/sd-layout25.txt",
+   "sha256": "b8b35c208defb07703db63d465061daad3f48f9196c7214189071c6ddb879162",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "census-saipe-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "School districts overlap. Where an area has separate elementary and high school districts, each district's total population includes the same residents. Children ages 5 to 17 are divided between the districts, but total population is not.",
+   "action": "Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.",
+   "consequence": "Per-person rates built from summed district population come out too low, most of all in Montana, Illinois, Arizona and California.",
+   "source": "s3",
+   "quote": "Some states have areas with separate \"elementary\" and \"secondary\" school districts, each exclusively responsible for providing education in some grades in their shared territory.",
+   "tested": {
+    "wrong_key": "district_pop_sum",
+    "wrong": 364164425,
+    "right_key": "us_pop_2025",
+    "right": 341784857,
+    "unit": "people",
+    "says": "Sum total population over all school districts and the US has 364,164,425 people; the 2025 population estimate is 341,784,857."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-saipe-02",
+   "family": "statistics-and-safety",
+   "issue_type": "sampling-and-modeled-uncertainty",
+   "observation": "County estimates come from a statistical model and carry 90 percent intervals. One-year changes are usually smaller than those intervals.",
+   "action": "Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.",
+   "consequence": "Most \"poverty rose in this county\" claims based only on the two point estimates cannot be supported.",
+   "source": "s4",
+   "quote": "If the MOE for the difference is larger than the calculated difference between the two point estimates, then the comparison is inconclusive as to whether or not there is a statistically significant difference.",
+   "tested": {
+    "wrong_key": "counties_rate_up",
+    "wrong": 1207,
+    "right_key": "counties_rate_up_beyond_moe",
+    "right": 31,
+    "unit": "counties",
+    "says": "Compare the 2024 and 2025 rates directly and poverty rose in 1,207 counties; in only 31 was the rise larger than the combined margin of error. The other rises are inconclusive, not disproved."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-saipe-03",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The file named \"all\" holds the national row, 51 state rows and 3,144 county rows together, and has no column that names the level.",
+   "action": "Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.",
+   "consequence": "A plain sum counts every person in poverty three times.",
+   "source": "s5",
+   "quote": "FIPS county code ( 0 for US or state level records)",
+   "tested": {
+    "wrong_key": "poor_sum_all_rows",
+    "wrong": 117792548,
+    "right_key": "us_poor",
+    "right": 39264183,
+    "unit": "people",
+    "says": "Sum the poverty column over the whole file and you get 117,792,548 people; the national figure is 39,264,183."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "census-saipe-04",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "The two versions of the 2025 national district file differ. The spreadsheet ends with a row for Puerto Rico, and the text file has no such row. The layout file does not mention it.",
+   "action": "Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.",
+   "consequence": "Totals from the two formats differ by 166,397 children, and the spreadsheet total does not match the national SAIPE figure.",
+   "source": "s9",
+   "quote": "There is one file for each of the states, the District of Columbia, and the entire United States.",
+   "tested": {
+    "wrong_key": "xls_district_poor_sum",
+    "wrong": 7614241,
+    "right_key": "us_poor517",
+    "right": 7448175,
+    "unit": "children ages 5 to 17",
+    "says": "Sum the spreadsheet and 7,614,241 school-age children are in poverty; the national SAIPE figure for the 50 states and DC is 7,448,175."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-saipe-05",
+   "family": "geography-and-joins",
+   "issue_type": "boundary-and-code-changes",
+   "observation": "Connecticut changed from eight counties to nine planning regions with the 2022 estimates. No Connecticut code in the 2021 file appears in the 2025 file.",
+   "action": "For trends that cross 2022, show Connecticut as a state only, or start in 2022.",
+   "consequence": "Joining years on county code drops Connecticut without a warning.",
+   "source": "s6",
+   "quote": "For the 2022 period, multiple substantial changes occurred in Connecticut.",
+   "tested": {
+    "wrong_key": "poor_2025_after_join_to_2021_counties",
+    "wrong": 38933937,
+    "right_key": "poor_sum_counties",
+    "right": 39264179,
+    "unit": "people",
+    "says": "Keep only counties that match the 2021 file and 38,933,937 people are in poverty in 2025; all counties together have 39,264,179."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-saipe-06",
+   "family": "statistics-and-safety",
+   "issue_type": "sampling-and-modeled-uncertainty",
+   "observation": "District files have no intervals, and the Census Bureau offers no way to test change between years. In districts of up to 2,500 people, the typical 2024 to 2025 change in the number of poor children was 22 percent, up or down.",
+   "action": "Do not report a one-year change for a single district as a trend. For level estimates, the Census Bureau's guidance page gives typical errors by district size, but they come from the 2009 method.",
+   "consequence": "Estimation error, or an updated district boundary, can look like a surge or a drop in child poverty.",
+   "source": "s7",
+   "quote": "currently no methods are available for comparing school district estimates across different years.",
+   "support": "partial"
+  },
+  {
+   "id": "census-saipe-07",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Dividing the district file's poor children by its children ages 5 to 17 does not give the official rate. The top counts only children related to the householder; the bottom counts all children.",
+   "action": "Call the result a ratio or share, and use the county file when a published rate is needed. Nationally the gap is small.",
+   "consequence": "The ratio does not match published SAIPE rates, so readers who check it will find a different number.",
+   "source": "s3",
+   "quote": "A true poverty \"rate\" for children cannot be determined from these figures, because the numerator and denominator refer to slightly different universes.",
+   "tested": {
+    "wrong_key": "us_district_ratio_pct",
+    "wrong": 13.9,
+    "right_key": "us_rate517",
+    "right": 14.2,
+    "unit": "percent",
+    "says": "Divide the district columns and the national figure is 13.9 percent; the published rate is 14.2 percent."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "census-saipe-08",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "District figures count children who live inside the boundary, including those in private school or not enrolled. They leave out children who attend from elsewhere.",
+   "action": "Do not divide by enrollment or compare directly with free-lunch counts. Keep both the top and the bottom of any rate from SAIPE.",
+   "consequence": "A district with many transfer, charter or private school students can have a different poverty level from the one seen in its classrooms.",
+   "source": "s8",
+   "quote": "This estimate excludes children who live outside the district but attend schools within your district boundaries since all children are counted in the district in which they reside.",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "The national SAIPE figures equal the ACS 1-year figures exactly in 2025, so the first check confirms the county file adds up but is not independent evidence about poverty.",
+  "The Census Bureau publishes a list of significant county changes for 2007 to 2025 only; the 31 counties here come from its approximate method and were not matched to an official one-year list.",
+  "How district IDs match NCES district codes was not tested.",
+  "What changed when the district files were posted again on 2026-12-15 is not known."
+ ]
+}

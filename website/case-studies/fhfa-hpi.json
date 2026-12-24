@@ -1,0 +1,83 @@
+{
+  "slug": "fhfa-hpi",
+  "headline": "FHFA House Price Index: one file holds several indexes that disagree",
+  "problem_slug": "fhfa-hpi-metro-area-different-answers",
+  "problem_title": "Why the FHFA House Price Index gives different answers for the same metro area",
+  "direct_answer": "Use hpi_master.csv and filter to the traditional, purchase-only index before anything else. The master file splits 13 large metro areas into divisions, and its only Washington row covers one division: prices there fell 4.90% in the year to 2026Q3, while the whole metro area fell 1.63%. For those 13 areas take the whole-metro figure from hpi_po_multid_metro.xlsx, and name the index you used.",
+  "who_uses_it": "Reporters, housing analysts and local officials tracking home price changes by state or metro area.",
+  "top_traps": [
+    {
+      "id": "fhfa-hpi-03",
+      "title": "Large metro areas appear only as divisions in the master file",
+      "what_happens": "Report the only Washington row in the master file and \"the Washington metro\" fell 4.90%; the whole metro area (47900, in the side file) fell 1.63%.",
+      "what_to_do": "For a whole-metro figure in those 13 areas take hpi_po_multid_metro.xlsx (or the _at_ or _exp_ version). Do not relabel a division as the metro area, and do not average divisions.",
+      "source_url": "https://www.fhfa.gov/faqs/hpi",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhfa-hpi-01",
+      "title": "Monthly and quarterly rows share one period column",
+      "what_happens": "Take period 3 of 2026 from the monthly rows and you get 2.03% (March); the third-quarter change is 2.52%, the figure FHFA published.",
+      "what_to_do": "Always filter `frequency` before `period`. For \"Q3\" use frequency = quarterly and period = 3.",
+      "source_url": "https://www.fhfa.gov/document/d/hpi/hpi_dictionary.xlsx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhfa-hpi-02",
+      "title": "Purchase-only and all-transactions indexes can disagree",
+      "what_happens": "Use the all-transactions rows for Washington, DC-MD and prices fell 1.36%; the purchase-only index FHFA headlines shows a 4.90% fall.",
+      "what_to_do": "Use hpi_type = traditional, hpi_flavor = purchase-only and `index_sa` to match FHFA headlines. Purchase-only covers only 100 metro areas and divisions; elsewhere use all-transactions or expanded-data and name the index you used.",
+      "source_url": "https://www.fhfa.gov/faqs/hpi",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhfa-hpi-04",
+      "title": "The indexes start from different base dates",
+      "what_happens": "Set the raw all-transactions level of 723.22 beside purchase-only at 442.19 and it looks 64% higher; put on the same 1991Q1 base it is 431.23, slightly lower.",
+      "what_to_do": "Before comparing two series, divide each by its own value in a shared quarter. Do not subtract or chart raw levels together.",
+      "source_url": "https://www.fhfa.gov/document/d/hpi/hpi_specifications.xlsx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fhfa-hpi-06",
+      "title": "Unadjusted quarterly changes include the spring season",
+      "what_happens": "Use index_nsa and US prices rose 2.06% in one quarter; seasonally adjusted they rose 0.37%.",
+      "what_to_do": "Use `index_sa` for quarter-to-quarter or month-to-month changes. If only `index_nsa` exists, compare with the same quarter a year earlier.",
+      "source_url": "https://www.fhfa.gov/faqs/hpi",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How much have home prices changed in my metro area over the past year?",
+    "naive_agent_mistake": "Report the only Washington row in the master file and \"the Washington metro\" fell 4.90%; the whole metro area (47900, in the side file) fell 1.63%.",
+    "receipt_check": "For a whole-metro figure in those 13 areas take hpi_po_multid_metro.xlsx (or the _at_ or _exp_ version). Do not relabel a division as the metro area, and do not average divisions."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: US house price change, 2025Q3 to 2026Q3, purchase-only, seasonally adjusted is 2.52 percent.",
+    "Compare your total with the published one: States with higher prices than a year earlier, 2026Q3 is 48 states.",
+    "For a whole-metro figure in those 13 areas take hpi_po_multid_metro.xlsx (or the _at_ or _exp_ version). Do not relabel a division as the metro area, and do not average divisions.",
+    "Always filter `frequency` before `period`. For \"Q3\" use frequency = quarterly and period = 3.",
+    "Use hpi_type = traditional, hpi_flavor = purchase-only and `index_sa` to match FHFA headlines. Purchase-only covers only 100 metro areas and divisions; elsewhere use all-transactions or expanded-data and name the index you used.",
+    "Before comparing two series, divide each by its own value in a shared quarter. Do not subtract or chart raw levels together.",
+    "Use `index_sa` for quarter-to-quarter or month-to-month changes. If only `index_nsa` exists, compare with the same quarter a year earlier."
+  ],
+  "faqs": [
+    {
+      "q": "What does a typical house cost here?",
+      "a": "The file holds index levels, not dollars, and levels depend on the base date. Use instead: Census American Community Survey median home value, or local sales records"
+    },
+    {
+      "q": "How have prices changed in my county, ZIP code or tract?",
+      "a": "The master file stops at metro areas. Use instead: FHFA's annual developmental files (hpi_at_county.xlsx, hpi_at_zip5.xlsx, hpi_at_tract.csv), which use all-transactions data"
+    },
+    {
+      "q": "Have homes become more expensive after inflation?",
+      "a": "The index is in nominal terms. Use instead: Divide by a consumer price index; FHFA suggests CPI All Items Less Shelter (CUUR0000SA0L2)"
+    }
+  ]
+}

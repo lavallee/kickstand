@@ -36,7 +36,7 @@
     ],
     "gains_and_losses": "+11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms.",
     "caveat": "Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).",
-    "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls."
+    "takeaway": "On gpt-6.1-sol, with its notes placed in the workspace, Kickstand raised defensible answers from 12 to 18 of 24 plain-language prompts and from 18 to 21 of 24 named-source prompts, with no false alarms on controls. Two newer models tested later showed no measurable accuracy gain on the same cases."
   },
   "w13_receipt_v2": {
     "title": "Show-your-work summary evaluation — Blinded flaw detection",

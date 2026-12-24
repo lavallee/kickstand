@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why my count of poor bridges is lower than the National Bridge Inventory total · Kickstand</title>
+<meta name="description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
+<link rel="canonical" href="https://kickstand.fyi/problems/fhwa-nbi-poor-bridge-count-culverts/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/fhwa-nbi-poor-bridge-count-culverts.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why my count of poor bridges is lower than the National Bridge Inventory total · Kickstand">
+<meta property="og:description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
+<meta property="og:url" content="https://kickstand.fyi/problems/fhwa-nbi-poor-bridge-count-culverts/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why my count of poor bridges is lower than the National Bridge Inventory total · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why my count of poor bridges is lower than the National Bridge Inventory total · Kickstand">
+<meta name="twitter:description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why my count of poor bridges is lower than the National Bridge Inventory total",
+  "description": "Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration's site did not open for our tool. Poor does not mean closed or unsafe to cross.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Bridges in the national inventory is 624,193 bridges."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join 'poor' counts to older 'structurally deficient' counts as one series."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter on OWNER_022 before holding a state agency responsible."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this bridge safe to cross, or about to collapse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'Poor' is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction. Use instead: The owner's latest inspection report"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many footbridges, rail bridges or short culverts need repair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every row in this file carries a highway and meets the 20-foot minimum. Use instead: The local public works, parks or railroad owner"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bridges got worse in the last year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One edition is one snapshot, and most bridges are not inspected every year. Use instead: Several yearly NBI editions matched on state and structure number, or FHWA's InfoBridge"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · National Bridge Inventory (NBI)</p>
+  <h1>Why my count of poor bridges is lower than the National Bridge Inventory total</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration&#x27;s site did not open for our tool. Poor does not mean closed or unsafe to cross.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/fhwa-nbi/">Full fhwa-nbi case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../fhwa-nbi-poor-bridge-count-culverts.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Bridges in the national inventory is 624,193 bridges.</li><li>Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.</li><li>For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join &#x27;poor&#x27; counts to older &#x27;structurally deficient&#x27; counts as one series.</li><li>Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.</li><li>Filter on OWNER_022 before holding a state agency responsible.</li><li>Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409">https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is this bridge safe to cross, or about to collapse?</h3><p>&#x27;Poor&#x27; is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction. Use instead: The owner&#x27;s latest inspection report</p></div><div class="v2-faq__item"><h3>How many footbridges, rail bridges or short culverts need repair?</h3><p>Every row in this file carries a highway and meets the 20-foot minimum. Use instead: The local public works, parks or railroad owner</p></div><div class="v2-faq__item"><h3>How many bridges got worse in the last year?</h3><p>One edition is one snapshot, and most bridges are not inspected every year. Use instead: Several yearly NBI editions matched on state and structure number, or FHWA&#x27;s InfoBridge</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>National Bridge Inventory (NBI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

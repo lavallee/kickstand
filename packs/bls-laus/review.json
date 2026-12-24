@@ -1,0 +1,34 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "LA County unemployed, change Oct to Nov 2026, unadjusted / adjusted",
+   "yours": "13000 / -1500",
+   "pack": "13000 / -1500"
+  },
+  {
+   "what": "California counties, unemployed, Oct 2026, unadjusted rows",
+   "yours": 958920,
+   "pack": 958920
+  },
+  {
+   "what": "LA County rate change, Sept 2025 to Sept 2026, points",
+   "yours": -1.4,
+   "pack": -1.4
+  },
+  {
+   "what": "Alameda 2025 annual unemployed, mean of 11 months (rounded)",
+   "yours": 40673,
+   "pack": 40700
+  }
+ ],
+ "changes": [
+  "Start page changed: the bare API address returns HTTP 415 when opened, so the route now starts at a working example link.",
+  "Note 01: \"opposite stories\" overstated a rate that rose against one that stayed flat; now \"different\", and marked preliminary.",
+  "Note 07: 0% is described as rounding or estimation, not \"too small to measure\"."
+ ],
+ "open": [
+  "Every whole-file test uses California."
+ ]
+}

@@ -83,7 +83,7 @@ def main() -> int:
     for path in sorted((ROOT / "packs").glob("*/pack.json")):
         p, page = load(path), load(path.parent / "page.json")
         sources = {s["id"]: s for s in p["sources"]}
-        notes = [site_note(n, p, sources) for n in p["notes"]]
+        notes = [site_note(n, p, sources) for n in p["notes"] if not n.get("hold")]
         corpus[p["slug"]] = {
             "slug": p["slug"], "title": p["title"], "publisher": p["publisher"], "domain": p["domain"],
             "home_url": p["home_url"], "count": len(notes), "items": notes,

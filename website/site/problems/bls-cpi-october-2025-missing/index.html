@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why my 12-month CPI inflation rate does not match the published one · Kickstand</title>
+<meta name="description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
+<link rel="canonical" href="https://kickstand.fyi/problems/bls-cpi-october-2025-missing/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/bls-cpi-october-2025-missing.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why my 12-month CPI inflation rate does not match the published one · Kickstand">
+<meta property="og:description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
+<meta property="og:url" content="https://kickstand.fyi/problems/bls-cpi-october-2025-missing/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why my 12-month CPI inflation rate does not match the published one · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why my 12-month CPI inflation rate does not match the published one · Kickstand">
+<meta name="twitter:description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why my 12-month CPI inflation rate does not match the published one",
+  "description": "Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: CPI-W average for July to September 2026, as used by Social Security is 328.746 index, 1982-84=100."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026 is 326.785 index, 1982-84=100."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Divide the later value by the earlier one and subtract 1. Write \"percent\" only for that result."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Diego more expensive than New York?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each area's index shows change since its own base period, not its price level. Use instead: Bureau of Economic Analysis Regional Price Parities"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a dozen eggs cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An index value is not a dollar price. Use instead: BLS average price series (IDs starting with AP)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is inflation in my county or small city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only. Use instead: The CPI for your census region or division, labeled as such"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Consumer Price Index (CPI)</p>
+  <h1>Why my 12-month CPI inflation rate does not match the published one</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/bls-cpi/">Full bls-cpi case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../bls-cpi-october-2025-missing.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: CPI-W average for July to September 2026, as used by Social Security is 328.746 index, 1982-84=100.</li><li>Compare your total with the published one: CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026 is 326.785 index, 1982-84=100.</li><li>Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.</li><li>Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.</li><li>Divide the later value by the earlier one and subtract 1. Write &quot;percent&quot; only for that result.</li><li>Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.</li><li>Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm">https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is San Diego more expensive than New York?</h3><p>Each area&#x27;s index shows change since its own base period, not its price level. Use instead: Bureau of Economic Analysis Regional Price Parities</p></div><div class="v2-faq__item"><h3>What does a dozen eggs cost?</h3><p>An index value is not a dollar price. Use instead: BLS average price series (IDs starting with AP)</p></div><div class="v2-faq__item"><h3>What is inflation in my county or small city?</h3><p>BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only. Use instead: The CPI for your census region or division, labeled as such</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Consumer Price Index (CPI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

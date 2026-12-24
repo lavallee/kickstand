@@ -3,7 +3,7 @@
 - **Dataset:** FFIEC Home Mortgage Disclosure Act (HMDA) (`hmda`)
 - **Publisher:** Consumer Financial Protection Bureau / FFIEC (https://ffiec.cfpb.gov/)
 - **Domain:** Housing & Lending
-- **Verified public items:** 31
+- **Cited notes:** 31
 - **Canonical URL:** https://kickstand.fyi/datasets/hmda/
 
 ## Direct answer
@@ -16,7 +16,7 @@ Public Home Mortgage Disclosure Act (HMDA) loan-level files published by the Con
 - **Naive agent mistake:** An unguided agent groups public HMDA rows by applicant income and race, finds a higher denial rate for one group, and concludes that equally qualified borrowers faced unequal underwriting decisions—missing that public HMDA files exclude the credit score used in the decision (hmda-08).
 - **Editor's Receipt check:** Editor's Receipt notes that Consumer Financial Protection Bureau / FFIEC public HMDA files exclude the credit score used in the lending decision (hmda-08), so a public-only model cannot directly control for credit score and any published disparity must disclose that omitted predictor.
 
-## Top verified traps
+## Top caveats
 
 ### Credit scores are excluded from public files (`hmda-08`)
 - **What happens:** The public HMDA file omits the credit score used in the lending decision. As a result, a public-only model cannot directly control for that score when comparing approval or denial rates.

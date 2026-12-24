@@ -3,7 +3,7 @@
 - **Dataset:** Social Capital Atlas (Opportunity Insights) (`social-capital-atlas`)
 - **Publisher:** Opportunity Insights (https://socialcapital.org/)
 - **Domain:** Economic Mobility
-- **Verified public items:** 9
+- **Cited notes:** 9 (1 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/social-capital-atlas/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the Social Capital Atlas published by Opportunity Insights, the economic conn
 - **Naive agent mistake:** Reads ec_zip directly as a 0–1 proportion, doubling the implied high-SES friend share (social-capital-atlas/ec-scale), while joining unpadded ZIP codes that drop areas with leading zeros (social-capital-atlas/zcta-key) and describing the result as all residents rather than the May 28, 2022 Facebook user sample (social-capital-atlas/analysis-population).
 - **Editor's Receipt check:** Editor's Receipt confirms ec_zip is either kept on its published 2x scale alongside ec_se_zip or divided by two with the privacy-noise caveat noted, reports five-character text ZIP/ZCTA join coverage, and states the May 28, 2022 Facebook user sample eligibility.
 
-## Top verified traps
+## Top caveats
 
 ### Economic connectedness (ec_zip) is scaled to twice the underlying friend share (`social-capital-atlas/ec-scale`)
 - **What happens:** ec_zip averages twice the high-SES friend share across low-SES people in a ZIP area. Reading the published value as an unscaled 0–1 proportion doubles the implied share.

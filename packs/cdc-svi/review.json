@@ -1,0 +1,36 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Texas tracts at 0.75 or higher, US file against Texas file",
+   "yours": "2,642 and 1,708",
+   "pack": "2,642 and 1,708"
+  },
+  {
+   "what": "Tracts at or below 0.25, with and without -999 rows",
+   "yours": "21,619 and 20,841",
+   "pack": "21,619 and 20,841"
+  },
+  {
+   "what": "Counties whose poverty rank rose, and whose poverty share rose, 2020 to 2022",
+   "yours": "1,526 and 1,100 of 3,135",
+   "pack": "1,526 and 1,100 of 3,135"
+  },
+  {
+   "what": "People, and people below 150% of poverty, in top-quarter tracts",
+   "yours": "81,426,204 and 28,549,337",
+   "pack": "81,426,204 and 28,549,337"
+  }
+ ],
+ "changes": [
+  "Both check figures now say they are weak checks: population is SVI's own input, and the tract count is CDC describing its own file.",
+  "Note 08: replaced a quote cut off mid-sentence ('not included in the U.S.') with the FAQ sentence that covers all the territories.",
+  "Note 06: reworded the test so 81.4 million is a count of residents often misdescribed, not a straw-man claim.",
+  "Note 09: consequence limited to the 2020 and 2000 editions; the 2022 correction did not change ranks."
+ ],
+ "open": [
+  "No independent check of the ranks exists in this pack; they were not recalculated.",
+  "Whether the 2022 US tract file includes the December 2024 MP_CROWD correction is still unknown."
+ ]
+}

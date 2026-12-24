@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is the Open Payments total higher than what doctors were paid? · Kickstand</title>
+<meta name="description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
+<link rel="canonical" href="https://kickstand.fyi/problems/cms-open-payments-total-is-not-all-doctors/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/cms-open-payments-total-is-not-all-doctors.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why is the Open Payments total higher than what doctors were paid? · Kickstand">
+<meta property="og:description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
+<meta property="og:url" content="https://kickstand.fyi/problems/cms-open-payments-total-is-not-all-doctors/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why is the Open Payments total higher than what doctors were paid? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why is the Open Payments total higher than what doctors were paid? · Kickstand">
+<meta name="twitter:description" content="Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, b">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why is the Open Payments total higher than what doctors were paid?",
+  "description": "Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Companies making payments, all three files, program year 2025 is 1,833 companies."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators) is 667,898 physicians."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter Covered_Recipient_Type before writing 'paid to doctors'. Report teaching hospitals separately, and check whether one payment drives a change between years."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For money paid, add the general and research files only. Report ownership separately as the value of interests held."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "A drug's total can be given as 'payments that mention it'. Do not add drug totals together; for a group of drugs, count each Record_ID once."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Did the payments change what this doctor prescribes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper. Use instead: Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is this doctor's total income from industry?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years. Use instead: No public total exists; use the doctor's own journal or employer disclosures alongside this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did companies pay registered nurses, pharmacists or patient groups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only. Use instead: IRS Form 990 filings for nonprofit groups; there is no national file for the others."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · CMS Open Payments (industry payments to doctors and teaching hospitals)</p>
+  <h1>Why is the Open Payments total higher than what doctors were paid?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/cms-open-payments/">Full cms-open-payments case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../cms-open-payments-total-is-not-all-doctors.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Companies making payments, all three files, program year 2025 is 1,833 companies.</li><li>Compare your total with the published one: Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators) is 667,898 physicians.</li><li>Filter Covered_Recipient_Type before writing &#x27;paid to doctors&#x27;. Report teaching hospitals separately, and check whether one payment drives a change between years.</li><li>Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.</li><li>For money paid, add the general and research files only. Report ownership separately as the value of interests held.</li><li>Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.</li><li>A drug&#x27;s total can be given as &#x27;payments that mention it&#x27;. Do not add drug totals together; for a group of drugs, count each Record_ID once.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip">https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Did the payments change what this doctor prescribes?</h3><p>The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper. Use instead: Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause.</p></div><div class="v2-faq__item"><h3>What is this doctor&#x27;s total income from industry?</h3><p>Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years. Use instead: No public total exists; use the doctor&#x27;s own journal or employer disclosures alongside this.</p></div><div class="v2-faq__item"><h3>How much did companies pay registered nurses, pharmacists or patient groups?</h3><p>Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only. Use instead: IRS Form 990 filings for nonprofit groups; there is no national file for the others.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>CMS Open Payments (industry payments to doctors and teaching hospitals)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "People homeless, January 2024",
+   "yours": 771480,
+   "pack": 771480
+  },
+  {
+   "what": "Change 2020 to 2021, overall, percent",
+   "yours": -34.4,
+   "pack": -34.4
+  },
+  {
+   "what": "Change 2020 to 2021, sheltered, percent",
+   "yours": -8.0,
+   "pack": -8.0
+  },
+  {
+   "what": "Kansas 2024, state workbook against KS- rows",
+   "yours": "2793 / 2567",
+   "pack": "2793 / 2567"
+  },
+  {
+   "what": "White count, 2023 to 2024",
+   "yours": -46696,
+   "pack": "about -47,000"
+  }
+ ],
+ "changes": [
+  "Mirror check widened from four CoC sheets to all 18 sheets of both workbooks: no value differs from the .xlsb copies already in the workspace. The mirror's 2024 state sheet has one extra column, Overall - Other Gender. The pack text now says this.",
+  "Source s1 title and route steps now say the workbook is a copy on a site that is not HUD.",
+  "Note 01: the test sentence now says why the overall figure fell.",
+  "Note 06: \"nobody counted\" was wrong, because sheltered people were counted; reworded.",
+  "Note 07: said that the Middle Eastern or North African column is new in 2024."
+ ],
+ "open": [
+  "The 2024 workbooks were not fetched from HUD in this work; keep the mirror disclosure on the public page.",
+  "The pack covers 2024 while HUD has 2025 data. Refresh when a person can download the 2025 workbook in a browser.",
+  "The 27-person gap in 2021 and the 4-person gap for Los Angeles County are unexplained."
+ ]
+}

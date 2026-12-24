@@ -7,10 +7,19 @@
 <meta name="description" content="The Kickstand v1 civic-data issue taxonomy: 7 plain-English families, 25 diagnostic issue types, 4 positive-guidance types, and the minimal cited JSON record schema.">
 <link rel="canonical" href="https://kickstand.fyi/format.html">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/format.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="Kickstand v1 Taxonomy &amp; Record Format · 7 Families, 25 Issue Types">
 <meta property="og:description" content="The Kickstand v1 civic-data issue taxonomy: 7 plain-English families, 25 diagnostic issue types, 4 positive-guidance types, and the minimal cited JSON record schema.">
 <meta property="og:url" content="https://kickstand.fyi/format.html">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kickstand v1 Taxonomy &amp; Record Format · 7 Families, 25 Issue Types — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kickstand v1 Taxonomy &amp; Record Format · 7 Families, 25 Issue Types">
+<meta name="twitter:description" content="The Kickstand v1 civic-data issue taxonomy: 7 plain-English families, 25 diagnostic issue types, 4 positive-guidance types, and the minimal cited JSON record schema.">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
@@ -18,7 +27,20 @@
 <link rel="stylesheet" href="lib/artoo-kit/components.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="v2.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Kickstand v1 Taxonomy & Record Format · 7 Families, 25 Issue Types",
+  "description": "The Kickstand v1 civic-data issue taxonomy: 7 plain-English families, 25 diagnostic issue types, 4 positive-guidance types, and the minimal cited JSON record schema.",
+  "url": "https://kickstand.fyi/format.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Kickstand",
+    "url": "https://kickstand.fyi/"
+  }
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
@@ -32,10 +54,10 @@
 <header class="v2-hero"><div class="v2-wrap">
   <p class="v2-eyebrow">Kickstand v1 Taxonomy &amp; Record Spec</p>
   <h1>25 civic-data issue types across 7 plain-English families.</h1>
-  <p class="v2-lead">Grounded in the Quartz Guide to Bad Data, ProPublica’s Data Bulletproofing norms, statistical methodology, and 397 cited notes across 18 public datasets. Every record carries a diagnostic <code>family</code>, a specific <code>issue_type</code>, an official <code>source_url</code>, and a retrieval date.</p>
+  <p class="v2-lead">Grounded in the Quartz Guide to Bad Data, ProPublica’s Data Bulletproofing norms, statistical methodology, and 626 cited notes across 44 public datasets. Every record carries a diagnostic <code>family</code>, a specific <code>issue_type</code>, an official <code>source_url</code>, and a retrieval date.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="contribute/">Contribute a cited note</a>
-    <a class="v2-link-quiet" href="datasets/">Browse 18 datasets</a>
+    <a class="v2-link-quiet" href="datasets/">Browse 44 datasets</a>
     <a class="v2-link-quiet" href="format.md">Plain Markdown (.md)</a>
   </div>
 </div></header>
@@ -133,13 +155,16 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="how-it-works/">How it works</a> ·
       <a href="datasets/">Dataset map</a> ·
+      <a href="consolidators/">Trusted consolidators</a> ·
+      <a href="problems/">Problem guides</a> ·
       <a href="contribute/">Contribute</a> ·
       <a href="format.html">Format spec</a> ·
+      <a href="privacy/">Privacy</a> ·
       <a href="llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>

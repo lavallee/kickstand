@@ -1,0 +1,3044 @@
+[
+  {
+    "slug": "acs-1year",
+    "edition": "2025 1-year estimates (summary files posted 2026-10-29)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per geographic area, and one file per table. Estimates are in columns ending _E001, _E002 and so on; margins of error (90 percent) are in matching _M columns.",
+      "keys": [
+        "GEO_ID"
+      ],
+      "rows": 8200,
+      "read_as": "The row count is for B01003; some tables have fewer rows. Files are pipe-delimited with one header row. Read GEO_ID as text. Large negative numbers are codes, not data: -555555555 in a margin column means the estimate is controlled and the margin can be treated as zero, and -666666666 in an estimate means too few sample cases. A median household income of 250001 means $250,000 or more."
+    },
+    "answers": [
+      {
+        "question": "What was median household income in my large county or city last year?",
+        "use": "acsdt1y2025-b19013.dat, B19013_E001 and B19013_M001, for GEO_ID 0500000US plus the county code or 1600000US plus the place code."
+      },
+      {
+        "question": "What share of people in my state are in poverty?",
+        "use": "acsdt1y2025-b17001.dat, B17001_E002 divided by B17001_E001, for GEO_ID 0400000US plus the state code."
+      },
+      {
+        "question": "Which large counties changed since last year?",
+        "use": "The same table from the 2025 and 2024 1YRData folders, counting only differences larger than the combined margin of error."
+      },
+      {
+        "question": "What share of adults have a bachelor's degree or higher in 2025?",
+        "use": "acsdt1y2025-b15003.dat, B15003_E020 through B15003_E023 divided by B15003_E001. These column numbers are for 2025 only."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How does every county in my state compare?",
+        "why": "Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14.",
+        "instead": "ACS 5-year estimates; for county poverty and median income in a single year, SAIPE"
+      },
+      {
+        "question": "What is the official population of my city or county?",
+        "why": "The ACS is adjusted to match the population estimates and is meant for shares, averages and medians.",
+        "instead": "Census Population Estimates Program"
+      },
+      {
+        "question": "What happened in my county in 2020?",
+        "why": "No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC.",
+        "instead": "ACS 2016-2020 5-year estimates, described as a five-year average"
+      }
+    ],
+    "unknowns": [
+      "The health insurance and occupation tables were not opened, so the size of those two breaks was not measured.",
+      "The 1-year Supplemental Estimates were not downloaded.",
+      "The 2025 significance count uses the standard approximate formula and is in dollars not adjusted for inflation.",
+      "The release rules document used for the 5 percent rule predates the 2025 changes; user note 2026-06 says the 65,000 threshold is unchanged but does not mention the 5 percent rule. The seven counties found in the file are consistent with it.",
+      "The first two check figures come from other tables of the same survey. They confirm the columns were read correctly, not that the estimates are accurate."
+    ],
+    "route": {
+      "start_page": "https://www.census.gov/programs-surveys/acs/data/summary-file.html",
+      "access": "open",
+      "steps": "Open acs/summary_file/2025/table-based-SF/data/1YRData/ on www2.census.gov and take the single file for your table, such as acsdt1y2025-b19013.dat for median household income. Get column meanings from ACS20251YR_Table_Shells.txt and place names from Geos20251YR.txt in the documentation folder. Do not take files from 5YRData (names start acsdt5y), and do not download 1YRData.zip (519 MB) unless you need every table.",
+      "breaks": "All files downloaded from www2.census.gov with a plain tool name and no key. The Census API was not used because it needs a key. The file listing holds only B and C tables; the 1-year Supplemental Estimates (K tables, areas of 20,000 or more) are not there. The 2020 experimental tables are Excel files in a separate folder, acs/experimental/2020/data/.",
+      "latest_check": "The highest year folder under https://www2.census.gov/programs-surveys/acs/summary_file/ that contains 1YRData is the newest. On 2026-12-24 that was 2025, and the 2025 folder had no 5-year data yet. These are final estimates, but check the errata page: note 153 affects 2025 occupation tables.",
+      "files": [
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b01003.dat",
+          "sha256": "e069f662055361efed54caed3541942dd14eaa4eaa1f72598eca2daa2258101a",
+          "bytes": 242468,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b15003.dat",
+          "sha256": "94d9ebf2e30d56278c81fe4d62cc30473c3be9e61a9b93bcba12ece068416480",
+          "bytes": 1786808,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+          "sha256": "b7fa5700818ea97d979ca609f1a3a3ec16b05b45fc5235803e4abe7a0d9048b0",
+          "bytes": 4589997,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat",
+          "sha256": "02ec6db775bb5781868cca68526f2adf2081ef611c5b5f52efa8105facc9f403",
+          "bytes": 226482,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b15003.dat",
+          "sha256": "0c933281d2c2e673ae9750bb901f4ac30311416d54c70c72a7b05fd14c572202",
+          "bytes": 1857136,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b19013.dat",
+          "sha256": "f78748dc0221551890494e08d8239d7aecbfff9777e96a18d24f5df6a570cd86",
+          "bytes": 224344,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/1YRData/acsdt1y2019-b19013.dat",
+          "sha256": "b80816f67e41358e8372eadbd789957a146dffdbc58d95ff73f287a2cc2c4860",
+          "bytes": 216722,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b19013.dat",
+          "sha256": "fe172b34d6fa8272013a8f597ebcdbaa7c3ff0773ac01c5d22024a718bc10cd7",
+          "bytes": 217231,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat",
+          "sha256": "707adda8aaff136382f4fe0858617d09062da48b1a3d2ab2e9a1047def09b531",
+          "bytes": 118607125,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat",
+          "sha256": "b25a176b0e6c339b6f3a2a0d3d8446bf06f5f080b4395993ec9a8313efb1c229",
+          "bytes": 17917916,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/experimental/2020/data/XK201902.xlsx",
+          "sha256": "647067fbe34004c4cbf4ec475991ffe5a3ec4385cf990626c2116181f302e56a",
+          "bytes": 18694,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+          "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+          "bytes": 2071735,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt",
+          "sha256": "c8e9250ae8d2632bff4c9e800e5880722ea2cbd899a81c3ef071165fea13e387",
+          "bytes": 1070561,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt",
+          "sha256": "ff33ade0dad19e66d86027604bcef5f41bbfe1a77ac494735a9f36d693491799",
+          "bytes": 7242343,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "US median household income, 2025",
+        "computed": 84780,
+        "published": 84780,
+        "unit": "2025 dollars",
+        "difference": "",
+        "published_url": "https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1901.csv"
+      },
+      {
+        "what": "US adults 25 and over with a bachelor's degree or higher, 2025",
+        "computed": 37.4,
+        "published": 37.4,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1502.csv"
+      },
+      {
+        "what": "US population, 2025",
+        "computed": 341784859,
+        "published": 341784857,
+        "unit": "people",
+        "difference": "The ACS file is 2 people above the official population estimate it is adjusted to. We did not confirm the cause.",
+        "published_url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx"
+      }
+    ]
+  },
+  {
+    "slug": "bls-cpi",
+    "edition": "November 2026 indexes (25 series, 2017 to November 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One observation per series per month (monthly index value)",
+      "keys": [
+        "seriesID",
+        "year",
+        "period"
+      ],
+      "read_as": "JSON under Results.series[].data[]. Values are text. A value of \"-\" means not available, so convert it to missing, not zero. period is M01 to M12. Newest first. Most series are on a 1982-84=100 base. In our response no annual average (M13) rows came back.",
+      "rows": 2612
+    },
+    "answers": [
+      {
+        "question": "What is inflation over the past year?",
+        "use": "CUUR0000SA0: value for the month divided by the value for the same month a year earlier, minus 1. Match on year and month, not on row position."
+      },
+      {
+        "question": "Did prices rise or fall last month?",
+        "use": "CUSR0000SA0 (seasonally adjusted): this month divided by last month, minus 1. Say it is seasonally adjusted."
+      },
+      {
+        "question": "How fast are prices rising in my metro area?",
+        "use": "CUUR plus the area code plus SA0, such as CUURS49ASA0 for Los Angeles. Compare with the same month a year earlier. Metro series are not seasonally adjusted, and most appear only every other month."
+      },
+      {
+        "question": "What will a contract or benefit adjustment be?",
+        "use": "The exact index, area and months the contract or law names. Social Security uses CPI-W (CWUR0000SA0), averaged over July, August and September."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Is San Diego more expensive than New York?",
+        "why": "Each area's index shows change since its own base period, not its price level.",
+        "instead": "Bureau of Economic Analysis Regional Price Parities"
+      },
+      {
+        "question": "What does a dozen eggs cost?",
+        "why": "An index value is not a dollar price.",
+        "instead": "BLS average price series (IDs starting with AP)"
+      },
+      {
+        "question": "What is inflation in my county or small city?",
+        "why": "BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only.",
+        "instead": "The CPI for your census region or division, labeled as such"
+      }
+    ],
+    "unknowns": [
+      "We did not open the CPI pages or bulk files on bls.gov because they refused the tool, so series titles, relative importance and the full area list were not checked there.",
+      "We loaded 25 series, including 9 of the local areas. The other local areas and most items were not checked.",
+      "The February 2026 release text is a copy on a DC government site, not one fetched from BLS.",
+      "The API gave no older versions of the seasonally adjusted series, so the size of past revisions was not measured.",
+      "We did not ask California DIR about the April 2026 figure in its table."
+    ],
+    "route": {
+      "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
+      "access": "bot-blocked",
+      "steps": "The start page is one working example: the US all-items index, which opens in a browser. By script: POST JSON such as {\"seriesid\":[\"CUUR0000SA0\"],\"startyear\":\"2017\",\"endyear\":\"2026\"} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. Build the ID as CU (all urban consumers, CPI-U) or CW (wage earners, CPI-W), then U (not seasonally adjusted) or S (adjusted), then R (monthly), then area, then item. U.S. all items: CUUR0000SA0 unadjusted, CUSR0000SA0 adjusted, CWUR0000SA0 for CPI-W. Los Angeles is CUURS49ASA0, New York CUURS12ASA0. Do not take SUUR0000SA0 (chained CPI) or an AP series (average prices in dollars) by mistake. Ask for at most 10 years at a time. In a browser, a person can use the CPI pages on bls.gov.",
+      "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (cu.data.0.Current). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The copy of the CPI release on www.dol.gov also returned 403, and FRED (fred.stlouisfed.org) reset the connection. The public API v1 at api.bls.gov worked without a key and is where these data come from.",
+      "latest_check": "In the API response the newest observation carries \"latest\":\"true\". CPI-U and CPI-W without seasonal adjustment are final when released. Seasonally adjusted series and the chained CPI are revised later.",
+      "files": [
+        {
+          "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+          "sha256": "b47338c6f0a2b4b95415014681fd9755a64e4af8396efa89473ebf5ba14c27f0",
+          "bytes": 233141,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+          "sha256": "db90779f1dc3fc64835bb8903a8528907903ef8217eef8cb5f4a6d7ae78bdb09",
+          "bytes": 10605,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "CPI-W average for July to September 2026, as used by Social Security",
+        "computed": 328.746,
+        "published": 328.746,
+        "unit": "index, 1982-84=100",
+        "difference": "",
+        "published_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html"
+      },
+      {
+        "what": "CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026",
+        "computed": 326.785,
+        "published": 326.785,
+        "unit": "index, 1982-84=100",
+        "difference": "",
+        "published_url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf"
+      },
+      {
+        "what": "CPI-U, U.S. city average, 2025 annual average (11 months, October missing)",
+        "computed": 321.943,
+        "published": 321.943,
+        "unit": "index, 1982-84=100",
+        "difference": "",
+        "published_url": "https://www.dir.ca.gov/OPRL/CPI/PresentCCPI.PDF"
+      }
+    ]
+  },
+  {
+    "slug": "bls-laus",
+    "edition": "California monthly file dated 2026-12-18 (through November 2026, preliminary, 2025 benchmark), plus 25 BLS series for 2017-2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "California monthly file: one row per area, month and seasonal-adjustment status",
+      "keys": [
+        "Area Name",
+        "Area Type",
+        "Date_Numeric",
+        "Seasonally Adjusted(Y/N)"
+      ],
+      "read_as": "UTF-8 CSV with one header row. No area codes, only names. Date_Numeric is MM/YYYY text. Counts are mostly rounded to hundreds, rates are percent. There are no rows at all for October 2025. In the BLS API that month is \"-\".",
+      "rows": 229048
+    },
+    "answers": [
+      {
+        "question": "What is my county's unemployment rate, and is it better than a year ago?",
+        "use": "API series LAUCN + county FIPS + 0000000003, comparing the same month in both years. In the California file: Area Type = County, Seasonally Adjusted(Y/N) = N."
+      },
+      {
+        "question": "How many people are out of work in my city?",
+        "use": "API series LAUCT + place code + 00000004, or the California file with Area Type = Sub-County Place. It counts residents, wherever they work."
+      },
+      {
+        "question": "Which county has the highest unemployment this year?",
+        "use": "California annual file, Area Type = County, latest Year, sorted by Unemployment Rate. Yearly averages avoid seasonal farm and tourism swings."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How many jobs are in my county, or how many did employers add?",
+        "why": "LAUS counts residents by where they live, not jobs by where they are.",
+        "instead": "BLS Quarterly Census of Employment and Wages for counties; Current Employment Statistics for metro areas"
+      },
+      {
+        "question": "What is the unemployment rate for Black or young workers in my city?",
+        "why": "The files we opened have no age, sex, race or education columns.",
+        "instead": "American Community Survey 5-year estimates"
+      },
+      {
+        "question": "How many people are collecting unemployment benefits?",
+        "why": "Unemployed people here include many who do not receive benefits.",
+        "instead": "Your state workforce agency's unemployment insurance claims data"
+      }
+    ],
+    "unknowns": [
+      "We did not open the LAUS bulk files, area code list or methodology on bls.gov because they refused the tool.",
+      "Every whole-file test uses California. Other states' files may be laid out differently.",
+      "The revision test compares a USDA workbook dated 31 January 2025 with the current California file. It covers all changes between those dates, and we did not separate their causes.",
+      "The API returned a limited sample of counties and cities (25 series in one request), not every area."
+    ],
+    "route": {
+      "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/LAUCN360610000000003",
+      "access": "bot-blocked",
+      "steps": "The start page is one working example: the Manhattan unemployment rate, which opens in a browser. Any county or larger city, by script: POST {\"seriesid\":[\"LAUCN360610000000003\"],\"startyear\":\"2017\",\"endyear\":\"2026\"} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. A county ID is LAUCN + 5-digit county FIPS + eight zeros + a two-digit measure (03 rate, 04 unemployed, 06 labor force), 20 characters in all. A city ID is LAUCT + 7-digit place code + six zeros + the measure. LASST and LAUST are state series, adjusted and unadjusted. All counties and places in California: the monthly CSV at https://data.ca.gov/dataset/local-area-unemployment-statistics-laus. The second CSV on that page holds only seasonally adjusted metro areas, so do not take it for counties. All U.S. counties, yearly: the USDA Economic Research Service workbook, but it stopped at 2023 when we downloaded it.",
+      "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (la.area_type). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The BLS API v1, data.ca.gov and ers.usda.gov all worked. California's own labor market site (labormarketinfo.edd.ca.gov) failed certificate checks, so we did not use it.",
+      "latest_check": "The newest month is preliminary: footnote code P in the API, Status = Preliminary in the California file. Some county series in the API end a month before the state series. California's Benchmark column shows which yearly revision you have (2025 here).",
+      "files": [
+        {
+          "url": "https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv",
+          "sha256": "1492a07d0cb71ba9e1a54753a2d3ee5934df6d7eaac034c757697965272a6668",
+          "bytes": 24893265,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://publish.data.ca.gov/dataset/74b655ae-6158-41ab-81ef-a02984a17cc1/resource/0d49b0b6-a012-4041-82cb-acebd0d3e8b4/download/laborforceandunemployment_annual_20261124.csv",
+          "sha256": "aaeb8eae8b97ddedd030cbc46aee391db52e233b1e27e683d0008e90935ecdca",
+          "bytes": 1633120,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+          "sha256": "5aebc76403b6a14552f7ea62d4d3512917e7e233d51292ee7bfe8e0963cef323",
+          "bytes": 255699,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+          "sha256": "6807e573150edcbff13156493db358c7ef8c4f06d175c7c4d51eae16204cfd1c",
+          "bytes": 2139,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ers.usda.gov/media/5494/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.xlsx?v=15768",
+          "sha256": "a997974255a85d8ef5d37d3e1a38719f12feff6225c6c1bf8aed974a62811fe3",
+          "bytes": 2888683,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Unemployment rate, Bronx County, October 2026, not seasonally adjusted (API value against New York's release)",
+        "computed": 6.7,
+        "published": 6.7,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates"
+      },
+      {
+        "what": "Unemployment rate, New York County (Manhattan), October 2026, not seasonally adjusted (API value against New York's release)",
+        "computed": 4.5,
+        "published": 4.5,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates"
+      },
+      {
+        "what": "Unemployed residents, Los Angeles County, November 2026, preliminary (California file against BLS API)",
+        "computed": 243500,
+        "published": 243506,
+        "unit": "people",
+        "difference": "California rounds its counts to the nearest hundred; BLS gives the unrounded estimate.",
+        "published_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+      }
+    ]
+  },
+  {
+    "slug": "bls-oews",
+    "edition": "BLS May 2025 estimates (25 series), California state file 2009-2026, New York state file for first quarter 2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "California file: one row per area, year, occupation and wage type (hourly or annual)",
+      "keys": [
+        "Area Name",
+        "Year",
+        "Standard Occupational Classification",
+        "Wage Type"
+      ],
+      "read_as": "CSV with one header row. Read the occupation code as text: the all-occupations code is 0 in earlier years and 000000 in 2026. Trim occupation titles, and lower-case Wage Type because its spelling changes. Unpublished wages are 0 through 2017 and blank from 2018.",
+      "rows": 580790
+    },
+    "answers": [
+      {
+        "question": "What does a nurse, teacher or cook earn in my metro area?",
+        "use": "BLS API, measure 08 (median hourly) or 13 (median annual) for the metro area. In the California file: one Year, one Area Name, one Wage Type, and the 50th Percentile (Median) Wage column."
+      },
+      {
+        "question": "How does local pay compare with the national figure?",
+        "use": "BLS API for both, same measure and same year. Do not put a state-file wage beside a BLS national wage."
+      },
+      {
+        "question": "How many people work in an occupation here?",
+        "use": "BLS API measure 01, or Number of Employed in the state file. This is an estimate of wage and salary jobs and leaves out the self-employed."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How much have nurses' wages risen over five years?",
+        "why": "Each edition pools three years of survey responses, and publishers say not to use it as a time series.",
+        "instead": "BLS Employment Cost Index for wage growth; Quarterly Census of Employment and Wages for local pay by industry"
+      },
+      {
+        "question": "What do gig workers or self-employed contractors earn?",
+        "why": "The survey covers employees only.",
+        "instead": "American Community Survey, class of worker; Census Nonemployer Statistics"
+      },
+      {
+        "question": "What does a named employer pay?",
+        "why": "Only area and occupation estimates are published.",
+        "instead": "Public payroll records for government employers"
+      }
+    ],
+    "unknowns": [
+      "We did not open the BLS all-areas zip, so its suppression symbols (and its marker for wages above the top published value) were not checked.",
+      "The API does not say why a value is missing. Our reading of California's zeros comes from the pattern in the file, not from a California document.",
+      "That California also updates wages to the first quarter is our inference: job counts for nurses match BLS May 2025 exactly while the wage is higher. New York states this outright.",
+      "Relative standard errors were not used to test any comparison."
+    ],
+    "route": {
+      "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM003108000000029114103",
+      "access": "bot-blocked",
+      "steps": "The start page is one working example: mean hourly pay for nurses in the Los Angeles metro area, which opens in a browser. BLS figures for one occupation and area, by script: POST {\"seriesid\":[\"OEUM003108000000029114103\"]} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. The ID is OEU + area type (N nation, S state, M metro) + 7-digit area + 6-digit industry (000000 for all) + 6-digit occupation + 2-digit measure (01 jobs, 03 mean hourly, 04 mean annual, 08 median hourly, 13 median annual). For every occupation in a state, use the state's file: California at https://data.ca.gov/dataset/oews, New York at https://data.ny.gov/resource/gkgz-nw24.csv?$limit=100000. State files are not the BLS edition. New York says it moves wages forward to a later date, and California appears to do the same. In a browser, a person can look for the all-areas download on the BLS OEWS tables page, which we could not open.",
+      "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov, including the bulk zip address we tried (oesm25ma.zip). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. flag.dol.gov also returned 403. New York's old download address (rows.csv) returned 410 Gone; the /resource/ address worked. The API and data.ca.gov worked.",
+      "latest_check": "BLS estimates are for May and come out about a year later. The API returned 2025 only. California labels its edition by Year and Quarter (2026, 1st Qtr); that edition appears to be the BLS May 2025 estimates with updated wages, not May 2026, because the job counts we compared are identical.",
+      "files": [
+        {
+          "url": "https://publish.data.ca.gov/dataset/6411456b-594b-4b73-af57-ce8dd401f2e2/resource/aef4c53a-7e17-418c-acc1-d189e39b6caa/download/oews-2009-2026_original.csv",
+          "sha256": "58d7d062f38594498b7c1258ec35d4a7e0cc4f62caf554904381c44616c6e262",
+          "bytes": 111711223,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+          "sha256": "e107c93418f27bf047ffda787f2643a5f43def5fb20016f40b5a3aea139bf206",
+          "bytes": 7327,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://data.ny.gov/resource/gkgz-nw24.csv?$limit=100000",
+          "sha256": "c0cb102a087c151510dcded5e40dd55ca57617e321a0804e86dcba4d777284b4",
+          "bytes": 866015,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Mean hourly wage, registered nurses, United States, May 2025",
+        "computed": 48.76,
+        "published": 48.76,
+        "unit": "dollars per hour",
+        "difference": "",
+        "published_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/30/2026-22194.html"
+      },
+      {
+        "what": "All jobs, California (2026 state file against BLS May 2025)",
+        "computed": 18213700,
+        "published": 18213700,
+        "unit": "jobs",
+        "difference": "California republishes estimates from the same survey, so this confirms the row and edition, not the estimate itself.",
+        "published_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+      }
+    ]
+  },
+  {
+    "slug": "bts-ontime",
+    "edition": "October 2026, reporting-carrier and marketing-carrier files",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per scheduled domestic flight, including cancelled and diverted ones. The row count given is the reporting-carrier table.",
+      "keys": [
+        "FlightDate",
+        "Reporting_Airline",
+        "Flight_Number_Reporting_Airline",
+        "OriginAirportID",
+        "CRSDepTime"
+      ],
+      "read_as": "CSV inside the zip, one header row, ending in a comma that creates an empty last column. Clock times are local hhmm; read them as text to keep leading zeros. Delay fields are blank, not zero, for cancelled and diverted flights. In the marketing file the header 'Operating_Airline ' ends in a space.",
+      "rows": 623037
+    },
+    "answers": [
+      {
+        "question": "What share of flights arrived on time last month?",
+        "use": "Count ArrDel15 = 0 and divide by all rows. On time means less than 15 minutes late."
+      },
+      {
+        "question": "Which airline cancels the most?",
+        "use": "Sum Cancelled divided by rows, by Marketing_Airline_Network in the marketing table (the brand on the ticket) or by Reporting_Airline in the reporting table (who flew it)."
+      },
+      {
+        "question": "How bad are delays at my airport?",
+        "use": "Filter OriginAirportID for departures (DepDelay, DepDel15) or DestAirportID for arrivals (ArrDelay, ArrDel15)."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How do international flights or foreign airlines perform?",
+        "why": "Only domestic flights by the large US airlines are collected.",
+        "instead": "The foreign aviation authority or airport concerned"
+      },
+      {
+        "question": "How many passengers were delayed?",
+        "why": "Rows are flights. There are no seat or passenger counts.",
+        "instead": "BTS T-100 segment data for monthly passengers by route and airline"
+      },
+      {
+        "question": "How has the number of US flights changed since 1987?",
+        "why": "The set of airlines that report changes from year to year.",
+        "instead": "BTS T-100 segment data"
+      }
+    ],
+    "unknowns": [
+      "Only October 2026 was opened, a month with few cancellations. Column names in older files were not checked.",
+      "The rule deciding which airlines must report was not confirmed: the pages describing it refused our tool.",
+      "The Air Travel Consumer Report could not be opened, so our figures are checked against BTS web tables only.",
+      "Whether BTS revises months after release was not checked."
+    ],
+    "route": {
+      "start_page": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+      "access": "open",
+      "steps": "Each month is one zip. Reporting-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_<year>_<month>.zip, month without a leading zero. It lists flights by the airline that flew them, for the larger airlines only. Marketing-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_<year>_<month>.zip. It lists flights by the brand that sold them and includes more regional partners. Pick one; do not add them together, because the same flights are in both.",
+      "breaks": "The direct zip addresses worked. Asking for a month not yet released returns HTTP 404 with a 108 KB web page, which a script will save under the .zip name. www.bts.gov and www.transportation.gov, which hold the press releases and the Air Travel Consumer Report, returned 403 to a plain download tool.",
+      "latest_check": "Open https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp: the heading names the newest month (October 2026 on 2026-12-24). The files carry no preliminary flag; we did not check whether past months are revised.",
+      "files": [
+        {
+          "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip",
+          "sha256": "7f876bd9087b402e9cb16cc9d91cca9a87f5b9f521ca60631512342e043b8b7a",
+          "bytes": 31951907,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_10.zip",
+          "sha256": "d517456a856e7fa7851cca0bed8ff91e4a9d8fb7fdc750dbc498c60b1f128f98",
+          "bytes": 37396439,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Scheduled flights by reporting airlines, October 2026",
+        "computed": 623037,
+        "published": 623037,
+        "unit": "flights",
+        "difference": "",
+        "published_url": "https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&N44_Qry=E&5ry_Pn44vr4=DDD&5ry_Nv42146=DDD&heY_fryrp6lrn4=FDFJ&heY_fryrp6Z106u=ED"
+      },
+      {
+        "what": "Percent of flights on time, reporting airlines, October 2026",
+        "computed": 79.46,
+        "published": 79.46,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&N44_Qry=E&5ry_Pn44vr4=DDD&5ry_Nv42146=DDD&heY_fryrp6lrn4=FDFJ&heY_fryrp6Z106u=ED"
+      },
+      {
+        "what": "Percent of flights on time, marketing airlines, October 2026",
+        "computed": 79.8,
+        "published": 79.8,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp"
+      }
+    ]
+  },
+  {
+    "slug": "cdc-svi",
+    "edition": "SVI 2022 (built from 2018-2022 American Community Survey), US census tract and county CSVs",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per census tract in the 50 states and DC (SVI_2022_US.csv). The county file has the same columns and one row per county.",
+      "keys": [
+        "FIPS"
+      ],
+      "rows": 84120,
+      "read_as": "Read ST, STCNTY and FIPS as text; Alabama to Connecticut start with 0. One header row, UTF-8 with a byte-order mark. -999 means no data in any numeric column. Prefixes: E_ count, EP_ percent, EPL_ percentile of one measure, RPL_ percentile of a theme or overall (0 to 1), F_ flag, M_/MP_ margin of error."
+    },
+    "answers": [
+      {
+        "question": "Which counties in the US are the most socially vulnerable?",
+        "use": "SVI_2022_US_county.csv, sort by RPL_THEMES (overall rank, 0 to 1, higher is more vulnerable). Do not build this from the tract file."
+      },
+      {
+        "question": "Which neighborhoods in my state are in its most vulnerable quarter?",
+        "use": "The state's own tract file, e.g. states/Texas.csv, rows with RPL_THEMES >= 0.75."
+      },
+      {
+        "question": "How many people in my county live below 150% of the poverty line, or have no vehicle?",
+        "use": "County file, E_POV150 (people) or E_NOVEH (households), with M_POV150 or M_NOVEH as the 90% margin of error. The survey period is 2018-2022."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Has my county become more vulnerable since 2020?",
+        "why": "Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved.",
+        "instead": "Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error."
+      },
+      {
+        "question": "How many vulnerable people live here?",
+        "why": "SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics.",
+        "instead": "Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors."
+      },
+      {
+        "question": "How likely is this county to have a disaster or heavy losses?",
+        "why": "The file has no hazard or loss data.",
+        "instead": "FEMA National Risk Index."
+      }
+    ],
+    "unknowns": [
+      "Only the 2022 tract, county, Texas and Puerto Rico files and the 2020 county file were measured; the 2020 tract file was used only to confirm that no Connecticut tract code carries over. The ZIP Code Tabulation Area, tribal tract and geodatabase files were not opened.",
+      "Neither check figure tests the ranks. The population figure is SVI's own input from the Census Bureau, and the tract count is CDC describing its own file. CDC does not print national results that could be checked separately.",
+      "The ranks were not recalculated from the underlying percentages.",
+      "The server dates the 2022 US tract CSV 2024-11-25, before the correction CDC dates 12/11/24. In the county file, MP_CROWD matches the corrected method (occupied units) much better than the old one, so the county file appears corrected. The tract file was not tested for this.",
+      "Whether or when CDC will publish an edition after 2022 is not stated on the pages read."
+    ],
+    "route": {
+      "start_page": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+      "access": "open",
+      "steps": "On the download page choose Year 2022, then Geography. Choose 'United States' to compare places in more than one state, or a single state to rank places only within that state. Then choose Census Tracts, Counties or ZIP Code Tabulation Areas, and CSV. The direct files are under svi.cdc.gov/Documents/Data/2022/csv/: states/SVI_2022_US.csv for all US tracts, states_counties/SVI_2022_US_county.csv for counties, states/Texas.csv for one state's own ranking. Do NOT take a state file such as Texas.csv as an extract of the US file: it has the same column names but different ranks. Puerto Rico is only in its own file, states/PuertoRico.csv.",
+      "breaks": "Nothing was blocked: every file downloaded on the first try with a plain tool identifier. The old address svi.cdc.gov now forwards to atsdr.cdc.gov, but the data files are still served from svi.cdc.gov. The download form is a separate page (svi.cdc.gov/dataDownloads/data-download.html) driven by JavaScript, so a script reading the main page finds no file links.",
+      "latest_check": "Open the Year list on the download form. On 2026-12-24 the newest year was 2022, even though newer survey data exists. SVI has no preliminary release, but CDC does correct files in place; read 'Data correction' at the foot of the download page.",
+      "files": [
+        {
+          "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv",
+          "sha256": "58df3dca3d4194879ffbd4b5e753eae48676ef691da1fa669f5fc40c3f79bc6a",
+          "bytes": 61102059,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv",
+          "sha256": "bc47d244153e359d5c09f621a4bf344a1e593159c16fbd3c28a15461b70a6c0f",
+          "bytes": 2301480,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/Texas.csv",
+          "sha256": "e6255bb896298afcbb4121eb1301be0c63df8de0efc0986189402db4d5bea22a",
+          "bytes": 4982505,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/PuertoRico.csv",
+          "sha256": "76f24a8662d27156fbcbb2425fab5ea3f56d53134d09da2ff4fc88965201d5bb",
+          "bytes": 699536,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://svi.cdc.gov/Documents/Data/2020/csv/states_counties/SVI_2020_US_county.csv",
+          "sha256": "96cad6a67f56fbbed8a1d04731027c6692143e9a086f129e3b4dcd9587b59482",
+          "bytes": 2284676,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "US population (50 states and DC), 2018-2022 survey estimate, summed over tracts",
+        "computed": 331097593,
+        "published": 331097593,
+        "unit": "people",
+        "difference": "Exact match, but a weak check: CDC copies this population figure from the same Census Bureau table. It shows that no tracts are missing or doubled in the file; it says nothing about whether the vulnerability ranks are right.",
+        "published_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b01003.dat"
+      },
+      {
+        "what": "Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together",
+        "computed": 520,
+        "published": 520,
+        "unit": "census tracts",
+        "difference": "Exact match. CDC is describing its own files here, so this confirms we have the edition its documentation describes, not that the ranks are right.",
+        "published_url": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "census-bps",
+    "edition": "2025 final annual files (released May 14, 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "County annual file: one row per county or county equivalent with permit offices",
+      "keys": [
+        "Survey Date",
+        "FIPS State",
+        "FIPS County"
+      ],
+      "rows": 3029,
+      "read_as": "Comma-separated text with no quotes. Two header rows and a blank line come before the data; names are padded with spaces. Read state and county codes as text to keep leading zeros. The date is 2025 in county and place annual files but 202599 in the state one. A county with no row may have no permit office (or be missing, like Nye County, Nevada), which is not the same as zero. The place annual files have 20,070 rows across four regions."
+    },
+    "answers": [
+      {
+        "question": "How many new homes were permitted in my county last year, and how many were apartments?",
+        "use": "co2025a.txt: add the four Units columns in the first block; the 5+ units column is the apartment figure for larger buildings."
+      },
+      {
+        "question": "Which cities are permitting the most housing?",
+        "use": "The four 2025a place files: add the Units columns by state and FIPS place code, and check Number of Months Rep."
+      },
+      {
+        "question": "Is permitting up or down this year?",
+        "use": "The latest county or state \"y\" file against the \"y\" file for the same month last year."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How many homes were built?",
+        "why": "A permit is permission to build. Some are never used, and completion can take years.",
+        "instead": "Census New Residential Construction (starts and completions; national and regional only)"
+      },
+      {
+        "question": "How much did the housing stock grow?",
+        "why": "Demolitions, conversions of existing buildings and manufactured homes are not counted.",
+        "instead": "Census Population Estimates Program housing unit estimates"
+      },
+      {
+        "question": "How much affordable or public housing was approved?",
+        "why": "Publicly owned housing is excluded and nothing in the file marks rent or income limits.",
+        "instead": "HUD Low-Income Housing Tax Credit database or local housing agency records"
+      }
+    ],
+    "unknowns": [
+      "Why the published value total is $0.06 billion below the files.",
+      "Why Nye County, Nevada has no row in the county file. The methodology sentence quoted in the note is a likely reason, not a confirmed one.",
+      "The CBSA and island area files, the combined place file and the compiled master file were not tested.",
+      "How accurate the filled-in estimates are for offices that did not report.",
+      "Whether 2026 year-to-date files show the same traps; only 2025 (and 2021 county codes) was measured."
+    ],
+    "route": {
+      "start_page": "https://www2.census.gov/econ/bps/",
+      "access": "open",
+      "steps": "Open the folder for your level: State, County, Place (four regional files per period) or CBSA. In each file name, \"a\" is the final year (co2025a.txt), \"y\" is year to date (co2512y.txt) and \"c\" is one month only (co2512c.txt). For a past year take the \"a\" file. Do not take the \"Master Data Set\" zip as current: it stopped with September 2026 data.",
+      "breaks": "Every file downloaded on the first try with a plain tool name as the user agent. Two things are changing: updates to the single compiled master file are on hold after September 2026, and from the February 24, 2027 release place data will come only as one national file (Place/Combined Regions), with 2026 months republished in that format.",
+      "latest_check": "Sort the folder by date. On December 24, 2026 the newest month was November 2026 (co2611c.txt and co2611y.txt), and the newest final year was 2025. Monthly and year-to-date numbers are preliminary until the annual file appears, normally in May.",
+      "files": [
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2025a.txt",
+          "sha256": "5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e",
+          "bytes": 375314,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/State/st2025a.txt",
+          "sha256": "eab29258ada8389b9f469c566eb6eb074cf128aa94c471e89f818a20a4d83afb",
+          "bytes": 10744,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2512y.txt",
+          "sha256": "fc03cd7c27e6beb8c296dbecb979a42196bc983a528b6d1f1e201f3d20209762",
+          "bytes": 464672,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2021a.txt",
+          "sha256": "ce2c9aa7b7c036ddbc99d6dc398ddf71e4a0ad0fc2782db883b559ca264f14b6",
+          "bytes": 372012,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2025a.txt",
+          "sha256": "e4d21352c78155af560517e0d7e0c92687cc5f8a5c92cb845af97e042df48681",
+          "bytes": 1198782,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2025a.txt",
+          "sha256": "69d27190a552942370ef317a67918da3eae3c8d23ec8200229296f76434f4875",
+          "bytes": 847668,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt",
+          "sha256": "6987bd46cbd0a984b2237f03b1afca554262c1159ea4fccbfdb3d9938fab2ab6",
+          "bytes": 692949,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/Place/West%20Region/we2025a.txt",
+          "sha256": "c8208d2708ad75003c7c890e201dd522816e503a5fc1150f85b272b725f9d8c5",
+          "bytes": 322164,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2501c.txt",
+          "sha256": "e4972625fe12f80ff53c02b8054f7c438bbafb9166f5a1919ee5568f75a7f504",
+          "bytes": 417735,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2502c.txt",
+          "sha256": "e22779a1fc8297cd44a2d9d2d4db01054ea86e95e5ad3d45c42fcd0f8f9f3e85",
+          "bytes": 417242,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2503c.txt",
+          "sha256": "06e08b43e336e3db58acbf543673b64a1bad2fcb78cbf1b3e13ce51c5bc3b4cf",
+          "bytes": 421154,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2504c.txt",
+          "sha256": "33aec74877443cc89f3d7fc17522e150f79170745c10c37393465b36a3f787f8",
+          "bytes": 422638,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2505c.txt",
+          "sha256": "6db579c0cccce66bc72b25a0055c0e06acc6b345a018a5007872675466af5476",
+          "bytes": 422094,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2506c.txt",
+          "sha256": "5dee024315f827434c2a553c05148b9a503b9fe24808923d87c100bf12e67a9f",
+          "bytes": 421603,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2507c.txt",
+          "sha256": "25891f4119e4aa7a398a5c2d6ee3e8645bbf5cd5b05278f95e272071de83497a",
+          "bytes": 421314,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2508c.txt",
+          "sha256": "59c4431d87b1d4dcdd92fc775139562277cb67df873442f9b4d77f17238135bd",
+          "bytes": 421649,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2509c.txt",
+          "sha256": "cc2e2138d397fdeffbc98e2d7eade84fee5875c395678399c04566b09c9528ce",
+          "bytes": 421953,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2510c.txt",
+          "sha256": "51b18178c40a261a8612546cf7bdf0f06afe2038db9da4e0f727ca287128b872",
+          "bytes": 422848,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2511c.txt",
+          "sha256": "ca2d2186ce51e8cd90182afb671b79af0c78ab56b5745c069c3d523c89d62427",
+          "bytes": 418780,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/econ/bps/County/co2512c.txt",
+          "sha256": "bfce2bedc80dd1a85bfdf751f94e014db8d25352f998e68ae825310e8180097f",
+          "bytes": 418896,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "New privately owned housing units authorized, US, 2025",
+        "computed": 1431616,
+        "published": 1431616,
+        "unit": "housing units",
+        "difference": "",
+        "published_url": "https://www.census.gov/construction/bps/pdf/annual_highlights.pdf"
+      },
+      {
+        "what": "Total value of residential permits, US, 2025",
+        "computed": 379.05,
+        "published": 378.99,
+        "unit": "billion dollars",
+        "difference": "The county file and the US row of the state file both add up to $379.05 billion, about $60 million (0.02%) more than the highlights page. We could not explain the gap.",
+        "published_url": "https://www.census.gov/construction/bps/pdf/annual_highlights.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "census-pep",
+    "edition": "Vintage 2025 (county file March 2026, city file May 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "County file: one row per state (SUMLEV 040) or county (SUMLEV 050), with one column per year. City file: one row per area at eight overlapping summary levels.",
+      "keys": [
+        "SUMLEV",
+        "STATE",
+        "COUNTY",
+        "PLACE",
+        "COUSUB",
+        "CONCIT"
+      ],
+      "rows": 3195,
+      "read_as": "The row count is for the county file; the city file has 81,353 rows. Read SUMLEV, STATE, COUNTY, PLACE, COUSUB and CONCIT as text to keep leading zeros. Encoding is Latin-1: reading the county file as UTF-8 fails on Doña Ana County. One header row. There is no United States row in either file."
+    },
+    "answers": [
+      {
+        "question": "How many people live in my county, and how has that changed since 2020?",
+        "use": "co-est2025-alldata.csv, SUMLEV = 050, POPESTIMATE2025, with ESTIMATESBASE2020 (April 1, 2020) as the starting point."
+      },
+      {
+        "question": "Is my county growing from births, from people moving in from other states, or from abroad?",
+        "use": "co-est2025-alldata.csv, SUMLEV = 050, columns NATURALCHG, DOMESTICMIG and INTERNATIONALMIG for 2021 to 2025. The 2020 columns cover only April to June."
+      },
+      {
+        "question": "What is the population of my city?",
+        "use": "sub-est2025.csv, SUMLEV = 162, matched on STATE and PLACE, column POPESTIMATE2025."
+      },
+      {
+        "question": "How do townships or New England towns compare?",
+        "use": "sub-est2025.csv, SUMLEV = 061, matched on STATE, COUNTY and COUSUB. Only 20 states have these rows."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "What is the population of an unincorporated community such as Bethesda, Maryland?",
+        "why": "The city file covers incorporated places and minor civil divisions. The only census-designated place among its 19,483 place rows is Urban Honolulu.",
+        "instead": "ACS 5-year table B01003, or the 2020 Census"
+      },
+      {
+        "question": "What is the population of a neighborhood, census tract or ZIP code?",
+        "why": "The smallest areas in these files are cities, towns and townships.",
+        "instead": "ACS 5-year estimates"
+      },
+      {
+        "question": "How did population change from 2010 to 2019?",
+        "why": "These files start in 2020, and the older Vintage 2020 series was never adjusted to the 2020 Census.",
+        "instead": "The Census 2010-2020 intercensal estimates"
+      }
+    ],
+    "unknowns": [
+      "Both check figures come from Census tables of the same vintage, so they confirm that the files were read correctly, not that the estimates are accurate.",
+      "The files carry no margins of error, and the size of likely errors for small places was not assessed.",
+      "The by-age, sex and race files, the housing unit files and the Puerto Rico files were not opened.",
+      "City boundary changes between vintages were not measured."
+    ],
+    "route": {
+      "start_page": "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html",
+      "access": "open",
+      "steps": "For counties and states, take co-est2025-alldata.csv from popest/datasets/2020-2025/counties/totals/. For cities and towns, take sub-est2025.csv from popest/datasets/2020-2025/cities/totals/; the numbered siblings (sub-est2025_36.csv and so on) are the same data for one state. Do not take a file from an older folder such as 2020-2024 to fill in an earlier year, because the 2025 file already holds every year from 2020. For 2010 to 2019, use the intercensal files under 2010-2020/intercensal/, not co-est2020-alldata.csv.",
+      "breaks": "Direct downloads and directory listings on www2.census.gov worked with a plain tool name and no key. A guessed address for the March 2026 county press release returned 404, so the figures are checked against Census tables instead.",
+      "latest_check": "Look in https://www2.census.gov/programs-surveys/popest/datasets/ for the highest 2020-20XX folder, then check that it holds the level you need. On 2026-12-24 the 2020-2026 folder held only state files (posted 2026-12-17); county and city files were still Vintage 2025. The guidance page lists the next county file for March 2027 and the next city file for May 2027. Every vintage is replaced by the next one.",
+      "files": [
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+          "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+          "bytes": 2071735,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+          "sha256": "e3508f5201465913476d4ddf91740f191f7977c9f2614a2a7e30b5fd22027934",
+          "bytes": 7464556,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv",
+          "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+          "bytes": 1769182,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv",
+          "sha256": "af9cd4835c93552a2161fc88bf4d7aa31e81b4f16f7457980b95295cf91e49e9",
+          "bytes": 7087080,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv",
+          "sha256": "684883133405a88edbd43156382ccd7771fe1d6608b7ea1b992cb28bb6d31c83",
+          "bytes": 645814,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv",
+          "sha256": "983708e1b68c8e7c4ecbef4d45137bea34ee286abe07662ccc0d6dfc6411fe83",
+          "bytes": 4012355,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv",
+          "sha256": "b2c63bc23d9a2de337b8c197d569b506fef10b372c8f6c46f7c23cba8284c09e",
+          "bytes": 9346716,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+          "sha256": "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec",
+          "bytes": 62800,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "US resident population, July 1, 2025 (sum of 3,144 counties)",
+        "computed": 341784857,
+        "published": 341784857,
+        "unit": "people",
+        "difference": "",
+        "published_url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx"
+      },
+      {
+        "what": "New York City population, July 1, 2025",
+        "computed": 8584629,
+        "published": 8584629,
+        "unit": "people",
+        "difference": "",
+        "published_url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx"
+      }
+    ]
+  },
+  {
+    "slug": "census-saipe",
+    "edition": "2025 estimates (released December 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "County file: one row for the US, each state and each county, all in one file. District file: one row per school district.",
+      "keys": [
+        "State FIPS code",
+        "County FIPS code, or district ID"
+      ],
+      "rows": 3196,
+      "read_as": "The row count is for est25all.txt; ussd25.txt has 13,119 rows. Both are fixed-width with no header, so slice by the positions in the layout file, not by spaces. Read codes as text and pad the county code to three digits (it is written as 1, not 001). A period means no estimate: Kalawao County, Hawaii, has none. The columns for children under 5 are filled only for the US and states."
+    },
+    "answers": [
+      {
+        "question": "What is the poverty rate in my county, whatever its size?",
+        "use": "est25all.txt, positions 35-38 for the rate and 40-48 for its 90 percent interval."
+      },
+      {
+        "question": "What is median household income in a small county for a single year?",
+        "use": "est25all.txt, positions 134-139, with the interval in 141-153."
+      },
+      {
+        "question": "How many school-age children in my district are in poverty?",
+        "use": "ussd25.txt, positions 101-108, for children ages 5 to 17 living inside the district boundary."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "What is the poverty rate in my city, ZIP code or neighborhood?",
+        "why": "SAIPE covers only states, counties and school districts.",
+        "instead": "ACS 5-year table B17001"
+      },
+      {
+        "question": "How many students enrolled in my district or charter school are poor?",
+        "why": "Estimates count children living inside the boundary, whether or not they attend the district's schools.",
+        "instead": "NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty."
+      },
+      {
+        "question": "How does poverty differ by race or education in my county?",
+        "why": "The files have only age groups and median household income.",
+        "instead": "ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)"
+      }
+    ],
+    "unknowns": [
+      "The national SAIPE figures equal the ACS 1-year figures exactly in 2025, so the first check confirms the county file adds up but is not independent evidence about poverty.",
+      "The Census Bureau publishes a list of significant county changes for 2007 to 2025 only; the 31 counties here come from its approximate method and were not matched to an official one-year list.",
+      "How district IDs match NCES district codes was not tested.",
+      "What changed when the district files were posted again on 2026-12-15 is not known."
+    ],
+    "route": {
+      "start_page": "https://www.census.gov/data/datasets/2025/demo/saipe/2025-state-and-county.html",
+      "access": "open",
+      "steps": "For counties and states, take est25all.txt (or est25all.xls, which has column headings) from saipe/datasets/2025/2025-state-and-county/. For school districts, take ussd25.txt from saipe/datasets/2025/2025-school-districts/. est25us.txt has states only, and files such as est25-al.txt hold one state. The text files have no headings, so use the layout files under saipe/technical-documentation/file-layouts/.",
+      "breaks": "All files downloaded from www2.census.gov with a plain tool name and no key. The layout text gives state file names as est25_[STATE].txt, but the real names use a hyphen, as in est25-ak.txt. The 2024 district folder has a CSV (ussd24.csv); the 2025 folder had only TXT and XLS.",
+      "latest_check": "Look for the highest year in https://www2.census.gov/programs-surveys/saipe/datasets/. On 2026-12-24 it was 2025. State and county files were posted 2026-12-10; the national district files were posted again on 2026-12-15, so record your download date.",
+      "files": [
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt",
+          "sha256": "0a52f2bd461a08088b85f39cec698135e37920bd88f354a296e75df6128ffd79",
+          "bytes": 846940,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.txt",
+          "sha256": "f73ed8d83c6ab8868bf21e7868707d531b3681dfaf0eeb7f84fbd3e0080cfd13",
+          "bytes": 1731708,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.xls",
+          "sha256": "a4f507eade3e6d0fdaa6332b0bd6e0717ed3468c89b4d5a87ee70eb05c246037",
+          "bytes": 1859584,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24all.txt",
+          "sha256": "f49df1828732ae06c2700d939fd77ced0d1a15ccc23621c67cc9c48680d344dc",
+          "bytes": 846940,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2021/2021-state-and-county/est21all.txt",
+          "sha256": "f72a5e3a3fb96e2a32dad955cce3c0575eee4e5aa26fabd0076b1f6fa8c22fb0",
+          "bytes": 846675,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/ussd24.txt",
+          "sha256": "c2dfef8866bd9e5b48654d181b2c7d9a73ad22ceb8d52fd443848928ada6f975",
+          "bytes": 1733292,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat",
+          "sha256": "b7fa5700818ea97d979ca609f1a3a3ec16b05b45fc5235803e4abe7a0d9048b0",
+          "bytes": 4589997,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+          "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+          "bytes": 2071735,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "People in poverty, US, 2025 (sum of 3,143 counties)",
+        "computed": 39264179,
+        "published": 39264183,
+        "unit": "people",
+        "difference": "Four lower than the ACS 1-year national figure, which is also the national row in the SAIPE file. We did not confirm the cause.",
+        "published_url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat"
+      },
+      {
+        "what": "Highest county median household income, 2025 (Loudoun County, Virginia)",
+        "computed": 191457,
+        "published": 191457,
+        "unit": "dollars",
+        "difference": "No difference. The map prints 191,457 as the top of its highest class; the county name comes from the data file.",
+        "published_url": "https://www2.census.gov/programs-surveys/saipe/visualizations/2026/2025-highlights/mp1_25.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "cfpb-consumer-complaints",
+    "edition": "Full CSV export published December 24, 2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per complaint sent to one company. One person can file several, for example one against each credit bureau.",
+      "keys": [
+        "Complaint ID"
+      ],
+      "rows": 20078363,
+      "read_as": "Read everything as text, especially ZIP code and Complaint ID. UTF-8, one header row, quoted commas in product names, 15 columns. Hidden ZIP digits are X: 606XX or XXXXX."
+    },
+    "answers": [
+      {
+        "question": "How many complaints were published about a company, and what about?",
+        "use": "Filter Company (check older and predecessor names first), then count by Product and Issue. Give the date range."
+      },
+      {
+        "question": "Which companies pay money back after a complaint?",
+        "use": "Share of rows where Company response to consumer is Closed with monetary relief, within one Product, leaving out In progress."
+      },
+      {
+        "question": "Are complaints about mortgages, cards or bank accounts rising?",
+        "use": "Count by the year of Date received within that product, joining its old and new labels, and always apart from credit reporting. Leave out the last few weeks."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Which bank treats customers worst?",
+        "why": "Complaints are not a sample of customers, and large companies get more of them.",
+        "instead": "Compare within one product and divide by a size measure such as accounts or deposits, or use CFPB enforcement actions."
+      },
+      {
+        "question": "What did consumers say happened?",
+        "why": "The CFPB announced on August 14, 2026 that it would stop publishing complaint texts here, and its September 2026 release notes say they have been removed.",
+        "instead": "The CFPB's own archive of previously published complaints, in its FOIA reading room (https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/). It ends in August 2026 and includes only texts people agreed to publish."
+      },
+      {
+        "question": "How many complaints did the CFPB receive?",
+        "why": "Complaints sent to other regulators, judged not actionable, or returned by companies as fraudulent are not published. For 2025 the CFPB reported about 6,635,400 received; this file has 5,442,901.",
+        "instead": "The CFPB's Consumer Response Annual Report."
+      }
+    ],
+    "unknowns": [
+      "How many rows in this file are false or repeated filings cannot be told from the published columns.",
+      "How many different people filed the complaints is not published.",
+      "Company size was not joined in, so no complaint rates per customer were computed.",
+      "Only the merger named above was traced. Other renamed or merged companies may also be split.",
+      "Only one of the 21 archive files (November and December 2024) is measured here. The archive was not compared row by row with this file."
+    ],
+    "route": {
+      "start_page": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+      "access": "open",
+      "steps": "Choose Download complaint data to get complaints.csv.zip, which has every complaint since December 2011. Do not use the filtered export for anything large: it stops at 100,000 complaints. It has no complaint texts. For those, use the CFPB's separate narratives archive in its FOIA reading room: 21 zip files covering December 2011 to August 2026.",
+      "breaks": "The download worked on the first try. The file is 382 MB zipped and 6.1 GB unzipped, with 20 million rows, so it will not open whole in Excel, which stops at 1,048,576 rows. The file is replaced about daily, so the hash recorded here will not match a later download.",
+      "latest_check": "Check the newest Date received in the file and the release notes at cfpb.github.io/api/ccdb/release-notes.html. The most recent weeks are always incomplete.",
+      "files": [
+        {
+          "url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+          "sha256": "f319eb85117ad5cc5c9e2e9bedef399b740dce31ae5a4cbe45c4b4239e45a0ff",
+          "bytes": 382340515,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://files.consumerfinance.gov/f/documents/CCDB_Export_8_November_2024_through_December_2024.zip",
+          "sha256": "24b3326a954c0edeff33318b157d12eef5a59547f6f274f9236f1ceaba988a74",
+          "bytes": 52563546,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Complaints received in 2025 that companies closed with an explanation or relief",
+        "computed": 5433510,
+        "published": 5416600,
+        "unit": "complaints",
+        "difference": "The file is 16,910 higher (0.3%). The report is rounded and uses data as of March 2, 2026, while this file is from December 24, 2026. Complaints still under review in March and closed later probably explain it, but that could not be confirmed.",
+        "published_url": "https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "cms-open-payments",
+    "edition": "Program year 2025, first publication of 30 June 2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "General file: one row per payment, or per group of similar payments, from one company to one recipient. Rows do not equal individual payments; see Number_of_Payments_Included_in_Total_Amount.",
+      "keys": [
+        "Record_ID"
+      ],
+      "rows": 16131856,
+      "read_as": "Comma-separated, one header row, quoted fields. Read NPI, profile ID, CCN, ZIP, NDC and Record_ID as text. Dates are MM/DD/YYYY; amounts are plain dollars. Blanks mean not applicable. The general file has 16.1 million rows, and Excel stops at 1,048,576. Load only the columns you need."
+    },
+    "answers": [
+      {
+        "question": "How much did companies pay a particular doctor in 2025, not counting research?",
+        "use": "OP_DTL_GNRL, filter Covered_Recipient_NPI or Covered_Recipient_Profile_ID, sum Total_Amount_of_Payment_USDollars, split by Nature_of_Payment_or_Transfer_of_Value."
+      },
+      {
+        "question": "Which companies paid doctors the most, and for what?",
+        "use": "OP_DTL_GNRL, Covered_Recipient_Type = 'Covered Recipient Physician', group by Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID and Nature_of_Payment_or_Transfer_of_Value."
+      },
+      {
+        "question": "Which research payments name this doctor?",
+        "use": "OP_DTL_RSRCH, match the ID against Covered_Recipient_Profile_ID and all five Principal_Investigator_N_Profile_ID columns. Describe the result as research funding associated with the doctor, not income."
+      },
+      {
+        "question": "How much was spent on payments linked to a drug?",
+        "use": "OP_DTL_GNRL, match the name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns, and count each row once."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Did the payments change what this doctor prescribes?",
+        "why": "The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper.",
+        "instead": "Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause."
+      },
+      {
+        "question": "What is this doctor's total income from industry?",
+        "why": "Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years.",
+        "instead": "No public total exists; use the doctor's own journal or employer disclosures alongside this."
+      },
+      {
+        "question": "How much did companies pay registered nurses, pharmacists or patient groups?",
+        "why": "Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only.",
+        "instead": "IRS Form 990 filings for nonprofit groups; there is no national file for the others."
+      }
+    ],
+    "unknowns": [
+      "Only program year 2025 was opened, so differences from earlier years were not measured.",
+      "Whether 403 responses from openpaymentsdata.cms.gov depend on the tool identifier or on the network address was not tested; no workaround was attempted.",
+      "The separate Covered Recipient Profile Supplement file was not opened.",
+      "CMS prints totals but not breakdowns by product, hospital or company on the pages read, so the figures in the tested notes have no published counterpart.",
+      "Product totals rely on names as typed by companies; misspellings were not searched for."
+    ],
+    "route": {
+      "start_page": "https://catalog.data.gov/dataset/2025-general-payment-data",
+      "access": "open",
+      "steps": "Download https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip (1.2 GB). It holds three data files and a README: OP_DTL_GNRL (general payments such as meals, fees and royalties, 9.2 GB unpacked), OP_DTL_RSRCH (research) and OP_DTL_OWNRSHP (ownership stakes). For 'payments to doctors' start with GNRL. Do NOT treat OWNRSHP as payments. In the file name, PGYR is the year payments were made and P06302026 is the publication date. The data.gov pages for 2025 general, research and ownership data link to the same CSVs one by one.",
+      "breaks": "openpaymentsdata.cms.gov, the normal search and download site, returned 403 Access Denied to a plain tool identifier on every page tried, including its dataset list. download.cms.gov, which holds the files, was open, and data.gov listed the addresses. A guessed file name returned 404, so take the exact name from data.gov.",
+      "latest_check": "CMS publishes a new year by 30 June and refreshes it the following January. Check 'Last Modified' and the program year on https://www.cms.gov/priorities/key-initiatives/open-payments/data, and the P-date in the file name. The file opened here is the first publication of 2025; the refresh had not appeared on the pages read.",
+      "files": [
+        {
+          "url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+          "sha256": "03e143773654b26380c240f4111ed69b7834d4cbc7c6f4e29a22c76fd701f4de",
+          "bytes": 1204513778,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Companies making payments, all three files, program year 2025",
+        "computed": 1833,
+        "published": 1833,
+        "unit": "companies",
+        "difference": "",
+        "published_url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data"
+      },
+      {
+        "what": "Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators)",
+        "computed": 667898,
+        "published": 667898,
+        "unit": "physicians",
+        "difference": "",
+        "published_url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data"
+      },
+      {
+        "what": "General payments, program year 2025",
+        "computed": 3923550962.8,
+        "published": 3920000000,
+        "unit": "US dollars",
+        "difference": "CMS prints the figure rounded; the computed total rounds to it.",
+        "published_url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data"
+      }
+    ]
+  },
+  {
+    "slug": "eac-eavs",
+    "edition": "2024 general election, version 2 dataset (February 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per reporting jurisdiction: usually a county, but a city, town or village in Wisconsin and most of New England, and one row for all of Alaska. Maine has an extra statewide row for overseas and military voters.",
+      "keys": [
+        "FIPSCode"
+      ],
+      "rows": 6461,
+      "read_as": "Read FIPSCode as text. Most codes are 10 digits, Wisconsin's are 5 with no state prefix, Maine's extra row is \"23\", and two California rows (Alameda and Calaveras) lost their leading zero. One header row. In every numeric column -77, -88 and -99 mean valid skip, does not apply and data not available; blanks also occur."
+    },
+    "answers": [
+      {
+        "question": "How many ballots were counted in my state or county in November 2024?",
+        "use": "V2 CSV, F1a, dropping negative values, summed by State_Abbr. In Wisconsin and the New England town states, sum the town rows to reach a county."
+      },
+      {
+        "question": "How many people voted by mail, early in person, and on Election Day?",
+        "use": "V2 CSV: mail is F1d + F1g, early in person is F1f, Election Day in person is F1b. The mail items are meant to exclude military and overseas ballots. Some states left one or more of these blank (Montana all of them), so name the states missing from each total."
+      },
+      {
+        "question": "How many voters were removed from the rolls, and why?",
+        "use": "V2 CSV: A12a for the total, then the other A12 columns for reasons. It covers about two years, from the close of registration for the 2022 election to the close for 2024."
+      },
+      {
+        "question": "How many mail or provisional ballots were rejected?",
+        "use": "V2 CSV: C9a for rejected mail ballots against C1b returned; E1d for rejected provisional ballots against E1a. Use only states with a number in both columns."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Who won, or how many votes did each candidate get?",
+        "why": "The survey counts voters and ballots and has no candidate results.",
+        "instead": "State certified results, or the MIT Election Data and Science Lab returns."
+      },
+      {
+        "question": "How many people newly registered to vote this year?",
+        "why": "Registration items cover the roughly two years between general elections, and most transactions are updates to existing records.",
+        "instead": "Your state election office's monthly registration statistics; use A3b here for the two-year count of new valid registrations."
+      },
+      {
+        "question": "How many poll workers were there in every state?",
+        "why": "Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers.",
+        "instead": "The state election office for the states that did not answer."
+      }
+    ],
+    "unknowns": [
+      "Only the 2024 edition was opened. Column numbers and wording changed in earlier editions, and no crosswalk was tested.",
+      "The Stata, SPSS and SAS copies were not opened, and the Excel copy was checked only for its first few rows.",
+      "Turnout rates were not recomputed, because the citizen voting-age population figures come from the Census Bureau and are not in this file.",
+      "Whether local offices answered the questions the same way was not checked. The comment columns explain many oddities and were not reviewed in full."
+    ],
+    "route": {
+      "start_page": "https://www.eac.gov/research-and-data/studies-and-reports",
+      "access": "open",
+      "steps": "On the Studies and Reports page find the 2024 EAVS section and take the Version 2 CSV, 2024_EAVS_for_Public_Release_nolabel_V2_csv.zip, plus the 2024 codebook and the February 2026 errata note. Do not take the Version 1 files, which are still listed on the same page. Do not take the Policy Survey files unless you want state rules: that is a separate state-level survey.",
+      "breaks": "Nothing failed. The older address /research-and-data/datasets-codebooks-and-surveys redirects to the Studies and Reports page. The Excel copy writes the missing-value codes as words such as \"Does not apply\", so a script written for the CSV will not work on it unchanged.",
+      "latest_check": "Look for a higher version number and a newer errata note on the same page. On December 24, 2026 the newest data was 2024 Version 2. The page already carried the 2026 survey form, but no 2026 results.",
+      "files": [
+        {
+          "url": "https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip",
+          "sha256": "4073b9f48e1791d44a78ddc543379f6c040c31ce733dfa47676330b4d7f6d6df",
+          "bytes": 2119187,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip",
+          "sha256": "7e04f8edc5a11c54b5692e714bc31f6e3609436af4c50ba1d4e5679f74486743",
+          "bytes": 2076499,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2.xlsx",
+          "sha256": "e0e5ed4e53da207b206b07a48ea37841a7fa10d2f7ad4a5bb4ecf4d2bb3b702c",
+          "bytes": 13024668,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx",
+          "sha256": "8ad78412e20f930c750b34f5123edef40b57a56f2088c44321080247025aac24",
+          "bytes": 59688,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Voters whose ballots were counted, all states and territories, November 2024",
+        "computed": 158211780,
+        "published": 158211780,
+        "unit": "voters",
+        "difference": "",
+        "published_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf"
+      },
+      {
+        "what": "Mail ballots cast and counted, excluding military and overseas ballots",
+        "computed": 46846449,
+        "published": 46846449,
+        "unit": "ballots",
+        "difference": "",
+        "published_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf"
+      },
+      {
+        "what": "Confirmation notices sent, version 2 data",
+        "computed": 38803086,
+        "published": 38803086,
+        "unit": "notices",
+        "difference": "",
+        "published_url": "https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "ed-college-scorecard",
+    "edition": "Most recent cohorts: institution file dated November 2, 2026; field-of-study file dated October 15, 2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "Institution file: one row per UNITID (a campus or reporting unit). Field-of-study file: one row per UNITID, OPEID6, four-digit CIPCODE and CREDLEV (223,587 rows).",
+      "keys": [
+        "UNITID"
+      ],
+      "rows": 6272,
+      "read_as": "Read everything as text, then convert. OPEID, OPEID6 and CIPCODE have leading zeros. \"PS\" means suppressed for privacy and \"NA\" means not available; both appear inside numeric columns. The row count here is the institution file."
+    },
+    "answers": [
+      {
+        "question": "What do former students of this college earn?",
+        "use": "Institution file, MD_EARN_WNE_P10 (ten years after entry) or MD_EARN_WNE_5YR (five years after completing). Say that it covers federally aided students who were working and not enrolled, and that all campuses sharing an OPEID6 show the same figure."
+      },
+      {
+        "question": "What do graduates of a given major at this college earn, and how much did they borrow?",
+        "use": "Field-of-study file, filter UNITID, CIPCODE (four digits, no dot) and CREDLEV (3 = bachelor's); EARN_MDN_5YR and DEBT_ALL_STGP_EVAL_MDN."
+      },
+      {
+        "question": "What share of undergraduates get Pell Grants, across a group of colleges?",
+        "use": "Institution file, PCTPELL weighted by UGDS. UGDS counts degree-seeking undergraduates only, so this is an approximation."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Which campus of a multi-campus college has the better earnings?",
+        "why": "Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus.",
+        "instead": "No campus-level earnings figure exists in this file. Report the figure as covering the whole college."
+      },
+      {
+        "question": "What do all graduates earn, including those who took no federal aid?",
+        "why": "Earnings cover only students who received federal grants or loans.",
+        "instead": "Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions."
+      },
+      {
+        "question": "How many students are enrolled in total?",
+        "why": "UGDS is degree-seeking undergraduates only.",
+        "instead": "IPEDS Fall Enrollment, file EF2023A."
+      }
+    ],
+    "unknowns": [
+      "Only the most-recent files and the 2022-23 and later yearly files were opened; older yearly files were not checked.",
+      "The errata table does not say how it defined institutions that offer graduate programs. Using HIGHDEG = 4 we match its median change for that group ($1,103) but not its count (we get more).",
+      "We could not measure how far earnings of aided students differ from earnings of all students; the file has no figures for unaided students.",
+      "PCTPELL and UGDS come from different IPEDS surveys and years, so the weighted Pell share is approximate."
+    ],
+    "route": {
+      "start_page": "https://collegescorecard.ed.gov/data/",
+      "access": "open",
+      "steps": "On the Download the Data page take \"Most Recent Institution-Level Data\" for one row per college, or \"Most Recent Data by Field of Study\" for one row per college, program and credential. Take the 536 MB \"All Data Files\" zip only for a time series. Do not use its newest yearly file (MERGED2025_26_PP.csv) for earnings: that column has no values yet.",
+      "breaks": "Nothing was blocked. File names carry a release date, so links break at each update: the undated name Most-Recent-Cohorts-Institution.csv returned 404 on both the current download host and the older ed-public-download.app.cloud.gov host. Start from the page, not a saved link.",
+      "latest_check": "The download page prints \"This data was last updated\"; the Change Log says what changed. For the year behind each column, read the Most_Recent_Inst_Cohort_Map sheet of the data dictionary: one row of the most-recent file mixes years.",
+      "files": [
+        {
+          "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Institution_11022026.zip",
+          "sha256": "4c31be45bb6defc17a972a8084a88d3d7ba4a4044884ea9529c03c7570a7305d",
+          "bytes": 24209950,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://ed-public-download.scorecard.network/downloads/Most-Recent-Cohorts-Field-of-Study_10152026.zip",
+          "sha256": "d42cd9ec5ffb4868e0f87f988fdbe10dc6c78adf427f9f6e5026a706d715be06",
+          "bytes": 33857926,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://ed-public-download.scorecard.network/downloads/College_Scorecard_Raw_Data_11022026.zip",
+          "sha256": "ec66842e4c788a77818b81f23f2262020127d0524cc7132cf96e3207da463ec7",
+          "bytes": 561612763,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Median change from four-year to five-year median earnings, across institutions with both",
+        "computed": 1187.0,
+        "published": 1187,
+        "unit": "dollars",
+        "difference": "",
+        "published_url": "https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf"
+      },
+      {
+        "what": "Institutions with both a four-year and a five-year median earnings figure",
+        "computed": 3928,
+        "published": 3929,
+        "unit": "institutions (six-digit OPEID)",
+        "difference": "One fewer than published. We grouped the most-recent file by OPEID6; the Department may have used a slightly different institution list. We did not identify the missing one.",
+        "published_url": "https://collegescorecard.ed.gov/files/GraduateStudentsEarningsErrata.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "epa-sdwis",
+    "edition": "2026Q3 quarterly snapshot, files dated 2026-10-13",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "SDWA_PUB_WATER_SYSTEMS: one row per water system, active or not. SDWA_VIOLATIONS_ENFORCEMENT: one row per violation and enforcement action.",
+      "keys": [
+        "PWSID",
+        "PWSID + VIOLATION_ID + ENFORCEMENT_ID (violations file; nearly unique, 919 rows repeat it)"
+      ],
+      "rows": 434757,
+      "read_as": "Comma-separated, quoted, one header row. Read all codes as text (rule 111, contaminant 1040, ZIP codes). Dates are MM/DD/YYYY. A blank NON_COMPL_PER_END_DATE means the violation is still open. The row count is for the systems file."
+    },
+    "answers": [
+      {
+        "question": "Which water systems in my state broke a health standard in a given year?",
+        "use": "Violations file: IS_HEALTH_BASED_IND='Y', NON_COMPL_PER_BEGIN_DATE on or before December 31, and NON_COMPL_PER_END_DATE blank or on or after January 1. Join to the systems file on PWSID, filter PRIMACY_AGENCY_CODE, and list the systems with their dates and rules. Use this to find and name systems, not as an official count: the same method gives 26 percent more systems than EPA's 2023 national report."
+      },
+      {
+        "question": "What is my town water system's violation record?",
+        "use": "Find its PWSID in the systems file, then list distinct VIOLATION_ID for that PWSID with rule, dates and VIOLATION_STATUS."
+      },
+      {
+        "question": "How many community water systems are there, by size?",
+        "use": "Systems file: PWS_ACTIVITY_CODE='A' and PWS_TYPE_CODE='CWS', grouped by POP_CAT_5_CODE."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Is the water at my address safe to drink today?",
+        "why": "It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting.",
+        "instead": "The utility's annual Consumer Confidence Report, or a test of the tap"
+      },
+      {
+        "question": "Which neighborhoods does a system serve?",
+        "why": "The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete.",
+        "instead": "EPA Community Water System Service Area Boundaries"
+      },
+      {
+        "question": "What share of the population has bad water?",
+        "why": "Wholesale and retail systems both count the same people, so populations cannot be added.",
+        "instead": "Report the number of systems, or people served by each named system"
+      }
+    ],
+    "unknowns": [
+      "How EPA computes its health-based total: we get 7,589 systems for 2023 and EPA prints 6,045. None of the definitions we tried matches both that figure and EPA's count for any violation.",
+      "How complete state reporting is. EPA says it is aware of inaccuracies and underreporting.",
+      "Some MWRA customers buy only part of their water or use it as backup, so the seven counties are an upper bound for its regular service.",
+      "Lead and copper samples, site visits and public notice files were not analysed."
+    ],
+    "route": {
+      "start_page": "https://echo.epa.gov/tools/data-downloads",
+      "access": "open",
+      "steps": "On the ECHO data downloads page take SDWA_latest_downloads.zip (558 MB; 5.2 GB unzipped). Use SDWA_PUB_WATER_SYSTEMS.csv for systems, SDWA_VIOLATIONS_ENFORCEMENT.csv (4.1 GB) for violations and SDWA_GEOGRAPHIC_AREAS.csv for places served. The similarly named SDWA_system_search_download.zip belongs to the search tool and is not this file.",
+      "breaks": "The download worked without a key. The violations file is too large for a spreadsheet. EPA's dashboard help page says it counts systems with at least one uncorrected violation during the year and that calendar-year figures are frozen, but it does not give the exact query or the date of the frozen data.",
+      "latest_check": "SUBMISSIONYEARQUARTER inside the files gives the snapshot (2026Q3 here). The ECHO \"About the Data\" page gives the last and next extract dates; it listed 10/7/2026 and 1/13/2027. The file name never changes.",
+      "files": [
+        {
+          "url": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+          "sha256": "4d92d5f46b423742d5fd608257dc63ef666a832d9211199c28434cd8f41dccb0",
+          "bytes": 558010511,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Public water systems active in calendar year 2023",
+        "computed": 149101,
+        "published": 148541,
+        "unit": "water systems",
+        "difference": "Ours is 0.4 percent higher. We rebuilt 2023 from a 2026 snapshot: systems active now or closed on or after January 1, 2023, and first reported before 2024. EPA used an earlier snapshot.",
+        "published_url": "https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance"
+      },
+      {
+        "what": "Water systems with any violation in 2023",
+        "computed": 43783,
+        "published": 40982,
+        "unit": "water systems",
+        "difference": "Ours is 6.8 percent higher. EPA's calendar-year figures are frozen, while our file includes later reports and corrections. We could not reproduce EPA's figure exactly.",
+        "published_url": "https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance"
+      },
+      {
+        "what": "Water systems with a health-based violation in 2023",
+        "computed": 7589,
+        "published": 6045,
+        "unit": "water systems",
+        "difference": "Does not reconcile: use EPA's 6,045, not our 7,589, as the national count. Ours is 26 percent higher. We tried begin dates only (5,249), leaving out Archived violations (6,800), and community systems only (3,650). Late reporting is probably part of it: keeping only violations first reported to EPA by March 2024 gives 6,447. But that same cut makes the count for any violation too low (35,888 against EPA's 40,982), so it is not the full answer.",
+        "published_url": "https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance"
+      }
+    ]
+  },
+  {
+    "slug": "fema-disaster-declarations",
+    "edition": "Version 2, full CSV downloaded 2026-12-24 (declarations from 1953 to December 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per declaration per designated area (county, reservation, other area, or whole state)",
+      "keys": [
+        "disasterNumber",
+        "fipsStateCode",
+        "fipsCountyCode",
+        "placeCode"
+      ],
+      "rows": 70707,
+      "read_as": "UTF-8, one header row. Read fipsStateCode, fipsCountyCode and placeCode as text to keep leading zeros. Flags are 1 and 0 in the CSV. fipsCountyCode 000 means the whole state or a place that is not a county."
+    },
+    "answers": [
+      {
+        "question": "How many major disasters were declared in a year?",
+        "use": "Filter declarationType='DR' and the year of declarationDate, then count distinct disasterNumber. Name the year type: calendar or fiscal."
+      },
+      {
+        "question": "Which counties were covered by a given disaster?",
+        "use": "Filter disasterNumber. List designatedArea and build the county code from fipsStateCode and fipsCountyCode where it is not 000; handle 000 rows separately."
+      },
+      {
+        "question": "Which disasters opened help for individuals and households?",
+        "use": "declarationType='DR' and either ihProgramDeclared or iaProgramDeclared equal to 1; count distinct disasterNumber."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How much money did my county get after a disaster?",
+        "why": "This file says what was declared and which programs were opened. It has no dollar amounts.",
+        "instead": "OpenFEMA Public Assistance and Individual Assistance datasets"
+      },
+      {
+        "question": "Which requests for a disaster declaration were turned down?",
+        "why": "Only approved declarations are listed.",
+        "instead": "OpenFEMA DeclarationDenials"
+      },
+      {
+        "question": "How many wildfires were there?",
+        "why": "It lists only fires for which federal help was approved, and FEMA calls the fire records partial.",
+        "instead": "National Interagency Fire Center statistics"
+      }
+    ],
+    "unknowns": [
+      "FEMA's own web pages were blocked to our tool, so guidance printed only there was not read.",
+      "No FEMA report of yearly totals was found that we could open; the second check figure comes from the Congressional Research Service using the same data.",
+      "FemaWebDisasterDeclarations listed five more disaster numbers than this file on the same day, all 1967-1979 typhoons with state code FM; we did not find out why.",
+      "How accurate the records entered by hand for years before 1998 are.",
+      "incidentId was tested on Helene only."
+    ],
+    "route": {
+      "start_page": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv",
+      "access": "open",
+      "steps": "Download the full CSV from the version 2 address. Do not use the plain API address for totals: it returns 1,000 rows. The separate FemaWebDisasterDeclarations file (version 1) has one row per declaration and no counties; FemaWebDeclarationAreas is a much larger file for a different purpose.",
+      "breaks": "The CSV and API worked with no key. FEMA's web pages describing the dataset, the API and the declaration process refused our tool (HTTP 403 Access Denied), so field definitions were taken from FEMA's own machine-readable catalog on the same open API. The version 1 address for this dataset returns 404.",
+      "latest_check": "Look up DisasterDeclarationsSummaries in the OpenFemaDataSets catalog: check version (2), depDate (blank means not being retired) and lastDataSetRefresh. The feed is updated all day, so record your download time. Recent disasters gain counties later.",
+      "files": [
+        {
+          "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv",
+          "sha256": "747e33b661b8ef5e866971a75b95c461bc1a63392f14b12be86acaf465eee80f",
+          "bytes": 24915582,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+          "sha256": "5a14f5c315c13ba4b53a100f9e3fcd39f70391046d99c78d2ebb77d65455b42c",
+          "bytes": 914030,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$count=true&$top=1",
+          "sha256": "21132f47e021162676565cbb186758ea4ca3f4de165ac2fca10181b68539cbaa",
+          "bytes": 1173,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "COVID-19 major disaster declarations as of March 25, 2021",
+        "computed": 58,
+        "published": 58,
+        "unit": "declarations",
+        "difference": "",
+        "published_url": "https://www.dhs.gov/archive/coronavirus/federal-response"
+      },
+      {
+        "what": "Major disaster declarations per fiscal year, average for 2015-2024",
+        "computed": 63.5,
+        "published": 63,
+        "unit": "declarations per year",
+        "difference": "The Congressional Research Service prints a whole number; ours is 63.5, so its unrounded figure may differ slightly. It used this same FEMA dataset as of October 1, 2024, so this checks the counting method and is not independent evidence.",
+        "published_url": "https://www.everycrsreport.com/files/2025-01-02_IF12834_8e92084caee09d739a9898808ab4d0cc794ff499.html"
+      }
+    ]
+  },
+  {
+    "slug": "fhfa-hpi",
+    "edition": "2026Q3 and September 2026 release (November 24, 2026)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per index type, flavor, frequency, place and period",
+      "keys": [
+        "hpi_type",
+        "hpi_flavor",
+        "frequency",
+        "level",
+        "place_id",
+        "yr",
+        "period"
+      ],
+      "rows": 187213,
+      "read_as": "CSV, UTF-8, one header row. Read place_id as text (it mixes USA, DV_ENC, state letters and five-digit metro codes). index_sa is blank for all-transactions, manufactured and non-metro rows. `note` often holds only a tab character."
+    },
+    "answers": [
+      {
+        "question": "How much have home prices risen in the US or my state over the past year?",
+        "use": "hpi_master.csv: traditional, purchase-only, quarterly, place_id = USA or the state letters; index_sa for the latest quarter divided by the same quarter a year earlier, minus 1."
+      },
+      {
+        "question": "How does my metro area compare with others?",
+        "use": "hpi_master.csv: level = MSA, purchase-only, quarterly (100 metros and divisions) or all-transactions (410). For the 13 metros split into divisions use the hpi_*_multid_metro.xlsx files."
+      },
+      {
+        "question": "What has happened to US prices month by month?",
+        "use": "hpi_master.csv: purchase-only, monthly, level = USA or Census Division, index_sa. States and metros have no monthly series."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "What does a typical house cost here?",
+        "why": "The file holds index levels, not dollars, and levels depend on the base date.",
+        "instead": "Census American Community Survey median home value, or local sales records"
+      },
+      {
+        "question": "How have prices changed in my county, ZIP code or tract?",
+        "why": "The master file stops at metro areas.",
+        "instead": "FHFA's annual developmental files (hpi_at_county.xlsx, hpi_at_zip5.xlsx, hpi_at_tract.csv), which use all-transactions data"
+      },
+      {
+        "question": "Have homes become more expensive after inflation?",
+        "why": "The index is in nominal terms.",
+        "instead": "Divide by a consumer price index; FHFA suggests CPI All Items Less Shelter (CUUR0000SA0L2)"
+      }
+    ],
+    "unknowns": [
+      "The annual county, ZIP code and tract files were not opened.",
+      "The JSON, XML and SQL copies of the master file were not compared with the CSV.",
+      "The size of revisions was looked at for one quarter only (US, 2026Q2).",
+      "The base quarters come from the specifications workbook; the 1980Q1 and 1995Q1 bases were spot-checked, not proved for every series.",
+      "The check figures come from a report FHFA builds from the same estimates, so they confirm the filter, not the index method."
+    ],
+    "route": {
+      "start_page": "https://www.fhfa.gov/data/hpi/datasets",
+      "access": "open",
+      "steps": "On the datasets page, under \"Master HPI Data\", take the CSV (hpi_master.csv). For the national, division, state and 100-metro headline series filter hpi_type = traditional, hpi_flavor = purchase-only, then choose frequency. The master file has no county, ZIP code or tract rows: those are separate annual files on the same page. For a whole metro that FHFA splits into divisions, take hpi_po_multid_metro.xlsx, not hpi_po_metro.xlsx.",
+      "breaks": "The CSV, side files, report PDF and FAQ all downloaded on the first try with a plain tool name as the user agent. One monthly document link on the datasets page (hpi-fy-2026-q3-september-data) returned 403; it was not needed. The page lists dated older master files (2026q2m04 onward), but the HTML had no download link for them that we could find.",
+      "latest_check": "The highest yr and period in the file give the edition; the cover of the latest report gives the release date. Every release revises earlier periods. FHFA first published the 2026Q2 one-year change as 2.1%; this file gives 2.23%. The next monthly release was scheduled for December 29, 2026, and the next quarterly one for February 23, 2027.",
+      "files": [
+        {
+          "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+          "sha256": "a90f6cd7967de3e93b7005ca6fd2dcb7ac289ee18c329db24d4d1e1ea2d662aa",
+          "bytes": 17265646,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_multid_metro.xlsx",
+          "sha256": "923e9950fb47c1f7c15495cbc7d541c1b9b91ea46aa2669ac9cd39c0243a1e64",
+          "bytes": 78894,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "US house price change, 2025Q3 to 2026Q3, purchase-only, seasonally adjusted",
+        "computed": 2.52,
+        "published": 2.52,
+        "unit": "percent",
+        "difference": "",
+        "published_url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2026q3"
+      },
+      {
+        "what": "States with higher prices than a year earlier, 2026Q3",
+        "computed": 48,
+        "published": 48,
+        "unit": "states",
+        "difference": "",
+        "published_url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2026q3"
+      },
+      {
+        "what": "Of the 100 largest metros and divisions, number with higher prices than a year earlier, 2026Q3",
+        "computed": 82,
+        "published": 82,
+        "unit": "metro areas and divisions",
+        "difference": "",
+        "published_url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2026q3"
+      }
+    ]
+  },
+  {
+    "slug": "fhwa-nbi",
+    "edition": "2025 inventory, as of June 20, 2025 (BTS National Transportation Atlas Database copy)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per highway bridge or culvert longer than about 20 feet",
+      "keys": [
+        "STATE_CODE_001",
+        "STRUCTURE_NUMBER_008"
+      ],
+      "read_as": "UTF-8 with a byte-order mark, one header row. Read every code column as text: state, county, owner, structure number and ratings have leading zeros or the letter N. Condition ratings run 0 (failed) to 9, with N for not applicable. Lengths are in metres and DECK_AREA in square metres. DATE_OF_INSPECT_090 is month and year with the leading zero already lost (424 = April 2024). State plus structure number repeats in two pairs of rows.",
+      "rows": 624193
+    },
+    "answers": [
+      {
+        "question": "How many bridges in my state or county are in poor condition?",
+        "use": "Filter STATE_CODE_001 and COUNTY_CODE_003, then count BRIDGE_CONDITION = 'P'."
+      },
+      {
+        "question": "Who owns the poor bridges here?",
+        "use": "Same filter, grouped by OWNER_022: 01 state highway agency, 02 county, 03 town or township, 04 city."
+      },
+      {
+        "question": "Which bridges are closed or have weight limits?",
+        "use": "OPEN_CLOSED_POSTED_041: K closed, P posted for load, R other restriction."
+      },
+      {
+        "question": "How much traffic uses a bridge?",
+        "use": "ADT_029 with its count year YEAR_ADT_030. Daily vehicles, not people; do not add across bridges as if they were different drivers."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Is this bridge safe to cross, or about to collapse?",
+        "why": "'Poor' is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction.",
+        "instead": "The owner's latest inspection report"
+      },
+      {
+        "question": "How many footbridges, rail bridges or short culverts need repair?",
+        "why": "Every row in this file carries a highway and meets the 20-foot minimum.",
+        "instead": "The local public works, parks or railroad owner"
+      },
+      {
+        "question": "How many bridges got worse in the last year?",
+        "why": "One edition is one snapshot, and most bridges are not inspected every year.",
+        "instead": "Several yearly NBI editions matched on state and structure number, or FHWA's InfoBridge"
+      }
+    ],
+    "unknowns": [
+      "FHWA's own text files were not opened, so nothing here is measured on them. The coding guide says NBI can hold extra records for roads passing under a bridge; this BTS copy has none.",
+      "The poor-condition total was not checked against a publisher's printed table, because FHWA and BTS pages refused our tool. Our only independent check is the bridge count.",
+      "InfoBridge shows the same number of bridges but does not say on that page which year it loaded.",
+      "18,048 bridges have packed coordinates more than 1 km from the file's decimal ones. We did not establish which is right.",
+      "Bridges shared by two states can be listed by both; we did not remove or size these.",
+      "BTS's layer details also point to a newer manual, the Specifications for the National Bridge Inventory (SNBI). We did not check whether later editions change columns or codes. The guide quoted here is a 1995 copy; any later corrections by FHWA were not seen."
+    ],
+    "route": {
+      "start_page": "https://catalog.data.gov/dataset/national-bridge-inventory-d7f86",
+      "access": "open",
+      "steps": "From the data.gov entry open the BTS 'National Bridge Inventory' layer and download the CSV (about 282 MB, all states, one row per bridge). Do not take 'National Bridge Inventory Element Data', which is a different table about bridge parts. FHWA's own site also offers yearly text files per state; we could not open them.",
+      "breaks": "Every www.fhwa.dot.gov page we asked for returned HTTP 500 to a plain download tool, on two tries for the main download page. www.bts.gov and rosap.ntl.bts.gov returned 403. We did not try to get around this. The copy published by BTS, a sister agency of FHWA, downloaded in full from ArcGIS: ask https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0 and it hands back a temporary link. A rebuilt export may have a different checksum for the same data.",
+      "latest_check": "The layer description states the inventory date ('as of June 20, 2025' when opened on 2026-12-24). Check FHWA's download page in a browser for a newer year; we could not see whether a 2026 inventory is out.",
+      "files": [
+        {
+          "url": "https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0",
+          "sha256": "5b8995a2a35e81b0eca98bd3d0296f2595b377338ffcc6df103993320d9f03ac",
+          "bytes": 282488686,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Bridges in the national inventory",
+        "computed": 624193,
+        "published": 624193,
+        "unit": "bridges",
+        "difference": "",
+        "published_url": "https://infobridge.fhwa.dot.gov/Data"
+      }
+    ]
+  },
+  {
+    "slug": "hud-pit",
+    "edition": "2007-2024 workbook (January 2024 count). HUD has since published 2025 data, which this pack does not cover.",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per Continuum of Care on each year sheet; one sheet per year, 2007 to 2024",
+      "keys": [
+        "sheet name (year)",
+        "CoC Number"
+      ],
+      "rows": 385,
+      "read_as": "rows is the 2024 sheet without its Total row; all 18 year sheets together hold 6,884 CoC rows. Header is row 1. Read values, not formulas. Column names and counts change by year (25 columns in 2007, 1,308 in 2024), so pick columns by name. CoC Number is text; MO-604a carries a footnote letter. Drop the Total and footnote rows."
+    },
+    "answers": [
+      {
+        "question": "How many people were homeless in my area on one night in January 2024, and how many were outside?",
+        "use": "CoC workbook, sheet 2024: Overall Homeless and Unsheltered Homeless for your CoC Number, after checking Count Types."
+      },
+      {
+        "question": "How has homelessness changed in my state?",
+        "use": "State workbook, Overall Homeless by State on each year sheet; leave out 2021 or use Sheltered Total Homeless."
+      },
+      {
+        "question": "Which areas have the most people living unsheltered?",
+        "use": "CoC workbook, sheet 2024: rank Unsheltered Homeless and flag rows where Count Types is Sheltered-Only Count."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How many people were homeless at any time in the year?",
+        "why": "This is a count on a single night.",
+        "instead": "HUD's AHAR Part 2, which gives estimates over a full year"
+      },
+      {
+        "question": "How many homeless people are there in my city or county?",
+        "why": "Rows are CoC areas, which can be smaller or larger than a county or cover most of a state.",
+        "instead": "The local CoC's own count report"
+      },
+      {
+        "question": "How many children are doubled up with relatives or in motels?",
+        "why": "The count covers shelters, transitional housing, safe havens and places not meant for living.",
+        "instead": "School district homeless student counts under the McKinney-Vento Act (U.S. Department of Education)"
+      }
+    ],
+    "unknowns": [
+      "The 2025 workbook was not tested, because HUD's site blocks plain downloads. Layout and footnotes may differ.",
+      "Merger handling was checked by comparing codes across sheets, not against a boundary map.",
+      "We did not look for a crosswalk from CoCs to counties.",
+      "The 27-person gap in 2021 is unexplained.",
+      "The household, chronic homelessness, veteran and youth columns were not tested."
+    ],
+    "route": {
+      "start_page": "https://www.huduser.gov/portal/datasets/ahar.html",
+      "access": "bot-blocked",
+      "steps": "In a browser, open the HUD User AHAR page and take \"PIT Counts by CoC\" for the newest year (the 2025 workbook is named 2007-2025-PIT-Counts-by-CoC.xlsb). Take the companion \"PIT Counts by State\" file for state totals. Do not take the HIC (Housing Inventory Count) files, which count beds, or the Veteran file, which is a subset. Without a browser, the National Homeless Information Project links Excel copies of the 2007-2024 workbooks at https://www.nhipdata.org/hud-data. That site is a private project, not HUD.",
+      "breaks": "huduser.gov answered our plain tool with status 202, an empty body and a bot-challenge header, for both the page and the workbook links. We did not try to get around it. Guessed file names on files.hudexchange.info returned 404. The files here are copies hosted by the National Homeless Information Project, not by HUD, and the CoC copy has an added sheet named \"2024 ed\" that HUD's version does not. As a check, every area row on all 18 year sheets of both copies matched, value for value, earlier .xlsb copies of the same two workbooks that carry HUD's file names and were already in our workspace; how those were fetched is not recorded. The state copy has one extra column in 2024, Overall - Other Gender. The national totals also match HUD PDFs that do download from files.hudexchange.info, except in 2021.",
+      "latest_check": "HUD's national summary PDF follows a pattern: files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_YYYY.pdf. The 2025 one downloads and gives 745,652 people, so 2024 is not the newest year. These are single-night counts from late January. Check the footnotes for areas whose unsheltered number was carried forward.",
+      "files": [
+        {
+          "url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+          "sha256": "b051815b2f9e78a4124147477e78f100df332a72dd2d49b2eab39510ff457c67",
+          "bytes": 12617582,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-State-final.xlsx",
+          "sha256": "ad7e7650578dd8d7491ee6ae9a878622d2fddbe54d25782d9bdd9315902420aa",
+          "bytes": 3273765,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "People homeless, US and territories, January 2024",
+        "computed": 771480,
+        "published": 771480,
+        "unit": "people",
+        "difference": "",
+        "published_url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2024.pdf"
+      },
+      {
+        "what": "People homeless as reported, US and territories, January 2021",
+        "computed": 380630,
+        "published": 380657,
+        "unit": "people",
+        "difference": "The workbook is 27 lower than the report. Sheltered people agree (326,126 in both), so the gap is in the unsheltered count. We found no explanation.",
+        "published_url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2021.pdf"
+      },
+      {
+        "what": "People homeless in Los Angeles County, 2024 (four CoCs added)",
+        "computed": 75308,
+        "published": 75312,
+        "unit": "people",
+        "difference": "4 fewer than the local agency published. We found no explanation; that these four CoCs make up the county rests on their names and this close match.",
+        "published_url": "https://www.lahsa.org/news?article=977-unsheltered-homelessness-drops-in-los-angeles-county"
+      }
+    ]
+  },
+  {
+    "slug": "irs-form-990-eo-bmf",
+    "edition": "Posted December 8, 2026",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per tax-exempt organization (EIN). No EIN repeats across the four region files.",
+      "keys": [
+        "EIN"
+      ],
+      "rows": 1990059,
+      "read_as": "Read every column as text. EIN, ZIP, GROUP, SUBSECTION, FOUNDATION and FILING_REQ_CD have leading zeros. One header row per file. TAX_PERIOD and RULING are YYYYMM. Blank money means no amount on file; zero has a different meaning (see notes)."
+    },
+    "answers": [
+      {
+        "question": "How many 501(c)(3) organizations are there in my state?",
+        "use": "Filter SUBSECTION = 03 and STATE. Say it counts organizations by filing address, and that it includes local chapters under a group ruling (AFFILIATION = 9)."
+      },
+      {
+        "question": "Is this organization on the IRS list of exempt organizations, and as what type?",
+        "use": "Look up the nine-digit EIN as text; read SUBSECTION, FOUNDATION and DEDUCTIBILITY."
+      },
+      {
+        "question": "Which are the largest private foundations?",
+        "use": "PF_FILING_REQ_CD = 1, sort by ASSET_AMT. Do not use REVENUE_AMT, which is blank for almost all of them."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How much did a charity spend, or pay its executives?",
+        "why": "The file has only assets, income and revenue from the latest return.",
+        "instead": "IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page"
+      },
+      {
+        "question": "Which nonprofits lost their exemption?",
+        "why": "Revoked organizations are removed from the file.",
+        "instead": "IRS automatic revocation of exemption list, same bulk data page"
+      },
+      {
+        "question": "How many churches are there?",
+        "why": "Churches do not have to apply, and those that have not are absent.",
+        "instead": "U.S. Religion Census, which counts congregations by county for the religious groups that take part"
+      }
+    ],
+    "unknowns": [
+      "State files were not downloaded, so we did not check that they add up to the region files.",
+      "FILING_REQ_CD says which return an organization must file, not which one it actually filed.",
+      "A few SUBSECTION codes in the file (00, 82, 91) are not in the information sheet's code table.",
+      "We did not check any amounts against the Form 990 returns themselves."
+    ],
+    "route": {
+      "start_page": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+      "access": "open",
+      "steps": "Download the four region files, eo1.csv to eo4.csv, and stack them; together they are the whole list. Or take one state file such as eo_ny.csv. Do not stack region and state files together: they hold the same organizations. This is the list of organizations, not the Form 990 returns, which are a separate download.",
+      "breaks": "Nothing was blocked; all four region files downloaded with a plain tool name. The server sent no file size for the state files, so we could not compare state and region files without downloading all of them.",
+      "latest_check": "The page prints \"Updated data posting date\". The file is replaced each month and old versions are not listed there, so keep your own copy.",
+      "files": [
+        {
+          "url": "https://www.irs.gov/pub/irs-soi/eo1.csv",
+          "sha256": "940690f5a66f4620e835ba71be0f4fc2c56ad19f549d6b4e22c1767cfe526162",
+          "bytes": 49306430,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-soi/eo2.csv",
+          "sha256": "d97e07b3c8ffb152b21a0e496a84865b4751c4e82c26b3fb80394b13a087d62e",
+          "bytes": 127588127,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-soi/eo3.csv",
+          "sha256": "04968a21fd88623ced3150fd3c438c36beb8b5b3d35b5936c2404bd22395df15",
+          "bytes": 167509257,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.irs.gov/pub/irs-soi/eo4.csv",
+          "sha256": "3da1655ccc347cdaa8b81b773a474d7588aeec573df680f9d7409a2bfcdfa007",
+          "bytes": 894682,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Records in the file, December 2026 posting",
+        "computed": 1990059,
+        "published": 1980059,
+        "unit": "organizations",
+        "difference": "The four region files hold exactly 10,000 more records than the page states, and no EIN repeats. We could not explain the difference.",
+        "published_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf"
+      },
+      {
+        "what": "501(c)(3) organizations",
+        "computed": 1664429,
+        "published": 1596231,
+        "unit": "organizations",
+        "difference": "The published figure is for fiscal year 2025 (ended September 30, 2025). The file was posted more than 14 months later and is 4.3% higher. We did not test the cause.",
+        "published_url": "https://www.irs.gov/pub/irs-pdf/p55b.pdf"
+      },
+      {
+        "what": "501(c)(4) social welfare organizations",
+        "computed": 68571,
+        "published": 69617,
+        "unit": "organizations",
+        "difference": "1.5% lower than the fiscal year 2025 count. The dates differ by more than 14 months; we did not test the cause.",
+        "published_url": "https://www.irs.gov/pub/irs-pdf/p55b.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "nces-ipeds",
+    "edition": "2023-24 collection: fall 2023 enrollment, final release (January 2026), with 2022-23 completions, 12-month enrollment and finance, and fall 2022 enrollment for the finance comparison",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "EF2023A: one row per institution (UNITID) and student level (EFALEVEL). Other files: HD one row per institution; C one row per institution, CIPCODE, MAJORNUM and AWLEVEL.",
+      "keys": [
+        "UNITID",
+        "EFALEVEL"
+      ],
+      "rows": 115190,
+      "read_as": "Read UNITID, OPEID and CIPCODE as text. HD files start with a UTF-8 byte-order mark, so use utf-8-sig or the first column name is misread. Columns starting with X are flags for the number that follows (R = reported; letters such as P, N, L, K mean imputed). The row count here is ef2023a_rv.csv."
+    },
+    "answers": [
+      {
+        "question": "How many students were in US colleges in fall 2023?",
+        "use": "ef2023a_rv.csv, EFALEVEL = 1, sum EFTOTLT, joined to HD2023 with DEGGRANT = 1, PSET4FLG 1 or 3 and FIPS 56 or below."
+      },
+      {
+        "question": "How many bachelor's degrees were awarded in 2022-23?",
+        "use": "c2023_a_RV.csv, AWLEVEL = 5, CIPCODE = 99, MAJORNUM = 1, sum CTOTALT."
+      },
+      {
+        "question": "How much does a public university spend?",
+        "use": "Look for its UNITID in F2223_F1A (F1C191) and, if absent, in F2223_F2 (F2E131). Check PRCH_F and IDX_F in FLAGS2023 to see which campuses the figure covers."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "What do graduates earn?",
+        "why": "IPEDS collects nothing on earnings.",
+        "instead": "College Scorecard"
+      },
+      {
+        "question": "What is the latest enrollment, this term?",
+        "why": "The newest fall file on December 24, 2026 is provisional fall 2024.",
+        "instead": "National Student Clearinghouse Research Center, Clearinghouse Enrollment Insights"
+      }
+    ],
+    "unknowns": [
+      "We found no published 2022-23 figure for completions, 12-month enrollment or finance to compare with; the 2023 Digest degree table marks 2022-23 as a projection.",
+      "Imputation made almost no difference to fall 2023 headcount: 6 small institutions, 463 students. We did not measure it for finance, graduation rates or staffing.",
+      "Files before 2022-23 were not opened, and the admissions, aid, graduation-rate and staff files were not opened.",
+      "Finance totals can include hospitals and research, so spending per student is not a teaching cost."
+    ],
+    "route": {
+      "start_page": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?year=-1",
+      "access": "open",
+      "steps": "On the Complete Data Files page, pick the year and take the file named for the survey: HD (directory), EF…A (fall enrollment), EFFY (12-month enrollment), C…_A (degrees), F…_F1A, _F2 and _F3 (finance), FLAGS (who reports for whom). Take the matching _Dict zip too. When the zip holds two CSVs, use the one ending in _rv: that is the final release. The one without a suffix is the earlier provisional release.",
+      "breaks": "The page redirects in a loop for a client that does not keep cookies; it loaded once cookies were kept. File downloads need no cookies: https://nces.ed.gov/ipeds/complete-data-files/EF2023A.zip works directly. In the 2024 Digest of Education Statistics, table 303.10 loaded, but the seven other tables we tried returned 404. The complete-data-files address returned 404 for EF2022A.zip; the older https://nces.ed.gov/ipeds/datacenter/data/EF2022A.zip worked, so follow the link on the page rather than guessing the address.",
+      "latest_check": "The table at the top of the Complete Data Files page lists provisional and final years for each survey. On December 24, 2026 fall enrollment was final through 2023 and provisional for 2024, and new files for 2025-26 directory data were posted. A zip with only one CSV has had only one release.",
+      "files": [
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/HD2023.zip",
+          "sha256": "4373206ec5294a7ccbb7b8cabfd190d9e3f1878831cf2be79f0ed9498121c23f",
+          "bytes": 1055326,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2023A.zip",
+          "sha256": "0238ff58ddf603b8606b1b131311e0b569323b787c395dc83b7830c987096cb0",
+          "bytes": 6501851,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/EFFY2023.zip",
+          "sha256": "12a114278b150ef180d8ca58f4be01b11fb1c961542b4c30028db3885f7cb973",
+          "bytes": 6937052,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+          "sha256": "7319183cc51750c2ec39f2f419a54b16e26a81b464d5e407e1adf880e4fa3758",
+          "bytes": 8635209,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/FLAGS2023.zip",
+          "sha256": "77f23ec720ab080284ad48448ccdd819da990efe0e152990054fc0d22e5a601e",
+          "bytes": 80624,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F1A.zip",
+          "sha256": "f2780fba8023850ede7e5496351d71164bbf9ab2665f72f499bfb93182d12f5b",
+          "bytes": 1618761,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F2.zip",
+          "sha256": "c13009bc73ecf9a4c2404a88fd76752bdb4c8f6ee28f2fea4f34ca70f17c4cc7",
+          "bytes": 1282676,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F3.zip",
+          "sha256": "29663faabf503d830faa2e0b75041639072e3bc40b4e27a0720bfcde65bd9fa2",
+          "bytes": 524300,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2022A.zip",
+          "sha256": "971fe8fad82ca03fbb1a72938fd7b2798176083734a100b6186d79bb537a0aba",
+          "bytes": 6000331,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Fall 2023 enrollment, degree-granting institutions, 50 states and DC (provisional file)",
+        "computed": 19039584,
+        "published": 19039584,
+        "unit": "students",
+        "difference": "",
+        "published_url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_303.10.asp"
+      },
+      {
+        "what": "Fall 2023 enrollment of women, same institutions (provisional file)",
+        "computed": 10973084,
+        "published": 10973084,
+        "unit": "students",
+        "difference": "",
+        "published_url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_303.10.asp"
+      },
+      {
+        "what": "Fall 2023 enrollment, same institutions, final file",
+        "computed": 19038434,
+        "published": 19039584,
+        "unit": "students",
+        "difference": "The Digest table matches the provisional file exactly. The final file is 1,150 lower because colleges revised their numbers.",
+        "published_url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_303.10.asp"
+      }
+    ]
+  },
+  {
+    "slug": "nhtsa-fars",
+    "edition": "2023 Final File (released 2026-04-01), compared with the 2024 Annual Report File (released the same day)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "accident.csv: one row per crash in which someone died. person.csv: one row per person involved, including survivors. vehicle.csv: one row per motor vehicle in transport.",
+      "keys": [
+        "ST_CASE (within one year)",
+        "VEH_NO",
+        "PER_NO"
+      ],
+      "read_as": "Latin-1 encoding, one header row, files in a folder inside the zip. Each code column has a ...NAME partner with the label. Unknowns are ordinary-looking numbers: AGE 998/999, HOUR 99, ALC_RES 995-999, LATITUDE 77.7777/88.8888/99.9999, LONGITUD 777.7777/888.8888/999.9999. ALC_RES is in thousandths (80 = .080); MIACC, MIDRVACC and MIPER are in hundredths (8 = .08).",
+      "rows": 37769
+    },
+    "answers": [
+      {
+        "question": "How many people died in traffic crashes, by state, county or month?",
+        "use": "accident.csv: sum FATALS grouped by STATE, COUNTY or MONTH. Count rows only if you want crashes."
+      },
+      {
+        "question": "How many pedestrians or cyclists were killed?",
+        "use": "person.csv: INJ_SEV = 4 (killed), with PER_TYP = 5 for pedestrians, or 6 and 7 for cyclists."
+      },
+      {
+        "question": "How many deaths involved a drunk driver?",
+        "use": "MIDRVACC.CSV joined to accident.csv on ST_CASE. For each of A1 to A10, sum FATALS where the value is 8 or more, then average the ten totals."
+      },
+      {
+        "question": "How many deaths involved speeding?",
+        "use": "vehicle.csv: find ST_CASE values where any vehicle has SPEEDREL 2, 3, 4 or 5, then sum FATALS once per crash."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "How dangerous is this road or city overall, including injuries?",
+        "why": "Only crashes with a death are here. The survivors listed are people who were in a fatal crash.",
+        "instead": "The state's crash database, or NHTSA's Crash Report Sampling System for national injury estimates"
+      },
+      {
+        "question": "How many people died in any vehicle incident, including driveways, parking lots and later deaths?",
+        "why": "FARS needs a road open to the public and a death within 30 days.",
+        "instead": "CDC WONDER death certificate data; NHTSA's Non-Traffic Surveillance program for off-road incidents"
+      },
+      {
+        "question": "What was the final US death toll for 2024?",
+        "why": "The 2024 file opened here is the preliminary annual file.",
+        "instead": "The 2024 Final File once NHTSA releases it"
+      }
+    ],
+    "unknowns": [
+      "Only the national CSV files for 2023 and 2024 were opened. Codes and columns change between years; earlier files were not checked.",
+      "The 2023 Annual Report File has been overwritten at its address, so its 40,901 deaths come from NHTSA's report, not from a file we opened.",
+      "The Puerto Rico file was not downloaded.",
+      "Drug test results, race and vehicle decoding files were not examined.",
+      "Why so many alcohol results and Hispanic-origin codes are missing in the 2024 annual file was not investigated, nor whether the final file will fill them."
+    ],
+    "route": {
+      "start_page": "https://www.nhtsa.gov/file-downloads?p=nhtsa/downloads/FARS/",
+      "access": "open",
+      "steps": "Download https://static.nhtsa.gov/nhtsa/downloads/FARS/<year>/National/FARS<year>NationalCSV.zip. Inside, accident.csv has one row per fatal crash, person.csv one row per person involved, vehicle.csv one row per vehicle, and MIACC, MIDRVACC and MIPER hold NHTSA's filled-in blood alcohol values. Take the National file for US totals: it covers the 50 states and DC. Puerto Rico is not in it.",
+      "breaks": "The download listing page on www.nhtsa.gov returned HTTP 403 to a plain download tool, and static.nhtsa.gov does not list its folders (404). The direct zip addresses worked first time. NHTSA's report PDFs arrive with a few stray lines before the PDF header, so some tools do not recognise them until those are removed.",
+      "latest_check": "Read FARS<year>%20Release%20Notes.txt in the year's folder on static.nhtsa.gov. 'Annual file' means preliminary; 'final file' means finished. On 2026-12-24 the newest was 2024, preliminary, and the newest final was 2023. The same address is overwritten when the final file replaces the annual one, so keep your own copy and note the release date.",
+      "files": [
+        {
+          "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip",
+          "sha256": "edde841eb493e55751961b36bac2d1ce8750f601cb8e6e183a525723bb62bab0",
+          "bytes": 34174899,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip",
+          "sha256": "5112727a8c0dc91ffee27ca05bddb073934f2d192ce4fae997da767dccdbe04f",
+          "bytes": 32672161,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Traffic deaths, 50 states and DC, 2023 (final)",
+        "computed": 41025,
+        "published": 41025,
+        "unit": "people",
+        "difference": "",
+        "published_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791"
+      },
+      {
+        "what": "Deaths in crashes with a driver at or above .08 alcohol, 2023",
+        "computed": 12381.6,
+        "published": 12382,
+        "unit": "people",
+        "difference": "NHTSA rounds the average of the ten estimates; ours is 12,381.6 before rounding.",
+        "published_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791"
+      },
+      {
+        "what": "Speeding-related deaths, 2023",
+        "computed": 11913,
+        "published": 11913,
+        "unit": "people",
+        "difference": "",
+        "published_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791"
+      }
+    ]
+  },
+  {
+    "slug": "noaa-storm-events",
+    "edition": "Newest details file for each year 1950-2026 on the server on 2026-12-24 (creation dates vary by year; 2023 file created 2026-11-19)",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per event: one type of weather in one county, forecast zone or marine zone. A storm that crosses several areas has several rows that share an EPISODE_ID.",
+      "keys": [
+        "EVENT_ID"
+      ],
+      "rows": 2077294,
+      "read_as": "UTF-8, one header row, quoted text with line breaks inside narratives. Read everything as text first. DAMAGE_PROPERTY and DAMAGE_CROPS are text with a K, M or B suffix, and may be blank. STATE_FIPS and CZ_FIPS have no leading zeros. The row count is for the newest file of every year combined."
+    },
+    "answers": [
+      {
+        "question": "How many people were killed directly by weather in a year, by type of event?",
+        "use": "Newest details file for the year: sum DEATHS_DIRECT by EVENT_TYPE. Report DEATHS_INDIRECT separately."
+      },
+      {
+        "question": "What did storms cost in reported property damage in my state?",
+        "use": "Details file: convert DAMAGE_PROPERTY using K=1,000, M=1,000,000, B=1,000,000,000, filter STATE, sum, and state how many rows were blank."
+      },
+      {
+        "question": "What hail, thunderstorm wind, flash flood or tornado reports are there for my county since 1996?",
+        "use": "Details files 1996 onward: CZ_TYPE='C', STATE_FIPS and CZ_FIPS for the county, and the EVENT_TYPE wanted."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Have floods, heat waves or winter storms become more common since 1950?",
+        "why": "In these files only tornadoes, hail and thunderstorm wind appear before 1996.",
+        "instead": "NOAA climate records, such as nClimGrid or station data from NCEI"
+      },
+      {
+        "question": "What was the full economic cost of a hurricane?",
+        "why": "Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them.",
+        "instead": "National Hurricane Center storm reports, or insured-loss and federal aid data"
+      },
+      {
+        "question": "How many heat deaths did my city really have?",
+        "why": "These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024.",
+        "instead": "Death-certificate data from CDC WONDER or the county medical examiner"
+      }
+    ],
+    "unknowns": [
+      "Why the bulk files have no Phoenix heat entries after June 2024. The 2025 file has none after May 2025 either, so its heat deaths may also be low; we had no published 2025 total to compare.",
+      "How complete reporting is by forecast office or over time.",
+      "Crop damage was not checked against a published total.",
+      "The false county matches use codes seen on county rows since 1996, not an official county list.",
+      "We did not count joined-up tornadoes or compare with the Storm Prediction Center, whose page refused our tool."
+    ],
+    "route": {
+      "start_page": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+      "access": "open",
+      "steps": "Open the csvfiles directory and take StormEvents_details-ftp_v1.0_dYYYY_cYYYYMMDD.csv.gz, where d is the data year and c is the date the file was made. Several copies of the same year sit side by side: take only the one with the latest c date. The matching \"fatalities\" file has one row per person who died, and \"locations\" has one row per map point; neither is a list of events. All three link on EVENT_ID. Skip the legacy folder.",
+      "breaks": "All details files downloaded without a key. The documentation pages on the Storm Events website (FAQ, details and versions .jsp pages) returned an empty page that needs JavaScript, so the README and format PDF in the csvfiles directory were used instead. The Storm Prediction Center 2024 review page refused our tool (HTTP 403) and was not used.",
+      "latest_check": "Compare the c date in the file names. The README says the current year is updated monthly and earlier years can be corrected. The current year is incomplete: treat it as preliminary.",
+      "files": [
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz",
+          "sha256": "1e35567c59a1d71795a307409f0a104c0056a8337a071adf97ef0e0d84849c54",
+          "bytes": 10508,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1951_c20260323.csv.gz",
+          "sha256": "1f9df3d6b869fb74283979da2c2ba5c5493b62efe949613296885a5ddc1169ee",
+          "bytes": 11920,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1952_c20260323.csv.gz",
+          "sha256": "b4ebf3d4f08f567947328b9ab2304fed00db66bf569ac7e11680c925eb174c17",
+          "bytes": 12528,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1953_c20260323.csv.gz",
+          "sha256": "5a16c6cffe429c6de758061888aab7a9867971b67134f3cede591888e802ba14",
+          "bytes": 21622,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1954_c20260323.csv.gz",
+          "sha256": "3c12953da8a2c312fa88163ef1a581ba2a529b9d5adc51e3389f28fa72eff5b5",
+          "bytes": 26010,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1955_c20260323.csv.gz",
+          "sha256": "c503aadb9ca02fe8f9de0fa67e91218b02b4b8489af4f95c7cdc40d34c72c9cc",
+          "bytes": 53389,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1956_c20260323.csv.gz",
+          "sha256": "7e174ff83e01db4e4aa6f3173b868b88e01fe86c661aab8f38f0d9dc7e7edcde",
+          "bytes": 63155,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1957_c20260323.csv.gz",
+          "sha256": "f01af90a3036c5679bff848ff053018ba8dbec70b6a56dc3a7931816eedbb621",
+          "bytes": 81882,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1958_c20260323.csv.gz",
+          "sha256": "08e693f192ba7d87236782cfc50cb2dd945bed79b4865a97087050784b2c3c27",
+          "bytes": 70166,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1959_c20260323.csv.gz",
+          "sha256": "16bcd5c858e9564d7740515ea692acb38e9e1843eea93389d19bad9bcfb0e437",
+          "bytes": 66920,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1960_c20260323.csv.gz",
+          "sha256": "bcc63be071e44180af443c8aea6cc6c5878639153d31298c8e3ff177fc78d949",
+          "bytes": 71128,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1961_c20260323.csv.gz",
+          "sha256": "8564329d167cee630df4b2b0b515f47b2cbf75038d021c26fb7d992cfa80215f",
+          "bytes": 82841,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1962_c20260323.csv.gz",
+          "sha256": "0d425dd3a7e9bc1dfd175410ca05b1b2cf6c9da2bd09a68cba14b42038b74a30",
+          "bytes": 84317,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1963_c20260323.csv.gz",
+          "sha256": "6645fae7499ff345c82f731a0d2b4bd52769f57454051e25aeb01c5f77a2deb1",
+          "bytes": 71034,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1964_c20260323.csv.gz",
+          "sha256": "cdf48993d5943d3671b00b60aba888d8cf30cb958420b932c558d98b46e1946f",
+          "bytes": 85631,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1965_c20260323.csv.gz",
+          "sha256": "d661fa8ce1c797d8c0889d9ffc8996824b2c63134d6dc72d3f74cb0b33ecf4f7",
+          "bytes": 104153,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1966_c20260323.csv.gz",
+          "sha256": "fa0ac0cb7966500f211128a686cbfb467ae38744984a0d71f90c427837e0561e",
+          "bytes": 82268,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1967_c20260323.csv.gz",
+          "sha256": "ac380744c276c2ce1faebd5581bdb5259046c6c0285674aa8660f51069d2f098",
+          "bytes": 97183,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1968_c20260323.csv.gz",
+          "sha256": "b904803e325886c01b2bd10e691fc195621f80ab1d555511a126f58b2dda727c",
+          "bytes": 114521,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1969_c20260323.csv.gz",
+          "sha256": "678a98911e5186aa457b68837fef43110b3b7c50dc3cd2ac18d81fa10b0ff5cc",
+          "bytes": 101625,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1970_c20260323.csv.gz",
+          "sha256": "644e9d4cd5fd76d106563e249665844c5b34be0dcccfec0810163b6c0db4a664",
+          "bytes": 114008,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1971_c20260323.csv.gz",
+          "sha256": "2ff40430087c225efb1fbbcb6b33e3a56deb3ed5bd4ec83f9161f68e2befc457",
+          "bytes": 125194,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1972_c20260323.csv.gz",
+          "sha256": "701e402581b90cb3e51bce4cd678fbe4615a0f38360205b55a8f660f6a1e5440",
+          "bytes": 81229,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1973_c20260323.csv.gz",
+          "sha256": "8ca0e3ff1215904604a94b3b29436815b72d53eb28b1b4482c3a7ea6537864ae",
+          "bytes": 159988,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1974_c20260323.csv.gz",
+          "sha256": "1101840c628a3c2d9a9f6e586b9b07456d0b93365fdcbeb84503cf096004fb8d",
+          "bytes": 186219,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1975_c20260323.csv.gz",
+          "sha256": "1d7832faa12ca0590f07fdf788059ac6ac907cf21e98fcaed28a420ce8c16d4a",
+          "bytes": 174780,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1976_c20260323.csv.gz",
+          "sha256": "cd0d8d4228d81201494e42114c9308baa06fb8137e7c9b6c9073c09b4e30384b",
+          "bytes": 135074,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1977_c20260323.csv.gz",
+          "sha256": "cd027905d5b0405374080a247377b11ddd6999859fe840c0b871c26635e38f15",
+          "bytes": 139582,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1978_c20260323.csv.gz",
+          "sha256": "1b2694a5c29fbceec8b0554deba5ddd7f229f3c4ff46eb31cfbcb586460c642b",
+          "bytes": 135565,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1979_c20260323.csv.gz",
+          "sha256": "e004e7908a30d73dfbfa67dbd0ef5f433dfa9d91bc10db962dd23dbec58d7646",
+          "bytes": 153309,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1980_c20260323.csv.gz",
+          "sha256": "8136c0350426e261e967169687567aa029a3061d996e3bdfa28df4ac491b7cd0",
+          "bytes": 215197,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1981_c20260323.csv.gz",
+          "sha256": "8321772333a97a516eac12cf7af911e5c566a909f7813318ceaa99fb3a4a3bb0",
+          "bytes": 161577,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1982_c20260323.csv.gz",
+          "sha256": "6625a14f26a43d874c6e00331eb05e2d02014eec1f090e791344476a90ffeb3a",
+          "bytes": 243999,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1983_c20260323.csv.gz",
+          "sha256": "46e5be14bcf238fc67e33f25033db311a3a66bdfbc2b6117bc30291f0f1bbd59",
+          "bytes": 275265,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1984_c20260527.csv.gz",
+          "sha256": "869d89d2d56e01a173ce5d26234f04ec153130169ac7efdc5fe8f3de52453f26",
+          "bytes": 252282,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1985_c20260323.csv.gz",
+          "sha256": "f8018eb135893a43f1708eea6f8a068e9d98d73bfaded5aaa5aa6f43a9aee058",
+          "bytes": 268275,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1986_c20260323.csv.gz",
+          "sha256": "b3e227369ed8e1a0e6a7b6eeb1ac55ea65ea69e9679b8615baa31a416ac2bf22",
+          "bytes": 296456,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1987_c20260323.csv.gz",
+          "sha256": "75841d0819d3b9f09e89db079fd5d3cd81e9643c642ea07fed4c3a7466d1b4b8",
+          "bytes": 253558,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1988_c20260323.csv.gz",
+          "sha256": "6f92f85c3af4d17210a94095b8b353def4c0bf9280e68f78d6380e202c4371c1",
+          "bytes": 254114,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1989_c20260323.csv.gz",
+          "sha256": "c506ea393bb292824aa8f7925cc07582120f7e5b80313be549c3e5b0d1a29386",
+          "bytes": 354741,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1990_c20260323.csv.gz",
+          "sha256": "c43695d31ffa32ba79f52b4d0a6ec53e2d69076058c2d91d91de4775fa449f87",
+          "bytes": 383561,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1991_c20260323.csv.gz",
+          "sha256": "cb46d6324a7f3fd3c3d6039a1350a3df0e005d731656c0657e88b715ff5d8f35",
+          "bytes": 433364,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1992_c20260323.csv.gz",
+          "sha256": "6cb5752c32c02ef8919476502f96e6014171c81460e34174ad5c91902d4d79b4",
+          "bytes": 477016,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1993_c20260323.csv.gz",
+          "sha256": "e5923d6d09a563117498824c3ca193ee6a6468f0dda57b6778dcd3c6fda36373",
+          "bytes": 555362,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1994_c20260323.csv.gz",
+          "sha256": "c20566eced304f6e5530ba945c7b91c152c0d83f349ebb3d0120b7e23be19b3d",
+          "bytes": 1032765,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1995_c20260323.csv.gz",
+          "sha256": "acf39bac8c4c0a9631bbdee46b47a95b434d35bb78b779238d3b45f4d40618d5",
+          "bytes": 1351488,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1996_c20260323.csv.gz",
+          "sha256": "518c43aadbffbf7509a2ab20cfa6b54f1d63f196b3d8aedb9ffd7d032968eb45",
+          "bytes": 6297309,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1997_c20260323.csv.gz",
+          "sha256": "3fdcaa0a839d8b619161188d7d01b8e24e2688fcfc227ea15a73d7da876b36bc",
+          "bytes": 6632990,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1998_c20260323.csv.gz",
+          "sha256": "21e4b8d8a88437a25f441ef453ab2ef96ef98f479f2d0f51d0f72b559176699b",
+          "bytes": 10295109,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1999_c20260323.csv.gz",
+          "sha256": "c407d09273bc91d645f0f119bfd7128c153f1acb62c239f34572f483b09aacfb",
+          "bytes": 10362659,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2000_c20260323.csv.gz",
+          "sha256": "a4ca5b02ad766bf50db2b192c127b625018f66bb9fb4d9746677d39ba2e392ab",
+          "bytes": 7914864,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2001_c20260323.csv.gz",
+          "sha256": "77a84aa66aaa9f7f95a15ecb2d18451bc05be801ea10f606d2e83fb44f737e51",
+          "bytes": 6876091,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2002_c20260323.csv.gz",
+          "sha256": "6f941b2ea120245e2e924093032c91c3377e7d1ea2c9163593456facb9ebe185",
+          "bytes": 7196867,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2003_c20260323.csv.gz",
+          "sha256": "f6d23ba4043394a517c8c6b0db8346f940a1de3fb8cac76eee773c5797243e3c",
+          "bytes": 7213001,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2004_c20260323.csv.gz",
+          "sha256": "b0827cd69b8d0ddc1446d8a322132502a05af19b1193c15eae118f13396844e3",
+          "bytes": 7335278,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2005_c20260323.csv.gz",
+          "sha256": "d68e3cbfbe5fb79f720eccea372c53585614bab618f3c2a4433e47767f54e55f",
+          "bytes": 7765419,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2006_c20261119.csv.gz",
+          "sha256": "54b52624b79bc29bc39888570f3cfdc7874f2f9d6fbe7740fe6cd34eea940827",
+          "bytes": 8218727,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20261119.csv.gz",
+          "sha256": "a0b3d8e793554ffd93cf75715c9b035dc5a3d7021f436cc3ac272f13a82e4e0d",
+          "bytes": 11312416,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2008_c20260323.csv.gz",
+          "sha256": "c97260e82760b17bc571d55e1ca1f5073ccc0558b774313d46dddc3e1ef39b37",
+          "bytes": 12276398,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2009_c20261119.csv.gz",
+          "sha256": "88b3cfe2abe118b357e1ccb1921ffa131459d9366b476b851212756893e453c2",
+          "bytes": 11815699,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2010_c20261119.csv.gz",
+          "sha256": "7877ae748a28b977d0a9c823417b617b5e2be4381d40973f7fa83650769c2fcd",
+          "bytes": 13486492,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2011_c20261119.csv.gz",
+          "sha256": "4d6802bd04e04a8dad0474e601ea4de311c09504ce461bfab41fcbfa50c2c873",
+          "bytes": 18963058,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2012_c20261119.csv.gz",
+          "sha256": "37758b9110746dac884c5c6a66353039874949ffd01f82de2f5b884b46164f5e",
+          "bytes": 14639048,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2013_c20260323.csv.gz",
+          "sha256": "4fa4036ed1c7ea9a779d5a5841d18de08596c423920189a9e6173488d1a98260",
+          "bytes": 11725909,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2014_c20260323.csv.gz",
+          "sha256": "410b457b1b9628cfd63292848a626482a88714c8bd8c45d56a0469f9de05d078",
+          "bytes": 11084754,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2015_c20260323.csv.gz",
+          "sha256": "c4a5a24b8c69ad2b6b867790ce298f5b642a60516c9fce5550a8d2f67cd7bf2e",
+          "bytes": 10041550,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2016_c20261119.csv.gz",
+          "sha256": "dfbc09a108a6b25e6bd70439521ad908337c6a93d8f0dd90f19bf9d233e38817",
+          "bytes": 11389112,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2017_c20261119.csv.gz",
+          "sha256": "d52889d1a7c2d7ed735b8cd9822ea5799b7de1b16e3c32b2afdc32ecc0e8ff74",
+          "bytes": 11838600,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2018_c20261119.csv.gz",
+          "sha256": "a78e6af4c2d1d611668ba91a184ada57bc0bd3198a85e7401ce483069105fca4",
+          "bytes": 12998862,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2019_c20261119.csv.gz",
+          "sha256": "35ae6ee519ff19e057ada1f55e42e3e86a7faaeebee3e48390c82a36f639f939",
+          "bytes": 14633413,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2020_c20261119.csv.gz",
+          "sha256": "7f154656d057a24e37fb4d67d1825b5ba6357387fa0b8057e0cc9e2335647738",
+          "bytes": 13501900,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz",
+          "sha256": "152e89ea4fae613ebe7a572451fc147da4f996d4956118f6d5b9f5044d6b06c8",
+          "bytes": 13590067,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2022_c20261119.csv.gz",
+          "sha256": "9dc456141499b46593c2598c05cf95bf4d4c19d24066368aacff61005bb2bdd1",
+          "bytes": 15228337,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz",
+          "sha256": "731b7c9e73900a815f0352f65c469903976f1c971614963eb5cd37196d0b47a4",
+          "bytes": 16415689,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz",
+          "sha256": "c8cd847ae2e0feaf6966b531e2d221cc0649f76393953ca3ba2d1443ff7a1cfb",
+          "bytes": 15978220,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz",
+          "sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9",
+          "bytes": 15571365,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz",
+          "sha256": "dc9f5ada3c40a567a3035a01617c400135fbc4fa64ed79ab9f00aeff1169a237",
+          "bytes": 11624261,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20260323.csv.gz",
+          "sha256": "713784bed40d9e5a95b1d6240a654f865f3ef97703713105c7b35437270da134",
+          "bytes": 12888092,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261118.csv.gz",
+          "sha256": "1eab8673bc640c11c17c34de95096a153039c739789fdcc69bb2fb00f79ebd66",
+          "bytes": 16416325,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "Property damage, US, 2023, millions of dollars",
+        "computed": 16630.24,
+        "published": 16628.79,
+        "unit": "million dollars",
+        "difference": "Our total is 0.01 percent higher. The National Weather Service table was generated 2024-12-05 and our file was made 2026-11-19, so later corrections are the likely reason; we did not trace the rows.",
+        "published_url": "https://www.weather.gov/media/hazstat/sum23.pdf"
+      },
+      {
+        "what": "Direct weather deaths, US, 2023",
+        "computed": 1056,
+        "published": 1050,
+        "unit": "deaths",
+        "difference": "Six more in our later file. Tornado deaths match exactly at 86. Later corrections are the likely reason; we did not trace the six.",
+        "published_url": "https://www.weather.gov/media/hazstat/sum23.pdf"
+      },
+      {
+        "what": "Direct weather deaths, US, 2024",
+        "computed": 774,
+        "published": 1084,
+        "unit": "deaths",
+        "difference": "Do not use the bulk file for 2024 heat deaths. The National Weather Service prints 310 more deaths; 279 of the gap is heat (529 printed, 250 in the file). The file has no heat entries at all from the Phoenix forecast office after June 2024, although that office entered 318 heat rows with 323 direct deaths in July to December 2023. The Arizona gap is also 279 (436 printed, 157 in the file). Missing Phoenix entries are therefore the likely explanation, inferred from these counts; NOAA has not confirmed it. The other 31 deaths are not explained.",
+        "published_url": "https://www.weather.gov/media/hazstat/sum24.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "usaspending-awards",
+    "edition": "Small Business Administration (agency 073), fiscal year 2025, Full archive files dated December 6, 2026: assistance (main file) and contracts",
+    "retrieved": "2026-12-24",
+    "shape": {
+      "grain": "One row per transaction: the first action on an award, or one later change to it. The row count is for the assistance file; the contracts file has 973 rows.",
+      "keys": [
+        "assistance_transaction_unique_key",
+        "contract_transaction_unique_key"
+      ],
+      "rows": 285540,
+      "read_as": "Read codes, ZIPs and award ids as text. One header row, UTF-8. Roll up to awards with assistance_award_unique_key or contract_award_unique_key. For loans, dollars are in face_value_of_loan and original_loan_subsidy_cost, and federal_action_obligation adds up to zero."
+    },
+    "answers": [
+      {
+        "question": "How much did the Small Business Administration (SBA) commit in grants and contracts in fiscal 2025?",
+        "use": "Sum federal_action_obligation over all rows, negatives included, in SBA's assistance and contracts files. Show pandemic clawbacks separately (cfda_number 59.072, 59.075 and 59.078). Loans are not in this total: report their cost from original_loan_subsidy_cost. This is one agency, not the whole government."
+      },
+      {
+        "question": "How many SBA 7(a) or 504 loans were approved, and for how much?",
+        "use": "Assistance file: action_type_code = A1 and cfda_number 59.012 plus 59.054 for 7(a), or 59.041 for 504. Count rows and sum face_value_of_loan."
+      },
+      {
+        "question": "What does the government expect SBA's loans to cost?",
+        "use": "SBA assistance file: sum original_loan_subsidy_cost for the program you want. It is an estimate, excludes administrative costs, and can be negative, as it is for 7(a) and 504 this year."
+      },
+      {
+        "question": "Which SBA contractors do work in my state?",
+        "use": "SBA contracts file: filter primary_place_of_performance_state_code, not recipient_state_code. Other agencies' contracts are in their own files."
+      }
+    ],
+    "not_for": [
+      {
+        "question": "Which subcontractors or local groups got the money in the end?",
+        "why": "The archive holds prime awards only. Neither file tested has a sub-award column.",
+        "instead": "The sub-award option in USAspending's Custom Award Data download."
+      },
+      {
+        "question": "How much was actually paid out this year?",
+        "why": "These rows record commitments. The outlay columns are lifetime totals for the whole award, repeated on each row.",
+        "instead": "USAspending account data (File C), or the Monthly Treasury Statement for agency totals."
+      },
+      {
+        "question": "What did SBA, or the whole government, spend in total?",
+        "why": "These files cover one agency's awards. They leave out other agencies, salaries and other spending that is not an award.",
+        "instead": "USAspending agency profile or Custom Account Data."
+      }
+    ],
+    "unknowns": [
+      "Only one agency and one fiscal year were tested, so none of these amounts describe the whole government. SBA is mostly loans; an agency made up of contracts or grants will show different sizes for these mistakes. Defense contract data was not tested.",
+      "The published check covers loans only. No outside total was found for SBA's grants or contracts for the year, so those totals are not independently confirmed.",
+      "SBA's news release of September 30, 2025 gives rounded, slightly lower loan counts (77,600 and 6,750). It was issued before the year closed; the year-end report matches the file exactly.",
+      "The Analyst's Guide says agencies rarely update loan records after the first report. SBA does so often in this file; other lenders were not checked.",
+      "Sub-award files, outlays and the Delta file were not downloaded or tested."
+    ],
+    "route": {
+      "start_page": "https://www.usaspending.gov/download_center/award_data_archive",
+      "access": "open",
+      "steps": "In the Award Data Archive choose the agency, the award type and the fiscal year, then take the file with Full in its name. Contracts and assistance (grants, loans, direct payments) are separate files, and you need both for an agency total. Do not take the Delta file, which is not a single year's data. A fiscal year runs from October 1 of the year before to September 30.",
+      "breaks": "The archive page is built by JavaScript, so a plain download of it returns an empty shell, and the storage folder itself returns 403. What worked was asking the public API for the file list: POST {\"agency\":66,\"fiscal_year\":2025,\"type\":\"assistance\"} to https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/ and downloading the address it returns. No key is needed. The agency number there is the API's own id (66), not the agency code (073).",
+      "latest_check": "The date in the file name is the build date, so ask the API again for the current name rather than reusing an old link. On December 24, 2026 the newest files for this agency were dated December 6, 2026, and the CSV files inside them December 10.",
+      "files": [
+        {
+          "url": "https://files.usaspending.gov/award_data_archive/FY2025_073_Assistance_Full_20261206.zip",
+          "sha256": "974d6f56dc382334cd41ef14fe73e71dc59bd95060f23dc6202f4370f1744171",
+          "bytes": 42137607,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://files.usaspending.gov/award_data_archive/FY2025_073_Contracts_Full_20261206.zip",
+          "sha256": "a55f0b7ad0fddcb100d20d804fbbf3726b61635188ca58430a4638d4e3502d3e",
+          "bytes": 335950,
+          "retrieved": "2026-12-24"
+        },
+        {
+          "url": "https://api.usaspending.gov/api/v2/bulk_download/list_monthly_files/",
+          "sha256": "0bf07ddc9fa4cbf510cd294eaa1a65f226bf10b47243935812daeb16b4915608",
+          "bytes": 601,
+          "retrieved": "2026-12-24"
+        }
+      ]
+    },
+    "check_figures": [
+      {
+        "what": "SBA 7(a) loans approved, fiscal year 2025",
+        "computed": 78078,
+        "published": 78078,
+        "unit": "loans",
+        "difference": "",
+        "published_url": "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx"
+      },
+      {
+        "what": "SBA 7(a) dollars approved, fiscal year 2025",
+        "computed": 37287816200.0,
+        "published": 37287816200,
+        "unit": "dollars",
+        "difference": "",
+        "published_url": "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx"
+      },
+      {
+        "what": "SBA 504 dollars approved, fiscal year 2025",
+        "computed": 7804172000.0,
+        "published": 7804172000,
+        "unit": "dollars",
+        "difference": "",
+        "published_url": "https://data.sba.gov/sites/default/files/distribution/SBA-OCA-CKAN-002/monthlyyearlyactivity-7a-504-202510-1991-to-present.xlsx"
+      }
+    ]
+  }
+]

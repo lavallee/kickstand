@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does EPA data show so many drinking water violations? · Kickstand</title>
+<meta name="description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
+<link rel="canonical" href="https://kickstand.fyi/problems/epa-sdwis-most-violations-are-not-health-based/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/epa-sdwis-most-violations-are-not-health-based.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why does EPA data show so many drinking water violations? · Kickstand">
+<meta property="og:description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
+<meta property="og:url" content="https://kickstand.fyi/problems/epa-sdwis-most-violations-are-not-health-based/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why does EPA data show so many drinking water violations? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why does EPA data show so many drinking water violations? · Kickstand">
+<meta name="twitter:description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why does EPA data show so many drinking water violations?",
+  "description": "Download SDWA_latest_downloads.zip from EPA's ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA's annual report, because the file does not reproduce it.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Public water systems active in calendar year 2023 is 148,541 water systems."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Water systems with any violation in 2023 is 40,982 water systems."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use IS_HEALTH_BASED_IND='Y' for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Always use PWSID and VIOLATION_ID together to count or join."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter PWS_ACTIVITY_CODE='A' before counting systems or adding anything up."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Filter PWS_TYPE_CODE='CWS' for questions about utilities or household water."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the water at my address safe to drink today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting. Use instead: The utility's annual Consumer Confidence Report, or a test of the tap"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which neighborhoods does a system serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete. Use instead: EPA Community Water System Service Area Boundaries"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What share of the population has bad water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wholesale and retail systems both count the same people, so populations cannot be added. Use instead: Report the number of systems, or people served by each named system"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Safe Drinking Water Information System (SDWIS) data from ECHO</p>
+  <h1>Why does EPA data show so many drinking water violations?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA&#x27;s annual report, because the file does not reproduce it.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/epa-sdwis/">Full epa-sdwis case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../epa-sdwis-most-violations-are-not-health-based.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Public water systems active in calendar year 2023 is 148,541 water systems.</li><li>Compare your total with the published one: Water systems with any violation in 2023 is 40,982 water systems.</li><li>Use IS_HEALTH_BASED_IND=&#x27;Y&#x27; for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.</li><li>Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.</li><li>Always use PWSID and VIOLATION_ID together to count or join.</li><li>Filter PWS_ACTIVITY_CODE=&#x27;A&#x27; before counting systems or adding anything up.</li><li>Filter PWS_TYPE_CODE=&#x27;CWS&#x27; for questions about utilities or household water.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is the water at my address safe to drink today?</h3><p>It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting. Use instead: The utility&#x27;s annual Consumer Confidence Report, or a test of the tap</p></div><div class="v2-faq__item"><h3>Which neighborhoods does a system serve?</h3><p>The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete. Use instead: EPA Community Water System Service Area Boundaries</p></div><div class="v2-faq__item"><h3>What share of the population has bad water?</h3><p>Wholesale and retail systems both count the same people, so populations cannot be added. Use instead: Report the number of systems, or people served by each named system</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Safe Drinking Water Information System (SDWIS) data from ECHO</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

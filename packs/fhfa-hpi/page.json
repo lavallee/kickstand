@@ -1,0 +1,18 @@
+{
+ "headline": "FHFA House Price Index: one file holds several indexes that disagree",
+ "problem_title": "Why the FHFA House Price Index gives different answers for the same metro area",
+ "problem_slug": "fhfa-hpi-metro-area-different-answers",
+ "direct_answer": "Use hpi_master.csv and filter to the traditional, purchase-only index before anything else. The master file splits 13 large metro areas into divisions, and its only Washington row covers one division: prices there fell 4.90% in the year to 2026Q3, while the whole metro area fell 1.63%. For those 13 areas take the whole-metro figure from hpi_po_multid_metro.xlsx, and name the index you used.",
+ "who_uses_it": "Reporters, housing analysts and local officials tracking home price changes by state or metro area.",
+ "question": "How much have home prices changed in my metro area over the past year?",
+ "lead_note": "fhfa-hpi-03",
+ "titles": {
+  "fhfa-hpi-01": "Monthly and quarterly rows share one period column",
+  "fhfa-hpi-02": "Purchase-only and all-transactions indexes can disagree",
+  "fhfa-hpi-03": "Large metro areas appear only as divisions in the master file",
+  "fhfa-hpi-04": "The indexes start from different base dates",
+  "fhfa-hpi-05": "Index levels are not home prices",
+  "fhfa-hpi-06": "Unadjusted quarterly changes include the spring season",
+  "fhfa-hpi-07": "The published data dictionary does not match the file"
+ }
+}

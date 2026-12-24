@@ -1,0 +1,83 @@
+{
+  "slug": "census-pep",
+  "headline": "Census population estimates: do not subtract last year's file from this year's",
+  "problem_slug": "census-pep-mixing-vintages",
+  "problem_title": "Why Census population change is wrong when you compare two years' files",
+  "direct_answer": "Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the same file. Subtract last year's published figure from this year's and New York State gains 135,179 people from 2024 to 2025; within the 2025 file it gained 1,008.",
+  "who_uses_it": "Local reporters, planners and analysts who need the latest official population of a county or city.",
+  "top_traps": [
+    {
+      "id": "census-pep-01",
+      "title": "Each release revises every year since 2020",
+      "what_happens": "Subtract the Vintage 2024 figure for 2024 from the Vintage 2025 figure for 2025 and New York State appears to gain 135,179 people; within Vintage 2025 it gained 1,008.",
+      "what_to_do": "Take both ends of any change from the same vintage file. Do not subtract last year's published number from this year's.",
+      "source_url": "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-pep-02",
+      "title": "State totals run a release ahead of counties",
+      "what_happens": "Subtract the county file's 2025 Florida total from the new state file's 2026 total and Florida gains 201,280 people; within Vintage 2026 it gained 78,530.",
+      "what_to_do": "When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.",
+      "source_url": "https://www.census.gov/programs-surveys/popest/guidance.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-pep-03",
+      "title": "The old 2010s file creates a false jump in 2020",
+      "what_happens": "Join the old 2019 figure to the current 2021 figure and New York State gains 372,214 people; starting from the intercensal 2019 figure it lost 384,976.",
+      "what_to_do": "For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.",
+      "source_url": "https://www.census.gov/programs-surveys/popest/guidance.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-pep-04",
+      "title": "The city file counts the same people several times",
+      "what_happens": "Sum every row of the city file for 2025 and you get 1,418,626,069 people; the non-overlapping rows sum to 341,784,857.",
+      "what_to_do": "Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.",
+      "source_url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-pep-05",
+      "title": "The 2020 columns do not cover a full year",
+      "what_happens": "Start from POPESTIMATE2020 and New York City lost 166,559 people by 2025; from the April 1, 2020 base it lost 220,965.",
+      "what_to_do": "Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years.",
+      "source_url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Did New York State gain population between 2024 and 2025?",
+    "naive_agent_mistake": "Subtract the Vintage 2024 figure for 2024 from the Vintage 2025 figure for 2025 and New York State appears to gain 135,179 people; within Vintage 2025 it gained 1,008.",
+    "receipt_check": "Take both ends of any change from the same vintage file. Do not subtract last year's published number from this year's."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: US resident population, July 1, 2025 (sum of 3,144 counties) is 341,784,857 people.",
+    "Compare your total with the published one: New York City population, July 1, 2025 is 8,584,629 people.",
+    "Take both ends of any change from the same vintage file. Do not subtract last year's published number from this year's.",
+    "When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.",
+    "For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.",
+    "Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.",
+    "Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years."
+  ],
+  "faqs": [
+    {
+      "q": "What is the population of an unincorporated community such as Bethesda, Maryland?",
+      "a": "The city file covers incorporated places and minor civil divisions. The only census-designated place among its 19,483 place rows is Urban Honolulu. Use instead: ACS 5-year table B01003, or the 2020 Census"
+    },
+    {
+      "q": "What is the population of a neighborhood, census tract or ZIP code?",
+      "a": "The smallest areas in these files are cities, towns and townships. Use instead: ACS 5-year estimates"
+    },
+    {
+      "q": "How did population change from 2010 to 2019?",
+      "a": "These files start in 2020, and the older Vintage 2020 series was never adjusted to the 2020 Census. Use instead: The Census 2010-2020 intercensal estimates"
+    }
+  ]
+}

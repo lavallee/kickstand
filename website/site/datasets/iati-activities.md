@@ -3,7 +3,7 @@
 - **Dataset:** IATI International Aid Transparency Activities (`iati-activities`)
 - **Publisher:** International Aid Transparency Initiative (https://iatistandard.org/en/)
 - **Domain:** Global Aid
-- **Verified public items:** 12
+- **Cited notes:** 12
 - **Canonical URL:** https://kickstand.fyi/datasets/iati-activities/
 
 ## Direct answer
@@ -16,7 +16,7 @@ Under the International Aid Transparency Initiative (IATI) 2.03 standard, publis
 - **Naive agent mistake:** An agent filters only on activity-level recipient-country codes (iati-activities/recipient-geography-level), silently omitting every activity whose publisher reports recipient countries at the transaction level instead of the activity level.
 - **Editor's Receipt check:** Report the count of activities with blank activity-level recipient geography and confirm whether their transactions contain recipient-country or recipient-region codes before summarizing country totals.
 
-## Top verified traps
+## Top caveats
 
 ### Transaction-level geography forbids activity-level country codes (`iati-activities/recipient-geography-level`)
 - **What happens:** In IATI 2.03, reporting a recipient country or region on any transaction requires reporting it on every transaction and forbids activity-level recipient geography. An activity-level-only country filter silently drops transactions that carry explicit recipient geography.

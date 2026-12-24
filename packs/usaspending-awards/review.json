@@ -1,0 +1,38 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "SBA 7(a) loans approved, count and dollars (pandas)",
+   "yours": "78,078; $37,287,816,200",
+   "pack": "78,078; $37,287,816,200"
+  },
+  {
+   "what": "7(a) approvals net of same-year changes; loans cut to zero",
+   "yours": "$33,199,298,451.95; 10,652",
+   "pack": "$33,199,298,451.95; 10,652"
+  },
+  {
+   "what": "SBA contract obligations; summed total_dollars_obligated",
+   "yours": "$110,860,869.48; $3,206,782,492.39",
+   "pack": "$110,860,869.48; $3,206,782,492.39"
+  },
+  {
+   "what": "Aug 18, 2025 advance reversals (all negative)",
+   "yours": "71,473",
+   "pack": "71,473"
+  }
+ ],
+ "changes": [
+  "Title, answers, notes and tests now name SBA, so no amount reads as government-wide.",
+  "Note 03: 'cut to zero or below' became 'cut to zero' (none is below zero), and the net figure is no longer called money lent or kept.",
+  "Note 05: says the negative net total is correct but easily misread.",
+  "Note 06: place of work is described as recorded, not as fact.",
+  "Note 07: 'thousands of redacted people' became 32,024 separate redacted loans, now in the probe.",
+  "Loan cost answer: says the estimate can be negative and is negative for 7(a) and 504."
+ ],
+ "open": [
+  "SBA's grant and contract totals have no outside check.",
+  "Both check documents come from SBA, which also reports the loans to USAspending, so the match confirms the reading of the file, not the underlying records."
+ ]
+}
