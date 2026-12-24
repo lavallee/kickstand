@@ -3,7 +3,7 @@
 - **Dataset:** HUD Fair Market Rents (FMR & Small Area FMR) (`hud-fmr`)
 - **Publisher:** U.S. Department of Housing and Urban Development (https://www.huduser.gov/portal/datasets/fmr.html)
 - **Domain:** Housing & Real Estate
-- **Verified public items:** 14
+- **Cited notes:** 14
 - **Canonical URL:** https://kickstand.fyi/datasets/hud-fmr/
 
 ## Direct answer
@@ -16,7 +16,7 @@ HUD Fair Market Rents (FMRs) and Small Area FMRs (SAFMRs) estimate the 40th perc
 - **Naive agent mistake:** An unguided agent pulls the HUD FMR API without a `year` parameter, includes the `'MSA level'` summary row in the ZIP average, compares advertised shelter rents directly to gross SAFMRs without utility allowances, and ignores that the local housing authority sets payment standards at 110% of SAFMR.
 - **Editor's Receipt check:** The show-your-work check flags hud-fmr-02, hud-fmr-09, hud-fmr-10, and hud-fmr-11: pin `year`, exclude `zip_code = 'MSA level'`, add utility allowances to asking rents, verify whether the metro uses SAFMRs, and apply the local PHA payment standard.
 
-## Top verified traps
+## Top caveats
 
 ### FMRs are 40th-percentile recent-mover gross rents, not median asking rent (`hud-fmr-01`)
 - **What happens:** FMRs estimate the 40th percentile of gross rent paid by households that moved within 15 months in standard-quality units—a different statistic from median market rent or advertised listings.

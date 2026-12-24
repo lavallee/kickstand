@@ -3,7 +3,7 @@
 - **Dataset:** EPA Toxics Release Inventory (TRI) (`epa-tri`)
 - **Publisher:** U.S. Environmental Protection Agency (https://www.epa.gov/toxics-release-inventory-tri-program/tri-basic-data-files-calendar-years-1987-present)
 - **Domain:** Environment & Health
-- **Verified public items:** 14
+- **Cited notes:** 14
 - **Canonical URL:** https://kickstand.fyi/datasets/epa-tri/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the U.S. EPA Toxics Release Inventory (TRI) Basic Data Files, summing raw rel
 - **Naive agent mistake:** An unguided agent sums TOTAL RELEASES across all chemicals in the county, mixing dioxin grams with pounds, counting off-site transfers shipped out of county as local emissions, and ranking facilities by raw mass rather than toxicity.
 - **Editor's Receipt check:** The show-your-work check flags epa-tri-01, epa-tri-02, and epa-tri-07: filter to Form R and on-site air/water columns, separate or convert dioxin grams using UNIT OF MEASURE, and report chemical-specific mass or RSEI hazard weights instead of an unweighted all-chemical sum.
 
-## Top verified traps
+## Top caveats
 
 ### Raw pounds measure chemical mass, not health risk (`epa-tri-01`)
 - **What happens:** Chemical toxicity varies by orders of magnitude, so summing raw pounds across chemicals treats high-mass, lower-toxicity releases as worse than small releases of potent carcinogens.

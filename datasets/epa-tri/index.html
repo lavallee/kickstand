@@ -135,6 +135,8 @@
 </header>
 
 <main class="v2-wrap">
+  
+
   <section class="v2-section">
     <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“A local reporter asks: &#x27;Which industrial plant in our county released the most toxic pollution into the air and water near residents last year?&#x27;”</p>
@@ -224,6 +226,8 @@
     <div class="v2-faq"><div class="v2-faq__item"><h3>Can I rank the most dangerous local factories by summing total TRI pounds?</h3><p>No. Raw TRI pounds measure chemical mass, not toxicity or exposure. EPA advises analyzing individual chemicals separately or using its Risk-Screening Environmental Indicators (RSEI) toxicity weights (and TEQ for dioxins) for hazard comparisons.</p></div><div class="v2-faq__item"><h3>If a ZIP code has no TRI records, does that mean there is no industrial pollution?</h3><p>No. TRI only covers specific industrial sectors, facilities with 10 or more full-time employees, and listed chemicals above annual activity thresholds. Smaller plants, uncovered industries, and unlisted pollutants are absent.</p></div><div class="v2-faq__item"><h3>Why do EPA TRI Basic Data Files disagree with last year&#x27;s TRI National Analysis?</h3><p>EPA continuously updates historical Basic Data Files when facilities file late reports, voluntary revisions, or withdrawals. Record the EPA processing cutoff date and pull all comparison years from the same vintage.</p></div></div>
   </section>
 
+  
+
   <section class="v2-section">
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Help keep this guide current</p>
@@ -235,7 +239,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -257,7 +261,7 @@
 (function(){
   var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Kickstand (2026). \"EPA Toxics Release Inventory (TRI): 14 verified public-data caveats.\" https://kickstand.fyi/datasets/epa-tri/ (CC BY 4.0)";
+  var txt = "Kickstand (2026). \"EPA Toxics Release Inventory (TRI): 14 cited public-data notes.\" https://kickstand.fyi/datasets/epa-tri/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;

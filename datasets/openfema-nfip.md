@@ -3,7 +3,7 @@
 - **Dataset:** OpenFEMA NFIP Redacted Claims & Policies (`openfema-nfip`)
 - **Publisher:** FEMA (https://www.fema.gov/openfema-data-page/nfip-redacted-claims-v3)
 - **Domain:** Disasters & Climate
-- **Verified public items:** 14
+- **Cited notes:** 14
 - **Canonical URL:** https://kickstand.fyi/datasets/openfema-nfip/
 
 ## Direct answer
@@ -16,7 +16,7 @@ OpenFEMA's National Flood Insurance Program (NFIP) claims and policies datasets 
 - **Naive agent mistake:** An unguided agent calls the OpenFEMA API without pagination (getting only 1,000 rows), spatially joins rounded lat/lon coordinates to county polygons, averages `amountPaidOnBuildingClaim` across all rows including closed-without-payment claims, and omits contents and ICC payouts.
 - **Editor's Receipt check:** The show-your-work check flags openfema-nfip-03, openfema-nfip-04, openfema-nfip-06, and openfema-nfip-07: pull the V3 bulk file, filter by `countyCode`, sum `netBuildingPaymentAmount + netContentsPaymentAmount + netIccPaymentAmount` across paid claims only, and distinguish `ratedFloodZone` from `floodZoneCurrent`.
 
-## Top verified traps
+## Top caveats
 
 ### OpenFEMA API silently defaults to 1,000 rows (`openfema-nfip-03`)
 - **What happens:** API requests return only 1,000 records when $top is omitted (capped at 10,000 per call) and report metadata count as 0 unless $count is requested, silently truncating multi-million-row datasets.

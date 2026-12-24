@@ -135,6 +135,8 @@
 </header>
 
 <main class="v2-wrap">
+  
+
   <section class="v2-section">
     <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“A local newsroom asks: &#x27;How many flood claims were paid in our coastal county over the past decade, and what was the average payout outside the 100-year flood zone?&#x27;”</p>
@@ -224,6 +226,8 @@
     <div class="v2-faq"><div class="v2-faq__item"><h3>Do OpenFEMA NFIP claims measure total flood damage in a county?</h3><p>No. OpenFEMA covers only National Flood Insurance Program policies and claims (including Write Your Own insurers). Uninsured flood damage and private flood insurance policies are excluded.</p></div><div class="v2-faq__item"><h3>Why are some NFIP claim payment amounts negative?</h3><p>Negative values in `amountPaidOnBuildingClaim` or `amountPaidOnContentsClaim` can reflect uncashed checks that had to be reissued. Keep the signs when summing payment activity, or use the `net...PaymentAmount` fields for net payouts.</p></div><div class="v2-faq__item"><h3>What is the difference between `ratedFloodZone` and `floodZoneCurrent`?</h3><p>`ratedFloodZone` records the Flood Insurance Rate Map (FIRM) zone used to rate the policy, whereas `floodZoneCurrent` reflects the current map—which may differ from the map in effect on a historical loss date.</p></div></div>
   </section>
 
+  
+
   <section class="v2-section">
     <div class="v2-direct-answer">
       <p class="v2-direct-answer__label">Help keep this guide current</p>
@@ -235,7 +239,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -257,7 +261,7 @@
 (function(){
   var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Kickstand (2026). \"OpenFEMA NFIP Redacted Claims & Policies: 14 verified public-data caveats.\" https://kickstand.fyi/datasets/openfema-nfip/ (CC BY 4.0)";
+  var txt = "Kickstand (2026). \"OpenFEMA NFIP Redacted Claims & Policies: 14 cited public-data notes.\" https://kickstand.fyi/datasets/openfema-nfip/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;

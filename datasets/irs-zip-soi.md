@@ -3,7 +3,7 @@
 - **Dataset:** IRS Statistics of Income (SOI) ZIP Code Data (`irs-zip-soi`)
 - **Publisher:** Internal Revenue Service (https://www.irs.gov/statistics/soi-tax-stats-individual-income-tax-statistics-zip-code-data-soi)
 - **Domain:** Tax & Income
-- **Verified public items:** 10
+- **Cited notes:** 10 (2 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/irs-zip-soi/
 
 ## Direct answer
@@ -16,7 +16,7 @@ Internal Revenue Service (IRS) Statistics of Income ZIP Code CSVs include non-ge
 - **Naive agent mistake:** An unguided agent downloads the tax-year 2022 IRS SOI ZIP CSV, filters to Ohio, and sums return counts across every row in the file. Because it does not separate the ZIP 00000 state-total row (irs-zip-soi/state-total-exception), it adds the statewide aggregate back into the ZIP-level rows and roughly doubles Ohio's total return count.
 - **Editor's Receipt check:** In IRS SOI ZIP files reviewed from 2011 through 2022 (except tax year 2016), ZIP 00000 is a state-total aggregate row, not a postal ZIP code; separate 00000 before summing ZIP-level rows and check its presence in each edition (irs-zip-soi/state-total-exception).
 
-## Top verified traps
+## Top caveats
 
 ### ZIP 00000 state totals double-count sums (`irs-zip-soi/state-total-exception`)
 - **What happens:** In files reviewed from 2011 through 2022—except tax year 2016—state-total rows appear in the CSV under ZIP 00000. Summing that aggregate row together with ZIP-level detail rows double-counts state returns.

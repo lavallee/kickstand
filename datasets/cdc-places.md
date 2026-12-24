@@ -3,7 +3,7 @@
 - **Dataset:** CDC PLACES: Local Data for Better Health (`cdc-places`)
 - **Publisher:** Centers for Disease Control and Prevention (https://www.cdc.gov/places/)
 - **Domain:** Public Health
-- **Verified public items:** 35
+- **Cited notes:** 35 (1 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/cdc-places/
 
 ## Direct answer
@@ -16,7 +16,7 @@ CDC PLACES, published by the Centers for Disease Control and Prevention, generat
 - **Naive agent mistake:** An unguided agent downloads both releases, subtracts the 2021 county point estimate from the 2024 figure, and reports a multi-year trend—falling into cdc-places-09, because time is not included as a variable in the county model and release-to-release differences cannot be interpreted as a modeled trend.
 - **Editor's Receipt check:** CDC PLACES county estimates are model-based predictions whose model does not include time as a variable (cdc-places-09); comparing releases can be mistaken for a modeled trend, and the 2024 release also switched to 2020 Census population data (cdc-places-11). Use a product designed for trend estimation instead.
 
-## Top verified traps
+## Top caveats
 
 ### Comparing releases creates false health trends (`cdc-places-09`)
 - **What happens:** Time is not included as a variable in the county model described in the CDC FAQ. Comparing figures across release editions can therefore be mistaken for a modeled trend.

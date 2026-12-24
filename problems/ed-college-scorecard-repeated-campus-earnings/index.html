@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why College Scorecard totals come out twice as large as they should · Kickstand</title>
+<meta name="description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
+<link rel="canonical" href="https://kickstand.fyi/problems/ed-college-scorecard-repeated-campus-earnings/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/ed-college-scorecard-repeated-campus-earnings.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why College Scorecard totals come out twice as large as they should · Kickstand">
+<meta property="og:description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
+<meta property="og:url" content="https://kickstand.fyi/problems/ed-college-scorecard-repeated-campus-earnings/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why College Scorecard totals come out twice as large as they should · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why College Scorecard totals come out twice as large as they should · Kickstand">
+<meta name="twitter:description" content="Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to e">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why College Scorecard totals come out twice as large as they should",
+  "description": "Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor's nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Median change from four-year to five-year median earnings, across institutions with both is 1,187 dollars."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Institutions with both a four-year and a five-year median earnings figure is 3,929 institutions (six-digit OPEID)."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which campus of a multi-campus college has the better earnings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus. Use instead: No campus-level earnings figure exists in this file. Report the figure as covering the whole college."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What do all graduates earn, including those who took no federal aid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Earnings cover only students who received federal grants or loans. Use instead: Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many students are enrolled in total?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "UGDS is degree-seeking undergraduates only. Use instead: IPEDS Fall Enrollment, file EF2023A."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · College Scorecard: institution and field-of-study files</p>
+  <h1>Why College Scorecard totals come out twice as large as they should</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use the Most Recent Institution-Level Data file for colleges and the field-of-study file for majors. Earnings are calculated for a whole college and copied to every campus that shares its six-digit OPEID. Add up bachelor&#x27;s nursing graduates over every row and you get 385,561; count each college once and you get 175,078. Keep one row per OPEID6, program and credential before you add or average.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/ed-college-scorecard/">Full ed-college-scorecard case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../ed-college-scorecard-repeated-campus-earnings.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Median change from four-year to five-year median earnings, across institutions with both is 1,187 dollars.</li><li>Compare your total with the published one: Institutions with both a four-year and a five-year median earnings figure is 3,929 institutions (six-digit OPEID).</li><li>Before summing or averaging any EARN_ or DEBT_ column, keep one row per OPEID6, CIPCODE and CREDLEV. For a national figure use the _NAT columns where they are filled.</li><li>Count or average earnings by OPEID6, not by UNITID, and never rank campuses of one college against each other on earnings.</li><li>For current earnings use the Most-Recent-Cohorts files. For a time series, check the cohort map sheet of the dictionary for which yearly file holds each column.</li><li>Treat PS and NA as separate missing codes, and update any script written before May 2024. Pandas turns NA into a blank by default but leaves PS as text.</li><li>When describing coverage, weight by graduates (IPEDSCOUNT2) as well as counting programs, and say that small programs are the ones missing.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf">https://collegescorecard.ed.gov/files/FieldOfStudyDataDocumentation.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Which campus of a multi-campus college has the better earnings?</h3><p>Earnings and debt are calculated for the whole six-digit OPEID and copied to every campus. Use instead: No campus-level earnings figure exists in this file. Report the figure as covering the whole college.</p></div><div class="v2-faq__item"><h3>What do all graduates earn, including those who took no federal aid?</h3><p>Earnings cover only students who received federal grants or loans. Use instead: Census Post-Secondary Employment Outcomes (PSEO), for participating states and institutions.</p></div><div class="v2-faq__item"><h3>How many students are enrolled in total?</h3><p>UGDS is degree-seeking undergraduates only. Use instead: IPEDS Fall Enrollment, file EF2023A.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>College Scorecard: institution and field-of-study files</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

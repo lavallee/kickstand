@@ -84,17 +84,18 @@
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
       <span class="v2-inline-meta">24 cases · 16 public sources · 20 v1 issue types · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> Kickstand consistently lifts accuracy (+8 pp to +25 pp) and structured show-your-work summaries (to 83%) across both OpenAI and Google frontier families.</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> one older model answered more questions defensibly with Kickstand’s notes in hand. The two newer models show no measurable accuracy gain. These cases are open, cover datasets we already had notes for, and were written by the same project.</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
-        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>Lift</th><th>Show-your-work (A → B)</th></tr></thead>
+        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>What it shows</th></tr></thead>
         <tbody>
-          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td><strong>+25 pp</strong></td><td>—</td></tr>
-          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 / 24 (75%)</td><td><strong>20 / 24 (83%)</strong></td><td><strong>+8 pp</strong></td><td>17% → <strong>83%</strong></td></tr>
-          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td><strong>23 / 24 (96%)</strong></td><td><strong>+8 pp</strong></td><td>46% → <strong>83%</strong></td></tr>
+          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td>Six more questions. Over all 48 paired prompts: 11 gained, 2 lost.</td></tr>
+          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 of 18 answered (6 gave no answer)</td><td>20 of 20 answered (4 gave no answer)</td><td>No accuracy difference. We first published this as 75% → 83%; that gap was runs that returned nothing, mostly at the 180-second limit.</td></tr>
+          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td>23 / 24 (96%)</td><td>Two questions apart, which is within chance.</td></tr>
         </tbody>
       </table>
     </div>
+    <p style="margin:0 0 1rem;color:var(--muted);"><strong>Not shown as a gain:</strong> answers with Kickstand cite sources and show their work far more often, but those prompts asked for exactly that and the comparison prompts did not. Five other tests we ran found no accuracy gain, mostly because the models already got those small, tidy questions right without help.</p>
     <p class="v2-inline-meta" style="margin:0 0 1.25rem;">Blind reviewer agreement: 89/96 (93%) defensible, 16/16 control alarms. +11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms. Scope caveat: Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).</p>
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
     <div class="v2-table-wrap">
@@ -109,7 +110,7 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../how-it-works/">How it works</a> ·

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does a census tract have a different SVI score in the US file and the state file? · Kickstand</title>
+<meta name="description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
+<link rel="canonical" href="https://kickstand.fyi/problems/cdc-svi-us-file-vs-state-file-ranks/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/cdc-svi-us-file-vs-state-file-ranks.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why does a census tract have a different SVI score in the US file and the state file? · Kickstand">
+<meta property="og:description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
+<meta property="og:url" content="https://kickstand.fyi/problems/cdc-svi-us-file-vs-state-file-ranks/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why does a census tract have a different SVI score in the US file and the state file? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why does a census tract have a different SVI score in the US file and the state file? · Kickstand">
+<meta name="twitter:description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why does a census tract have a different SVI score in the US file and the state file?",
+  "description": "To rank places inside one state, download that state's own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: US population (50 states and DC), 2018-2022 survey estimate, summed over tracts is 331,097,593 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together is 520 census tracts."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For a question about one state, use that state's file. For more than one state, use the US file. Never stack state files to make a national list."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Take county ranks from the county file. Never average RPL_ values into a larger area."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Has my county become more vulnerable since 2020?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved. Use instead: Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many vulnerable people live here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics. Use instead: Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How likely is this county to have a disaster or heavy losses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has no hazard or loss data. Use instead: FEMA National Risk Index."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · CDC/ATSDR Social Vulnerability Index (SVI)</p>
+  <h1>Why does a census tract have a different SVI score in the US file and the state file?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/cdc-svi/">Full cdc-svi case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../cdc-svi-us-file-vs-state-file-ranks.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: US population (50 states and DC), 2018-2022 survey estimate, summed over tracts is 331,097,593 people.</li><li>Compare your total with the published one: Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together is 520 census tracts.</li><li>For a question about one state, use that state&#x27;s file. For more than one state, use the US file. Never stack state files to make a national list.</li><li>Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.</li><li>Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.</li><li>Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.</li><li>Take county ranks from the county file. Never average RPL_ values into a larger area.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Has my county become more vulnerable since 2020?</h3><p>Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved. Use instead: Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error.</p></div><div class="v2-faq__item"><h3>How many vulnerable people live here?</h3><p>SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics. Use instead: Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors.</p></div><div class="v2-faq__item"><h3>How likely is this county to have a disaster or heavy losses?</h3><p>The file has no hazard or loss data. Use instead: FEMA National Risk Index.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>CDC/ATSDR Social Vulnerability Index (SVI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 - **Dataset:** NYPD Complaint Data Historic (`nyc-qgea-i56i`)
 - **Publisher:** New York City Police Department (https://data.cityofnewyork.us/Public-Safety/NYPD-Complaint-Data-Historic/qgea-i56i)
 - **Domain:** Crime & Policing
-- **Verified public items:** 20
+- **Cited notes:** 20 (1 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/nyc-qgea-i56i/
 
 ## Direct answer
@@ -16,7 +16,7 @@ NYPD Complaint Data Historic totals do not match FBI UCR reported crime because 
 - **Naive agent mistake:** The agent filters rows by report date and presents the total as crimes that occurred that year (nyc-qgea-i56i-report-cutoff), sweeping in incidents that happened years earlier and were only reported during that window.
 - **Editor's Receipt check:** Date-field audit: series filtered on occurrence date rather than report date, with a check documenting how late-reported complaints revise earlier occurrence years.
 
-## Top verified traps
+## Top caveats
 
 ### Penal Law categories are not comparable to FBI UCR crime totals (`nyc-qgea-i56i-ucr-definitions`)
 - **What happens:** Published NYC complaint categories follow New York State Penal Law definitions, which the NYPD states are not comparable to FBI UCR reported crime; comparing them directly makes definition differences look like changes in crime rates.

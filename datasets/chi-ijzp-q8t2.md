@@ -3,7 +3,7 @@
 - **Dataset:** Chicago Crimes — 2001 to Present (`chi-ijzp-q8t2`)
 - **Publisher:** City of Chicago (https://data.cityofchicago.org/Public-Safety/Crimes-2001-to-Present/ijzp-q8t2)
 - **Domain:** Crime & Policing
-- **Verified public items:** 6
+- **Cited notes:** 6 (1 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/chi-ijzp-q8t2/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the City of Chicago's Crimes — 2001 to Present dataset, murder records are 
 - **Naive agent mistake:** An unguided agent filters the 2024 extract to HOMICIDE and deduplicates on case number to remove what it assumes are duplicate rows, reporting 569 instead of 598 and erasing 29 victims (chi-ijzp-q8t2/homicide-victim-grain).
 - **Editor's Receipt check:** Editor's Receipt: Murder records in Chicago Crimes are logged by victim, not by incident (598 rows vs. 569 distinct case numbers in the 2024 HOMICIDE extract). Count by row ID for victims, and reserve distinct case numbers for incident counts.
 
-## Top verified traps
+## Top caveats
 
 ### Deduplicating by case number erases homicide victims (`chi-ijzp-q8t2/homicide-victim-grain`)
 - **What happens:** Murder records are logged by victim rather than by incident, so a 2024 HOMICIDE API extract contains 598 rows across 569 distinct case numbers. Deduplicating on case number silently erases 29 victim rows in that extract.

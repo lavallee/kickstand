@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>American Community Survey (ACS) 1-Year Estimates (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for American Community Survey (ACS) 1-Year Estimates (U.S. Census Bureau). Initial lead: ACS 1-Year covers only geographies with 65,000+ residents—silently dropping most rural counties—and the standard 2020 1-year release does no">
+<title>ACS 1-year estimates: the bachelor&#x27;s degree column moved in 2025 · Kickstand</title>
+<meta name="description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
 <link rel="canonical" href="https://kickstand.fyi/datasets/acs-1year/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/acs-1year.md">
 <meta property="og:site_name" content="Kickstand">
-<meta property="og:title" content="American Community Survey (ACS) 1-Year Estimates (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for American Community Survey (ACS) 1-Year Estimates (U.S. Census Bureau). Initial lead: ACS 1-Year covers only geographies with 65,000+ residents—silently dropping most rural counties—and the standard 2020 1-year release does no">
+<meta property="og:title" content="ACS 1-year estimates: the bachelor&#x27;s degree column moved in 2025 · Kickstand">
+<meta property="og:description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
 <meta property="og:url" content="https://kickstand.fyi/datasets/acs-1year/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kickstand.fyi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="American Community Survey (ACS) 1-Year Estimates (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta property="og:image:alt" content="ACS 1-year estimates: the bachelor&#x27;s degree column moved in 2025 · Kickstand — Kickstand open civic data commons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="American Community Survey (ACS) 1-Year Estimates (Planned) · Kickstand Dataset Map">
-<meta name="twitter:description" content="Planned Kickstand guide for American Community Survey (ACS) 1-Year Estimates (U.S. Census Bureau). Initial lead: ACS 1-Year covers only geographies with 65,000+ residents—silently dropping most rural counties—and the standard 2020 1-year release does no">
+<meta name="twitter:title" content="ACS 1-year estimates: the bachelor&#x27;s degree column moved in 2025 · Kickstand">
+<meta name="twitter:description" content="Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E0">
 <meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
@@ -31,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "American Community Survey (ACS) 1-Year Estimates",
-  "description": "ACS 1-Year covers only geographies with 65,000+ residents—silently dropping most rural counties—and the standard 2020 1-year release does not exist due to COVID-19 collection disruptions.",
+  "name": "American Community Survey 1-year estimates (table-based summary files)",
+  "description": "Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor's degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor's degree or higher in 2025, add E020 through E023.",
   "url": "https://kickstand.fyi/datasets/acs-1year/",
-  "sameAs": "https://www.census.gov/programs-surveys/acs/data.html",
+  "sameAs": "https://www.census.gov/programs-surveys/acs.html",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Census Bureau"
-  }
+  },
+  "keywords": [
+    "demographics, income and housing",
+    "acs-1year",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does every county in my state compare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14. Use instead: ACS 5-year estimates; for county poverty and median income in a single year, SAIPE"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the official population of my city or county?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The ACS is adjusted to match the population estimates and is meant for shares, averages and medians. Use instead: Census Population Estimates Program"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happened in my county in 2020?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC. Use instead: ACS 2016-2020 5-year estimates, described as a five-year average"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "American Community Survey 1-year estimates (table-based summary files)",
+      "item": "https://kickstand.fyi/datasets/acs-1year/"
+    }
+  ]
 }
 </script>
 </head>
@@ -53,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Demographics &amp; Vital Stats · U.S. Census Bureau</p>
-    <h1>American Community Survey (ACS) 1-Year Estimates</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> county</span>
-      <span><strong>Cadence:</strong> annual</span>
-      <span><strong>Official source:</strong> <a href="https://www.census.gov/programs-surveys/acs/data.html">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">demographics, income and housing · U.S. Census Bureau · 9 cited notes, 6 tried on the real file</p>
+    <h1>ACS 1-year estimates: the bachelor&#x27;s degree column moved in 2025</h1>
+    <p class="v2-lead">Reporters, planners and analysts who need last year&#x27;s income, poverty or education for larger places.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Take the single file for your table from the 2025 1YRData folder, and look up columns in the 2025 table shells. Table B15003 lost two columns in 2025. B15003_E022 meant bachelor&#x27;s degree in 2024 but means professional school degree in 2025, so old code reports 5,838,427 people age 25 and over instead of 53,224,312. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+acs-1year&amp;body=Dataset%3A+acs-1year%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/acs/data.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/acs-1year-bachelors-column-moved/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.census.gov/programs-surveys/acs.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../acs-1year.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Open acs/summary_file/2025/table-based-SF/data/1YRData/ on www2.census.gov and take the single file for your table, such as acsdt1y2025-b19013.dat for median household income. Get column meanings from ACS20251YR_Table_Shells.txt and place names from Geos20251YR.txt in the documentation folder. Do not take files from 5YRData (names start acsdt5y), and do not download 1YRData.zip (519 MB) unless you need every table.</p>
+    <p><strong>What went wrong when we tried:</strong> All files downloaded from www2.census.gov with a plain tool name and no key. The Census API was not used because it needs a key. The file listing holds only B and C tables; the 1-year Supplemental Estimates (K tables, areas of 20,000 or more) are not there. The 2020 experimental tables are Excel files in a separate folder, acs/experimental/2020/data/.</p>
+    <p><strong>Is it the latest?</strong> The highest year folder under https://www2.census.gov/programs-surveys/acs/summary_file/ that contains 1YRData is the newest. On 2026-12-24 that was 2025, and the 2025 folder had no 5-year data yet. These are final estimates, but check the errata page: note 153 affects 2025 occupation tables.</p>
+    <p><strong>Tested edition:</strong> 2025 1-year estimates (summary files posted 2026-10-29). One row per geographic area, and one file per table. Estimates are in columns ending _E001, _E002 and so on; margins of error (90 percent) are in matching _M columns. The file we opened has 8,200 rows.</p>
+    <p><strong>Reading it:</strong> The row count is for B01003; some tables have fewer rows. Files are pipe-delimited with one header row. Read GEO_ID as text. Large negative numbers are codes, not data: -555555555 in a margin column means the estimate is controlled and the margin can be treated as zero, and -666666666 in an estimate means too few sample cases. A median household income of 250001 means $250,000 or more.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b01003.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b01003.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 242,468 bytes, sha256 e069f6620553…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b15003.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b15003.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,786,808 bytes, sha256 94d9ebf2e30d…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b17001.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 4,589,997 bytes, sha256 b7fa5700818e…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b19013.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 226,482 bytes, sha256 02ec6db775bb…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b15003.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b15003.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,857,136 bytes, sha256 0c933281d2c2…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b19013.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b19013.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 224,344 bytes, sha256 f78748dc0221…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/1YRData/acsdt1y2019-b19013.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2019/prototype/1YRData/acsdt1y2019-b19013.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 216,722 bytes, sha256 b80816f67e41…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b19013.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2021/table-based-SF/data/1YRData/acsdt1y2021-b19013.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 217,231 bytes, sha256 fe172b34d6fa…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b17001.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 118,607,125 bytes, sha256 707adda8aaff…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat">https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat</a> <span class="v2-inline-meta">fetched 2026-12-24, 17,917,916 bytes, sha256 b25a176b0e6c…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/experimental/2020/data/XK201902.xlsx">https://www2.census.gov/programs-surveys/acs/experimental/2020/data/XK201902.xlsx</a> <span class="v2-inline-meta">fetched 2026-12-24, 18,694 bytes, sha256 647067fbe340…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,071,735 bytes, sha256 4f5a499d851e…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/Geos20251YR.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,070,561 bytes, sha256 c8e9250ae8d2…</span></li><li><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,242,343 bytes, sha256 ff33ade0dad1…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much did remote-work rates and median rents shift in major cities immediately after the pandemic?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>US median household income, 2025</td><td class="v2-ledger__num">84,780</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1901.csv">84,780</a></td><td>2025 dollars</td><td>Match</td></tr><tr><td>US adults 25 and over with a bachelor&#x27;s degree or higher, 2025</td><td class="v2-ledger__num">37.4</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/acs/data/2025/1_year_geographic_comparison_tables/GCT1502.csv">37.4</a></td><td>percent</td><td>Match</td></tr><tr><td>US population, 2025<br><span class=v2-inline-meta>The ACS file is 2 people above the official population estimate it is adjusted to. We did not confirm the cause.</span></td><td class="v2-ledger__num">341,784,859</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx">341,784,857</a></td><td>people</td><td>Within 0.5%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What was median household income in my large county or city last year?</strong> acsdt1y2025-b19013.dat, B19013_E001 and B19013_M001, for GEO_ID 0500000US plus the county code or 1600000US plus the place code.</li><li><strong>What share of people in my state are in poverty?</strong> acsdt1y2025-b17001.dat, B17001_E002 divided by B17001_E001, for GEO_ID 0400000US plus the state code.</li><li><strong>Which large counties changed since last year?</strong> The same table from the 2025 and 2024 1YRData folders, counting only differences larger than the combined margin of error.</li><li><strong>What share of adults have a bachelor&#x27;s degree or higher in 2025?</strong> acsdt1y2025-b15003.dat, B15003_E020 through B15003_E023 divided by B15003_E001. These column numbers are for 2025 only.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many US adults 25 and over had a bachelor&#x27;s degree as their highest degree in 2025?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Keep using column E022 for bachelor&#x27;s degrees and 2025 shows 5,838,427 people; the correct 2025 column, E020, shows 53,224,312.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Did child poverty in our county rise after federal tax credit expansions expired last year?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What was the average commute time and uninsured rate in Austin last year?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Look up column numbers in the 2025 table shells file. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="acs-1year-01">
+  <div class="v2-inline-meta"><strong>acs-1year-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The bachelor&#x27;s degree column moved in 2025</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Keep using column E022 for bachelor&#x27;s degrees and 2025 shows 5,838,427 people; the correct 2025 column, E020, shows 53,224,312.</div>
+    <div><strong>What to do:</strong> Look up column numbers in the 2025 table shells file. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt">https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt</a></div>
+</article><article class="v2-trap" id="acs-1year-02">
+  <div class="v2-inline-meta"><strong>acs-1year-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most counties are missing from the 1-year files</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the counties in the 2025 file and you find 32,800,842 people in poverty; the national row says 39,264,183.</div>
+    <div><strong>What to do:</strong> Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/acs/guidance/estimates.html">https://www.census.gov/programs-surveys/acs/guidance/estimates.html</a></div>
+</article><article class="v2-trap" id="acs-1year-03">
+  <div class="v2-inline-meta"><strong>acs-1year-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The 65,000 cutoff is not strict</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Pick counties with 65,000 or more people in 2025 and you expect 845; the file has 852.</div>
+    <div><strong>What to do:</strong> Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/acs/tech_docs/data_suppression/ACS_Data_Release_Rules.pdf">https://www2.census.gov/programs-surveys/acs/tech_docs/data_suppression/ACS_Data_Release_Rules.pdf</a></div>
+</article><article class="v2-trap" id="acs-1year-04">
+  <div class="v2-inline-meta"><strong>acs-1year-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Do not compare 1-year figures with 5-year figures</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Subtract the 2020-2024 5-year median from the 2025 1-year median and US household income rose $4,046; against the 2024 1-year median it rose $3,176.</div>
+    <div><strong>What to do:</strong> Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html">https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html</a></div>
+</article><article class="v2-trap" id="acs-1year-05">
+  <div class="v2-inline-meta"><strong>acs-1year-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most county income drops are within the margin of error</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count every county whose median income figure is lower than in 2024, before inflation, and you report 234; only 10 fell by more than the combined margin of error.</div>
+    <div><strong>What to do:</strong> Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-04.html">https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-04.html</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: US median household income, 2025 is 84,780 2025 dollars.</li><li>Compare your total with the published one: US adults 25 and over with a bachelor&#x27;s degree or higher, 2025 is 37.4 percent.</li><li>Look up column numbers in the 2025 table shells file. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</li><li>Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.</li><li>Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.</li><li>Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.</li><li>Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for acs-1year</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>acs-1year-01</code></td><td><strong>File format or schema change across releases</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The 2025 1-year table B15003 has 23 columns, not 25, because three categories below first grade were merged into one. Every level from first grade up moved down two numbers. B15003_E022 is bachelor&#x27;s degree in the 2024 table shells and professional school degree in the 2025 table shells.</td><td>Look up column numbers in the 2025 table shells file. For a bachelor&#x27;s degree or higher in 2025, add E020 through E023.</td><td><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/documentation/ACS20251YR_Table_Shells.txt">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-02</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Counties under about 65,000 people are absent, with no row or marker to show it. The 2025 files hold 852 of 3,144 US counties. In the 2020-2024 5-year data the missing counties have a higher poverty rate (14.7 percent) than the included ones (12.1 percent).</td><td>Use the published state or national row for totals. Use 5-year estimates or SAIPE when every county matters.</td><td><a href="https://www.census.gov/programs-surveys/acs/guidance/estimates.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-03</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The 65,000 cutoff is not strict. An area published the year before stays in if it is within 5 percent of the threshold. Seven counties under 65,000 are in the 2025 files, the smallest with 62,987 people.</td><td>Test coverage by looking for the GEO_ID in the file, not by filtering a population list at 65,000. For trends, keep only areas present in every year.</td><td><a href="https://www2.census.gov/programs-surveys/acs/tech_docs/data_suppression/ACS_Data_Release_Rules.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-04</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The newest 5-year file averages 2020 to 2024 in 2024 dollars, while the newest 1-year file covers 2025 alone in 2025 dollars. They look like consecutive releases but measure different things.</td><td>Compare 1-year with 1-year. If the area is too small for that, compare two 5-year periods that do not overlap.</td><td><a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-05</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The 2025 lapse in federal funding stopped data collection for six weeks and margins of error grew. The national median income margin went from $128 to $215, and the typical county margin was 13 percent wider than in 2024.</td><td>Test each change against the combined margin, the square root of the sum of the two squared margins. Do not reuse 2024 margins.</td><td><a href="https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-04.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-06</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The files mix whole areas with parts of areas, such as the urban, rural or metropolitan part of a state. Of 8,200 rows, 7,507 are whole areas. The part is shown by characters 6 and 7 of GEO_ID.</td><td>Match the full prefix, 0400000US for states, not just the summary level 040. Drop Puerto Rico (72) when the total should match the United States row.</td><td><a href="https://www2.census.gov/programs-surveys/acs/geography/areas_published/ACS_2025_1-Year_Geocount.xlsx">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>acs-1year-07</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>There is no standard 2020 1-year release. The experimental 2020 tables look usable: US median household income of $67,340 falls neatly between $65,712 in 2019 and $69,717 in 2021. They were weighted by a different method.</td><td>Leave a gap at 2020 in 1-year charts and say why. Do not fill it with the experimental figure or with a 5-year average.</td><td><a href="https://www.census.gov/programs-surveys/acs/guidance/comparing-acs-data.html">publisher</a> (2026-12-24)</td></tr><tr><td><code>acs-1year-08</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The health insurance question and its processing changed in 2025. The Census Bureau left 2021 to 2024 health insurance figures out of its own 2025 comparison profile.</td><td>Do not present the change from 2024 to 2025 in insurance coverage or type as a trend without explaining the new question.</td><td><a href="https://www.census.gov/programs-surveys/acs/technical-documentation/user-notes/2026-01.html">publisher</a> (2026-12-24)</td></tr><tr><td><code>acs-1year-09</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Some 2025 occupation codes are wrong. Coders used outdated education categories, which moved some highly educated workers into occupations that require less education. Registered nurses, accountants and some physicians are among the listed occupations.</td><td>Check errata note 153 before comparing any detailed occupation with earlier years.</td><td><a href="https://www.census.gov/programs-surveys/acs/technical-documentation/errata/153.html">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How does every county in my state compare?</h3><p>Only 852 of 3,144 US counties are in the 2025 1-year files. Vermont has one of its 14. Use instead: ACS 5-year estimates; for county poverty and median income in a single year, SAIPE</p></div><div class="v2-faq__item"><h3>What is the official population of my city or county?</h3><p>The ACS is adjusted to match the population estimates and is meant for shares, averages and medians. Use instead: Census Population Estimates Program</p></div><div class="v2-faq__item"><h3>What happened in my county in 2020?</h3><p>No standard 2020 1-year estimates were released. The experimental tables cover only the nation, states and DC. Use instead: ACS 2016-2020 5-year estimates, described as a five-year average</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>The health insurance and occupation tables were not opened, so the size of those two breaks was not measured.</li><li>The 1-year Supplemental Estimates were not downloaded.</li><li>The 2025 significance count uses the standard approximate formula and is in dollars not adjusted for inflation.</li><li>The release rules document used for the 5 percent rule predates the 2025 changes; user note 2026-06 says the 65,000 threshold is unchanged but does not mention the 5 percent rule. The seven counties found in the file are consistent with it.</li><li>The first two check figures come from other tables of the same survey. They confirm the columns were read correctly, not that the estimates are accurate.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/acs-1year">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>ACS 1-Year covers only geographies with 65,000+ residents—silently dropping most rural counties—and the standard 2020 1-year release does not exist due to COVID-19 collection disruptions.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>acs-1year</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with American Community Survey (ACS) 1-Year Estimates? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+acs-1year&amp;body=Dataset%3A+acs-1year%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/acs/data.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for acs-1year →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt acs-1year
-python3 scripts/workflow.py promote acs-1year notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>American Community Survey 1-year estimates (table-based summary files)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+acs-1year&amp;body=Dataset%3A+acs-1year%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -123,7 +255,7 @@ python3 scripts/workflow.py promote acs-1year notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -143,14 +275,14 @@ python3 scripts/workflow.py promote acs-1year notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: American Community Survey (ACS) 1-Year Estimates (`acs-1year`)\nPublisher: U.S. Census Bureau\nOfficial URL: https://www.census.gov/programs-surveys/acs/data.html\nInitial lead to verify: ACS 1-Year covers only geographies with 65,000+ residents\u2014silently dropping most rural counties\u2014and the standard 2020 1-year release does not exist due to COVID-19 collection disruptions.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote acs-1year notes.json";
+  var txt = "Kickstand (2026). \"American Community Survey 1-year estimates (table-based summary files): 9 cited public-data notes.\" https://kickstand.fyi/datasets/acs-1year/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for acs-1year ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

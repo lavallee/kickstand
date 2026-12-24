@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Population Estimates Program (PEP) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for Population Estimates Program (PEP) (U.S. Census Bureau). Initial lead: Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files create">
+<title>Census population estimates: do not subtract last year&#x27;s file from this year&#x27;s · Kickstand</title>
+<meta name="description" content="Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the sam">
 <link rel="canonical" href="https://kickstand.fyi/datasets/census-pep/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/census-pep.md">
 <meta property="og:site_name" content="Kickstand">
-<meta property="og:title" content="Population Estimates Program (PEP) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for Population Estimates Program (PEP) (U.S. Census Bureau). Initial lead: Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files create">
+<meta property="og:title" content="Census population estimates: do not subtract last year&#x27;s file from this year&#x27;s · Kickstand">
+<meta property="og:description" content="Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the sam">
 <meta property="og:url" content="https://kickstand.fyi/datasets/census-pep/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kickstand.fyi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Population Estimates Program (PEP) (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta property="og:image:alt" content="Census population estimates: do not subtract last year&#x27;s file from this year&#x27;s · Kickstand — Kickstand open civic data commons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Population Estimates Program (PEP) (Planned) · Kickstand Dataset Map">
-<meta name="twitter:description" content="Planned Kickstand guide for Population Estimates Program (PEP) (U.S. Census Bureau). Initial lead: Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files create">
+<meta name="twitter:title" content="Census population estimates: do not subtract last year&#x27;s file from this year&#x27;s · Kickstand">
+<meta name="twitter:description" content="Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the sam">
 <meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
@@ -31,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Population Estimates Program (PEP)",
-  "description": "Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files creates artificial jumps—especially after the 2020 blended base shift.",
+  "name": "Population Estimates Program: county and city totals",
+  "description": "Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the same file. Subtract last year's published figure from this year's and New York State gains 135,179 people from 2024 to 2025; within the 2025 file it gained 1,008.",
   "url": "https://kickstand.fyi/datasets/census-pep/",
   "sameAs": "https://www.census.gov/programs-surveys/popest.html",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Census Bureau"
-  }
+  },
+  "keywords": [
+    "population",
+    "census-pep",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the population of an unincorporated community such as Bethesda, Maryland?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The city file covers incorporated places and minor civil divisions. The only census-designated place among its 19,483 place rows is Urban Honolulu. Use instead: ACS 5-year table B01003, or the 2020 Census"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the population of a neighborhood, census tract or ZIP code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The smallest areas in these files are cities, towns and townships. Use instead: ACS 5-year estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How did population change from 2010 to 2019?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These files start in 2020, and the older Vintage 2020 series was never adjusted to the 2020 Census. Use instead: The Census 2010-2020 intercensal estimates"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Population Estimates Program: county and city totals",
+      "item": "https://kickstand.fyi/datasets/census-pep/"
+    }
+  ]
 }
 </script>
 </head>
@@ -53,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Demographics &amp; Vital Stats · U.S. Census Bureau</p>
-    <h1>Population Estimates Program (PEP)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> county</span>
-      <span><strong>Cadence:</strong> annual</span>
-      <span><strong>Official source:</strong> <a href="https://www.census.gov/programs-surveys/popest.html">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">population · U.S. Census Bureau · 8 cited notes, 7 tried on the real file</p>
+    <h1>Census population estimates: do not subtract last year&#x27;s file from this year&#x27;s</h1>
+    <p class="v2-lead">Local reporters, planners and analysts who need the latest official population of a county or city.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the same file. Subtract last year&#x27;s published figure from this year&#x27;s and New York State gains 135,179 people from 2024 to 2025; within the 2025 file it gained 1,008.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-pep&amp;body=Dataset%3A+census-pep%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/popest.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/census-pep-mixing-vintages/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.census.gov/programs-surveys/popest.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../census-pep.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>For counties and states, take co-est2025-alldata.csv from popest/datasets/2020-2025/counties/totals/. For cities and towns, take sub-est2025.csv from popest/datasets/2020-2025/cities/totals/; the numbered siblings (sub-est2025_36.csv and so on) are the same data for one state. Do not take a file from an older folder such as 2020-2024 to fill in an earlier year, because the 2025 file already holds every year from 2020. For 2010 to 2019, use the intercensal files under 2010-2020/intercensal/, not co-est2020-alldata.csv.</p>
+    <p><strong>What went wrong when we tried:</strong> Direct downloads and directory listings on www2.census.gov worked with a plain tool name and no key. A guessed address for the March 2026 county press release returned 404, so the figures are checked against Census tables instead.</p>
+    <p><strong>Is it the latest?</strong> Look in https://www2.census.gov/programs-surveys/popest/datasets/ for the highest 2020-20XX folder, then check that it holds the level you need. On 2026-12-24 the 2020-2026 folder held only state files (posted 2026-12-17); county and city files were still Vintage 2025. The guidance page lists the next county file for March 2027 and the next city file for May 2027. Every vintage is replaced by the next one.</p>
+    <p><strong>Tested edition:</strong> Vintage 2025 (county file March 2026, city file May 2026). County file: one row per state (SUMLEV 040) or county (SUMLEV 050), with one column per year. City file: one row per area at eight overlapping summary levels. The file we opened has 3,195 rows.</p>
+    <p><strong>Reading it:</strong> The row count is for the county file; the city file has 81,353 rows. Read SUMLEV, STATE, COUNTY, PLACE, COUSUB and CONCIT as text to keep leading zeros. Encoding is Latin-1: reading the county file as UTF-8 fails on Doña Ana County. One header row. There is no United States row in either file.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,071,735 bytes, sha256 4f5a499d851e…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,464,556 bytes, sha256 e3508f520146…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,769,182 bytes, sha256 abcc8720d669…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,087,080 bytes, sha256 af9cd4835c93…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 645,814 bytes, sha256 684883133405…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv">https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 4,012,355 bytes, sha256 983708e1b68c…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv">https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 9,346,716 bytes, sha256 b2c63bc23d9a…</span></li><li><a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv">https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 62,800 bytes, sha256 cacbfeec147a…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which Sun Belt counties grew fastest last year from domestic migration versus international migration or natural increase?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>US resident population, July 1, 2025 (sum of 3,144 counties)</td><td class="v2-ledger__num">341,784,857</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx">341,784,857</a></td><td>people</td><td>Match</td></tr><tr><td>New York City population, July 1, 2025</td><td class="v2-ledger__num">8,584,629</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx">8,584,629</a></td><td>people</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many people live in my county, and how has that changed since 2020?</strong> co-est2025-alldata.csv, SUMLEV = 050, POPESTIMATE2025, with ESTIMATESBASE2020 (April 1, 2020) as the starting point.</li><li><strong>Is my county growing from births, from people moving in from other states, or from abroad?</strong> co-est2025-alldata.csv, SUMLEV = 050, columns NATURALCHG, DOMESTICMIG and INTERNATIONALMIG for 2021 to 2025. The 2020 columns cover only April to June.</li><li><strong>What is the population of my city?</strong> sub-est2025.csv, SUMLEV = 162, matched on STATE and PLACE, column POPESTIMATE2025.</li><li><strong>How do townships or New England towns compare?</strong> sub-est2025.csv, SUMLEV = 061, matched on STATE, COUNTY and COUSUB. Only 20 states have these rows.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Did New York State gain population between 2024 and 2025?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Subtract the Vintage 2024 figure for 2024 from the Vintage 2025 figure for 2025 and New York State appears to gain 135,179 people; within Vintage 2025 it gained 1,008.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How many residents did our county gain or lose since the 2020 Census for municipal budget and per-capita rate denominators?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>Is my county&#x27;s population currently growing or shrinking, and why?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Take both ends of any change from the same vintage file. Do not subtract last year&#x27;s published number from this year&#x27;s.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="census-pep-01">
+  <div class="v2-inline-meta"><strong>census-pep-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Each release revises every year since 2020</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Subtract the Vintage 2024 figure for 2024 from the Vintage 2025 figure for 2025 and New York State appears to gain 135,179 people; within Vintage 2025 it gained 1,008.</div>
+    <div><strong>What to do:</strong> Take both ends of any change from the same vintage file. Do not subtract last year&#x27;s published number from this year&#x27;s.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html">https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html</a></div>
+</article><article class="v2-trap" id="census-pep-02">
+  <div class="v2-inline-meta"><strong>census-pep-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>State totals run a release ahead of counties</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Subtract the county file&#x27;s 2025 Florida total from the new state file&#x27;s 2026 total and Florida gains 201,280 people; within Vintage 2026 it gained 78,530.</div>
+    <div><strong>What to do:</strong> When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/popest/guidance.html">https://www.census.gov/programs-surveys/popest/guidance.html</a></div>
+</article><article class="v2-trap" id="census-pep-03">
+  <div class="v2-inline-meta"><strong>census-pep-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The old 2010s file creates a false jump in 2020</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Join the old 2019 figure to the current 2021 figure and New York State gains 372,214 people; starting from the intercensal 2019 figure it lost 384,976.</div>
+    <div><strong>What to do:</strong> For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/programs-surveys/popest/guidance.html">https://www.census.gov/programs-surveys/popest/guidance.html</a></div>
+</article><article class="v2-trap" id="census-pep-04">
+  <div class="v2-inline-meta"><strong>census-pep-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The city file counts the same people several times</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum every row of the city file for 2025 and you get 1,418,626,069 people; the non-overlapping rows sum to 341,784,857.</div>
+    <div><strong>What to do:</strong> Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf">https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf</a></div>
+</article><article class="v2-trap" id="census-pep-05">
+  <div class="v2-inline-meta"><strong>census-pep-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The 2020 columns do not cover a full year</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Start from POPESTIMATE2020 and New York City lost 166,559 people by 2025; from the April 1, 2020 base it lost 220,965.</div>
+    <div><strong>What to do:</strong> Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf">https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: US resident population, July 1, 2025 (sum of 3,144 counties) is 341,784,857 people.</li><li>Compare your total with the published one: New York City population, July 1, 2025 is 8,584,629 people.</li><li>Take both ends of any change from the same vintage file. Do not subtract last year&#x27;s published number from this year&#x27;s.</li><li>When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.</li><li>For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.</li><li>Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.</li><li>Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for census-pep</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>census-pep-01</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Vintage 2025 revised every year back to 2020, not just the newest one. New York State&#x27;s July 2024 figure rose by 134,171 between Vintage 2024 and Vintage 2025.</td><td>Take both ends of any change from the same vintage file. Do not subtract last year&#x27;s published number from this year&#x27;s.</td><td><a href="https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-02</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>State totals are one vintage ahead of county and city totals for part of each year. On 2026-12-24 state files were Vintage 2026, while county and city files were still Vintage 2025.</td><td>When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.</td><td><a href="https://www.census.gov/programs-surveys/popest/guidance.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-03</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The older county file, co-est2020-alldata.csv, runs to 2020 but was never adjusted to the 2020 Census. For New York State its 2019 figure is 757,190 below the later intercensal figure.</td><td>For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.</td><td><a href="https://www.census.gov/programs-surveys/popest/guidance.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-04</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The city file stacks states, counties, places, townships and the pieces of each in one table. The same resident appears in several rows, and Chicago alone has seven rows.</td><td>Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.</td><td><a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-05</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The 2020 columns do not cover a normal year. ESTIMATESBASE2020 is April 1, POPESTIMATE2020 is July 1, and flow columns such as BIRTHS2020 cover only April to June (894,123 births, against 3,584,459 in the 2021 column).</td><td>Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years.</td><td><a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-06</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>The Vintage 2025 files use nine Connecticut planning regions (codes 110 to 190). The Vintage 2021 file still used the eight old counties (codes 001 to 015), and no code appears in both.</td><td>Keep Connecticut at state level when joining to data that uses the old counties, or rebuild both sides from towns. Do not match a planning region to an old county.</td><td><a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/methods-statement-v2025.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-07</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>For merged city-county governments, the SUMLEV 162 row is only the &quot;balance&quot;, without the smaller cities inside the merged area. The full government is a separate SUMLEV 170 row. The city file has eight such rows, although the Census FAQ says estimates are not shown for consolidated cities.</td><td>Decide which one the story means and name it. Use SUMLEV 170 for everyone under the merged government. Use the balance row to match the Census city rankings.</td><td><a href="https://www.census.gov/programs-surveys/popest/about/faq.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-pep-08</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>The migration figures for the year ending July 2025 were built from incomplete inputs. The tax file covered 26 weeks of returns instead of 39, and Medicare data for people 65 and over did not arrive.</td><td>Treat DOMESTICMIG2025 as softer than earlier years. Avoid stories that rest on a small turn in domestic migration in that single year.</td><td><a href="https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-est-relnotes.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>What is the population of an unincorporated community such as Bethesda, Maryland?</h3><p>The city file covers incorporated places and minor civil divisions. The only census-designated place among its 19,483 place rows is Urban Honolulu. Use instead: ACS 5-year table B01003, or the 2020 Census</p></div><div class="v2-faq__item"><h3>What is the population of a neighborhood, census tract or ZIP code?</h3><p>The smallest areas in these files are cities, towns and townships. Use instead: ACS 5-year estimates</p></div><div class="v2-faq__item"><h3>How did population change from 2010 to 2019?</h3><p>These files start in 2020, and the older Vintage 2020 series was never adjusted to the 2020 Census. Use instead: The Census 2010-2020 intercensal estimates</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Both check figures come from Census tables of the same vintage, so they confirm that the files were read correctly, not that the estimates are accurate.</li><li>The files carry no margins of error, and the size of likely errors for small places was not assessed.</li><li>The by-age, sex and race files, the housing unit files and the Puerto Rico files were not opened.</li><li>City boundary changes between vintages were not measured.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/census-pep">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files creates artificial jumps—especially after the 2020 blended base shift.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>census-pep</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with Population Estimates Program (PEP)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-pep&amp;body=Dataset%3A+census-pep%0AOfficial+publisher+URL%3A+https://www.census.gov/programs-surveys/popest.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for census-pep →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt census-pep
-python3 scripts/workflow.py promote census-pep notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Population Estimates Program: county and city totals</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-pep&amp;body=Dataset%3A+census-pep%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -123,7 +255,7 @@ python3 scripts/workflow.py promote census-pep notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -143,14 +275,14 @@ python3 scripts/workflow.py promote census-pep notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: Population Estimates Program (PEP) (`census-pep`)\nPublisher: U.S. Census Bureau\nOfficial URL: https://www.census.gov/programs-surveys/popest.html\nInitial lead to verify: Each annual vintage revises the entire post-censal series back to the decennial base, so splicing 2020-vintage and 2024-vintage files creates artificial jumps\u2014especially after the 2020 blended base shift.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote census-pep notes.json";
+  var txt = "Kickstand (2026). \"Population Estimates Program: county and city totals: 8 cited public-data notes.\" https://kickstand.fyi/datasets/census-pep/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for census-pep ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

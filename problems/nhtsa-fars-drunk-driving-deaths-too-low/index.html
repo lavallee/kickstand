@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a FARS count of drunk-driving deaths is lower than the NHTSA figure · Kickstand</title>
+<meta name="description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
+<link rel="canonical" href="https://kickstand.fyi/problems/nhtsa-fars-drunk-driving-deaths-too-low/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/nhtsa-fars-drunk-driving-deaths-too-low.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why a FARS count of drunk-driving deaths is lower than the NHTSA figure · Kickstand">
+<meta property="og:description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
+<meta property="og:url" content="https://kickstand.fyi/problems/nhtsa-fars-drunk-driving-deaths-too-low/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why a FARS count of drunk-driving deaths is lower than the NHTSA figure · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why a FARS count of drunk-driving deaths is lower than the NHTSA figure · Kickstand">
+<meta name="twitter:description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why a FARS count of drunk-driving deaths is lower than the NHTSA figure",
+  "description": "Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA's method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Traffic deaths, 50 states and DC, 2023 (final) is 41,025 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Deaths in crashes with a driver at or above .08 alcohol, 2023 is 12,382 people."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How dangerous is this road or city overall, including injuries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only crashes with a death are here. The survivors listed are people who were in a fatal crash. Use instead: The state's crash database, or NHTSA's Crash Report Sampling System for national injury estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people died in any vehicle incident, including driveways, parking lots and later deaths?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FARS needs a road open to the public and a death within 30 days. Use instead: CDC WONDER death certificate data; NHTSA's Non-Traffic Surveillance program for off-road incidents"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was the final US death toll for 2024?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2024 file opened here is the preliminary annual file. Use instead: The 2024 Final File once NHTSA releases it"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Fatality Analysis Reporting System (FARS)</p>
+  <h1>Why a FARS count of drunk-driving deaths is lower than the NHTSA figure</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA&#x27;s method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/nhtsa-fars/">Full nhtsa-fars case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../nhtsa-fars-drunk-driving-deaths-too-low.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Traffic deaths, 50 states and DC, 2023 (final) is 41,025 people.</li><li>Compare your total with the published one: Deaths in crashes with a driver at or above .08 alcohol, 2023 is 12,382 people.</li><li>Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.</li><li>Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.</li><li>Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.</li><li>Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.</li><li>Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How dangerous is this road or city overall, including injuries?</h3><p>Only crashes with a death are here. The survivors listed are people who were in a fatal crash. Use instead: The state&#x27;s crash database, or NHTSA&#x27;s Crash Report Sampling System for national injury estimates</p></div><div class="v2-faq__item"><h3>How many people died in any vehicle incident, including driveways, parking lots and later deaths?</h3><p>FARS needs a road open to the public and a death within 30 days. Use instead: CDC WONDER death certificate data; NHTSA&#x27;s Non-Traffic Surveillance program for off-road incidents</p></div><div class="v2-faq__item"><h3>What was the final US death toll for 2024?</h3><p>The 2024 file opened here is the preliminary annual file. Use instead: The 2024 Final File once NHTSA releases it</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Fatality Analysis Reporting System (FARS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,26 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kickstand.fyi/datasets/acs-1year/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/decennial-census/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/census-pep/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-cps/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-lodes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/irs-migration/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-tiger-line/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/hud-pit/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/hud-picture-subsidized-households/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/hud-lihtc/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/eviction-lab/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/fhfa-hpi/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/census-bps/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-hvs/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/local-property-tax-assessments/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/local-eviction-court-dockets/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/bls-ces/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/bls-laus/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/bls-cpi/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/bls-jolts/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/bls-oews/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-cbp/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-bds/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/bea-regional-accounts/</loc><lastmod>2026-12-17</lastmod></url>
@@ -37,20 +29,16 @@
   <url><loc>https://kickstand.fyi/datasets/cdc-wonder-natality/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cdc-brfss/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cdc-nhanes/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/cdc-svi/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cms-care-compare-hospitals/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cms-nursing-home-compare/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cms-medicare-part-d-prescribers/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/cms-open-payments/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/cms-medicaid-drug-utilization/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/hrsa-hpsa/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fda-openfda-recalls/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fda-faers/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/samhsa-nsduh/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/state-apcd-claims/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/nces-ipeds/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/ed-crdc/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/ed-college-scorecard/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/nces-naep/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/ed-edfacts/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/nsf-herd/</loc><lastmod>2026-12-17</lastmod></url>
@@ -59,11 +47,8 @@
   <url><loc>https://kickstand.fyi/datasets/usda-snap-retailers/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usda-fns-snap-participation/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usda-food-access/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/irs-form-990-eo-bmf/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/ssa-oasdi-ssi-county-zip/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/acf-tanf-childcare/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/census-saipe/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/cfpb-consumer-complaints/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fdic-summary-of-deposits/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fdic-institution-call-reports/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/ncua-call-reports/</loc><lastmod>2026-12-17</lastmod></url>
@@ -84,13 +69,11 @@
   <url><loc>https://kickstand.fyi/datasets/opensecrets-state-campaign-finance/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/senate-lda-lobbying/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/doj-fara/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/eac-eavs/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/mit-precinct-elections/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-dec-pl/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/state-voter-registration-files/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/congress-gov-legislation-votes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/irs-form-8872-527/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/usaspending-awards/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/sam-gov-entities-exclusions/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fac-single-audits/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/census-asslgf/</loc><lastmod>2026-12-17</lastmod></url>
@@ -109,26 +92,20 @@
   <url><loc>https://kickstand.fyi/datasets/epa-echo/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/epa-aqs/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/epa-airnow/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/epa-sdwis/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/epa-ejscreen/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/epa-superfund-sems/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/epa-ghgrp/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usgs-nwis/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/us-drought-monitor/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/noaa-high-tide-flooding/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/noaa-storm-events/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/noaa-co-ops/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/fema-disaster-declarations/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fema-national-risk-index/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fema-assistance-grants/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/nifc-wildfire-perimeters/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/usgs-earthquake-catalog/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/state-property-insurance-rate-filings/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/nhtsa-fars/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/nhtsa-recalls-complaints/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/fhwa-nbi/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fhwa-hpms/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kickstand.fyi/datasets/bts-ontime/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/faa-wildlife-strikes/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/ntsb-aviation-accidents/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kickstand.fyi/datasets/fra-rail-safety/</loc><lastmod>2026-12-17</lastmod></url>

@@ -1,6 +1,6 @@
 # Kickstand — Collective intelligence for civic data
 
-> Verified public-data guides, plain-language problem fixes, checkable Editor's Receipts, and open civic-data evals for people and AI agents. Offline-first; zero private project data leaves your machine.
+> Cited public-data guides, plain-language problem fixes, checkable Editor's Receipts, and open civic-data evals for people and AI agents. Offline-first; zero private project data leaves your machine.
 
 ## Core pages
 - [Home](https://kickstand.fyi/)
@@ -12,7 +12,7 @@
 - [Open Evals & Scorecards](https://kickstand.fyi/evals/) ([JSON](https://kickstand.fyi/evals/scorecards.json), [24 open cases JSON](https://kickstand.fyi/evals/civic-suite-v0.json))
 - [Machine-readable Catalog (JSON)](https://kickstand.fyi/index.json)
 
-## Civic Dataset Case Studies (21 datasets, 439 verified items)
+## Civic Dataset Case Studies (44 datasets, 626 cited notes)
 - [US Census American Community Survey (ACS 5-Year)](https://kickstand.fyi/datasets/acs-5year.md) (48 items, Demographics & Housing): Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error
 - [BLS Quarterly Census of Employment and Wages (QCEW)](https://kickstand.fyi/datasets/bls-qcew.md) (37 items, Jobs & Wages): Why zeros in BLS QCEW often mean suppressed data—and why industry rows don't add up
 - [FEC Campaign Finance Bulk Data](https://kickstand.fyi/datasets/fec-bulk.md) (36 items, Campaign Finance): Why summing FEC bulk contribution rows double-counts donations and still misses total receipts
@@ -34,6 +34,29 @@
 - [EPA Toxics Release Inventory (TRI)](https://kickstand.fyi/datasets/epa-tri.md) (14 items, Environment & Health): Why summing raw EPA TRI pounds mixes grams with pounds, counts Form A blanks as zeros, and misranks health hazard
 - [OpenFEMA NFIP Redacted Claims & Policies](https://kickstand.fyi/datasets/openfema-nfip.md) (14 items, Disasters & Climate): Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages
 - [HUD Fair Market Rents (FMR & Small Area FMR)](https://kickstand.fyi/datasets/hud-fmr.md) (14 items, Housing & Real Estate): Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break
+- [American Community Survey 1-year estimates (table-based summary files)](https://kickstand.fyi/datasets/acs-1year.md) (9 items, demographics, income and housing): Why the number of college graduates seems to collapse in 2025 ACS data
+- [Consumer Price Index (CPI)](https://kickstand.fyi/datasets/bls-cpi.md) (8 items, Prices and inflation): Why my 12-month CPI inflation rate does not match the published one
+- [Local Area Unemployment Statistics (LAUS)](https://kickstand.fyi/datasets/bls-laus.md) (9 items, Jobs and unemployment): Why my county's unemployment rate jumps from one month to the next
+- [Occupational Employment and Wage Statistics (OEWS)](https://kickstand.fyi/datasets/bls-oews.md) (8 items, Jobs and wages): Why state wage figures for an occupation do not match BLS figures
+- [Airline On-Time Performance](https://kickstand.fyi/datasets/bts-ontime.md) (7 items, aviation): Why BTS on-time data shows half as many American Airlines flights as expected
+- [Building Permits Survey: new housing units authorized](https://kickstand.fyi/datasets/census-bps.md) (9 items, housing): Why my building permit total is lower than the Census Bureau figure
+- [Population Estimates Program: county and city totals](https://kickstand.fyi/datasets/census-pep.md) (8 items, population): Why Census population change is wrong when you compare two years' files
+- [Small Area Income and Poverty Estimates (SAIPE)](https://kickstand.fyi/datasets/census-saipe.md) (8 items, poverty and income): Why most one-year changes in SAIPE county poverty rates are inconclusive
+- [Consumer Complaint Database](https://kickstand.fyi/datasets/cfpb-consumer-complaints.md) (8 items, consumer finance): Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?
+- [Election Administration and Voting Survey (EAVS)](https://kickstand.fyi/datasets/eac-eavs.md) (7 items, elections): Why does the EAVS show no mail votes for California in 2024?
+- [College Scorecard: institution and field-of-study files](https://kickstand.fyi/datasets/ed-college-scorecard.md) (9 items, education): Why College Scorecard totals come out twice as large as they should
+- [FHFA House Price Index (master file)](https://kickstand.fyi/datasets/fhfa-hpi.md) (7 items, housing): Why the FHFA House Price Index gives different answers for the same metro area
+- [National Bridge Inventory (NBI)](https://kickstand.fyi/datasets/fhwa-nbi.md) (8 items, infrastructure): Why my count of poor bridges is lower than the National Bridge Inventory total
+- [HUD Point-in-Time (PIT) homeless counts by Continuum of Care](https://kickstand.fyi/datasets/hud-pit.md) (8 items, housing and homelessness): Why HUD data seems to show homelessness falling by a third in 2021
+- [IRS Exempt Organizations Business Master File extract (EO BMF)](https://kickstand.fyi/datasets/irs-form-990-eo-bmf.md) (9 items, nonprofits): Why so many charities show zero revenue in the IRS exempt organizations file
+- [IPEDS complete data files](https://kickstand.fyi/datasets/nces-ipeds.md) (7 items, education): Why IPEDS degree counts come out twice as high as the real total
+- [Fatality Analysis Reporting System (FARS)](https://kickstand.fyi/datasets/nhtsa-fars.md) (9 items, transportation safety): Why a FARS count of drunk-driving deaths is lower than the NHTSA figure
+- [USAspending award data archive: Small Business Administration only, fiscal year 2025](https://kickstand.fyi/datasets/usaspending-awards.md) (7 items, government spending): Why do Small Business Administration loans show $0 in USAspending obligations?
+- [CDC/ATSDR Social Vulnerability Index (SVI)](https://kickstand.fyi/datasets/cdc-svi.md) (9 items, health): Why does a census tract have a different SVI score in the US file and the state file?
+- [CMS Open Payments (industry payments to doctors and teaching hospitals)](https://kickstand.fyi/datasets/cms-open-payments.md) (9 items, health): Why is the Open Payments total higher than what doctors were paid?
+- [Safe Drinking Water Information System (SDWIS) data from ECHO](https://kickstand.fyi/datasets/epa-sdwis.md) (8 items, environment and public health): Why does EPA data show so many drinking water violations?
+- [OpenFEMA Disaster Declarations Summaries, version 2](https://kickstand.fyi/datasets/fema-disaster-declarations.md) (8 items, weather and disasters): Why does the FEMA disaster file show so many disasters in one year?
+- [Storm Events Database, bulk CSV files](https://kickstand.fyi/datasets/noaa-storm-events.md) (8 items, weather and disasters): Why is my NOAA Storm Events damage total billions of dollars too low?
 
 ## Plain-Language Problem Guides
 - [Why you can't compare overlapping 5-year ACS periods or rank tracts without margins of error](https://kickstand.fyi/problems/acs-5year-overlapping-periods-margin-of-error.md)
@@ -57,3 +80,26 @@
 - [Why summing raw EPA TRI pounds mixes grams with pounds, counts Form A blanks as zeros, and misranks health hazard](https://kickstand.fyi/problems/epa-tri-mixed-units-form-a-zeros-unweighted-pounds.md)
 - [Why OpenFEMA NFIP queries silently truncate at 1,000 rows, misplace properties across counties, and distort payout averages](https://kickstand.fyi/problems/openfema-nfip-api-truncation-rounded-coords-unpaid-claims.md)
 - [Why HUD Fair Market Rents aren't median asking rent—and why CBSA joins and API pulls silently break](https://kickstand.fyi/problems/hud-fmr-40th-percentile-hmfa-splits-safmr-api-quirks.md)
+- [Why the number of college graduates seems to collapse in 2025 ACS data](https://kickstand.fyi/problems/acs-1year-bachelors-column-moved.md)
+- [Why my 12-month CPI inflation rate does not match the published one](https://kickstand.fyi/problems/bls-cpi-october-2025-missing.md)
+- [Why my county's unemployment rate jumps from one month to the next](https://kickstand.fyi/problems/bls-laus-county-seasonal-adjustment.md)
+- [Why state wage figures for an occupation do not match BLS figures](https://kickstand.fyi/problems/bls-oews-state-file-wage-mismatch.md)
+- [Why BTS on-time data shows half as many American Airlines flights as expected](https://kickstand.fyi/problems/bts-ontime-reporting-vs-marketing-carrier.md)
+- [Why my building permit total is lower than the Census Bureau figure](https://kickstand.fyi/problems/census-bps-units-not-buildings.md)
+- [Why Census population change is wrong when you compare two years' files](https://kickstand.fyi/problems/census-pep-mixing-vintages.md)
+- [Why most one-year changes in SAIPE county poverty rates are inconclusive](https://kickstand.fyi/problems/census-saipe-county-change-inconclusive.md)
+- [Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?](https://kickstand.fyi/problems/cfpb-consumer-complaints-credit-reporting-drives-growth.md)
+- [Why does the EAVS show no mail votes for California in 2024?](https://kickstand.fyi/problems/eac-eavs-mail-votes-f1d-f1g.md)
+- [Why College Scorecard totals come out twice as large as they should](https://kickstand.fyi/problems/ed-college-scorecard-repeated-campus-earnings.md)
+- [Why the FHFA House Price Index gives different answers for the same metro area](https://kickstand.fyi/problems/fhfa-hpi-metro-area-different-answers.md)
+- [Why my count of poor bridges is lower than the National Bridge Inventory total](https://kickstand.fyi/problems/fhwa-nbi-poor-bridge-count-culverts.md)
+- [Why HUD data seems to show homelessness falling by a third in 2021](https://kickstand.fyi/problems/hud-pit-2021-count-drop.md)
+- [Why so many charities show zero revenue in the IRS exempt organizations file](https://kickstand.fyi/problems/irs-form-990-eo-bmf-zero-revenue.md)
+- [Why IPEDS degree counts come out twice as high as the real total](https://kickstand.fyi/problems/nces-ipeds-degree-totals-doubled.md)
+- [Why a FARS count of drunk-driving deaths is lower than the NHTSA figure](https://kickstand.fyi/problems/nhtsa-fars-drunk-driving-deaths-too-low.md)
+- [Why do Small Business Administration loans show $0 in USAspending obligations?](https://kickstand.fyi/problems/usaspending-awards-sba-loans-show-zero-obligations.md)
+- [Why does a census tract have a different SVI score in the US file and the state file?](https://kickstand.fyi/problems/cdc-svi-us-file-vs-state-file-ranks.md)
+- [Why is the Open Payments total higher than what doctors were paid?](https://kickstand.fyi/problems/cms-open-payments-total-is-not-all-doctors.md)
+- [Why does EPA data show so many drinking water violations?](https://kickstand.fyi/problems/epa-sdwis-most-violations-are-not-health-based.md)
+- [Why does the FEMA disaster file show so many disasters in one year?](https://kickstand.fyi/problems/fema-disaster-declarations-rows-are-not-disasters.md)
+- [Why is my NOAA Storm Events damage total billions of dollars too low?](https://kickstand.fyi/problems/noaa-storm-events-damage-total-too-low.md)

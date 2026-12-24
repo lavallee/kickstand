@@ -3,7 +3,7 @@
 - **Dataset:** UCDP Georeferenced Event Dataset (GED) (`ucdp-ged`)
 - **Publisher:** Uppsala Conflict Data Program (https://ucdp.uu.se/downloads/)
 - **Domain:** Global Conflict
-- **Verified public items:** 14
+- **Cited notes:** 14
 - **Canonical URL:** https://kickstand.fyi/datasets/ucdp-ged/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the Uppsala Conflict Data Program's Georeferenced Event Dataset (GED 26.1), p
 - **Naive agent mistake:** An unguided agent loads GED 26.1 point coordinates and runs a point-in-polygon spatial join against the town boundary without checking spatial precision, attributing every district-level event placed at the ADM2 centroid or representative town (ucdp-ged-adm2-proxy) to that specific municipality.
 - **Editor's Receipt check:** Editor's Receipt flags ucdp-ged-adm2-proxy: rows with where_prec 3 in GED 26.1 are ADM2-scale observations placed at a district centroid or representative town, so small-area spatial joins must exclude or separately report them rather than counting them as town-level events.
 
-## Top verified traps
+## Top caveats
 
 ### District-level events plotted at centroid proxies (`ucdp-ged-adm2-proxy`)
 - **What happens:** When a source locates an event only at the ADM2 scale, GED 26.1 assigns the ADM2 centroid or a representative town if the centroid is unavailable. A small-area spatial join can then assign district-level observations to an arbitrary locality.

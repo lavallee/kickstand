@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EPA Safe Drinking Water Information System (SDWIS) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for EPA Safe Drinking Water Information System (SDWIS) (U.S. Environmental Protection Agency). Initial lead: SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with">
+<title>EPA drinking water data: only about one in ten violations is health-based · Kickstand</title>
+<meta name="description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
 <link rel="canonical" href="https://kickstand.fyi/datasets/epa-sdwis/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/epa-sdwis.md">
 <meta property="og:site_name" content="Kickstand">
-<meta property="og:title" content="EPA Safe Drinking Water Information System (SDWIS) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for EPA Safe Drinking Water Information System (SDWIS) (U.S. Environmental Protection Agency). Initial lead: SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with">
+<meta property="og:title" content="EPA drinking water data: only about one in ten violations is health-based · Kickstand">
+<meta property="og:description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
 <meta property="og:url" content="https://kickstand.fyi/datasets/epa-sdwis/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kickstand.fyi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EPA Safe Drinking Water Information System (SDWIS) (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta property="og:image:alt" content="EPA drinking water data: only about one in ten violations is health-based · Kickstand — Kickstand open civic data commons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EPA Safe Drinking Water Information System (SDWIS) (Planned) · Kickstand Dataset Map">
-<meta name="twitter:description" content="Planned Kickstand guide for EPA Safe Drinking Water Information System (SDWIS) (U.S. Environmental Protection Agency). Initial lead: SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with">
+<meta name="twitter:title" content="EPA drinking water data: only about one in ten violations is health-based · Kickstand">
+<meta name="twitter:description" content="Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only ">
 <meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
@@ -31,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "EPA Safe Drinking Water Information System (SDWIS)",
-  "description": "SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with far more common administrative monitoring-and-reporting violations.",
+  "name": "Safe Drinking Water Information System (SDWIS) data from ECHO",
+  "description": "Download SDWA_latest_downloads.zip from EPA's ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA's annual report, because the file does not reproduce it.",
   "url": "https://kickstand.fyi/datasets/epa-sdwis/",
-  "sameAs": "https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting",
+  "sameAs": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
   "creator": {
     "@type": "Organization",
-    "name": "U.S. Environmental Protection Agency"
-  }
+    "name": "U.S. Environmental Protection Agency (EPA)"
+  },
+  "keywords": [
+    "environment and public health",
+    "epa-sdwis",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the water at my address safe to drink today?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting. Use instead: The utility's annual Consumer Confidence Report, or a test of the tap"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which neighborhoods does a system serve?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete. Use instead: EPA Community Water System Service Area Boundaries"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What share of the population has bad water?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wholesale and retail systems both count the same people, so populations cannot be added. Use instead: Report the number of systems, or people served by each named system"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Safe Drinking Water Information System (SDWIS) data from ECHO",
+      "item": "https://kickstand.fyi/datasets/epa-sdwis/"
+    }
+  ]
 }
 </script>
 </head>
@@ -53,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Environment &amp; Pollution · U.S. Environmental Protection Agency</p>
-    <h1>EPA Safe Drinking Water Information System (SDWIS)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Public water system (PWSID, county served, state)</span>
-      <span><strong>Cadence:</strong> Quarterly snapshot</span>
-      <span><strong>Official source:</strong> <a href="https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">environment and public health · U.S. Environmental Protection Agency (EPA) · 8 cited notes, 8 tried on the real file</p>
+    <h1>EPA drinking water data: only about one in ten violations is health-based</h1>
+    <p class="v2-lead">Reporters, water advocates and state analysts use it to look up the violation record of a public water system.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Download SDWA_latest_downloads.zip from EPA&#x27;s ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA&#x27;s annual report, because the file does not reproduce it.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-sdwis&amp;body=Dataset%3A+epa-sdwis%0AOfficial+publisher+URL%3A+https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/epa-sdwis-most-violations-are-not-health-based/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../epa-sdwis.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>On the ECHO data downloads page take SDWA_latest_downloads.zip (558 MB; 5.2 GB unzipped). Use SDWA_PUB_WATER_SYSTEMS.csv for systems, SDWA_VIOLATIONS_ENFORCEMENT.csv (4.1 GB) for violations and SDWA_GEOGRAPHIC_AREAS.csv for places served. The similarly named SDWA_system_search_download.zip belongs to the search tool and is not this file.</p>
+    <p><strong>What went wrong when we tried:</strong> The download worked without a key. The violations file is too large for a spreadsheet. EPA&#x27;s dashboard help page says it counts systems with at least one uncorrected violation during the year and that calendar-year figures are frozen, but it does not give the exact query or the date of the frozen data.</p>
+    <p><strong>Is it the latest?</strong> SUBMISSIONYEARQUARTER inside the files gives the snapshot (2026Q3 here). The ECHO &quot;About the Data&quot; page gives the last and next extract dates; it listed 10/7/2026 and 1/13/2027. The file name never changes.</p>
+    <p><strong>Tested edition:</strong> 2026Q3 quarterly snapshot, files dated 2026-10-13. SDWA_PUB_WATER_SYSTEMS: one row per water system, active or not. SDWA_VIOLATIONS_ENFORCEMENT: one row per violation and enforcement action. The file we opened has 434,757 rows.</p>
+    <p><strong>Reading it:</strong> Comma-separated, quoted, one header row. Read all codes as text (rule 111, contaminant 1040, ZIP codes). Dates are MM/DD/YYYY. A blank NON_COMPL_PER_END_DATE means the violation is still open. The row count is for the systems file.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip">https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 558,010,511 bytes, sha256 4d92d5f46b42…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which local water utilities have recurring health-based violations for lead, nitrates, or disinfection byproducts?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Public water systems active in calendar year 2023<br><span class=v2-inline-meta>Ours is 0.4 percent higher. We rebuilt 2023 from a 2026 snapshot: systems active now or closed on or after January 1, 2023, and first reported before 2024. EPA used an earlier snapshot.</span></td><td class="v2-ledger__num">149,101</td><td class="v2-ledger__num"><a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">148,541</a></td><td>water systems</td><td>Within 0.5%</td></tr><tr><td>Water systems with any violation in 2023<br><span class=v2-inline-meta>Ours is 6.8 percent higher. EPA&#x27;s calendar-year figures are frozen, while our file includes later reports and corrections. We could not reproduce EPA&#x27;s figure exactly.</span></td><td class="v2-ledger__num">43,783</td><td class="v2-ledger__num"><a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">40,982</a></td><td>water systems</td><td>Does not match</td></tr><tr><td>Water systems with a health-based violation in 2023<br><span class=v2-inline-meta>Does not reconcile: use EPA&#x27;s 6,045, not our 7,589, as the national count. Ours is 26 percent higher. We tried begin dates only (5,249), leaving out Archived violations (6,800), and community systems only (3,650). Late reporting is probably part of it: keeping only violations first reported to EPA by March 2024 gives 6,447. But that same cut makes the count for any violation too low (35,888 against EPA&#x27;s 40,982), so it is not the full answer.</span></td><td class="v2-ledger__num">7,589</td><td class="v2-ledger__num"><a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">6,045</a></td><td>water systems</td><td>Does not match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>Which water systems in my state broke a health standard in a given year?</strong> Violations file: IS_HEALTH_BASED_IND=&#x27;Y&#x27;, NON_COMPL_PER_BEGIN_DATE on or before December 31, and NON_COMPL_PER_END_DATE blank or on or after January 1. Join to the systems file on PWSID, filter PRIMACY_AGENCY_CODE, and list the systems with their dates and rules. Use this to find and name systems, not as an official count: the same method gives 26 percent more systems than EPA&#x27;s 2023 national report.</li><li><strong>What is my town water system&#x27;s violation record?</strong> Find its PWSID in the systems file, then list distinct VIOLATION_ID for that PWSID with rule, dates and VIOLATION_STATUS.</li><li><strong>How many community water systems are there, by size?</strong> Systems file: PWS_ACTIVITY_CODE=&#x27;A&#x27; and PWS_TYPE_CODE=&#x27;CWS&#x27;, grouped by POP_CAT_5_CODE.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Has my town&#x27;s water system broken a health standard?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Treat every violation as unsafe water and the file has 5,417,898; 566,840 of them, about one in ten, are health-based.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How many residents in small rural water systems face unresolved Maximum Contaminant Level violations compared to urban systems?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>Has my municipal water utility had any drinking water safety violations in the last three years?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Use IS_HEALTH_BASED_IND=&#x27;Y&#x27; for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="epa-sdwis-03">
+  <div class="v2-inline-meta"><strong>epa-sdwis-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most violations are missed tests or paperwork, not health standards</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Treat every violation as unsafe water and the file has 5,417,898; 566,840 of them, about one in ten, are health-based.</div>
+    <div><strong>What to do:</strong> Use IS_HEALTH_BASED_IND=&#x27;Y&#x27; for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance</a></div>
+</article><article class="v2-trap" id="epa-sdwis-01">
+  <div class="v2-inline-meta"><strong>epa-sdwis-01</strong> · probe · retrieved 2026-12-24</div>
+  <h3>One violation can fill up to 90 rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count the rows and the file has 15,550,611 violations; it has 5,417,898.</div>
+    <div><strong>What to do:</strong> Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip">https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip</a></div>
+</article><article class="v2-trap" id="epa-sdwis-02">
+  <div class="v2-inline-meta"><strong>epa-sdwis-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Violation numbers repeat across water systems</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count distinct VIOLATION_ID and the file has 2,332,390 violations; with PWSID it has 5,417,898.</div>
+    <div><strong>What to do:</strong> Always use PWSID and VIOLATION_ID together to count or join.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">https://echo.epa.gov/tools/data-downloads/sdwa-download-summary</a></div>
+</article><article class="v2-trap" id="epa-sdwis-04">
+  <div class="v2-inline-meta"><strong>epa-sdwis-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Two thirds of the systems listed are no longer active</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count rows and the country has 434,757 water systems; 143,024 are active.</div>
+    <div><strong>What to do:</strong> Filter PWS_ACTIVITY_CODE=&#x27;A&#x27; before counting systems or adding anything up.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">https://echo.epa.gov/tools/data-downloads/sdwa-download-summary</a></div>
+</article><article class="v2-trap" id="epa-sdwis-05">
+  <div class="v2-inline-meta"><strong>epa-sdwis-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Most public water systems do not supply homes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count active systems as utilities and there are 143,024; 49,342 are community systems.</div>
+    <div><strong>What to do:</strong> Filter PWS_TYPE_CODE=&#x27;CWS&#x27; for questions about utilities or household water.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">https://echo.epa.gov/tools/data-downloads/sdwa-download-summary</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Public water systems active in calendar year 2023 is 148,541 water systems.</li><li>Compare your total with the published one: Water systems with any violation in 2023 is 40,982 water systems.</li><li>Use IS_HEALTH_BASED_IND=&#x27;Y&#x27; for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.</li><li>Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.</li><li>Always use PWSID and VIOLATION_ID together to count or join.</li><li>Filter PWS_ACTIVITY_CODE=&#x27;A&#x27; before counting systems or adding anything up.</li><li>Filter PWS_TYPE_CODE=&#x27;CWS&#x27; for questions about utilities or household water.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for epa-sdwis</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>epa-sdwis-01</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The violations file repeats a violation once for every enforcement action against it, up to 90 times. Another 1,005,694 rows have an enforcement action and no violation at all.</td><td>Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.</td><td><a href="https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-02</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>VIOLATION_ID is not unique across the country. The same number is used by different water systems.</td><td>Always use PWSID and VIOLATION_ID together to count or join.</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-03</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Most violations are for late or missing tests, reports or notices, not for breaking a health standard. IS_HEALTH_BASED_IND separates the two. In EPA&#x27;s own 2023 report, 40,982 systems had some violation and 6,045 had a health-based one.</td><td>Use IS_HEALTH_BASED_IND=&#x27;Y&#x27; for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.</td><td><a href="https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-04</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Two thirds of the systems listed no longer operate as public systems. They keep their last population: one entry no longer classed as public still shows 9,000,000 people.</td><td>Filter PWS_ACTIVITY_CODE=&#x27;A&#x27; before counting systems or adding anything up.</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-05</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>&quot;Public water system&quot; includes campgrounds, rest stops, schools and offices with their own supply. Only type CWS serves people where they live.</td><td>Filter PWS_TYPE_CODE=&#x27;CWS&#x27; for questions about utilities or household water.</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-06</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>People can be counted by both the wholesaler and the local system that buys from it. In Massachusetts the regional supplier MWRA is listed with 2,580,000 people, and Boston, one of its customers, with 675,647 more.</td><td>Do not add POPULATION_SERVED_COUNT across systems, and do not try to fix the total by removing wholesalers: many also serve homes directly, and in Massachusetts that leaves 3,186,635 people, less than half the state. Report people served by each named system.</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-07</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>STATE_CODE and the address in the systems file can be those of an owner in another state. The state that regulates a system is in PRIMACY_AGENCY_CODE, and tribal systems overseen by EPA carry a region number there instead of a state.</td><td>Use PRIMACY_AGENCY_CODE to select a state, then decide on purpose whether to add the tribal systems listed under EPA region numbers or NN (Navajo Nation).</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>epa-sdwis-08</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Most systems list just one county even when they serve several. Only 174 of 48,485 active community systems with a county list two or more. MWRA lists one county, while the systems that buy from it list seven.</td><td>Treat COUNTY_SERVED as a starting point. For large systems, follow SELLER_PWSID to the customers or use EPA service area boundaries.</td><td><a href="https://echo.epa.gov/tools/data-downloads/sdwa-download-summary">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is the water at my address safe to drink today?</h3><p>It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting. Use instead: The utility&#x27;s annual Consumer Confidence Report, or a test of the tap</p></div><div class="v2-faq__item"><h3>Which neighborhoods does a system serve?</h3><p>The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete. Use instead: EPA Community Water System Service Area Boundaries</p></div><div class="v2-faq__item"><h3>What share of the population has bad water?</h3><p>Wholesale and retail systems both count the same people, so populations cannot be added. Use instead: Report the number of systems, or people served by each named system</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>How EPA computes its health-based total: we get 7,589 systems for 2023 and EPA prints 6,045. None of the definitions we tried matches both that figure and EPA&#x27;s count for any violation.</li><li>How complete state reporting is. EPA says it is aware of inaccuracies and underreporting.</li><li>Some MWRA customers buy only part of their water or use it as backup, so the seven counties are an upper bound for its regular service.</li><li>Lead and copper samples, site visits and public notice files were not analysed.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/epa-sdwis">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with far more common administrative monitoring-and-reporting violations.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>epa-sdwis</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with EPA Safe Drinking Water Information System (SDWIS)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-sdwis&amp;body=Dataset%3A+epa-sdwis%0AOfficial+publisher+URL%3A+https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for epa-sdwis →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt epa-sdwis
-python3 scripts/workflow.py promote epa-sdwis notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Safe Drinking Water Information System (SDWIS) data from ECHO</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+epa-sdwis&amp;body=Dataset%3A+epa-sdwis%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -123,7 +255,7 @@ python3 scripts/workflow.py promote epa-sdwis notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -143,14 +275,14 @@ python3 scripts/workflow.py promote epa-sdwis notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: EPA Safe Drinking Water Information System (SDWIS) (`epa-sdwis`)\nPublisher: U.S. Environmental Protection Agency\nOfficial URL: https://www.epa.gov/ground-water-and-drinking-water/safe-drinking-water-information-system-sdwis-federal-reporting\nInitial lead to verify: SDWIS lacks native service-area polygons (requiring crosswalks from PWSIDs to counties or states) and mixes health-based MCL violations with far more common administrative monitoring-and-reporting violations.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote epa-sdwis notes.json";
+  var txt = "Kickstand (2026). \"Safe Drinking Water Information System (SDWIS) data from ECHO: 8 cited public-data notes.\" https://kickstand.fyi/datasets/epa-sdwis/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for epa-sdwis ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

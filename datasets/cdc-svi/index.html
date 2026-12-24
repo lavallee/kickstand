@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CDC/ATSDR Social Vulnerability Index (SVI) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for CDC/ATSDR Social Vulnerability Index (SVI) (CDC / Agency for Toxic Substances and Disease Registry (ATSDR)). Initial lead: Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and p">
+<title>CDC Social Vulnerability Index: US and state files rank the same tract differently · Kickstand</title>
+<meta name="description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
 <link rel="canonical" href="https://kickstand.fyi/datasets/cdc-svi/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/cdc-svi.md">
 <meta property="og:site_name" content="Kickstand">
-<meta property="og:title" content="CDC/ATSDR Social Vulnerability Index (SVI) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for CDC/ATSDR Social Vulnerability Index (SVI) (CDC / Agency for Toxic Substances and Disease Registry (ATSDR)). Initial lead: Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and p">
+<meta property="og:title" content="CDC Social Vulnerability Index: US and state files rank the same tract differently · Kickstand">
+<meta property="og:description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
 <meta property="og:url" content="https://kickstand.fyi/datasets/cdc-svi/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kickstand.fyi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CDC/ATSDR Social Vulnerability Index (SVI) (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta property="og:image:alt" content="CDC Social Vulnerability Index: US and state files rank the same tract differently · Kickstand — Kickstand open civic data commons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CDC/ATSDR Social Vulnerability Index (SVI) (Planned) · Kickstand Dataset Map">
-<meta name="twitter:description" content="Planned Kickstand guide for CDC/ATSDR Social Vulnerability Index (SVI) (CDC / Agency for Toxic Substances and Disease Registry (ATSDR)). Initial lead: Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and p">
+<meta name="twitter:title" content="CDC Social Vulnerability Index: US and state files rank the same tract differently · Kickstand">
+<meta name="twitter:description" content="To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same colum">
 <meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
@@ -32,13 +32,78 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "CDC/ATSDR Social Vulnerability Index (SVI)",
-  "description": "Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and percentile ranks shift between national and state-specific downloads.",
+  "description": "To rank places inside one state, download that state's own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.",
   "url": "https://kickstand.fyi/datasets/cdc-svi/",
-  "sameAs": "https://www.atsdr.cdc.gov/placeandhealth/svi/index.html",
+  "sameAs": "https://www.atsdr.cdc.gov/place-health/php/svi/index.html",
   "creator": {
     "@type": "Organization",
-    "name": "CDC / Agency for Toxic Substances and Disease Registry (ATSDR)"
-  }
+    "name": "CDC / Agency for Toxic Substances and Disease Registry (ATSDR), GRASP"
+  },
+  "keywords": [
+    "health",
+    "cdc-svi",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Has my county become more vulnerable since 2020?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved. Use instead: Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many vulnerable people live here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics. Use instead: Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How likely is this county to have a disaster or heavy losses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has no hazard or loss data. Use instead: FEMA National Risk Index."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "CDC/ATSDR Social Vulnerability Index (SVI)",
+      "item": "https://kickstand.fyi/datasets/cdc-svi/"
+    }
+  ]
 }
 </script>
 </head>
@@ -53,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Health &amp; Healthcare · CDC / Agency for Toxic Substances and Disease Registry (ATSDR)</p>
-    <h1>CDC/ATSDR Social Vulnerability Index (SVI)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Census tract, county</span>
-      <span><strong>Cadence:</strong> Biennial (2000, 2010, 2014, 2016, 2018, 2020, 2022)</span>
-      <span><strong>Official source:</strong> <a href="https://www.atsdr.cdc.gov/placeandhealth/svi/index.html">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">health · CDC / Agency for Toxic Substances and Disease Registry (ATSDR), GRASP · 9 cited notes, 8 tried on the real file</p>
+    <h1>CDC Social Vulnerability Index: US and state files rank the same tract differently</h1>
+    <p class="v2-lead">Health departments, emergency planners, grant writers and reporters use it to find places where people may need more help in a disaster or disease outbreak.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>To rank places inside one state, download that state&#x27;s own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cdc-svi&amp;body=Dataset%3A+cdc-svi%0AOfficial+publisher+URL%3A+https://www.atsdr.cdc.gov/placeandhealth/svi/index.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/cdc-svi-us-file-vs-state-file-ranks/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.atsdr.cdc.gov/place-health/php/svi/index.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../cdc-svi.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>On the download page choose Year 2022, then Geography. Choose &#x27;United States&#x27; to compare places in more than one state, or a single state to rank places only within that state. Then choose Census Tracts, Counties or ZIP Code Tabulation Areas, and CSV. The direct files are under svi.cdc.gov/Documents/Data/2022/csv/: states/SVI_2022_US.csv for all US tracts, states_counties/SVI_2022_US_county.csv for counties, states/Texas.csv for one state&#x27;s own ranking. Do NOT take a state file such as Texas.csv as an extract of the US file: it has the same column names but different ranks. Puerto Rico is only in its own file, states/PuertoRico.csv.</p>
+    <p><strong>What went wrong when we tried:</strong> Nothing was blocked: every file downloaded on the first try with a plain tool identifier. The old address svi.cdc.gov now forwards to atsdr.cdc.gov, but the data files are still served from svi.cdc.gov. The download form is a separate page (svi.cdc.gov/dataDownloads/data-download.html) driven by JavaScript, so a script reading the main page finds no file links.</p>
+    <p><strong>Is it the latest?</strong> Open the Year list on the download form. On 2026-12-24 the newest year was 2022, even though newer survey data exists. SVI has no preliminary release, but CDC does correct files in place; read &#x27;Data correction&#x27; at the foot of the download page.</p>
+    <p><strong>Tested edition:</strong> SVI 2022 (built from 2018-2022 American Community Survey), US census tract and county CSVs. One row per census tract in the 50 states and DC (SVI_2022_US.csv). The county file has the same columns and one row per county. The file we opened has 84,120 rows.</p>
+    <p><strong>Reading it:</strong> Read ST, STCNTY and FIPS as text; Alabama to Connecticut start with 0. One header row, UTF-8 with a byte-order mark. -999 means no data in any numeric column. Prefixes: E_ count, EP_ percent, EPL_ percentile of one measure, RPL_ percentile of a theme or overall (0 to 1), F_ flag, M_/MP_ margin of error.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv">https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 61,102,059 bytes, sha256 58df3dca3d41…</span></li><li><a href="https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv">https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,301,480 bytes, sha256 bc47d244153e…</span></li><li><a href="https://svi.cdc.gov/Documents/Data/2022/csv/states/Texas.csv">https://svi.cdc.gov/Documents/Data/2022/csv/states/Texas.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 4,982,505 bytes, sha256 e6255bb89629…</span></li><li><a href="https://svi.cdc.gov/Documents/Data/2022/csv/states/PuertoRico.csv">https://svi.cdc.gov/Documents/Data/2022/csv/states/PuertoRico.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 699,536 bytes, sha256 76f24a8662d2…</span></li><li><a href="https://svi.cdc.gov/Documents/Data/2020/csv/states_counties/SVI_2020_US_county.csv">https://svi.cdc.gov/Documents/Data/2020/csv/states_counties/SVI_2020_US_county.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,284,676 bytes, sha256 96cad6a67f56…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Did federal disaster recovery funds or heat-mitigation grants reach the highest-vulnerability census tracts after recent storms?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>US population (50 states and DC), 2018-2022 survey estimate, summed over tracts<br><span class=v2-inline-meta>Exact match, but a weak check: CDC copies this population figure from the same Census Bureau table. It shows that no tracts are missing or doubled in the file; it says nothing about whether the vulnerability ranks are right.</span></td><td class="v2-ledger__num">331,097,593</td><td class="v2-ledger__num"><a href="https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b01003.dat">331,097,593</a></td><td>people</td><td>Match</td></tr><tr><td>Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together<br><span class=v2-inline-meta>Exact match. CDC is describing its own files here, so this confirms we have the edition its documentation describes, not that the ranks are right.</span></td><td class="v2-ledger__num">520</td><td class="v2-ledger__num"><a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">520</a></td><td>census tracts</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>Which counties in the US are the most socially vulnerable?</strong> SVI_2022_US_county.csv, sort by RPL_THEMES (overall rank, 0 to 1, higher is more vulnerable). Do not build this from the tract file.</li><li><strong>Which neighborhoods in my state are in its most vulnerable quarter?</strong> The state&#x27;s own tract file, e.g. states/Texas.csv, rows with RPL_THEMES &gt;= 0.75.</li><li><strong>How many people in my county live below 150% of the poverty line, or have no vehicle?</strong> County file, E_POV150 (people) or E_NOVEH (households), with M_POV150 or M_NOVEH as the 90% margin of error. The survey period is 2018-2022.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Which neighborhoods are in my state&#x27;s most vulnerable quarter?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Filter the US file to Texas and 2,642 tracts score 0.75 or higher; in the Texas file, the state&#x27;s own top quarter is 1,708 tracts.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Which tracts in our service area rank in the top decile for both housing/transportation vulnerability and socioeconomic vulnerability?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is the Social Vulnerability Index score for this neighborhood and which theme drives it?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>For a question about one state, use that state&#x27;s file. For more than one state, use the US file. Never stack state files to make a national list.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="cdc-svi-02">
+  <div class="v2-inline-meta"><strong>cdc-svi-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>US and state files rank the same tract against different places</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Filter the US file to Texas and 2,642 tracts score 0.75 or higher; in the Texas file, the state&#x27;s own top quarter is 1,708 tracts.</div>
+    <div><strong>What to do:</strong> For a question about one state, use that state&#x27;s file. For more than one state, use the US file. Never stack state files to make a national list.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf</a></div>
+</article><article class="v2-trap" id="cdc-svi-01">
+  <div class="v2-inline-meta"><strong>cdc-svi-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>A rank of -999 means no rank, not low vulnerability</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Filter RPL_THEMES &lt;= 0.25 as is and you get 21,619 least-vulnerable tracts; without the -999 rows it is 20,841.</div>
+    <div><strong>What to do:</strong> Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf</a></div>
+</article><article class="v2-trap" id="cdc-svi-03">
+  <div class="v2-inline-meta"><strong>cdc-svi-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>A higher rank than in 2020 does not mean conditions got worse</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count rising poverty ranks from 2020 to 2022 and you get 1,526 counties; only 1,100 had a higher estimated poverty share.</div>
+    <div><strong>What to do:</strong> Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html">https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html</a></div>
+</article><article class="v2-trap" id="cdc-svi-04">
+  <div class="v2-inline-meta"><strong>cdc-svi-04</strong> · probe · retrieved 2026-12-24</div>
+  <h3>Connecticut drops out when you join the 2022 and 2020 editions</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Join the 2022 and 2020 county files on FIPS and the matched rows hold 327,486,276 people; the full 2022 file holds 331,097,593. The missing 3.6 million are all of Connecticut.</div>
+    <div><strong>What to do:</strong> Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv">https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv</a></div>
+</article><article class="v2-trap" id="cdc-svi-05">
+  <div class="v2-inline-meta"><strong>cdc-svi-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Averaging tract ranks does not give the county rank</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Average tract ranks by county and 265 counties reach 0.75; in CDC&#x27;s county file 786 do.</div>
+    <div><strong>What to do:</strong> Take county ranks from the county file. Never average RPL_ values into a larger area.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html">https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: US population (50 states and DC), 2018-2022 survey estimate, summed over tracts is 331,097,593 people.</li><li>Compare your total with the published one: Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together is 520 census tracts.</li><li>For a question about one state, use that state&#x27;s file. For more than one state, use the US file. Never stack state files to make a national list.</li><li>Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.</li><li>Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.</li><li>Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.</li><li>Take county ranks from the county file. Never average RPL_ values into a larger area.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for cdc-svi</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>cdc-svi-01</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>In the 2022 US tract file 778 tracts have an overall rank of -999, meaning no rank. Of these, 275 have residents, about 517,300 people in all. The value is a normal-looking number in the rank columns.</td><td>Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.</td><td><a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-02</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The US file and each state file have identical column names, but RPL_ ranks in the US file are against the whole country and in the state file against that state only. Nothing inside a file says which one it is.</td><td>For a question about one state, use that state&#x27;s file. For more than one state, use the US file. Never stack state files to make a national list.</td><td><a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-03</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Ranks in the 2020 and 2022 editions are each relative to that year&#x27;s places. Between them, 428 counties rose in the poverty ranking (EPL_POV150) although their poverty share (EP_POV150) did not rise.</td><td>Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.</td><td><a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-04</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Connecticut has 8 counties in the 2020 edition (codes 09001 to 09015) and 9 planning regions with new codes in the 2022 edition (09110 to 09190). No Connecticut county or tract code matches between the two.</td><td>Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.</td><td><a href="https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-05</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>County ranks compare counties with counties and tract ranks compare tracts with tracts. Averaging tract ranks up to a county pulls results to the middle: Harris County, Texas averages 0.64 from its tracts but ranks 0.92 among counties.</td><td>Take county ranks from the county file. Never average RPL_ values into a larger area.</td><td><a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-06</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>SVI scores the place, not its residents. In the tracts scoring 0.75 or higher nationally, about a third of residents are below 150% of the poverty line, and 57% of all people below that line live in other tracts.</td><td>Say &#x27;people living in high-vulnerability tracts&#x27;, not &#x27;vulnerable people&#x27;. For people with a given characteristic, sum its E_ column.</td><td><a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-07</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>F_TOTAL counts how many of the 16 measures put a tract in the top 10% for that measure. It is not a flag for being highly vulnerable overall; most tracts have at least one.</td><td>For the most vulnerable tenth overall, use RPL_THEMES &gt;= 0.9. Use F_ columns to say which specific measure is extreme.</td><td><a href="https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-08</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The file named US covers the 50 states and DC. Puerto Rico&#x27;s 939 tracts and 3.27 million people are only in PuertoRico.csv, ranked among themselves. CDC makes no SVI for the other territories.</td><td>Say &#x27;50 states and DC&#x27; when reporting US totals. Do not merge Puerto Rico&#x27;s ranks with the US ranks; its E_ and EP_ columns can be added.</td><td><a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>cdc-svi-09</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>CDC has replaced files under the same edition name. The 2020 files released from 10/27/22 until 12/22/22 had wrong overall ranks, and the 2000 edition&#x27;s income and overall values were corrected as late as January 2026.</td><td>Note your download date. Replace any SVI 2020 copy saved before 12/22/22, any 2000 copy saved before 1/15/26, and any 2022 copy saved before 12/11/24 if you use MP_CROWD.</td><td><a href="https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Has my county become more vulnerable since 2020?</h3><p>Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved. Use instead: Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error.</p></div><div class="v2-faq__item"><h3>How many vulnerable people live here?</h3><p>SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics. Use instead: Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors.</p></div><div class="v2-faq__item"><h3>How likely is this county to have a disaster or heavy losses?</h3><p>The file has no hazard or loss data. Use instead: FEMA National Risk Index.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only the 2022 tract, county, Texas and Puerto Rico files and the 2020 county file were measured; the 2020 tract file was used only to confirm that no Connecticut tract code carries over. The ZIP Code Tabulation Area, tribal tract and geodatabase files were not opened.</li><li>Neither check figure tests the ranks. The population figure is SVI&#x27;s own input from the Census Bureau, and the tract count is CDC describing its own file. CDC does not print national results that could be checked separately.</li><li>The ranks were not recalculated from the underlying percentages.</li><li>The server dates the 2022 US tract CSV 2024-11-25, before the correction CDC dates 12/11/24. In the county file, MP_CROWD matches the corrected method (occupied units) much better than the old one, so the county file appears corrected. The tract file was not tested for this.</li><li>Whether or when CDC will publish an edition after 2022 is not stated on the pages read.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/cdc-svi">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and percentile ranks shift between national and state-specific downloads.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>cdc-svi</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with CDC/ATSDR Social Vulnerability Index (SVI)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cdc-svi&amp;body=Dataset%3A+cdc-svi%0AOfficial+publisher+URL%3A+https://www.atsdr.cdc.gov/placeandhealth/svi/index.html%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for cdc-svi →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt cdc-svi
-python3 scripts/workflow.py promote cdc-svi notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>CDC/ATSDR Social Vulnerability Index (SVI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+cdc-svi&amp;body=Dataset%3A+cdc-svi%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -123,7 +255,7 @@ python3 scripts/workflow.py promote cdc-svi notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -143,14 +275,14 @@ python3 scripts/workflow.py promote cdc-svi notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: CDC/ATSDR Social Vulnerability Index (SVI) (`cdc-svi`)\nPublisher: CDC / Agency for Toxic Substances and Disease Registry (ATSDR)\nOfficial URL: https://www.atsdr.cdc.gov/placeandhealth/svi/index.html\nInitial lead to verify: Missing or zero-population tracts are coded as -999 in numeric columns, which silently corrupts averages and rankings if not filtered, and percentile ranks shift between national and state-specific downloads.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote cdc-svi notes.json";
+  var txt = "Kickstand (2026). \"CDC/ATSDR Social Vulnerability Index (SVI): 9 cited public-data notes.\" https://kickstand.fyi/datasets/cdc-svi/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for cdc-svi ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

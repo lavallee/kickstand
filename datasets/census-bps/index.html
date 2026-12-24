@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Building Permits Survey (BPS) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for Building Permits Survey (BPS) (U.S. Census Bureau). Initial lead: Permits measure authorized units—not completed homes—and monthly place-level files mix reported counts with Census-imputed estimates for non">
+<title>Building Permits Survey: count the Units columns, not the Bldgs columns · Kickstand</title>
+<meta name="description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
 <link rel="canonical" href="https://kickstand.fyi/datasets/census-bps/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/census-bps.md">
 <meta property="og:site_name" content="Kickstand">
-<meta property="og:title" content="Building Permits Survey (BPS) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for Building Permits Survey (BPS) (U.S. Census Bureau). Initial lead: Permits measure authorized units—not completed homes—and monthly place-level files mix reported counts with Census-imputed estimates for non">
+<meta property="og:title" content="Building Permits Survey: count the Units columns, not the Bldgs columns · Kickstand">
+<meta property="og:description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
 <meta property="og:url" content="https://kickstand.fyi/datasets/census-bps/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kickstand.fyi/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Building Permits Survey (BPS) (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta property="og:image:alt" content="Building Permits Survey: count the Units columns, not the Bldgs columns · Kickstand — Kickstand open civic data commons">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Building Permits Survey (BPS) (Planned) · Kickstand Dataset Map">
-<meta name="twitter:description" content="Planned Kickstand guide for Building Permits Survey (BPS) (U.S. Census Bureau). Initial lead: Permits measure authorized units—not completed homes—and monthly place-level files mix reported counts with Census-imputed estimates for non">
+<meta name="twitter:title" content="Building Permits Survey: count the Units columns, not the Bldgs columns · Kickstand">
+<meta name="twitter:description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
 <meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
@@ -31,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Building Permits Survey (BPS)",
-  "description": "Permits measure authorized units—not completed homes—and monthly place-level files mix reported counts with Census-imputed estimates for non-responding jurisdictions that are later revised in annual files.",
+  "name": "Building Permits Survey: new housing units authorized",
+  "description": "For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.",
   "url": "https://kickstand.fyi/datasets/census-bps/",
-  "sameAs": "https://www.census.gov/construction/bps/",
+  "sameAs": "https://www.census.gov/construction/bps/index.html",
   "creator": {
     "@type": "Organization",
     "name": "U.S. Census Bureau"
-  }
+  },
+  "keywords": [
+    "housing",
+    "census-bps",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many homes were built?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A permit is permission to build. Some are never used, and completion can take years. Use instead: Census New Residential Construction (starts and completions; national and regional only)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did the housing stock grow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Demolitions, conversions of existing buildings and manufactured homes are not counted. Use instead: Census Population Estimates Program housing unit estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much affordable or public housing was approved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Publicly owned housing is excluded and nothing in the file marks rent or income limits. Use instead: HUD Low-Income Housing Tax Credit database or local housing agency records"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Building Permits Survey: new housing units authorized",
+      "item": "https://kickstand.fyi/datasets/census-bps/"
+    }
+  ]
 }
 </script>
 </head>
@@ -53,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Housing &amp; Real Estate · U.S. Census Bureau</p>
-    <h1>Building Permits Survey (BPS)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> place</span>
-      <span><strong>Cadence:</strong> monthly</span>
-      <span><strong>Official source:</strong> <a href="https://www.census.gov/construction/bps/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">housing · U.S. Census Bureau · 9 cited notes, 8 tried on the real file</p>
+    <h1>Building Permits Survey: count the Units columns, not the Bldgs columns</h1>
+    <p class="v2-lead">Housing reporters, planners and analysts tracking new homes permitted by state, county or city.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-bps&amp;body=Dataset%3A+census-bps%0AOfficial+publisher+URL%3A+https://www.census.gov/construction/bps/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/census-bps-units-not-buildings/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.census.gov/construction/bps/index.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../census-bps.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Open the folder for your level: State, County, Place (four regional files per period) or CBSA. In each file name, &quot;a&quot; is the final year (co2025a.txt), &quot;y&quot; is year to date (co2512y.txt) and &quot;c&quot; is one month only (co2512c.txt). For a past year take the &quot;a&quot; file. Do not take the &quot;Master Data Set&quot; zip as current: it stopped with September 2026 data.</p>
+    <p><strong>What went wrong when we tried:</strong> Every file downloaded on the first try with a plain tool name as the user agent. Two things are changing: updates to the single compiled master file are on hold after September 2026, and from the February 24, 2027 release place data will come only as one national file (Place/Combined Regions), with 2026 months republished in that format.</p>
+    <p><strong>Is it the latest?</strong> Sort the folder by date. On December 24, 2026 the newest month was November 2026 (co2611c.txt and co2611y.txt), and the newest final year was 2025. Monthly and year-to-date numbers are preliminary until the annual file appears, normally in May.</p>
+    <p><strong>Tested edition:</strong> 2025 final annual files (released May 14, 2026). County annual file: one row per county or county equivalent with permit offices The file we opened has 3,029 rows.</p>
+    <p><strong>Reading it:</strong> Comma-separated text with no quotes. Two header rows and a blank line come before the data; names are padded with spaces. Read state and county codes as text to keep leading zeros. The date is 2025 in county and place annual files but 202599 in the state one. A county with no row may have no permit office (or be missing, like Nye County, Nevada), which is not the same as zero. The place annual files have 20,070 rows across four regions.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www2.census.gov/econ/bps/County/co2025a.txt">https://www2.census.gov/econ/bps/County/co2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 375,314 bytes, sha256 5d523b1ff172…</span></li><li><a href="https://www2.census.gov/econ/bps/State/st2025a.txt">https://www2.census.gov/econ/bps/State/st2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,744 bytes, sha256 eab29258ada8…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2512y.txt">https://www2.census.gov/econ/bps/County/co2512y.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 464,672 bytes, sha256 fc03cd7c27e6…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2021a.txt">https://www2.census.gov/econ/bps/County/co2021a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 372,012 bytes, sha256 ce2c9aa7b7c0…</span></li><li><a href="https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2025a.txt">https://www2.census.gov/econ/bps/Place/Midwest%20Region/mw2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,198,782 bytes, sha256 e4d21352c781…</span></li><li><a href="https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2025a.txt">https://www2.census.gov/econ/bps/Place/Northeast%20Region/ne2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 847,668 bytes, sha256 69d27190a552…</span></li><li><a href="https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt">https://www2.census.gov/econ/bps/Place/South%20Region/so2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 692,949 bytes, sha256 6987bd46cbd0…</span></li><li><a href="https://www2.census.gov/econ/bps/Place/West%20Region/we2025a.txt">https://www2.census.gov/econ/bps/Place/West%20Region/we2025a.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 322,164 bytes, sha256 c8208d2708ad…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2501c.txt">https://www2.census.gov/econ/bps/County/co2501c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 417,735 bytes, sha256 e4972625fe12…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2502c.txt">https://www2.census.gov/econ/bps/County/co2502c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 417,242 bytes, sha256 e22779a1fc82…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2503c.txt">https://www2.census.gov/econ/bps/County/co2503c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 421,154 bytes, sha256 06e08b43e336…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2504c.txt">https://www2.census.gov/econ/bps/County/co2504c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 422,638 bytes, sha256 33aec7487744…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2505c.txt">https://www2.census.gov/econ/bps/County/co2505c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 422,094 bytes, sha256 6db579c0cccc…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2506c.txt">https://www2.census.gov/econ/bps/County/co2506c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 421,603 bytes, sha256 5dee024315f8…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2507c.txt">https://www2.census.gov/econ/bps/County/co2507c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 421,314 bytes, sha256 25891f4119e4…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2508c.txt">https://www2.census.gov/econ/bps/County/co2508c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 421,649 bytes, sha256 59c4431d87b1…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2509c.txt">https://www2.census.gov/econ/bps/County/co2509c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 421,953 bytes, sha256 cc2e2138d397…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2510c.txt">https://www2.census.gov/econ/bps/County/co2510c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 422,848 bytes, sha256 51b18178c40a…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2511c.txt">https://www2.census.gov/econ/bps/County/co2511c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 418,780 bytes, sha256 ca2d2186ce51…</span></li><li><a href="https://www2.census.gov/econ/bps/County/co2512c.txt">https://www2.census.gov/econ/bps/County/co2512c.txt</a> <span class="v2-inline-meta">fetched 2026-12-24, 418,896 bytes, sha256 bfce2bedc80d…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which municipalities in our metro are approving multifamily housing permits versus blocking new construction?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>New privately owned housing units authorized, US, 2025</td><td class="v2-ledger__num">1,431,616</td><td class="v2-ledger__num"><a href="https://www.census.gov/construction/bps/pdf/annual_highlights.pdf">1,431,616</a></td><td>housing units</td><td>Match</td></tr><tr><td>Total value of residential permits, US, 2025<br><span class=v2-inline-meta>The county file and the US row of the state file both add up to $379.05 billion, about $60 million (0.02%) more than the highlights page. We could not explain the gap.</span></td><td class="v2-ledger__num">379.05</td><td class="v2-ledger__num"><a href="https://www.census.gov/construction/bps/pdf/annual_highlights.pdf">378.99</a></td><td>billion dollars</td><td>Within 0.5%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many new homes were permitted in my county last year, and how many were apartments?</strong> co2025a.txt: add the four Units columns in the first block; the 5+ units column is the apartment figure for larger buildings.</li><li><strong>Which cities are permitting the most housing?</strong> The four 2025a place files: add the Units columns by state and FIPS place code, and check Number of Months Rep.</li><li><strong>Is permitting up or down this year?</strong> The latest county or state &quot;y&quot; file against the &quot;y&quot; file for the same month last year.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many new homes were permitted in my county last year?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Add the Bldgs columns and you get 951,960; the number of homes permitted is 1,431,616.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Is permitted housing supply keeping pace with household growth across our county&#x27;s cities and unincorporated areas?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>How many new apartments and houses were permitted in my city last year?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="census-bps-01">
+  <div class="v2-inline-meta"><strong>census-bps-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Bldgs counts buildings; Units counts homes</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Add the Bldgs columns and you get 951,960; the number of homes permitted is 1,431,616.</div>
+    <div><strong>What to do:</strong> For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/construction/bps/definitions.html">https://www.census.gov/construction/bps/definitions.html</a></div>
+</article><article class="v2-trap" id="census-bps-02">
+  <div class="v2-inline-meta"><strong>census-bps-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The state file also holds US, region and division rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum the state file and you get 5,730,262 units; the US row says 1,431,616.</div>
+    <div><strong>What to do:</strong> Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/econ/bps/Documentation/stateasc.pdf">https://www2.census.gov/econ/bps/Documentation/stateasc.pdf</a></div>
+</article><article class="v2-trap" id="census-bps-03">
+  <div class="v2-inline-meta"><strong>census-bps-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The &quot;rep&quot; columns leave out offices that did not report</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Use the &quot;rep&quot; columns and Hudson County permitted 308 homes; the published estimate is 3,352, because Jersey City reported no months.</div>
+    <div><strong>What to do:</strong> Use the first block to match published totals. For a local story, check the place file&#x27;s &quot;Number of Months Rep&quot; and compare the two blocks before calling a change real.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/construction/bps/about.html">https://www.census.gov/construction/bps/about.html</a></div>
+</article><article class="v2-trap" id="census-bps-04">
+  <div class="v2-inline-meta"><strong>census-bps-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Twelve monthly files do not add up to the annual total</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Add the 12 monthly county files and you get 1,416,106; the final annual file gives 1,431,616. The December year-to-date file gives 1,426,723.</div>
+    <div><strong>What to do:</strong> For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.census.gov/construction/bps/about.html">https://www.census.gov/construction/bps/about.html</a></div>
+</article><article class="v2-trap" id="census-bps-05">
+  <div class="v2-inline-meta"><strong>census-bps-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The state file gives value in thousands of dollars</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Read the US value in the state file as dollars and you get $379 million; the county file adds up to $379 billion.</div>
+    <div><strong>What to do:</strong> Multiply state-file values by 1,000 before comparing them with county or place values.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www2.census.gov/econ/bps/Documentation/stateasc.pdf">https://www2.census.gov/econ/bps/Documentation/stateasc.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: New privately owned housing units authorized, US, 2025 is 1,431,616 housing units.</li><li>Compare your total with the published one: Total value of residential permits, US, 2025 is 378.99 billion dollars.</li><li>For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.</li><li>Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.</li><li>Use the first block to match published totals. For a local story, check the place file&#x27;s &quot;Number of Months Rep&quot; and compare the two blocks before calling a change real.</li><li>For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).</li><li>Multiply state-file values by 1,000 before comparing them with county or place values.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for census-bps</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>census-bps-01</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Each structure type has three columns under a two-row header: Bldgs, Units and Value. The first one, Bldgs, counts buildings; a 200-unit apartment block is one building.</td><td>For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.</td><td><a href="https://www.census.gov/construction/bps/definitions.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-02</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The state file has 68 rows, not 51. After the states come the US, four regions, nine divisions and three territories.</td><td>Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.</td><td><a href="https://www2.census.gov/econ/bps/Documentation/stateasc.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-03</code></td><td><strong>Unfiltered quality or imputation flags</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Each row holds two sets of numbers: estimates that fill in for offices that did not report, then &quot;rep&quot; columns with reported permits only. In 2025, 3,737 of 20,070 permit offices reported no months, and 98,275 units were filled in for them.</td><td>Use the first block to match published totals. For a local story, check the place file&#x27;s &quot;Number of Months Rep&quot; and compare the two blocks before calling a change real.</td><td><a href="https://www.census.gov/construction/bps/about.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-04</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Monthly county files are never corrected after release. The year-to-date file picks up late reports, and the annual file, out the following May, replaces estimates for the small offices that are surveyed only once a year.</td><td>For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).</td><td><a href="https://www.census.gov/construction/bps/about.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-05</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Value is in thousands of dollars in the state file but in whole dollars in the county and place files. The column headings are the same.</td><td>Multiply state-file values by 1,000 before comparing them with county or place values.</td><td><a href="https://www2.census.gov/econ/bps/Documentation/stateasc.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-06</code></td><td><strong>Shifting boundaries &amp; retired place codes</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Connecticut switched in January 2023 from eight counties to nine planning regions with new codes (110 to 190). None of the new codes match the old ones.</td><td>Report Connecticut as a state, or start local trends in 2023. To rebuild old counties use the place file, which lists towns.</td><td><a href="https://www.census.gov/construction/bps/announcements.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-07</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>In the place file, a row named &quot;Harris County Unincorporated Area&quot; is one permit office, not the county. City offices inside the county have their own rows.</td><td>For a county, use the county file, or add every place row with that county code. Searching the place file for the county name finds only the unincorporated part.</td><td><a href="https://www2.census.gov/econ/bps/Documentation/placeasc.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-08</code></td><td><strong>Inconsistent names &amp; missing join keys</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>New York City is not a single row in the place file. It is five borough rows that share the city&#x27;s place code (51000), each in its own county.</td><td>Group by state and FIPS place code and add the rows. Do not look up a city by code and keep the first match.</td><td><a href="https://www2.census.gov/econ/bps/County/co2025a.txt">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>census-bps-09</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Place rows add up to slightly more than the county and state files: 1,433,120 units against 1,431,616. The largest gap is Nye County, Nevada, with 466 units in the place file and no row at all in the county file. The Census Bureau says new permit offices show up in place data before they enter other estimates. That is a likely reason, but we did not confirm it for Nye County, whose office reported all 12 months.</td><td>Use the state or county file for totals. If a county is missing there, look for it in the place file before writing that it had no permits.</td><td><a href="https://www.census.gov/construction/bps/methodology.html">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How many homes were built?</h3><p>A permit is permission to build. Some are never used, and completion can take years. Use instead: Census New Residential Construction (starts and completions; national and regional only)</p></div><div class="v2-faq__item"><h3>How much did the housing stock grow?</h3><p>Demolitions, conversions of existing buildings and manufactured homes are not counted. Use instead: Census Population Estimates Program housing unit estimates</p></div><div class="v2-faq__item"><h3>How much affordable or public housing was approved?</h3><p>Publicly owned housing is excluded and nothing in the file marks rent or income limits. Use instead: HUD Low-Income Housing Tax Credit database or local housing agency records</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Why the published value total is $0.06 billion below the files.</li><li>Why Nye County, Nevada has no row in the county file. The methodology sentence quoted in the note is a likely reason, not a confirmed one.</li><li>The CBSA and island area files, the combined place file and the compiled master file were not tested.</li><li>How accurate the filled-in estimates are for offices that did not report.</li><li>Whether 2026 year-to-date files show the same traps; only 2025 (and 2021 county codes) was measured.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/census-bps">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Permits measure authorized units—not completed homes—and monthly place-level files mix reported counts with Census-imputed estimates for non-responding jurisdictions that are later revised in annual files.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>census-bps</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with Building Permits Survey (BPS)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-bps&amp;body=Dataset%3A+census-bps%0AOfficial+publisher+URL%3A+https://www.census.gov/construction/bps/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for census-bps →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt census-bps
-python3 scripts/workflow.py promote census-bps notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Building Permits Survey: new housing units authorized</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+census-bps&amp;body=Dataset%3A+census-bps%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -123,7 +255,7 @@ python3 scripts/workflow.py promote census-bps notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 21 live guides (439 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
@@ -143,14 +275,14 @@ python3 scripts/workflow.py promote census-bps notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: Building Permits Survey (BPS) (`census-bps`)\nPublisher: U.S. Census Bureau\nOfficial URL: https://www.census.gov/construction/bps/\nInitial lead to verify: Permits measure authorized units\u2014not completed homes\u2014and monthly place-level files mix reported counts with Census-imputed estimates for non-responding jurisdictions that are later revised in annual files.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote census-bps notes.json";
+  var txt = "Kickstand (2026). \"Building Permits Survey: new housing units authorized: 9 cited public-data notes.\" https://kickstand.fyi/datasets/census-bps/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for census-bps ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

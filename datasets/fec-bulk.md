@@ -3,7 +3,7 @@
 - **Dataset:** FEC Campaign Finance Bulk Data (`fec-bulk`)
 - **Publisher:** Federal Election Commission (https://www.fec.gov/data/browse-data/?tab=bulk-data)
 - **Domain:** Campaign Finance
-- **Verified public items:** 36
+- **Cited notes:** 36
 - **Canonical URL:** https://kickstand.fyi/datasets/fec-bulk/
 
 ## Direct answer
@@ -16,7 +16,7 @@ Summing raw rows in Federal Election Commission bulk individual contribution fil
 - **Naive agent mistake:** An unguided agent downloads the FEC individual contributions bulk file, filters to the campaign's committee ID, and sums every transaction amount—including rows marked with memo code X (fec-bulk-11)—double-counting earmarked contributions that sit outside the detailed summary total.
 - **Editor's Receipt check:** Editor's Receipt surfaces that memo-code X rows fall outside FEC detailed summary totals and must be excluded from sums while kept for context (fec-bulk-11), and that the bulk file covers only itemized individual contributions rather than all individual receipts (fec-bulk-01).
 
-## Top verified traps
+## Top caveats
 
 ### Memo-code X rows double-count totals if summed (`fec-bulk-11`)
 - **What happens:** Rows marked with memo code X represent amounts outside the detailed summary total and often carry earmark or reporting context. Summing every row unconditionally double-counts those amounts, while dropping memo rows altogether erases the underlying context.
