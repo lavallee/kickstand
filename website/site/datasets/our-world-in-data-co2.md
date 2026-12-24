@@ -3,7 +3,7 @@
 - **Dataset:** Our World in Data CO₂ & Greenhouse Gas Emissions (`our-world-in-data-co2`)
 - **Publisher:** Our World in Data (https://github.com/owid/co2-data)
 - **Domain:** Climate & Emissions
-- **Verified public items:** 9
+- **Cited notes:** 9 (2 tried on the real file)
 - **Canonical URL:** https://kickstand.fyi/datasets/our-world-in-data-co2/
 
 ## Direct answer
@@ -16,7 +16,7 @@ Summing all rows in the Our World in Data CO₂ & Greenhouse Gas Emissions datas
 - **Naive agent mistake:** The agent filters the legacy CSV to year 2023 and sums the co2 column across every row, triggering trap our-world-in-data-co2/aggregate-entities: because aggregate rows sit alongside individual nations, the summed figure comes out several times higher than the published World total.
 - **Editor's Receipt check:** Confirm that the Editor's Receipt reads the published World series directly (or documents an explicit, mutually exclusive entity list) and shows row count = 1 for the global total rather than an unfiltered sum across all entities.
 
-## Top verified traps
+## Top caveats
 
 ### Aggregate entities sit alongside individual nations (`our-world-in-data-co2/aggregate-entities`)
 - **What happens:** The legacy extraction stores aggregate emissions rows in the same table as individual nations, so summing rows without filtering counts overlapping geographies and can produce several times the published world total.

@@ -131,9 +131,21 @@ evidence to change the earlier finding's scope.
       fingerprint). Report a signature match **with its basis** ("matched 14
       of 16 column names"); never assert identity silently.
 
-   4. **Kickstand’s public directory.** When the project has no configured
-      directory or lookup misses, consult the [public JSON index](https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json)
-      for public datasets. Match on the public source identity.
+   4. **Kickstand’s dataset guides.** Download the [guide index](https://kickstand.fyi/index.json),
+      match the dataset locally by publisher, title or URL, then read
+      `https://kickstand.fyi/datasets/<slug>.md`. Read these parts first:
+      **Get the right file** (the route we downloaded, and what failed),
+      **Check your total** (a published figure your load should reproduce) and
+      **What it cannot answer**. Guides without those parts hold cited notes that
+      were mostly read in a source and not tried on data; say so if you rely on one.
+      If the Kickstand MCP server is installed, `kickstand_start` does this
+      offline from the question in ordinary words.
+   5. **Kickstand’s report directory.** Thirteen longer reports, mostly New Jersey
+      schools, are in this [JSON index](https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json).
+
+   Open the publisher's own file even when another site shows the same number.
+   A number copied from a news story, an aggregator or a search result is not
+   the official figure until you have seen it in the publisher's file.
 
    **Several pages will document the same dataset, and that is correct** —
    different projects ask different questions, so their `core` marks and

@@ -1,0 +1,323 @@
+{
+ "slug": "hud-pit",
+ "title": "HUD Point-in-Time (PIT) homeless counts by Continuum of Care",
+ "publisher": "U.S. Department of Housing and Urban Development",
+ "home_url": "https://www.huduser.gov/portal/datasets/ahar.html",
+ "domain": "housing and homelessness",
+ "edition": "2007-2024 workbook (January 2024 count). HUD has since published 2025 data, which this pack does not cover.",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.huduser.gov/portal/datasets/ahar.html",
+  "access": "bot-blocked",
+  "steps": "In a browser, open the HUD User AHAR page and take \"PIT Counts by CoC\" for the newest year (the 2025 workbook is named 2007-2025-PIT-Counts-by-CoC.xlsb). Take the companion \"PIT Counts by State\" file for state totals. Do not take the HIC (Housing Inventory Count) files, which count beds, or the Veteran file, which is a subset. Without a browser, the National Homeless Information Project links Excel copies of the 2007-2024 workbooks at https://www.nhipdata.org/hud-data. That site is a private project, not HUD.",
+  "breaks": "huduser.gov answered our plain tool with status 202, an empty body and a bot-challenge header, for both the page and the workbook links. We did not try to get around it. Guessed file names on files.hudexchange.info returned 404. The files here are copies hosted by the National Homeless Information Project, not by HUD, and the CoC copy has an added sheet named \"2024 ed\" that HUD's version does not. As a check, every area row on all 18 year sheets of both copies matched, value for value, earlier .xlsb copies of the same two workbooks that carry HUD's file names and were already in our workspace; how those were fetched is not recorded. The state copy has one extra column in 2024, Overall - Other Gender. The national totals also match HUD PDFs that do download from files.hudexchange.info, except in 2021.",
+  "latest_check": "HUD's national summary PDF follows a pattern: files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_YYYY.pdf. The 2025 one downloads and gives 745,652 people, so 2024 is not the newest year. These are single-night counts from late January. Check the footnotes for areas whose unsheltered number was carried forward.",
+  "files": [
+   {
+    "url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+    "saved": "raw/packs/hud-pit/coc24.xlsx",
+    "sha256": "b051815b2f9e78a4124147477e78f100df332a72dd2d49b2eab39510ff457c67",
+    "retrieved": "2026-12-24",
+    "bytes": 12617582
+   },
+   {
+    "url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-State-final.xlsx",
+    "saved": "raw/packs/hud-pit/state24.xlsx",
+    "sha256": "ad7e7650578dd8d7491ee6ae9a878622d2fddbe54d25782d9bdd9315902420aa",
+    "retrieved": "2026-12-24",
+    "bytes": 3273765
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per Continuum of Care on each year sheet; one sheet per year, 2007 to 2024",
+  "keys": [
+   "sheet name (year)",
+   "CoC Number"
+  ],
+  "rows": 385,
+  "read_as": "rows is the 2024 sheet without its Total row; all 18 year sheets together hold 6,884 CoC rows. Header is row 1. Read values, not formulas. Column names and counts change by year (25 columns in 2007, 1,308 in 2024), so pick columns by name. CoC Number is text; MO-604a carries a footnote letter. Drop the Total and footnote rows."
+ },
+ "answers": [
+  {
+   "question": "How many people were homeless in my area on one night in January 2024, and how many were outside?",
+   "use": "CoC workbook, sheet 2024: Overall Homeless and Unsheltered Homeless for your CoC Number, after checking Count Types."
+  },
+  {
+   "question": "How has homelessness changed in my state?",
+   "use": "State workbook, Overall Homeless by State on each year sheet; leave out 2021 or use Sheltered Total Homeless."
+  },
+  {
+   "question": "Which areas have the most people living unsheltered?",
+   "use": "CoC workbook, sheet 2024: rank Unsheltered Homeless and flag rows where Count Types is Sheltered-Only Count."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How many people were homeless at any time in the year?",
+   "why": "This is a count on a single night.",
+   "instead": "HUD's AHAR Part 2, which gives estimates over a full year"
+  },
+  {
+   "question": "How many homeless people are there in my city or county?",
+   "why": "Rows are CoC areas, which can be smaller or larger than a county or cover most of a state.",
+   "instead": "The local CoC's own count report"
+  },
+  {
+   "question": "How many children are doubled up with relatives or in motels?",
+   "why": "The count covers shelters, transitional housing, safe havens and places not meant for living.",
+   "instead": "School district homeless student counts under the McKinney-Vento Act (U.S. Department of Education)"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "People homeless, US and territories, January 2024",
+   "probe_key": "us_2024",
+   "computed": 771480,
+   "published": 771480,
+   "unit": "people",
+   "source": "s2",
+   "quote": "431,478\n\n65,778\n\n274,224\n\n771,480",
+   "difference": ""
+  },
+  {
+   "what": "People homeless as reported, US and territories, January 2021",
+   "probe_key": "us_2021",
+   "computed": 380630,
+   "published": 380657,
+   "unit": "people",
+   "source": "s3",
+   "quote": "262,679\n\n63,447\n\n—\n\n380,657",
+   "difference": "The workbook is 27 lower than the report. Sheltered people agree (326,126 in both), so the gap is in the unsheltered count. We found no explanation."
+  },
+  {
+   "what": "People homeless in Los Angeles County, 2024 (four CoCs added)",
+   "probe_key": "la_county_four_cocs_2024",
+   "computed": 75308,
+   "published": 75312,
+   "unit": "people",
+   "source": "s5",
+   "quote": "Los Angeles County's Point-in-Time estimate declined by 0.27% to 75,312",
+   "difference": "4 fewer than the local agency published. We found no explanation; that these four CoCs make up the county rests on their names and this close match."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "HUD 2007-2024 PIT Counts by CoC, workbook footnotes (copy hosted by the National Homeless Information Project, not HUD)",
+   "url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+   "saved": "raw/packs/hud-pit/coc24.xlsx",
+   "sha256": "b051815b2f9e78a4124147477e78f100df332a72dd2d49b2eab39510ff457c67",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "HUD 2024 Homeless Populations and Subpopulations report, national",
+   "url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2024.pdf",
+   "saved": "raw/packs/hud-pit/popsub_2024.pdf",
+   "sha256": "e000f0d22dc7e39fdcacea87abdfd232310f714fc7ae5086e6ee251026f4cbb9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "HUD 2021 Homeless Populations and Subpopulations report, national",
+   "url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2021.pdf",
+   "saved": "raw/packs/hud-pit/popsub_2021.pdf",
+   "sha256": "2482ee30adba4382413cf30fdf47cc87cf7e18d8b577d66a92aca639f251be92",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "2024 Annual Homelessness Assessment Report, Part 1 (HUD report, copy on nhipdata.org)",
+   "url": "https://www.nhipdata.org/local/upload/file/2024-AHAR-Part-1.pdf",
+   "saved": "raw/packs/hud-pit/ahar24.pdf",
+   "sha256": "05bebcaddf9499b7573cc90d0b20ae43118d1f7354025b92a349c70780f36b9b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "LAHSA release on the 2024 Greater Los Angeles Homeless Count",
+   "url": "https://www.lahsa.org/news?article=977-unsheltered-homelessness-drops-in-los-angeles-county",
+   "saved": "raw/packs/hud-pit/lahsa-2024.html",
+   "sha256": "20151dbbd2cc4ec86bc8d2dfa058d1d39e4e463cbfcc4805be6b01ba1f521eae",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "HUD 2025 Homeless Populations and Subpopulations report, national",
+   "url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2025.pdf",
+   "saved": "raw/packs/hud-pit/popsub_2025.pdf",
+   "sha256": "bd69f24e3a0945939dd7908b2b14391419711ab67a0ccf30ec3aa3828ca4a010",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "National Homeless Information Project HUD data page",
+   "url": "https://www.nhipdata.org/hud-data",
+   "saved": "raw/packs/hud-pit/nhip.html",
+   "sha256": "a9210d4e5e8fca376710f4f5f2fd8d65bc297c380e48a4116557d7384cb32379",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "hud-pit-01",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The 2021 sheet's Overall Homeless is not a full count. Because of COVID-19 only 149 of 385 areas (Continuums of Care, or CoCs) did a full unsheltered count; 162 counted sheltered people only, and the file has 0 unsheltered people for them.",
+   "action": "Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only.",
+   "consequence": "You report that homelessness fell by a third in the first year of the pandemic.",
+   "source": "s3",
+   "quote": "HUD gave communities the option to cancel or modify the unsheltered survey portion of their counts based on the potential risk of COVID-19 transmission",
+   "tested": {
+    "wrong_key": "change_2020_2021_overall_pct",
+    "wrong": -34.4,
+    "right_key": "change_2020_2021_sheltered_pct",
+    "right": -8.0,
+    "unit": "percent change, 2020 to 2021",
+    "says": "Compare Overall Homeless and it fell 34.4%, mostly because many areas did not count people outside; the sheltered count, which was still taken, fell 8.0%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "hud-pit-02",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "Each year sheet ends with a row whose CoC Name is \"Total\" and whose CoC Number is blank, followed by footnote rows. In the state workbook the 2024 \"Total\" row is sorted alphabetically between Tennessee and Texas, so dropping the last row does not remove it.",
+   "action": "Keep only rows whose CoC Number looks like AA-000 (allow a trailing \"a\" for MO-604a). In the state workbook keep two-letter codes only.",
+   "consequence": "The national total doubles.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "us_2024_sum_with_total_row",
+    "wrong": 1542960,
+    "right_key": "us_2024",
+    "right": 771480,
+    "unit": "people, 2024",
+    "says": "Sum the Overall Homeless column as it stands and you get 1,542,960; without the Total row it is 771,480."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "hud-pit-03",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "CoC areas are not counties, and the names can mislead. \"Los Angeles City & County CoC\" (CA-600) leaves out Long Beach, Pasadena and Glendale, which are separate CoCs inside the county (CA-606, CA-607 and CA-612).",
+   "action": "Look for neighbouring CoCs inside the same county before giving a county figure, and check the local agency's own county total. For Los Angeles County add the four CoCs.",
+   "consequence": "The county figure is short by about 4,100 people, and any rate per resident uses the wrong population.",
+   "source": "s5",
+   "quote": "Los Angeles County's Point-in-Time estimate declined by 0.27% to 75,312",
+   "tested": {
+    "wrong_key": "la_coc_600_2024",
+    "wrong": 71201,
+    "right_key": "la_county_four_cocs_2024",
+    "right": 75308,
+    "unit": "people, Los Angeles County, 2024",
+    "says": "Use CA-600 alone and you get 71,201; adding the three city CoCs gives 75,308, within 4 of the 75,312 the local agency published."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "hud-pit-04",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "The first two letters of a CoC code are not always the state. MO-604a (Kansas City) covers parts of both Missouri and Kansas and sits wholly under MO in the CoC workbook, while the state workbook splits it.",
+   "action": "Use the companion state workbook for state totals. Do not group CoC rows by the code prefix. Missouri and Kansas were the only states where the two disagreed in the 2020, 2021 and 2024 sheets.",
+   "consequence": "Missouri is overstated and Kansas understated by the same number of people.",
+   "source": "s1",
+   "quote": "MO-604's data have been split up between MO and KS.",
+   "tested": {
+    "wrong_key": "ks_2024_by_coc_prefix",
+    "wrong": 2567,
+    "right_key": "ks_2024_state_file",
+    "right": 2793,
+    "unit": "people, Kansas, 2024",
+    "says": "Add up the KS- rows and Kansas has 2,567 homeless people; the state workbook gives 2,793."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "hud-pit-05",
+   "family": "geography-and-joins",
+   "issue_type": "boundary-and-code-changes",
+   "observation": "Most past CoC mergers are already folded back into earlier sheets, but not all. NY-504, NY-516 and NY-607 have rows through 2018 and none in 2019, when NY-525 first appears. The \"CoC Mergers\" sheet lists the three as merged into NY-525, but dates it 2020. Arkansas also has old codes in its early sheets.",
+   "action": "Before a trend, list codes missing from any year and use the \"CoC Mergers\" sheet to add predecessors to the surviving code. Do not rely on its year column to pick the first merged sheet.",
+   "consequence": "A merger shows up as homelessness appearing from nowhere in one place and vanishing in three others.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "ny525_change_2018_2019_code_match",
+    "wrong": 527,
+    "right_key": "ny525_change_2018_2019_with_predecessors",
+    "right": 108,
+    "unit": "people, change 2018 to 2019, NY-525",
+    "says": "Match on the code alone and NY-525 goes from nothing to 527, a rise of 527 people; add its three predecessors in 2018 (419) and the rise is 108."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "hud-pit-06",
+   "family": "missing-and-suppression",
+   "issue_type": "quality-and-precision-flags",
+   "observation": "In 2024, 22 CoCs, seven of them in California, did not count unsheltered people. The file shows their 2023 number again; all 22 match 2023 exactly. The only sign in the row is Count Types = \"Sheltered-Only Count\".",
+   "action": "Check Count Types before writing about a local change. For those areas say the unsheltered figure is from the year before.",
+   "consequence": "You report that street homelessness \"held steady\" in a place where unsheltered people were not counted that year.",
+   "source": "s4",
+   "quote": "In 2024, 22 CoCs conducted a sheltered-only count and the 2023 unsheltered count data was carried",
+   "tested": {
+    "wrong_key": "us_2024_unsheltered",
+    "wrong": 274224,
+    "right_key": "us_2024_unsheltered_actually_counted",
+    "right": 247299,
+    "unit": "people counted unsheltered in 2024",
+    "says": "Say 274,224 people were counted unsheltered in January 2024 and you include 26,925 repeated from 2023; 247,299 were counted that year."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "hud-pit-07",
+   "family": "time-and-releases",
+   "issue_type": "schema-and-layout-drift",
+   "observation": "The six race columns from 2023 keep their names in 2024 but change meaning, and a Middle Eastern or North African column is new. People who reported only Hispanic/Latina/e/o are no longer in any race column (155,146 people), and the 26,925 unsheltered people carried over from 2023 have no race data in the file. The seven race columns therefore sum to 589,409, not 771,480.",
+   "action": "Do not compare race columns before and after 2024. For a 2024 share, divide by the overall total minus the unsheltered people in Sheltered-Only CoCs, or quote the share in HUD's annual report.",
+   "consequence": "Shares computed from the race columns are too high, and the White count seems to drop by about 47,000 in a year.",
+   "source": "s1",
+   "quote": "those who reported as Hispanic Only in 2024 are not included in the aggregated racial categories",
+   "tested": {
+    "wrong_key": "black_share_of_race_columns_2024_pct",
+    "wrong": 40.5,
+    "right_key": "black_share_of_people_with_race_data_2024_pct",
+    "right": 32.1,
+    "unit": "percent of homeless people who are Black, of any ethnicity, 2024",
+    "says": "Divide by the sum of the race columns and the share is 40.5%; divide by everyone with race data and it is 32.1%, in line with the 32 percent HUD published."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "hud-pit-08",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "Safe havens are a separate column in the workbook, but HUD's summary reports fold them into another category, and the category changed: Transitional Housing in the 2024 report, Emergency Shelter in the 2025 report.",
+   "action": "When matching the workbook to a report, or one year's report to the next, read the footnote and add Sheltered SH Homeless to the right column. Sheltered Total Homeless avoids the problem.",
+   "consequence": "Transitional housing appears to disagree between two HUD sources, or to fall when only the category moved.",
+   "source": "s2",
+   "quote": "Safe Haven programs are included in the Transitional Housing category.",
+   "tested": {
+    "wrong_key": "th_2024",
+    "wrong": 63830,
+    "right_key": "th_plus_sh_2024",
+    "right": 65778,
+    "unit": "people in transitional housing as HUD's 2024 report defines it",
+    "says": "Take the transitional housing column alone and you get 63,830; adding 1,948 people in safe havens gives the 65,778 printed in the report."
+   },
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "The 2025 workbook was not tested, because HUD's site blocks plain downloads. Layout and footnotes may differ.",
+  "Merger handling was checked by comparing codes across sheets, not against a boundary map.",
+  "We did not look for a crosswalk from CoCs to counties.",
+  "The 27-person gap in 2021 is unexplained.",
+  "The household, chronic homelessness, veteran and youth columns were not tested."
+ ]
+}

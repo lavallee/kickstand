@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why does the EAVS show no mail votes for California in 2024? · Kickstand</title>
+<meta name="description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
+<link rel="canonical" href="https://kickstand.fyi/problems/eac-eavs-mail-votes-f1d-f1g/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/eac-eavs-mail-votes-f1d-f1g.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why does the EAVS show no mail votes for California in 2024? · Kickstand">
+<meta property="og:description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
+<meta property="og:url" content="https://kickstand.fyi/problems/eac-eavs-mail-votes-f1d-f1g/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why does the EAVS show no mail votes for California in 2024? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why does the EAVS show no mail votes for California in 2024? · Kickstand">
+<meta name="twitter:description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why does the EAVS show no mail votes for California in 2024?",
+  "description": "Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Voters whose ballots were counted, all states and territories, November 2024 is 158,211,780 voters."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Mail ballots cast and counted, excluding military and overseas ballots is 46,846,449 ballots."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159)."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For a national percentage, keep only states that have a number in both columns, as the EAC does."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County's code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who won, or how many votes did each candidate get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The survey counts voters and ballots and has no candidate results. Use instead: State certified results, or the MIT Election Data and Science Lab returns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people newly registered to vote this year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Registration items cover the roughly two years between general elections, and most transactions are updates to existing records. Use instead: Your state election office's monthly registration statistics; use A3b here for the two-year count of new valid registrations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many poll workers were there in every state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers. Use instead: The state election office for the states that did not answer."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Election Administration and Voting Survey (EAVS)</p>
+  <h1>Why does the EAVS show no mail votes for California in 2024?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/eac-eavs/">Full eac-eavs case study (7 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../eac-eavs-mail-votes-f1d-f1g.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Voters whose ballots were counted, all states and territories, November 2024 is 158,211,780 voters.</li><li>Compare your total with the published one: Mail ballots cast and counted, excluding military and overseas ballots is 46,846,449 ballots.</li><li>Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).</li><li>Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.</li><li>For a national percentage, keep only states that have a number in both columns, as the EAC does.</li><li>Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.</li><li>Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County&#x27;s code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Who won, or how many votes did each candidate get?</h3><p>The survey counts voters and ballots and has no candidate results. Use instead: State certified results, or the MIT Election Data and Science Lab returns.</p></div><div class="v2-faq__item"><h3>How many people newly registered to vote this year?</h3><p>Registration items cover the roughly two years between general elections, and most transactions are updates to existing records. Use instead: Your state election office&#x27;s monthly registration statistics; use A3b here for the two-year count of new valid registrations.</p></div><div class="v2-faq__item"><h3>How many poll workers were there in every state?</h3><p>Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers. Use instead: The state election office for the states that did not answer.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Election Administration and Voting Survey (EAVS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

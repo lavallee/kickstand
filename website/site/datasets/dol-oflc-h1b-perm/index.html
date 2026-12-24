@@ -7,10 +7,19 @@
 <meta name="description" content="Planned Kickstand guide for DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (U.S. Department of Labor, Office of Foreign Labor Certification (OFLC)). Initial lead: H-1B LCA certifications measure employer demand—including multi-worker filings, renewals, and lottery non-selects—rather than actual USCIS v">
 <link rel="canonical" href="https://kickstand.fyi/datasets/dol-oflc-h1b-perm/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/dol-oflc-h1b-perm.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (Planned) · Kickstand Dataset Map">
 <meta property="og:description" content="Planned Kickstand guide for DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (U.S. Department of Labor, Office of Foreign Labor Certification (OFLC)). Initial lead: H-1B LCA certifications measure employer demand—including multi-worker filings, renewals, and lottery non-selects—rather than actual USCIS v">
 <meta property="og:url" content="https://kickstand.fyi/datasets/dol-oflc-h1b-perm/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (Planned) · Kickstand Dataset Map — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (Planned) · Kickstand Dataset Map">
+<meta name="twitter:description" content="Planned Kickstand guide for DOL OFLC H-1B &amp; PERM Labor Certification Disclosures (U.S. Department of Labor, Office of Foreign Labor Certification (OFLC)). Initial lead: H-1B LCA certifications measure employer demand—including multi-worker filings, renewals, and lottery non-selects—rather than actual USCIS v">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -114,13 +123,16 @@ python3 scripts/workflow.py promote dol-oflc-h1b-perm notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -133,7 +145,7 @@ python3 scripts/workflow.py promote dol-oflc-h1b-perm notes.json</code>
 (function(){
   var btn = document.getElementById('copy-harvest-prompt');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: DOL OFLC H-1B & PERM Labor Certification Disclosures (`dol-oflc-h1b-perm`)\nPublisher: U.S. Department of Labor, Office of Foreign Labor Certification (OFLC)\nOfficial URL: https://www.dol.gov/agencies/eta/foreign-labor/performance\nInitial lead to verify: H-1B LCA certifications measure employer demand\u2014including multi-worker filings, renewals, and lottery non-selects\u2014rather than actual USCIS visa approvals, and wage units mix hourly, monthly, and annual figures.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote dol-oflc-h1b-perm notes.json";
+  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: DOL OFLC H-1B & PERM Labor Certification Disclosures (`dol-oflc-h1b-perm`)\nPublisher: U.S. Department of Labor, Office of Foreign Labor Certification (OFLC)\nOfficial URL: https://www.dol.gov/agencies/eta/foreign-labor/performance\nInitial lead to verify: H-1B LCA certifications measure employer demand\u2014including multi-worker filings, renewals, and lottery non-selects\u2014rather than actual USCIS visa approvals, and wage units mix hourly, monthly, and annual figures.\n\nRESEARCH BUDGET (FOLLOW STRICTLY):\n- Make at most 3 targeted web searches or page fetches on the official publisher domain.\n- Do NOT download large PDFs or crawl more than 3 pages.\n- Immediately output a single ```json [...] ``` array of 8-10 verified Kickstand v1 notes.\n\nRULES: Public evidence ONLY. Every note needs id, family, issue_type, observation, action, source_url (live official URL checked today), retrieved, evidence_kind. No legacy `kind` field.\n\nVALID KICKSTAND V1 TAXONOMY (`family`: `issue_type`s):\n- source-and-scope: sibling-or-secondary-source, coverage-and-reporting-bias, omitted-variables, access-and-api-quirks\n- time-and-releases: series-break, overlapping-periods, preliminary-and-revisions, schema-and-layout-drift\n- missing-and-suppression: disclosure-suppression, sentinel-values, quality-and-precision-flags\n- parsing-and-types: corrupted-identifiers, encoding-and-truncation, ambiguous-units-and-scales\n- rows-and-duplicates: unit-of-analysis-mismatch, mixed-totals-and-subtotals, amendments-and-duplicates\n- geography-and-joins: geography-mismatch, boundary-and-code-changes, geocoding-and-centroids, entity-resolution\n- statistics-and-safety: sampling-and-modeled-uncertainty, denominator-and-eligibility, non-additive-measures, privacy-and-reidentification\n- guidance-and-reference: better-source, recommended-loader, field-reference, publisher-route\n\nValidate with: python3 scripts/workflow.py promote dol-oflc-h1b-perm notes.json";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;

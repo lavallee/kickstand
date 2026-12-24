@@ -1,0 +1,39 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Fall 2023 enrollment, published-table universe, final file",
+   "yours": 19038434,
+   "pack": 19038434
+  },
+  {
+   "what": "Bachelor's degrees 2022-23, first majors",
+   "yours": 1985762,
+   "pack": 1985762
+  },
+  {
+   "what": "Penn State expenses per fall 2022 student, main campus only",
+   "yours": 161917,
+   "pack": "160726 before correction, 161917 after"
+  },
+  {
+   "what": "Penn State expenses per fall 2022 student, all 22 campuses",
+   "yours": 91929,
+   "pack": "92152 before correction, 91929 after"
+  },
+  {
+   "what": "Public institutions' expenses, F1A plus F2",
+   "yours": 481447541716,
+   "pack": 481447541716
+  }
+ ],
+ "changes": [
+  "Note 02 (Penn State): the pack divided fiscal 2022-23 spending by fall 2023 enrollment. Downloaded EF2022A and changed the probe to fall 2022: $160,726 and $92,152 became $161,917 and $91,929. Added that $4.0 billion of the $8.1 billion is hospital services.",
+  "not_for: removed the claim that Clearinghouse reports give an unduplicated annual national count (not found on its pages); corrected the name of its current enrollment series, whose old page stops at spring 2025."
+ ],
+ "open": [
+  "The Penn State figures include $4.0 billion of hospital spending. Do not publish them as the cost of educating a student.",
+  "IPEDS also gives the parent's own allocation share (PCF_F, 88.18 percent for the main campus). The pack does not test that alternative."
+ ]
+}

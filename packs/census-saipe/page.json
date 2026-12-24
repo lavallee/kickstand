@@ -1,0 +1,19 @@
+{
+ "headline": "SAIPE poverty estimates: most one-year county changes are inconclusive",
+ "problem_title": "Why most one-year changes in SAIPE county poverty rates are inconclusive",
+ "problem_slug": "census-saipe-county-change-inconclusive",
+ "direct_answer": "Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.",
+ "who_uses_it": "Reporters, school officials and local analysts who need poverty figures for small counties and school districts.",
+ "question": "Did poverty rise in my county last year?",
+ "lead_note": "census-saipe-02",
+ "titles": {
+  "census-saipe-01": "School district populations overlap",
+  "census-saipe-02": "Most one-year county changes are inconclusive",
+  "census-saipe-03": "The \"all\" file mixes US, state and county rows",
+  "census-saipe-04": "The district spreadsheet includes Puerto Rico; the text file does not",
+  "census-saipe-05": "Connecticut's county codes changed in 2022",
+  "census-saipe-06": "District files have no margins of error",
+  "census-saipe-07": "District columns do not give the official child poverty rate",
+  "census-saipe-08": "District figures count residents, not enrolled students"
+ }
+}

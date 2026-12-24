@@ -1,0 +1,286 @@
+{
+ "slug": "cfpb-consumer-complaints",
+ "title": "Consumer Complaint Database",
+ "publisher": "Consumer Financial Protection Bureau",
+ "home_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+ "domain": "consumer finance",
+ "edition": "Full CSV export published December 24, 2026",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+  "access": "open",
+  "steps": "Choose Download complaint data to get complaints.csv.zip, which has every complaint since December 2011. Do not use the filtered export for anything large: it stops at 100,000 complaints. It has no complaint texts. For those, use the CFPB's separate narratives archive in its FOIA reading room: 21 zip files covering December 2011 to August 2026.",
+  "breaks": "The download worked on the first try. The file is 382 MB zipped and 6.1 GB unzipped, with 20 million rows, so it will not open whole in Excel, which stops at 1,048,576 rows. The file is replaced about daily, so the hash recorded here will not match a later download.",
+  "latest_check": "Check the newest Date received in the file and the release notes at cfpb.github.io/api/ccdb/release-notes.html. The most recent weeks are always incomplete.",
+  "files": [
+   {
+    "url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+    "saved": "raw/packs/cfpb-consumer-complaints/complaints.csv.zip",
+    "sha256": "f319eb85117ad5cc5c9e2e9bedef399b740dce31ae5a4cbe45c4b4239e45a0ff",
+    "bytes": 382340515,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://files.consumerfinance.gov/f/documents/CCDB_Export_8_November_2024_through_December_2024.zip",
+    "saved": "raw/packs/cfpb-consumer-complaints/CCDB_Export_8_November_2024_through_December_2024.zip",
+    "sha256": "24b3326a954c0edeff33318b157d12eef5a59547f6f274f9236f1ceaba988a74",
+    "bytes": 52563546,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per complaint sent to one company. One person can file several, for example one against each credit bureau.",
+  "keys": [
+   "Complaint ID"
+  ],
+  "rows": 20078363,
+  "read_as": "Read everything as text, especially ZIP code and Complaint ID. UTF-8, one header row, quoted commas in product names, 15 columns. Hidden ZIP digits are X: 606XX or XXXXX."
+ },
+ "answers": [
+  {
+   "question": "How many complaints were published about a company, and what about?",
+   "use": "Filter Company (check older and predecessor names first), then count by Product and Issue. Give the date range."
+  },
+  {
+   "question": "Which companies pay money back after a complaint?",
+   "use": "Share of rows where Company response to consumer is Closed with monetary relief, within one Product, leaving out In progress."
+  },
+  {
+   "question": "Are complaints about mortgages, cards or bank accounts rising?",
+   "use": "Count by the year of Date received within that product, joining its old and new labels, and always apart from credit reporting. Leave out the last few weeks."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Which bank treats customers worst?",
+   "why": "Complaints are not a sample of customers, and large companies get more of them.",
+   "instead": "Compare within one product and divide by a size measure such as accounts or deposits, or use CFPB enforcement actions."
+  },
+  {
+   "question": "What did consumers say happened?",
+   "why": "The CFPB announced on August 14, 2026 that it would stop publishing complaint texts here, and its September 2026 release notes say they have been removed.",
+   "instead": "The CFPB's own archive of previously published complaints, in its FOIA reading room (https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/). It ends in August 2026 and includes only texts people agreed to publish."
+  },
+  {
+   "question": "How many complaints did the CFPB receive?",
+   "why": "Complaints sent to other regulators, judged not actionable, or returned by companies as fraudulent are not published. For 2025 the CFPB reported about 6,635,400 received; this file has 5,442,901.",
+   "instead": "The CFPB's Consumer Response Annual Report."
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Complaints received in 2025 that companies closed with an explanation or relief",
+   "probe_key": "closed_with_explanation_or_relief_2025",
+   "published": 5416600,
+   "unit": "complaints",
+   "source": "s1",
+   "quote": "Companies confirmed a commercial relationship with the named consumer and closed the complaint with explanation or relief to approximately 5,416,600 complaints",
+   "difference": "The file is 16,910 higher (0.3%). The report is rounded and uses data as of March 2, 2026, while this file is from December 24, 2026. Complaints still under review in March and closed later probably explain it, but that could not be confirmed.",
+   "computed": 5433510
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Consumer Response Annual Report for 2025 (March 2026)",
+   "url": "https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf",
+   "saved": "raw/packs/cfpb-consumer-complaints/cr-annual-report-2025.pdf",
+   "sha256": "5364f19086de5a0ede17c11933c1b69d528dd2a3271700e34217634bb32230e0",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Consumer Complaint Database home page",
+   "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+   "saved": "raw/packs/cfpb-consumer-complaints/landing.html",
+   "sha256": "fd6dd01e4191ac4326ac0f36cb91de2e7f4718655ebb233b18bdcc8c4d9c85b1",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Complaint database field reference",
+   "url": "https://cfpb.github.io/api/ccdb/fields.html",
+   "saved": "raw/packs/cfpb-consumer-complaints/field-reference.html",
+   "sha256": "99ad8aab6cbe7c8ebfb5909254492a9815b0fdf0d4cdf1356abbec51c8fdc2fe",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Complaint database release notes",
+   "url": "https://cfpb.github.io/api/ccdb/release-notes.html",
+   "saved": "raw/packs/cfpb-consumer-complaints/release-notes.html",
+   "sha256": "b881930c0d236b6b31913e277b627101de6f96ec54248cf731bd69ac0c1e1834",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "CFPB announcement on complaint narratives and visualizations, August 14, 2026",
+   "url": "https://www.consumerfinance.gov/about-us/newsroom/the-cfpb-to-cease-discretionary-publication-of-complaint-narratives-and-visualizations/",
+   "saved": "raw/packs/cfpb-consumer-complaints/newsroom-narratives-2026-08.html",
+   "sha256": "5b879090d993cee2df51632e00d525f42c61a254097f9bb3470b7d185e2ae681",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "CFPB FOIA reading room: Consumer Complaint Database Narratives Archive",
+   "url": "https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/",
+   "saved": "raw/packs/cfpb-consumer-complaints/narratives-archive-page.html",
+   "sha256": "17bd7c909e1cbb1fabc348ac42ded7e11a6c480baf334628161d3de17e946728",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "Federal Reserve approval of the BB&T and SunTrust merger, November 19, 2019",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20191119a.htm",
+   "saved": "raw/packs/cfpb-consumer-complaints/fed-bbt-suntrust-2019.html",
+   "sha256": "d67a4bcfd50c779e32670ba75af2e198d868f0b3059dc059ce0d31a786be09f2",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "cfpb-consumer-complaints-01",
+   "family": "time-and-releases",
+   "issue_type": "schema-and-layout-drift",
+   "observation": "Complaint texts are no longer in this download. The CFPB announced on August 14, 2026 that it would stop publishing them here, and its September 2026 release notes list them as removed. They were not deleted from public view: the CFPB moved them to an archive in its FOIA reading room.",
+   "action": "For complaint texts, download the CFPB's narratives archive, which has the old layout and ends in August 2026. Say that it covers only people who agreed to publish their account.",
+   "consequence": "Code written for the old layout fails, and a reporter may wrongly conclude the texts no longer exist.",
+   "source": "s4",
+   "quote": "Consumers' complaint narratives and complaint data visualizations have been removed from the database.",
+   "tested": {
+    "wrong_key": "narratives_in_current_file",
+    "wrong": 0,
+    "right_key": "archive_nov_dec_2024_with_narrative",
+    "right": 154916,
+    "unit": "complaint texts",
+    "says": "Look for complaint texts in the current file and you find 0; the CFPB's archive has 154,916 for November and December 2024 alone."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cfpb-consumer-complaints-02",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "Credit reporting is 82.8% of all rows, and complaints about the three big credit bureaus are 79.5%. Any all-complaints total or recent trend mostly describes them.",
+   "action": "Show credit reporting separately, and compute trends for other products without it.",
+   "consequence": "A story about banks or lenders ends up reporting the surge in credit bureau complaints.",
+   "source": "s1",
+   "quote": "These year-over-year increases are driven almost entirely by a dramatic growth in credit or consumer reporting complaints.",
+   "tested": {
+    "wrong_key": "growth_2021_2025_all_x",
+    "right_key": "growth_2021_2025_without_credit_reporting_x",
+    "unit": "times the 2021 count",
+    "says": "All complaints grew 11-fold from 2021 to 2025; without credit reporting they grew 3.4-fold.",
+    "wrong": 11.0,
+    "right": 3.4
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cfpb-consumer-complaints-03",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "Product labels changed in April 2017 and August 2023, and old rows keep the old label. Credit reporting has three labels, and 2023 is split between two of them.",
+   "action": "Map old and new labels to one group before counting over time. For credit reporting, take every Product that starts with \"Credit reporting\". The 2017 to 2023 label also includes about 5,000 credit repair complaints.",
+   "consequence": "Filtering on today's label makes complaints seem to begin in August 2023.",
+   "source": "s2",
+   "quote": "To maintain data integrity, historical complaint data preserves the specific products and issues the consumer selected when they submitted their complaint.",
+   "tested": {
+    "wrong_key": "credit_reporting_2023_current_label_only",
+    "right_key": "credit_reporting_2023",
+    "unit": "complaints",
+    "says": "Filter 2023 on the current label and you get 402,053 credit reporting complaints; all labels together give 1,046,866.",
+    "wrong": 402053,
+    "right": 1046866
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cfpb-consumer-complaints-04",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Companies rarely pay money over credit reporting complaints, so the overall share closed with monetary relief falls as those complaints pile up.",
+   "action": "Work out relief rates within one product, or at least without credit reporting.",
+   "consequence": "The overall rate makes it look as if almost nobody gets money back from any kind of company.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "monetary_relief_pct_2025_all",
+    "right_key": "monetary_relief_pct_2025_without_credit_reporting",
+    "unit": "percent of 2025 complaints",
+    "says": "Across all 2025 complaints 0.48% ended in monetary relief; without credit reporting it was 3.98%.",
+    "wrong": 0.48,
+    "right": 3.98
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cfpb-consumer-complaints-05",
+   "family": "geography-and-joins",
+   "issue_type": "entity-resolution",
+   "observation": "Companies that merged or changed name are not always joined. SunTrust and BB&T rows stop in February 2020 and stay under their own names, while Truist rows begin in November 2019.",
+   "action": "List every Company value that matches the current name, former names and merged companies, then decide which to include and say so.",
+   "consequence": "A search for the current name drops the history of the banks that formed it.",
+   "source": "s5",
+   "quote": "approved the application by BB&T Corporation of Winston-Salem, North Carolina, to merge with SunTrust Banks, Inc. of Atlanta, Georgia",
+   "tested": {
+    "wrong_key": "truist_name_only",
+    "right_key": "truist_with_predecessors",
+    "unit": "complaints",
+    "says": "Search for Truist and you get 26,315 complaints; with SunTrust and BB&T it is 41,471.",
+    "wrong": 26315,
+    "right": 41471
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cfpb-consumer-complaints-06",
+   "family": "missing-and-suppression",
+   "issue_type": "disclosure-suppression",
+   "observation": "ZIP codes in small areas are cut to three digits (1,129,751 rows such as 606XX) or hidden entirely (139,362 rows of XXXXX). The rule depends on population, so rural areas lose the most.",
+   "action": "Count states with the State column, not by looking up ZIPs. For ZIP maps, say how many rows were left out.",
+   "consequence": "Keeping only full ZIPs removes nearly a third of Maine and makes rural areas look quieter than they are.",
+   "source": "s3",
+   "quote": "In those cases, where the Census ZCTA had fewer than 20,000 people, the 3-digit ZIP code will be published if the 3-digit ZCTA has more than 20,000 people.",
+   "tested": {
+    "wrong_key": "me_2024_full_zip",
+    "right_key": "me_2024_all",
+    "unit": "complaints",
+    "says": "Count Maine's 2024 complaints from rows with a full ZIP and you get 1,188; the State column gives 1,738.",
+    "wrong": 1188,
+    "right": 1738
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cfpb-consumer-complaints-07",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "Recent weeks are still filling in, because a complaint appears only after the company responds or 15 days pass. All 611,413 complaints still in progress are already marked Yes under Timely response.",
+   "action": "End volume trends at least three weeks before the download date. For response rates go back about 60 days, the outer limit for a final answer, and leave out In progress rows.",
+   "consequence": "The newest weeks can show a drop that is only a publishing delay, and unfinished complaints count as timely.",
+   "source": "s2",
+   "quote": "are only published after the company responds, confirming a commercial relationship or after 15 days, whichever comes first",
+   "support": "partial"
+  },
+  {
+   "id": "cfpb-consumer-complaints-08",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The CFPB says the recent increases coincide with AI tools that let bad actors flood the system with duplicate and false complaints. It gives no count of them. Its report also says complaints are not the same as people.",
+   "action": "Write \"complaints\", never \"consumers\" or \"cases of wrongdoing\", and do not treat the recent surge as a measured rise in harm.",
+   "consequence": "A jump in filings is reported as a jump in people harmed.",
+   "source": "s1",
+   "quote": "empower bad actors to flood the system with duplicative and spurious submissions",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "How many rows in this file are false or repeated filings cannot be told from the published columns.",
+  "How many different people filed the complaints is not published.",
+  "Company size was not joined in, so no complaint rates per customer were computed.",
+  "Only the merger named above was traced. Other renamed or merged companies may also be split.",
+  "Only one of the 21 archive files (November and December 2024) is measured here. The archive was not compared row by row with this file."
+ ]
+}

@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NHTSA Fatality Analysis Reporting System (FARS) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for NHTSA Fatality Analysis Reporting System (FARS) (National Highway Traffic Safety Administration (U.S. DOT)). Initial lead: FARS is a relational multi-table schema (Accident, Vehicle, Person) where joining tables without aggregating causes fatal crash counts to mu">
+<title>Traffic deaths (FARS): use the filled-in alcohol values, not test results alone · Kickstand</title>
+<meta name="description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
 <link rel="canonical" href="https://kickstand.fyi/datasets/nhtsa-fars/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/nhtsa-fars.md">
-<meta property="og:title" content="NHTSA Fatality Analysis Reporting System (FARS) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for NHTSA Fatality Analysis Reporting System (FARS) (National Highway Traffic Safety Administration (U.S. DOT)). Initial lead: FARS is a relational multi-table schema (Accident, Vehicle, Person) where joining tables without aggregating causes fatal crash counts to mu">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Traffic deaths (FARS): use the filled-in alcohol values, not test results alone · Kickstand">
+<meta property="og:description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
 <meta property="og:url" content="https://kickstand.fyi/datasets/nhtsa-fars/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Traffic deaths (FARS): use the filled-in alcohol values, not test results alone · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Traffic deaths (FARS): use the filled-in alcohol values, not test results alone · Kickstand">
+<meta name="twitter:description" content="Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured re">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "NHTSA Fatality Analysis Reporting System (FARS)",
-  "description": "FARS is a relational multi-table schema (Accident, Vehicle, Person) where joining tables without aggregating causes fatal crash counts to multiply by vehicle or occupant count, and numeric codes like 99 or 999 signify unknown values.",
+  "name": "Fatality Analysis Reporting System (FARS)",
+  "description": "Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA's method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.",
   "url": "https://kickstand.fyi/datasets/nhtsa-fars/",
   "sameAs": "https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars",
   "creator": {
     "@type": "Organization",
-    "name": "National Highway Traffic Safety Administration (U.S. DOT)"
-  }
+    "name": "National Highway Traffic Safety Administration (NHTSA)"
+  },
+  "keywords": [
+    "transportation safety",
+    "nhtsa-fars",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How dangerous is this road or city overall, including injuries?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only crashes with a death are here. The survivors listed are people who were in a fatal crash. Use instead: The state's crash database, or NHTSA's Crash Report Sampling System for national injury estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people died in any vehicle incident, including driveways, parking lots and later deaths?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "FARS needs a road open to the public and a death within 30 days. Use instead: CDC WONDER death certificate data; NHTSA's Non-Traffic Surveillance program for off-road incidents"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was the final US death toll for 2024?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 2024 file opened here is the preliminary annual file. Use instead: The 2024 Final File once NHTSA releases it"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Fatality Analysis Reporting System (FARS)",
+      "item": "https://kickstand.fyi/datasets/nhtsa-fars/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Transport, Transit &amp; Safety · National Highway Traffic Safety Administration (U.S. DOT)</p>
-    <h1>NHTSA Fatality Analysis Reporting System (FARS)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Crash point (lat/lon, roadway, county, state)</span>
-      <span><strong>Cadence:</strong> Annual (roughly 11–15 month lag; preliminary + final file)</span>
-      <span><strong>Official source:</strong> <a href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">transportation safety · National Highway Traffic Safety Administration (NHTSA) · 9 cited notes, 8 tried on the real file</p>
+    <h1>Traffic deaths (FARS): use the filled-in alcohol values, not test results alone</h1>
+    <p class="v2-lead">Reporters, safety advocates and transport planners studying deadly crashes.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA&#x27;s method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+nhtsa-fars&amp;body=Dataset%3A+nhtsa-fars%0AOfficial+publisher+URL%3A+https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/nhtsa-fars-drunk-driving-deaths-too-low/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../nhtsa-fars.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Download https://static.nhtsa.gov/nhtsa/downloads/FARS/&lt;year&gt;/National/FARS&lt;year&gt;NationalCSV.zip. Inside, accident.csv has one row per fatal crash, person.csv one row per person involved, vehicle.csv one row per vehicle, and MIACC, MIDRVACC and MIPER hold NHTSA&#x27;s filled-in blood alcohol values. Take the National file for US totals: it covers the 50 states and DC. Puerto Rico is not in it.</p>
+    <p><strong>What went wrong when we tried:</strong> The download listing page on www.nhtsa.gov returned HTTP 403 to a plain download tool, and static.nhtsa.gov does not list its folders (404). The direct zip addresses worked first time. NHTSA&#x27;s report PDFs arrive with a few stray lines before the PDF header, so some tools do not recognise them until those are removed.</p>
+    <p><strong>Is it the latest?</strong> Read FARS&lt;year&gt;%20Release%20Notes.txt in the year&#x27;s folder on static.nhtsa.gov. &#x27;Annual file&#x27; means preliminary; &#x27;final file&#x27; means finished. On 2026-12-24 the newest was 2024, preliminary, and the newest final was 2023. The same address is overwritten when the final file replaces the annual one, so keep your own copy and note the release date.</p>
+    <p><strong>Tested edition:</strong> 2023 Final File (released 2026-04-01), compared with the 2024 Annual Report File (released the same day). accident.csv: one row per crash in which someone died. person.csv: one row per person involved, including survivors. vehicle.csv: one row per motor vehicle in transport. The file we opened has 37,769 rows.</p>
+    <p><strong>Reading it:</strong> Latin-1 encoding, one header row, files in a folder inside the zip. Each code column has a ...NAME partner with the label. Unknowns are ordinary-looking numbers: AGE 998/999, HOUR 99, ALC_RES 995-999, LATITUDE 77.7777/88.8888/99.9999, LONGITUD 777.7777/888.8888/999.9999. ALC_RES is in thousandths (80 = .080); MIACC, MIDRVACC and MIPER are in hundredths (8 = .08).</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip">https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 34,174,899 bytes, sha256 edde841eb493…</span></li><li><a href="https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip">https://static.nhtsa.gov/nhtsa/downloads/FARS/2024/National/FARS2024NationalCSV.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 32,672,161 bytes, sha256 5112727a8c0d…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which arterial corridors in our city have seen the sharpest rise in pedestrian and cyclist deaths over the past decade?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Traffic deaths, 50 states and DC, 2023 (final)</td><td class="v2-ledger__num">41,025</td><td class="v2-ledger__num"><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">41,025</a></td><td>people</td><td>Match</td></tr><tr><td>Deaths in crashes with a driver at or above .08 alcohol, 2023<br><span class=v2-inline-meta>NHTSA rounds the average of the ten estimates; ours is 12,381.6 before rounding.</span></td><td class="v2-ledger__num">12,381.6</td><td class="v2-ledger__num"><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">12,382</a></td><td>people</td><td>Within 0.5%</td></tr><tr><td>Speeding-related deaths, 2023</td><td class="v2-ledger__num">11,913</td><td class="v2-ledger__num"><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">11,913</a></td><td>people</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many people died in traffic crashes, by state, county or month?</strong> accident.csv: sum FATALS grouped by STATE, COUNTY or MONTH. Count rows only if you want crashes.</li><li><strong>How many pedestrians or cyclists were killed?</strong> person.csv: INJ_SEV = 4 (killed), with PER_TYP = 5 for pedestrians, or 6 and 7 for cyclists.</li><li><strong>How many deaths involved a drunk driver?</strong> MIDRVACC.CSV joined to accident.csv on ST_CASE. For each of A1 to A10, sum FATALS where the value is 8 or more, then average the ten totals.</li><li><strong>How many deaths involved speeding?</strong> vehicle.csv: find ST_CASE values where any vehicle has SPEEDREL 2, 3, 4 or 5, then sum FATALS once per crash.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many people were killed in drunk-driving crashes?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Count deaths only where a driver&#x27;s measured result was .08 or more and you get 7,424; NHTSA&#x27;s method gives 12,381.6, which it prints as 12,382.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How do fatal crash rates involving SUVs and pickup trucks compare to sedans in urban pedestrian collisions?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>How many fatal traffic crashes happened in my county last year, and how many involved pedestrians?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="nhtsa-fars-02">
+  <div class="v2-inline-meta"><strong>nhtsa-fars-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Test results alone miss about 4 in 10 drunk-driving deaths</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count deaths only where a driver&#x27;s measured result was .08 or more and you get 7,424; NHTSA&#x27;s method gives 12,381.6, which it prints as 12,382.</div>
+    <div><strong>What to do:</strong> Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791</a></div>
+</article><article class="v2-trap" id="nhtsa-fars-01">
+  <div class="v2-inline-meta"><strong>nhtsa-fars-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Joining crashes to vehicles repeats the death count</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum FATALS after joining crashes to vehicles and you get 64,946 deaths; the correct figure is 41,025.</div>
+    <div><strong>What to do:</strong> Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794</a></div>
+</article><article class="v2-trap" id="nhtsa-fars-03">
+  <div class="v2-inline-meta"><strong>nhtsa-fars-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The alcohol limit is 8 in one file and 80 in another</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Apply the legal limit as 0.08, as the manual implies, and you get 14,520.5 deaths; with the limit as 8 you get 12,381.6.</div>
+    <div><strong>What to do:</strong> Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794</a></div>
+</article><article class="v2-trap" id="nhtsa-fars-04">
+  <div class="v2-inline-meta"><strong>nhtsa-fars-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The newest year is preliminary and has more blanks</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Compare measured drunk-driver deaths across the two files and they fall 12.4%; with NHTSA&#x27;s method the fall is 3.9%.</div>
+    <div><strong>What to do:</strong> Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791</a></div>
+</article><article class="v2-trap" id="nhtsa-fars-05">
+  <div class="v2-inline-meta"><strong>nhtsa-fars-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Speeding deaths include people outside the speeding vehicle</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum DEATHS on the speeding vehicles and you get 9,247; the figure NHTSA publishes, 11,913, counts everyone killed in those crashes.</div>
+    <div><strong>What to do:</strong> Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Traffic deaths, 50 states and DC, 2023 (final) is 41,025 people.</li><li>Compare your total with the published one: Deaths in crashes with a driver at or above .08 alcohol, 2023 is 12,382 people.</li><li>Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.</li><li>Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.</li><li>Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.</li><li>Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.</li><li>Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for nhtsa-fars</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>nhtsa-fars-01</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>FATALS is the death count for the whole crash. After accident.csv is joined to vehicle.csv or person.csv, the same count sits on every vehicle or person row.</td><td>Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-02</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Most people in FARS have no alcohol test value. NHTSA fills the gaps with ten estimated values per driver, and its published drunk-driving deaths use those estimates.</td><td>Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-03</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>The manual describes the filled-in alcohol values as running from 0 to 0.94, but the 2023 and 2024 CSV files store whole hundredths: 8 means .08, and the 2023 maximum is 94.</td><td>Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-04</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The newest year is always a preliminary Annual Report File, and some fields are much emptier in it. ALC_RES is &#x27;Not Reported&#x27; for 16,467 people in the 2024 annual file against 9,179 in the 2023 final file. Hispanic origin is unknown for 7,080 of the dead against 3,083.</td><td>Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-05</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The speeding flag is on the vehicle, but NHTSA counts everyone killed in a crash where any driver was speeding, including people in other vehicles and on foot.</td><td>Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-06</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>PEDS in accident.csv is not pedestrian deaths. It counts everyone outside a vehicle who was involved, hurt or not, including cyclists.</td><td>Count person.csv rows with PER_TYP = 5 and INJ_SEV = 4.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-07</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>ST_CASE numbers restart every year. 34,856 of the 36,297 case numbers in 2024 also appear in 2023, for unrelated crashes.</td><td>Add a YEAR column to every table before stacking years, and join on YEAR plus ST_CASE.</td><td><a href="https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-08</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Unknown ages are stored as 998 and 999. The same pattern affects HOUR (99) and coordinates (77.7777, 88.8888 and 99.9999), which plot as points far from the crash.</td><td>Turn the codes into blanks before averaging or mapping: AGE 998 and up, HOUR 99, LATITUDE above 72.</td><td><a href="https://static.nhtsa.gov/nhtsa/downloads/FARS/2023/National/FARS2023NationalCSV.zip">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>nhtsa-fars-09</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>A death counts only if the crash was on a road open to the public and the person died within 30 days. In 2023, 5,295 of the dead had a recorded survival time of a day or more; the longest recorded was 718 hours.</td><td>State the definition when comparing with death certificates, police tallies or other countries.</td><td><a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How dangerous is this road or city overall, including injuries?</h3><p>Only crashes with a death are here. The survivors listed are people who were in a fatal crash. Use instead: The state&#x27;s crash database, or NHTSA&#x27;s Crash Report Sampling System for national injury estimates</p></div><div class="v2-faq__item"><h3>How many people died in any vehicle incident, including driveways, parking lots and later deaths?</h3><p>FARS needs a road open to the public and a death within 30 days. Use instead: CDC WONDER death certificate data; NHTSA&#x27;s Non-Traffic Surveillance program for off-road incidents</p></div><div class="v2-faq__item"><h3>What was the final US death toll for 2024?</h3><p>The 2024 file opened here is the preliminary annual file. Use instead: The 2024 Final File once NHTSA releases it</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only the national CSV files for 2023 and 2024 were opened. Codes and columns change between years; earlier files were not checked.</li><li>The 2023 Annual Report File has been overwritten at its address, so its 40,901 deaths come from NHTSA&#x27;s report, not from a file we opened.</li><li>The Puerto Rico file was not downloaded.</li><li>Drug test results, race and vehicle decoding files were not examined.</li><li>Why so many alcohol results and Hispanic-origin codes are missing in the 2024 annual file was not investigated, nor whether the final file will fill them.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/nhtsa-fars">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>FARS is a relational multi-table schema (Accident, Vehicle, Person) where joining tables without aggregating causes fatal crash counts to multiply by vehicle or occupant count, and numeric codes like 99 or 999 signify unknown values.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#parsing-and-types">Parsing, Types &amp; Identifiers</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>nhtsa-fars</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with NHTSA Fatality Analysis Reporting System (FARS)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+nhtsa-fars&amp;body=Dataset%3A+nhtsa-fars%0AOfficial+publisher+URL%3A+https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for nhtsa-fars →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt nhtsa-fars
-python3 scripts/workflow.py promote nhtsa-fars notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Fatality Analysis Reporting System (FARS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+nhtsa-fars&amp;body=Dataset%3A+nhtsa-fars%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote nhtsa-fars notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote nhtsa-fars notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: NHTSA Fatality Analysis Reporting System (FARS) (`nhtsa-fars`)\nPublisher: National Highway Traffic Safety Administration (U.S. DOT)\nOfficial URL: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars\nInitial lead to verify: FARS is a relational multi-table schema (Accident, Vehicle, Person) where joining tables without aggregating causes fatal crash counts to multiply by vehicle or occupant count, and numeric codes like 99 or 999 signify unknown values.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote nhtsa-fars notes.json";
+  var txt = "Kickstand (2026). \"Fatality Analysis Reporting System (FARS): 9 cited public-data notes.\" https://kickstand.fyi/datasets/nhtsa-fars/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for nhtsa-fars ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

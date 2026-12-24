@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is my NOAA Storm Events damage total billions of dollars too low? · Kickstand</title>
+<meta name="description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
+<link rel="canonical" href="https://kickstand.fyi/problems/noaa-storm-events-damage-total-too-low/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/noaa-storm-events-damage-total-too-low.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why is my NOAA Storm Events damage total billions of dollars too low? · Kickstand">
+<meta property="og:description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
+<meta property="og:url" content="https://kickstand.fyi/problems/noaa-storm-events-damage-total-too-low/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why is my NOAA Storm Events damage total billions of dollars too low? · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why is my NOAA Storm Events damage total billions of dollars too low? · Kickstand">
+<meta name="twitter:description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why is my NOAA Storm Events damage total billions of dollars too low?",
+  "description": "Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Property damage, US, 2023, millions of dollars is 16,628.79 million dollars."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Direct weather deaths, US, 2023 is 1,050 deaths."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Convert K, M and B, and stop with an error if any other ending appears."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For each data year keep only the file with the latest c date in its name; do not load every file that matches the year."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Count blanks as unknown and report how many there are next to any damage total."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Have floods, heat waves or winter storms become more common since 1950?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In these files only tornadoes, hail and thunderstorm wind appear before 1996. Use instead: NOAA climate records, such as nClimGrid or station data from NCEI"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was the full economic cost of a hurricane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them. Use instead: National Hurricane Center storm reports, or insured-loss and federal aid data"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many heat deaths did my city really have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024. Use instead: Death-certificate data from CDC WONDER or the county medical examiner"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Storm Events Database, bulk CSV files</p>
+  <h1>Why is my NOAA Storm Events damage total billions of dollars too low?</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/noaa-storm-events/">Full noaa-storm-events case study (8 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../noaa-storm-events-damage-total-too-low.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Property damage, US, 2023, millions of dollars is 16,628.79 million dollars.</li><li>Compare your total with the published one: Direct weather deaths, US, 2023 is 1,050 deaths.</li><li>Convert K, M and B, and stop with an error if any other ending appears.</li><li>For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.</li><li>Count blanks as unknown and report how many there are next to any damage total.</li><li>Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.</li><li>Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Have floods, heat waves or winter storms become more common since 1950?</h3><p>In these files only tornadoes, hail and thunderstorm wind appear before 1996. Use instead: NOAA climate records, such as nClimGrid or station data from NCEI</p></div><div class="v2-faq__item"><h3>What was the full economic cost of a hurricane?</h3><p>Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them. Use instead: National Hurricane Center storm reports, or insured-loss and federal aid data</p></div><div class="v2-faq__item"><h3>How many heat deaths did my city really have?</h3><p>These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024. Use instead: Death-certificate data from CDC WONDER or the county medical examiner</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Storm Events Database, bulk CSV files</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

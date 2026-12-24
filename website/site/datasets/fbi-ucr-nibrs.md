@@ -3,7 +3,7 @@
 - **Dataset:** FBI Crime Data (UCR / NIBRS) (`fbi-ucr-nibrs`)
 - **Publisher:** Federal Bureau of Investigation (https://cde.ucr.cjis.gov/)
 - **Domain:** Crime & Policing
-- **Verified public items:** 31
+- **Cited notes:** 31
 - **Canonical URL:** https://kickstand.fyi/datasets/fbi-ucr-nibrs/
 
 ## Direct answer
@@ -16,7 +16,7 @@ The Federal Bureau of Investigation shifted to NIBRS-only collection for 2021 an
 - **Naive agent mistake:** An unguided agent sums the raw agency counts published for 2020 and 2021 and reports a sharp national decline, overlooking fbi-ucr-nibrs-02 (inadequate 2021 participation after the shift to NIBRS-only collection) and fbi-ucr-nibrs-08 (comparing unmatched agencies and reporting months).
 - **Editor's Receipt check:** Editor's Receipt flags fbi-ucr-nibrs-02: the FBI shifted to NIBRS-only collection for 2021 and deemed 2021 participation inadequate for its traditional nationally representative presentation, so raw totals confuse participation changes with crime changes—use the documented limited release, trend study, or a matched-agency panel instead.
 
-## Top verified traps
+## Top caveats
 
 ### 2021 participation gap breaks raw national totals (`fbi-ucr-nibrs-02`)
 - **What happens:** The FBI deemed 2021 NIBRS participation inadequate for its traditional nationally representative presentation. Treating raw national totals as a continuous series confuses agency participation changes with real crime changes.

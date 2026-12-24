@@ -1,0 +1,269 @@
+{
+ "slug": "fhwa-nbi",
+ "title": "National Bridge Inventory (NBI)",
+ "publisher": "Federal Highway Administration (FHWA); this copy published by the Bureau of Transportation Statistics (BTS)",
+ "home_url": "https://www.fhwa.dot.gov/bridge/nbi.cfm",
+ "domain": "infrastructure",
+ "edition": "2025 inventory, as of June 20, 2025 (BTS National Transportation Atlas Database copy)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://catalog.data.gov/dataset/national-bridge-inventory-d7f86",
+  "access": "open",
+  "steps": "From the data.gov entry open the BTS 'National Bridge Inventory' layer and download the CSV (about 282 MB, all states, one row per bridge). Do not take 'National Bridge Inventory Element Data', which is a different table about bridge parts. FHWA's own site also offers yearly text files per state; we could not open them.",
+  "breaks": "Every www.fhwa.dot.gov page we asked for returned HTTP 500 to a plain download tool, on two tries for the main download page. www.bts.gov and rosap.ntl.bts.gov returned 403. We did not try to get around this. The copy published by BTS, a sister agency of FHWA, downloaded in full from ArcGIS: ask https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0 and it hands back a temporary link. A rebuilt export may have a different checksum for the same data.",
+  "latest_check": "The layer description states the inventory date ('as of June 20, 2025' when opened on 2026-12-24). Check FHWA's download page in a browser for a newer year; we could not see whether a 2026 inventory is out.",
+  "files": [
+   {
+    "url": "https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0",
+    "saved": "raw/packs/fhwa-nbi/nbi_ntad_2025.csv",
+    "sha256": "5b8995a2a35e81b0eca98bd3d0296f2595b377338ffcc6df103993320d9f03ac",
+    "retrieved": "2026-12-24",
+    "bytes": 282488686
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per highway bridge or culvert longer than about 20 feet",
+  "keys": [
+   "STATE_CODE_001",
+   "STRUCTURE_NUMBER_008"
+  ],
+  "read_as": "UTF-8 with a byte-order mark, one header row. Read every code column as text: state, county, owner, structure number and ratings have leading zeros or the letter N. Condition ratings run 0 (failed) to 9, with N for not applicable. Lengths are in metres and DECK_AREA in square metres. DATE_OF_INSPECT_090 is month and year with the leading zero already lost (424 = April 2024). State plus structure number repeats in two pairs of rows.",
+  "rows": 624193
+ },
+ "answers": [
+  {
+   "question": "How many bridges in my state or county are in poor condition?",
+   "use": "Filter STATE_CODE_001 and COUNTY_CODE_003, then count BRIDGE_CONDITION = 'P'."
+  },
+  {
+   "question": "Who owns the poor bridges here?",
+   "use": "Same filter, grouped by OWNER_022: 01 state highway agency, 02 county, 03 town or township, 04 city."
+  },
+  {
+   "question": "Which bridges are closed or have weight limits?",
+   "use": "OPEN_CLOSED_POSTED_041: K closed, P posted for load, R other restriction."
+  },
+  {
+   "question": "How much traffic uses a bridge?",
+   "use": "ADT_029 with its count year YEAR_ADT_030. Daily vehicles, not people; do not add across bridges as if they were different drivers."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Is this bridge safe to cross, or about to collapse?",
+   "why": "'Poor' is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction.",
+   "instead": "The owner's latest inspection report"
+  },
+  {
+   "question": "How many footbridges, rail bridges or short culverts need repair?",
+   "why": "Every row in this file carries a highway and meets the 20-foot minimum.",
+   "instead": "The local public works, parks or railroad owner"
+  },
+  {
+   "question": "How many bridges got worse in the last year?",
+   "why": "One edition is one snapshot, and most bridges are not inspected every year.",
+   "instead": "Several yearly NBI editions matched on state and structure number, or FHWA's InfoBridge"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Bridges in the national inventory",
+   "probe_key": "rows",
+   "computed": 624193,
+   "published": 624193,
+   "unit": "bridges",
+   "source": "s2",
+   "quote": "624,193 of 624,193 bridges",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "BTS National Bridge Inventory layer description",
+   "url": "https://www.arcgis.com/sharing/rest/content/items/bd1b6ee967134ea68fac351cef461b5e?f=json",
+   "saved": "raw/packs/fhwa-nbi/item.json",
+   "sha256": "7568dd6cb704d1ea339fac552aeec202c4ad7aba36adb51da6791ffc8a37c548",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "FHWA InfoBridge, bridge selection page",
+   "url": "https://infobridge.fhwa.dot.gov/Data",
+   "saved": "raw/packs/fhwa-nbi/ib_data.html",
+   "sha256": "e545d2cb0c500301a589eee15fd7fc3d23287c250634926db5f3a0326ebc00d0",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "FHWA Recording and Coding Guide, 1995 (copy hosted by Indiana DOT)",
+   "url": "https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf",
+   "saved": "raw/packs/fhwa-nbi/coding_guide_1995.pdf",
+   "sha256": "9c3ec3e89e11f23709f95d46ed861880c0ef11e491c9a4991c73bf7a39708361",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "23 CFR 490.409, bridge condition measures",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&section=490.409",
+   "saved": "raw/packs/fhwa-nbi/ecfr490409.xml",
+   "sha256": "92a62bfb0530f0253f062348649d417c64aebf32f1c9b11b34f38a9e057183fe",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "23 CFR 490.411, structurally deficient bridges",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&section=490.411",
+   "saved": "raw/packs/fhwa-nbi/ecfr490411.xml",
+   "sha256": "e7a27859fdc59bf785729e6ea52e3b3343ded51f9dda283483a2583210dc3c62",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "fhwa-nbi-01",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "Culverts have N for deck, superstructure and substructure and are rated only in CULVERT_COND_062. This file has 148,555 of them, almost a quarter of all rows.",
+   "action": "Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.",
+   "consequence": "A 'lowest of deck, superstructure, substructure' rule never flags a culvert as poor.",
+   "source": "s4",
+   "quote": "For culverts, the rating of its NBI Item, 62—Culverts, will determine its classification.",
+   "tested": {
+    "wrong_key": "poor_without_culvert_item",
+    "wrong": 38188,
+    "right_key": "poor_with_culvert_item",
+    "right": 41685,
+    "unit": "bridges",
+    "says": "Use only the three bridge ratings and you get 38,188 poor bridges; adding the culvert rating gives the correct 41,685."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhwa-nbi-02",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "'Structurally deficient' changed meaning in 2018. Before then, a low structural evaluation (item 67) or waterway rating (item 71) was enough.",
+   "action": "For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join 'poor' counts to older 'structurally deficient' counts as one series.",
+   "consequence": "Old code applied to new data overstates the count, and a chart across 2018 can show a drop that no repair caused.",
+   "source": "s5",
+   "quote": "Beginning with calendar year 2018 and thereafter, a bridge will be classified as Structurally Deficient when one of its NBI Items, 58—Deck, 59—Superstructure, 60—Substructure, or 62—Culverts, is 4 or less.",
+   "tested": {
+    "wrong_key": "poor_pre_2018_rule",
+    "wrong": 46433,
+    "right_key": "poor_file_column",
+    "right": 41685,
+    "unit": "bridges",
+    "says": "Apply the pre-2018 rule and you get 46,433 deficient bridges; the current rule gives 41,685."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhwa-nbi-03",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Federal condition measures weigh bridges by deck area, not by count. For the National Highway System the two disagree in one direction, and for all bridges in the other.",
+   "action": "Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.",
+   "consequence": "On the National Highway System a count makes conditions look better than the federal measure does, because the poor bridges there are larger than average.",
+   "source": "s4",
+   "quote": "p = a bridge determined to be in Poor condition per paragraph (b)(3) of this section; Length = corresponding value of NBI Item 49—Structure Length for every applicable bridge; Width = corresponding value of NBI Item 52—Deck Width",
+   "tested": {
+    "wrong_key": "poor_pct_by_count_nhs",
+    "wrong": 2.94,
+    "right_key": "poor_pct_by_deck_area_nhs",
+    "right": 4.04,
+    "unit": "percent of National Highway System bridges rated poor",
+    "says": "Divide poor bridges by all bridges on the National Highway System and you get 2.94%; by deck area, as the federal measure does, it is 4.04%. For all bridges it is 6.68% by count and 4.86% by area."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fhwa-nbi-04",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "STATE_CODE_001 says where the bridge is, not who owns it. OWNER_022 code 01 is the state highway agency.",
+   "action": "Filter on OWNER_022 before holding a state agency responsible.",
+   "consequence": "A state transport department gets blamed for bridges that counties own.",
+   "source": "s3",
+   "quote": "shall be used to represent the type of agency that is the primary owner of the structure",
+   "tested": {
+    "wrong_key": "iowa_poor_all_owners",
+    "wrong": 4423,
+    "right_key": "iowa_poor_state_highway_agency_owned",
+    "right": 26,
+    "unit": "poor bridges in Iowa",
+    "says": "Treat Iowa's poor bridges as the state agency's and you get 4,423; the state highway agency owns 26, and counties own 4,185."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhwa-nbi-05",
+   "family": "parsing-and-types",
+   "issue_type": "corrupted-identifiers",
+   "observation": "Structure numbers are unique only within a state. Different states use the same number for different bridges.",
+   "action": "Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.",
+   "consequence": "Deduplicating on the structure number alone silently deletes real bridges.",
+   "source": "s3",
+   "quote": "The structure number must be unique for each bridge within the State",
+   "tested": {
+    "wrong_key": "distinct_structure_number",
+    "wrong": 569864,
+    "right_key": "distinct_state_and_structure_number",
+    "right": 624191,
+    "unit": "distinct bridges",
+    "says": "Count distinct structure numbers and you get 569,864 bridges; with the state code it is 624,191 (the file has 624,193 rows, including two repeated pairs)."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhwa-nbi-06",
+   "family": "geography-and-joins",
+   "issue_type": "geocoding-and-centroids",
+   "observation": "LAT_016 and LONG_017 are packed degrees, minutes and seconds with no separators: 35271855 means 35 degrees 27 minutes 18.55 seconds. They are not decimal degrees.",
+   "action": "Use LATDD and LONGDD in this copy. In files without them, split the digits before converting, and make longitude negative. Drop the 403 rows with no usable coordinates.",
+   "consequence": "Dividing by a million gives believable points in the wrong place.",
+   "source": "s3",
+   "quote": "35°27'18.55\"",
+   "tested": {
+    "wrong_key": "median_km_off_packed_as_decimal",
+    "wrong": 31.9,
+    "right_key": "median_km_off_packed_unpacked",
+    "right": 0.0,
+    "unit": "km, median distance from the file's own decimal coordinates",
+    "says": "Divide the packed values by a million and the typical bridge lands 31.9 km away; split into degrees, minutes and seconds it lands 0.0 km away."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fhwa-nbi-07",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "The 2025 edition is not a 2025 inspection. Each row carries its last routine inspection date: 24,211 bridges were last inspected in 2025, 313,241 in 2024 and 286,734 in 2023 or earlier. Four rows show a year after 2025 and three have no date.",
+   "action": "Report DATE_OF_INSPECT_090 beside any rating, and describe the edition as 'latest inspection on file as of June 2025'.",
+   "consequence": "A story can credit or blame the wrong year, or miss a repair made since the inspection.",
+   "source": "s3",
+   "quote": "Record the month and year that the last routine inspection of the structure was performed.",
+   "support": "supported"
+  },
+  {
+   "id": "fhwa-nbi-08",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "Poor does not mean closed or restricted. Of 41,685 poor bridges, 2,820 are closed and 19,602 are open with no restriction. Another 767 closed bridges are not rated poor.",
+   "action": "Use OPEN_CLOSED_POSTED_041 for closures and load limits, and BRIDGE_CONDITION for condition. Report them separately.",
+   "consequence": "Calling poor bridges unsafe or closed overstates the immediate danger and misses closed bridges that are not rated poor.",
+   "source": "s3",
+   "quote": "Bridge closed to all traffic",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "FHWA's own text files were not opened, so nothing here is measured on them. The coding guide says NBI can hold extra records for roads passing under a bridge; this BTS copy has none.",
+  "The poor-condition total was not checked against a publisher's printed table, because FHWA and BTS pages refused our tool. Our only independent check is the bridge count.",
+  "InfoBridge shows the same number of bridges but does not say on that page which year it loaded.",
+  "18,048 bridges have packed coordinates more than 1 km from the file's decimal ones. We did not establish which is right.",
+  "Bridges shared by two states can be listed by both; we did not remove or size these.",
+  "BTS's layer details also point to a newer manual, the Specifications for the National Bridge Inventory (SNBI). We did not check whether later editions change columns or codes. The guide quoted here is a 1995 copy; any later corrections by FHWA were not seen."
+ ]
+}

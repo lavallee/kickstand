@@ -1,0 +1,83 @@
+{
+  "slug": "cdc-svi",
+  "headline": "CDC Social Vulnerability Index: US and state files rank the same tract differently",
+  "problem_slug": "cdc-svi-us-file-vs-state-file-ranks",
+  "problem_title": "Why does a census tract have a different SVI score in the US file and the state file?",
+  "direct_answer": "To rank places inside one state, download that state's own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.",
+  "who_uses_it": "Health departments, emergency planners, grant writers and reporters use it to find places where people may need more help in a disaster or disease outbreak.",
+  "top_traps": [
+    {
+      "id": "cdc-svi-02",
+      "title": "US and state files rank the same tract against different places",
+      "what_happens": "Filter the US file to Texas and 2,642 tracts score 0.75 or higher; in the Texas file, the state's own top quarter is 1,708 tracts.",
+      "what_to_do": "For a question about one state, use that state's file. For more than one state, use the US file. Never stack state files to make a national list.",
+      "source_url": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cdc-svi-01",
+      "title": "A rank of -999 means no rank, not low vulnerability",
+      "what_happens": "Filter RPL_THEMES <= 0.25 as is and you get 21,619 least-vulnerable tracts; without the -999 rows it is 20,841.",
+      "what_to_do": "Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.",
+      "source_url": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cdc-svi-03",
+      "title": "A higher rank than in 2020 does not mean conditions got worse",
+      "what_happens": "Count rising poverty ranks from 2020 to 2022 and you get 1,526 counties; only 1,100 had a higher estimated poverty share.",
+      "what_to_do": "Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.",
+      "source_url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cdc-svi-04",
+      "title": "Connecticut drops out when you join the 2022 and 2020 editions",
+      "what_happens": "Join the 2022 and 2020 county files on FIPS and the matched rows hold 327,486,276 people; the full 2022 file holds 331,097,593. The missing 3.6 million are all of Connecticut.",
+      "what_to_do": "Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.",
+      "source_url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "cdc-svi-05",
+      "title": "Averaging tract ranks does not give the county rank",
+      "what_happens": "Average tract ranks by county and 265 counties reach 0.75; in CDC's county file 786 do.",
+      "what_to_do": "Take county ranks from the county file. Never average RPL_ values into a larger area.",
+      "source_url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Which neighborhoods are in my state's most vulnerable quarter?",
+    "naive_agent_mistake": "Filter the US file to Texas and 2,642 tracts score 0.75 or higher; in the Texas file, the state's own top quarter is 1,708 tracts.",
+    "receipt_check": "For a question about one state, use that state's file. For more than one state, use the US file. Never stack state files to make a national list."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: US population (50 states and DC), 2018-2022 survey estimate, summed over tracts is 331,097,593 people.",
+    "Compare your total with the published one: Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together is 520 census tracts.",
+    "For a question about one state, use that state's file. For more than one state, use the US file. Never stack state files to make a national list.",
+    "Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.",
+    "Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.",
+    "Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.",
+    "Take county ranks from the county file. Never average RPL_ values into a larger area."
+  ],
+  "faqs": [
+    {
+      "q": "Has my county become more vulnerable since 2020?",
+      "a": "Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved. Use instead: Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error."
+    },
+    {
+      "q": "How many vulnerable people live here?",
+      "a": "SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics. Use instead: Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors."
+    },
+    {
+      "q": "How likely is this county to have a disaster or heavy losses?",
+      "a": "The file has no hazard or loss data. Use instead: FEMA National Risk Index."
+    }
+  ]
+}

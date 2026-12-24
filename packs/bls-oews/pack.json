@@ -1,0 +1,289 @@
+{
+ "slug": "bls-oews",
+ "title": "Occupational Employment and Wage Statistics (OEWS)",
+ "publisher": "U.S. Bureau of Labor Statistics with state workforce agencies",
+ "home_url": "https://www.bls.gov/oes/",
+ "domain": "Jobs and wages",
+ "edition": "BLS May 2025 estimates (25 series), California state file 2009-2026, New York state file for first quarter 2026",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/OEUM003108000000029114103",
+  "access": "bot-blocked",
+  "steps": "The start page is one working example: mean hourly pay for nurses in the Los Angeles metro area, which opens in a browser. BLS figures for one occupation and area, by script: POST {\"seriesid\":[\"OEUM003108000000029114103\"]} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. The ID is OEU + area type (N nation, S state, M metro) + 7-digit area + 6-digit industry (000000 for all) + 6-digit occupation + 2-digit measure (01 jobs, 03 mean hourly, 04 mean annual, 08 median hourly, 13 median annual). For every occupation in a state, use the state's file: California at https://data.ca.gov/dataset/oews, New York at https://data.ny.gov/resource/gkgz-nw24.csv?$limit=100000. State files are not the BLS edition. New York says it moves wages forward to a later date, and California appears to do the same. In a browser, a person can look for the all-areas download on the BLS OEWS tables page, which we could not open.",
+  "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov, including the bulk zip address we tried (oesm25ma.zip). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. flag.dol.gov also returned 403. New York's old download address (rows.csv) returned 410 Gone; the /resource/ address worked. The API and data.ca.gov worked.",
+  "latest_check": "BLS estimates are for May and come out about a year later. The API returned 2025 only. California labels its edition by Year and Quarter (2026, 1st Qtr); that edition appears to be the BLS May 2025 estimates with updated wages, not May 2026, because the job counts we compared are identical.",
+  "files": [
+   {
+    "url": "https://publish.data.ca.gov/dataset/6411456b-594b-4b73-af57-ce8dd401f2e2/resource/aef4c53a-7e17-418c-acc1-d189e39b6caa/download/oews-2009-2026_original.csv",
+    "saved": "raw/packs/bls-oews/ca-oews.csv",
+    "sha256": "58d7d062f38594498b7c1258ec35d4a7e0cc4f62caf554904381c44616c6e262",
+    "bytes": 111711223,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "saved": "raw/packs/bls-oews/api-oews.json",
+    "sha256": "e107c93418f27bf047ffda787f2643a5f43def5fb20016f40b5a3aea139bf206",
+    "bytes": 7327,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://data.ny.gov/resource/gkgz-nw24.csv?$limit=100000",
+    "saved": "raw/packs/bls-oews/ny-oews.csv",
+    "sha256": "c0cb102a087c151510dcded5e40dd55ca57617e321a0804e86dcba4d777284b4",
+    "bytes": 866015,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "California file: one row per area, year, occupation and wage type (hourly or annual)",
+  "keys": [
+   "Area Name",
+   "Year",
+   "Standard Occupational Classification",
+   "Wage Type"
+  ],
+  "read_as": "CSV with one header row. Read the occupation code as text: the all-occupations code is 0 in earlier years and 000000 in 2026. Trim occupation titles, and lower-case Wage Type because its spelling changes. Unpublished wages are 0 through 2017 and blank from 2018.",
+  "rows": 580790
+ },
+ "answers": [
+  {
+   "question": "What does a nurse, teacher or cook earn in my metro area?",
+   "use": "BLS API, measure 08 (median hourly) or 13 (median annual) for the metro area. In the California file: one Year, one Area Name, one Wage Type, and the 50th Percentile (Median) Wage column."
+  },
+  {
+   "question": "How does local pay compare with the national figure?",
+   "use": "BLS API for both, same measure and same year. Do not put a state-file wage beside a BLS national wage."
+  },
+  {
+   "question": "How many people work in an occupation here?",
+   "use": "BLS API measure 01, or Number of Employed in the state file. This is an estimate of wage and salary jobs and leaves out the self-employed."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How much have nurses' wages risen over five years?",
+   "why": "Each edition pools three years of survey responses, and publishers say not to use it as a time series.",
+   "instead": "BLS Employment Cost Index for wage growth; Quarterly Census of Employment and Wages for local pay by industry"
+  },
+  {
+   "question": "What do gig workers or self-employed contractors earn?",
+   "why": "The survey covers employees only.",
+   "instead": "American Community Survey, class of worker; Census Nonemployer Statistics"
+  },
+  {
+   "question": "What does a named employer pay?",
+   "why": "Only area and occupation estimates are published.",
+   "instead": "Public payroll records for government employers"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Mean hourly wage, registered nurses, United States, May 2025",
+   "probe_key": "rn_us_mean_hourly",
+   "computed": 48.76,
+   "published": 48.76,
+   "unit": "dollars per hour",
+   "source": "s3",
+   "quote": "from the May 2025 BLS OEWS ( http://www.bls.gov/​oes/​tables.htm ) which was $48.76 in 2025",
+   "difference": ""
+  },
+  {
+   "what": "All jobs, California (2026 state file against BLS May 2025)",
+   "probe_key": "ca_2026_total_row",
+   "computed": 18213700,
+   "published": 18213700,
+   "unit": "jobs",
+   "source": "s4",
+   "quote": "\"value\":\"18213700\"",
+   "difference": "California republishes estimates from the same survey, so this confirms the row and edition, not the estimate itself."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "New York State Department of Labor, OEWS Technical Notes",
+   "url": "https://data.ny.gov/api/views/gkgz-nw24/files/6aac0f06-0bd5-4da5-9413-634586fd61d2?download=true&filename=NYSDOL_OEWS_Overview.pdf",
+   "saved": "raw/packs/bls-oews/ny-overview.pdf",
+   "sha256": "0fe2725758f7caca773247b3995999f9c35f47e58277c9f592a9f6a80f09515e",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "California Open Data description of the OEWS file",
+   "url": "https://data.ca.gov/api/3/action/package_show?id=oews",
+   "saved": "raw/packs/bls-oews/ca-oews-package.json",
+   "sha256": "f955e385d3feed7d49f981fe21336c5a8416e6d3bb03b18109a941edfb2179aa",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "CMS final rule, End-Stage Renal Disease payment system for 2027 (Federal Register)",
+   "url": "https://www.federalregister.gov/documents/full_text/html/2026/10/30/2026-22194.html",
+   "saved": "raw/packs/bls-oews/fr-esrd-2027.html",
+   "sha256": "1ed5472a03e5f70a8d16a5f288634c7cf67b9933e17257b0d09d734f57b22c99",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "BLS API response, 25 OEWS series",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "saved": "raw/packs/bls-oews/api-oews.json",
+   "sha256": "e107c93418f27bf047ffda787f2643a5f43def5fb20016f40b5a3aea139bf206",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "New York Open Data description of the OEWS file",
+   "url": "https://data.ny.gov/api/views/gkgz-nw24.json",
+   "saved": "raw/packs/bls-oews/ny-oews-metadata.json",
+   "sha256": "164dae18c4f32547dec31f01b0b7bf80864d5034cc7dfba22b93f0da3d920286",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "BLS access-denied page",
+   "url": "https://www.bls.gov/oes/tables.htm",
+   "saved": "raw/packs/bls-oews/bls-403.html",
+   "sha256": "36877bec823aff595877166f934d7e1223781015412cf455625f98395f6acf31",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "bls-oews-01",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "State files can carry later wages than BLS. New York says it updates its wages to the first quarter of 2026. California's file labeled first quarter 2026 has the same count of registered nurses as BLS May 2025 (338,940) but a mean of $74.27 an hour against $72.25. We infer that California also moves wages forward; we found no California document that says so.",
+   "action": "Take both sides of a comparison from BLS, or both from the same state file. Name the edition and the date the wages refer to.",
+   "consequence": "The local figure looks better paid than it is beside a national number from an earlier date.",
+   "source": "s1",
+   "quote": "Employment Cost Index (ECI) to further update the wage data to the first quarter of 2026",
+   "tested": {
+    "wrong_key": "rn_ca_premium_mixed_pct",
+    "wrong": 52.3,
+    "right_key": "rn_ca_premium_bls_pct",
+    "right": 48.2,
+    "unit": "percent by which California nurses' mean hourly wage exceeds the U.S. mean ($48.76)",
+    "says": "Put California's own 2026 file beside the BLS national wage and nurses earn 52.3% more; with BLS May 2025 for both it is 48.2%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-oews-02",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "Through 2017 the California file writes 0 where a wage was not published. This happens for jobs with no hourly wage, such as teachers, and for very high pay: chief executives in 2017 have a mean of $106.38 but a median of 0, and no statewide 90th percentile that year is above $80. From 2018 such cells are blank.",
+   "action": "Turn 0 into missing before any sort, average or filter on wages.",
+   "consequence": "Teachers and chief executives show up among the lowest-paid workers.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "ca_2017_median_under_10_with_zeros",
+    "wrong": 78,
+    "right_key": "ca_2017_median_under_10",
+    "right": 1,
+    "unit": "occupations in California with a median under $10 an hour, 2017",
+    "says": "Filter for medians under $10 and you get 78 occupations; without the zeros there is 1."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-oews-03",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The California file stacks the all-occupations total, group subtotals and single occupations, and repeats each one for hourly and annual pay.",
+   "action": "Keep one Wage Type. For a total, use the all-occupations row (code 000000 in 2026) instead of adding rows.",
+   "consequence": "Every worker is counted about six times.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "ca_2026_sum_every_row",
+    "wrong": 109154120,
+    "right_key": "ca_2026_total_row",
+    "right": 18213700,
+    "unit": "jobs, California, 2026 file",
+    "says": "Add up Number of Employed for California and you get 109,154,120 jobs; the total row says 18,213,700."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-oews-04",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "Occupation codes change between editions. In California's 2021 file, software developers and quality assurance testers are one occupation (15-1256); in 2022 they are two (15-1252 and 15-1253).",
+   "action": "Before comparing editions, check that the code and title are the same, and add split occupations back together. Even then, treat the change as rough.",
+   "consequence": "A change of definition reads as job losses.",
+   "source": "s2",
+   "quote": "Estimates are a snapshot in time and should not be used as a time series.",
+   "tested": {
+    "wrong_key": "dev_change_naive_pct",
+    "wrong": -8.6,
+    "right_key": "dev_change_like_for_like_pct",
+    "right": 5.0,
+    "unit": "percent change in California jobs, 2021 to 2022 files",
+    "says": "Compare the software developer rows and jobs fell 8.6%; with testers added back they rose 5.0%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-oews-05",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "BLS publishes Los Angeles as a metro area that includes Orange County. California splits it in two. The two California divisions add up exactly to the BLS metro area (6,271,560 jobs).",
+   "action": "Check the area name before calling a figure \"Los Angeles County\". For the county alone, use California's Los Angeles-Long Beach-Glendale division.",
+   "consequence": "A metro figure used as a county figure adds Orange County's workers.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "rn_la_metro_bls",
+    "wrong": 109360,
+    "right_key": "rn_la_division",
+    "right": 84370,
+    "unit": "registered nurse jobs",
+    "says": "Use the BLS Los Angeles metro figure for the county and you get 109,360 nurses; the county division has 84,370."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-oews-06",
+   "family": "source-and-scope",
+   "issue_type": "access-and-api-quirks",
+   "observation": "The BLS API holds only the newest OEWS year. Our request returned 2025 and a \"no data\" message for each earlier year.",
+   "action": "Save a copy each year. For older BLS editions, a person has to download the yearly files from bls.gov in a browser.",
+   "consequence": "A script written to pull a history gets one year and no error status.",
+   "source": "s4",
+   "quote": "No Data Available for Series OEUN000000000000000000001 Year: 2024",
+   "support": "supported"
+  },
+  {
+   "id": "bls-oews-07",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "One edition pools six survey rounds spread over three years, so editions a year apart share most of their responses.",
+   "action": "Do not report a one-year change as wage growth. For any trend, compare editions at least three years apart and check that definitions match.",
+   "consequence": "Recent shifts in pay are blurred, and a small year-to-year change may mean nothing.",
+   "source": "s1",
+   "quote": "Estimates are based on responses from six semiannual panels collected over a 3-year period.",
+   "support": "supported"
+  },
+  {
+   "id": "bls-oews-08",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "New York's file has entry and experienced wages, which BLS does not validate. Its documents disagree on the second one: the technical notes say the top third of earners, the dataset page says the top two thirds. The numbers fit two thirds: one third of entry plus two thirds of experienced equals the mean, within $1, in 6,745 of 6,958 complete rows.",
+   "action": "Describe experienced wage as the average of the top two thirds. Do not call either figure pay by years of experience.",
+   "consequence": "Readers would be told that a typical wage is what only top earners get.",
+   "source": "s5",
+   "quote": "Experienced wage - Average of the top two thirds of wages in an occupation.",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "We did not open the BLS all-areas zip, so its suppression symbols (and its marker for wages above the top published value) were not checked.",
+  "The API does not say why a value is missing. Our reading of California's zeros comes from the pattern in the file, not from a California document.",
+  "That California also updates wages to the first quarter is our inference: job counts for nurses match BLS May 2025 exactly while the wage is higher. New York states this outright.",
+  "Relative standard errors were not used to test any comparison."
+ ]
+}

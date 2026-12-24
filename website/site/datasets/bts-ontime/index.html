@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic (Bureau of Transportation Statistics (U.S. DOT)). Initial lead: Marketing vs. operating regional carriers split flight counts depending on which table is queried, and On-Time Performance excludes smaller ">
+<title>Airline on-time data: two similar tables credit flights to different airlines · Kickstand</title>
+<meta name="description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
 <link rel="canonical" href="https://kickstand.fyi/datasets/bts-ontime/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/bts-ontime.md">
-<meta property="og:title" content="BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic (Bureau of Transportation Statistics (U.S. DOT)). Initial lead: Marketing vs. operating regional carriers split flight counts depending on which table is queried, and On-Time Performance excludes smaller ">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Airline on-time data: two similar tables credit flights to different airlines · Kickstand">
+<meta property="og:description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
 <meta property="og:url" content="https://kickstand.fyi/datasets/bts-ontime/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Airline on-time data: two similar tables credit flights to different airlines · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Airline on-time data: two similar tables credit flights to different airlines · Kickstand">
+<meta name="twitter:description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "BTS Airline On-Time Performance & T-100 Air Carrier Traffic",
-  "description": "Marketing vs. operating regional carriers split flight counts depending on which table is queried, and On-Time Performance excludes smaller carriers below the 0.5% domestic passenger revenue threshold.",
+  "name": "Airline On-Time Performance",
+  "description": "For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.",
   "url": "https://kickstand.fyi/datasets/bts-ontime/",
-  "sameAs": "https://www.transtats.bts.gov/ONTIME/",
+  "sameAs": "https://www.transtats.bts.gov/Tables.asp?QO_VQ=EFD&QO_anzr=Nv4yv0r%FDb0-gvzr%FDcr4s14zn0pr%FDQn6n&QO_fu146_anzr=b0-gvzr",
   "creator": {
     "@type": "Organization",
-    "name": "Bureau of Transportation Statistics (U.S. DOT)"
-  }
+    "name": "Bureau of Transportation Statistics (BTS), US Department of Transportation"
+  },
+  "keywords": [
+    "aviation",
+    "bts-ontime",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do international flights or foreign airlines perform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only domestic flights by the large US airlines are collected. Use instead: The foreign aviation authority or airport concerned"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many passengers were delayed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rows are flights. There are no seat or passenger counts. Use instead: BTS T-100 segment data for monthly passengers by route and airline"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How has the number of US flights changed since 1987?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The set of airlines that report changes from year to year. Use instead: BTS T-100 segment data"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Airline On-Time Performance",
+      "item": "https://kickstand.fyi/datasets/bts-ontime/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Transport, Transit &amp; Safety · Bureau of Transportation Statistics (U.S. DOT)</p>
-    <h1>BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Airport-pair route and reporting carrier</span>
-      <span><strong>Cadence:</strong> Monthly (roughly 2-month lag)</span>
-      <span><strong>Official source:</strong> <a href="https://www.transtats.bts.gov/ONTIME/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">aviation · Bureau of Transportation Statistics (BTS), US Department of Transportation · 7 cited notes, 5 tried on the real file</p>
+    <h1>Airline on-time data: two similar tables credit flights to different airlines</h1>
+    <p class="v2-lead">Travel reporters, airport staff and analysts comparing airline delays and cancellations.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bts-ontime&amp;body=Dataset%3A+bts-ontime%0AOfficial+publisher+URL%3A+https://www.transtats.bts.gov/ONTIME/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/bts-ontime-reporting-vs-marketing-carrier/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.transtats.bts.gov/Tables.asp?QO_VQ=EFD&amp;QO_anzr=Nv4yv0r%FDb0-gvzr%FDcr4s14zn0pr%FDQn6n&amp;QO_fu146_anzr=b0-gvzr">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../bts-ontime.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Each month is one zip. Reporting-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_&lt;year&gt;_&lt;month&gt;.zip, month without a leading zero. It lists flights by the airline that flew them, for the larger airlines only. Marketing-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_&lt;year&gt;_&lt;month&gt;.zip. It lists flights by the brand that sold them and includes more regional partners. Pick one; do not add them together, because the same flights are in both.</p>
+    <p><strong>What went wrong when we tried:</strong> The direct zip addresses worked. Asking for a month not yet released returns HTTP 404 with a 108 KB web page, which a script will save under the .zip name. www.bts.gov and www.transportation.gov, which hold the press releases and the Air Travel Consumer Report, returned 403 to a plain download tool.</p>
+    <p><strong>Is it the latest?</strong> Open https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp: the heading names the newest month (October 2026 on 2026-12-24). The files carry no preliminary flag; we did not check whether past months are revised.</p>
+    <p><strong>Tested edition:</strong> October 2026, reporting-carrier and marketing-carrier files. One row per scheduled domestic flight, including cancelled and diverted ones. The row count given is the reporting-carrier table. The file we opened has 623,037 rows.</p>
+    <p><strong>Reading it:</strong> CSV inside the zip, one header row, ending in a comma that creates an empty last column. Clock times are local hhmm; read them as text to keep leading zeros. Delay fields are blank, not zero, for cancelled and diverted flights. In the marketing file the header &#x27;Operating_Airline &#x27; ends in a space.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip">https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 31,951,907 bytes, sha256 7f876bd9087b…</span></li><li><a href="https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_10.zip">https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_10.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 37,396,439 bytes, sha256 d517456a856e…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which major airlines and hub airports had the highest cancellation and tarmac-delay rates during holiday travel peaks?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Scheduled flights by reporting airlines, October 2026</td><td class="v2-ledger__num">623,037</td><td class="v2-ledger__num"><a href="https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&amp;N44_Qry=E&amp;5ry_Pn44vr4=DDD&amp;5ry_Nv42146=DDD&amp;heY_fryrp6lrn4=FDFJ&amp;heY_fryrp6Z106u=ED">623,037</a></td><td>flights</td><td>Match</td></tr><tr><td>Percent of flights on time, reporting airlines, October 2026</td><td class="v2-ledger__num">79.46</td><td class="v2-ledger__num"><a href="https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&amp;N44_Qry=E&amp;5ry_Pn44vr4=DDD&amp;5ry_Nv42146=DDD&amp;heY_fryrp6lrn4=FDFJ&amp;heY_fryrp6Z106u=ED">79.46</a></td><td>percent</td><td>Match</td></tr><tr><td>Percent of flights on time, marketing airlines, October 2026</td><td class="v2-ledger__num">79.8</td><td class="v2-ledger__num"><a href="https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp">79.8</a></td><td>percent</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What share of flights arrived on time last month?</strong> Count ArrDel15 = 0 and divide by all rows. On time means less than 15 minutes late.</li><li><strong>Which airline cancels the most?</strong> Sum Cancelled divided by rows, by Marketing_Airline_Network in the marketing table (the brand on the ticket) or by Reporting_Airline in the reporting table (who flew it).</li><li><strong>How bad are delays at my airport?</strong> Filter OriginAirportID for departures (DepDelay, DepDel15) or DestAirportID for arrivals (ArrDelay, ArrDel15).</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Which airline had the most flights, delays or cancellations last month?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Filter AA in the reporting table and you get 91,166 flights; American sold 184,717, counting its regional partners.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How much domestic seat capacity have regional airports lost since 2019 in T-100 segment data?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>Which airline is most reliable on the direct flight from my home airport to Chicago?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="bts-ontime-01">
+  <div class="v2-inline-meta"><strong>bts-ontime-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>One table counts who flew, the other who sold the ticket</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Filter AA in the reporting table and you get 91,166 flights; American sold 184,717, counting its regional partners.</div>
+    <div><strong>What to do:</strong> Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&amp;QO_fu146_anzr=b0-gvzr">https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&amp;QO_fu146_anzr=b0-gvzr</a></div>
+</article><article class="v2-trap" id="bts-ontime-02">
+  <div class="v2-inline-meta"><strong>bts-ontime-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The reporting table leaves out six regional airlines</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count rows in the reporting table and you get 623,037 flights; the marketing table has 686,950.</div>
+    <div><strong>What to do:</strong> Use the marketing table for domestic totals, and call even that &#x27;flights by reporting airlines and their partners&#x27;, not all US flights.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp">https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp</a></div>
+</article><article class="v2-trap" id="bts-ontime-03">
+  <div class="v2-inline-meta"><strong>bts-ontime-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Cancelled flights count against the on-time rate</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Average ArrDel15 with blanks dropped and you get 79.99% on time; the published way gives 79.46%.</div>
+    <div><strong>What to do:</strong> Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&amp;N44_Qry=E&amp;5ry_Pn44vr4=DDD&amp;5ry_Nv42146=DDD&amp;heY_fryrp6lrn4=FDFJ&amp;heY_fryrp6Z106u=ED">https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&amp;N44_Qry=E&amp;5ry_Pn44vr4=DDD&amp;5ry_Nv42146=DDD&amp;heY_fryrp6lrn4=FDFJ&amp;heY_fryrp6Z106u=ED</a></div>
+</article><article class="v2-trap" id="bts-ontime-04">
+  <div class="v2-inline-meta"><strong>bts-ontime-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Two delay columns give very different averages</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Average ArrDelayMinutes and flights look 14.36 minutes late on average; against the schedule, with early arrivals counted, it is 4.63.</div>
+    <div><strong>What to do:</strong> Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr">https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr</a></div>
+</article><article class="v2-trap" id="bts-ontime-05">
+  <div class="v2-inline-meta"><strong>bts-ontime-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Diverted flights have a blank arrival delay</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count ArrDelay of 180 or more and you get 6,998 flights; including diverted flights that arrived, it is 7,542.</div>
+    <div><strong>What to do:</strong> For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr">https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Scheduled flights by reporting airlines, October 2026 is 623,037 flights.</li><li>Compare your total with the published one: Percent of flights on time, reporting airlines, October 2026 is 79.46 percent.</li><li>Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.</li><li>Use the marketing table for domestic totals, and call even that &#x27;flights by reporting airlines and their partners&#x27;, not all US flights.</li><li>Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.</li><li>Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.</li><li>For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 7 cited notes for bts-ontime</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>bts-ontime-01</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>BTS publishes two tables under nearly the same name. The reporting table credits a flight to the airline that flew it; the marketing table credits it to the brand that sold it.</td><td>Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.</td><td><a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&amp;QO_fu146_anzr=b0-gvzr">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bts-ontime-02</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The reporting table leaves out some regional airlines. Six that appear in the marketing table (codes 9E, C5, G7, PT, QX and YV) are absent, with 63,889 flights in October 2026.</td><td>Use the marketing table for domestic totals, and call even that &#x27;flights by reporting airlines and their partners&#x27;, not all US flights.</td><td><a href="https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bts-ontime-03</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>ArrDel15 is blank for cancelled and diverted flights. BTS keeps those flights in the denominator, so they count against the on-time rate.</td><td>Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.</td><td><a href="https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&amp;N44_Qry=E&amp;5ry_Pn44vr4=DDD&amp;5ry_Nv42146=DDD&amp;heY_fryrp6lrn4=FDFJ&amp;heY_fryrp6Z106u=ED">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bts-ontime-04</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>There are two arrival delay columns. ArrDelay is negative for early flights; ArrDelayMinutes sets early flights to 0. In October 2026, 394,723 of 623,037 flights arrived early.</td><td>Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.</td><td><a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bts-ontime-05</code></td><td><strong>Missing context / confounders</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>ArrDelay is blank for every diverted flight, even one that later reached its destination. That delay is in DivArrDelay. In October 2026, 951 of 1,178 diverted flights got there, 276.9 minutes late on average.</td><td>For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.</td><td><a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&amp;QO_fu146_anzr=b0-gvzr">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bts-ontime-06</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The number of airlines that report changes. BTS lists 12 in 2017 and 18 in 2018, and its January to October flight count rises from 4,756,254 to 6,026,122 between those years.</td><td>Compare the same airlines across years, or use rates and say the set of airlines changed.</td><td><a href="https://www.transtats.bts.gov/HomeDrillChart.asp">publisher</a> (2026-12-24)</td></tr><tr><td><code>bts-ontime-07</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>A month that is not out yet returns a web page, not a zip. On 2026-12-24 November 2026 gave HTTP 404 and an error page of about 108 KB.</td><td>Check the HTTP status, or that the file opens as a zip, before counting a month as downloaded.</td><td><a href="https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_11.zip">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How do international flights or foreign airlines perform?</h3><p>Only domestic flights by the large US airlines are collected. Use instead: The foreign aviation authority or airport concerned</p></div><div class="v2-faq__item"><h3>How many passengers were delayed?</h3><p>Rows are flights. There are no seat or passenger counts. Use instead: BTS T-100 segment data for monthly passengers by route and airline</p></div><div class="v2-faq__item"><h3>How has the number of US flights changed since 1987?</h3><p>The set of airlines that report changes from year to year. Use instead: BTS T-100 segment data</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only October 2026 was opened, a month with few cancellations. Column names in older files were not checked.</li><li>The rule deciding which airlines must report was not confirmed: the pages describing it refused our tool.</li><li>The Air Travel Consumer Report could not be opened, so our figures are checked against BTS web tables only.</li><li>Whether BTS revises months after release was not checked.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/bts-ontime">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Marketing vs. operating regional carriers split flight counts depending on which table is queried, and On-Time Performance excludes smaller carriers below the 0.5% domestic passenger revenue threshold.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>bts-ontime</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with BTS Airline On-Time Performance &amp; T-100 Air Carrier Traffic? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bts-ontime&amp;body=Dataset%3A+bts-ontime%0AOfficial+publisher+URL%3A+https://www.transtats.bts.gov/ONTIME/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for bts-ontime →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt bts-ontime
-python3 scripts/workflow.py promote bts-ontime notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Airline On-Time Performance</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bts-ontime&amp;body=Dataset%3A+bts-ontime%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote bts-ontime notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote bts-ontime notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: BTS Airline On-Time Performance & T-100 Air Carrier Traffic (`bts-ontime`)\nPublisher: Bureau of Transportation Statistics (U.S. DOT)\nOfficial URL: https://www.transtats.bts.gov/ONTIME/\nInitial lead to verify: Marketing vs. operating regional carriers split flight counts depending on which table is queried, and On-Time Performance excludes smaller carriers below the 0.5% domestic passenger revenue threshold.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote bts-ontime notes.json";
+  var txt = "Kickstand (2026). \"Airline On-Time Performance: 7 cited public-data notes.\" https://kickstand.fyi/datasets/bts-ontime/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for bts-ontime ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

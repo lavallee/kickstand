@@ -1,0 +1,37 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Violations in the file, and health-based violations",
+   "yours": "5,417,898 and 566,840",
+   "pack": "5,417,898; health-based count added by this review"
+  },
+  {
+   "what": "Systems with a health-based violation in 2023 by six definitions",
+   "yours": "overlap 7,589; began in 2023 5,249; overlap without Archived 6,800; overlap reported by March 2024 6,447; community only 3,650; contaminant limits only 2,518",
+   "pack": "7,589 (EPA prints 6,045)"
+  },
+  {
+   "what": "Active systems; active community systems with a county; with two or more",
+   "yours": "143,024; 48,485; 174",
+   "pack": "143,024; 48,485; 174"
+  },
+  {
+   "what": "Massachusetts community population with sellers removed",
+   "yours": "3,186,635",
+   "pack": "advice to remove sellers was untested"
+  }
+ ],
+ "changes": [
+  "Note 03: no longer presents 7,589 as the correct figure. The test now counts violations in the file (5,417,898 against 566,840), and the note quotes EPA's own 40,982 and 6,045.",
+  "Note 01: test moved from our 2023 window to the whole file, so it does not depend on the unreconciled method.",
+  "Note 06: removed advice to take out wholesalers. It overshoots badly, leaving 3.2 million people in a state of 7.2 million.",
+  "First answer now says the method finds systems but is not an official count.",
+  "Health-based check figure says to use EPA's number and lists what was tried. Added EPA's dashboard help page, which the author had not found."
+ ],
+ "open": [
+  "The 26 percent gap on health-based systems is not explained. Do not publish 7,589 as a finding.",
+  "The size of late reporting is an inference from first-reported dates, which may be reset when a state resubmits data."
+ ]
+}

@@ -110,7 +110,7 @@ EVAL_SCORECARDS = {
         ],
         "gains_and_losses": "+11 gains for Arm B, 2 losses (map-hole/plain and map-hole/named), 7 failed in both arms.",
         "caveat": "Open development suite (not yet private rotated held-out set); Arm B had Kickstand's offline digest placed in workspace (measures corpus + receipt steering, not cold-start lookup retrieval).",
-        "takeaway": "On a frontier model, Kickstand raised plain-language defensible answers from 50% to 75% (+25 pp) — closing the plain-language gap — and named-source from 75% to 88% (+13 pp), with zero control false alarms and negligible latency overhead on clean controls.",
+        "takeaway": "On gpt-6.1-sol, with its notes placed in the workspace, Kickstand raised defensible answers from 12 to 18 of 24 plain-language prompts and from 18 to 21 of 24 named-source prompts, with no false alarms on controls. Two newer models tested later showed no measurable accuracy gain on the same cases.",
     },
     "w13_receipt_v2": {
         "title": "Show-your-work summary evaluation — Blinded flaw detection",
@@ -374,6 +374,73 @@ def before_after_hero_html(demos: list[dict], widget_id: str = "hero-ba-demo") -
     return html_block, script
 
 
+def num(v) -> str:
+    return f"{v:,}" if isinstance(v, (int, float)) else str(v)
+
+
+def agreement(c: dict) -> str:
+    """How far the file's figure is from the published one; over half a percent is not a usable check."""
+    gap = abs(c["computed"] - c["published"]) / abs(c["published"])
+    return "Match" if gap == 0 else "Within 0.5%" if gap <= 0.005 else "Does not match"
+
+
+def pack_html(p: dict) -> tuple[str, str]:
+    """(sections shown before the caveats, section shown after them) for a dataset we downloaded and tested."""
+    r, sh = p["route"], p["shape"]
+    files = "".join(
+        f'<li><a href="{esc(f["url"])}">{esc(f["url"])}</a> <span class="v2-inline-meta">fetched {esc(f["retrieved"])}, {f["bytes"]:,} bytes, sha256 {esc(f["sha256"][:12])}…</span></li>'
+        for f in r["files"]
+    )
+    figs = "".join(
+        f'<tr><td>{esc(c["what"])}{("<br><span class=v2-inline-meta>" + esc(c["difference"]) + "</span>") if c.get("difference") else ""}</td>'
+        f'<td class="v2-ledger__num">{num(c["computed"])}</td><td class="v2-ledger__num"><a href="{esc(c["published_url"])}">{num(c["published"])}</a></td><td>{esc(c["unit"])}</td><td>{agreement(c)}</td></tr>'
+        for c in p["check_figures"]
+    )
+    check = f"""<section class="v2-section">
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody>{figs}</tbody></table></div>
+  </section>""" if figs else ""
+    uses = "".join(f'<li><strong>{esc(a["question"])}</strong> {esc(a["use"])}</li>' for a in p["answers"])
+    before = f"""<section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>{esc(r['steps'])}</p>
+    <p><strong>What went wrong when we tried:</strong> {esc(r['breaks'])}</p>
+    <p><strong>Is it the latest?</strong> {esc(r['latest_check'])}</p>
+    <p><strong>Tested edition:</strong> {esc(p['edition'])}. {esc(sh['grain'])} The file we opened has {num(sh['rows'])} rows.</p>
+    <p><strong>Reading it:</strong> {esc(sh['read_as'])}</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;">{files}</ul></details>
+  </section>
+
+  {check}
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;">{uses}</ul>
+  </section>"""
+    after = f"""<section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;">{"".join(f"<li>{esc(u)}</li>" for u in p["unknowns"])}</ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/{esc(p['slug'])}">the script and its output</a>.</p>
+  </section>"""
+    return before, after
+
+
+def pack_md(p: dict) -> list[str]:
+    r, sh = p["route"], p["shape"]
+    out = ["## Get the right file", "", r["steps"], "", f"- **What went wrong when we tried:** {r['breaks']}", f"- **Is it the latest?** {r['latest_check']}",
+           f"- **Tested edition:** {p['edition']}", f"- **One row is:** {sh['grain']} ({num(sh['rows'])} rows in the file we opened)", f"- **Reading it:** {sh['read_as']}"]
+    out += [f"- **File:** {f['url']} (fetched {f['retrieved']}, sha256 {f['sha256']})" for f in r["files"]] + [""]
+    if p["check_figures"]:
+        out += ["## Check your total", ""] + [
+            f"- {c['what']}: {num(c['computed'])} {c['unit']} from the file; {num(c['published'])} published at {c['published_url']}. {agreement(c)}." + (f" {c['difference']}" if c.get("difference") else "")
+            for c in p["check_figures"]] + [""]
+    out += ["## Questions it can answer", ""] + [f"- {a['question']} {a['use']}" for a in p["answers"]] + [""]
+    out += ["## What it cannot answer", ""] + [f"- {n['question']} {n['why']} Use instead: {n['instead']}" for n in p["not_for"]] + [""]
+    return out + ["## What we did not check", ""] + [f"- {u}" for u in p["unknowns"]] + [""]
+
+
 def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     corpus = json.loads((artifact_dir / "corpus-data.json").read_text(encoding="utf-8"))
     studies: list[dict] = []
@@ -393,6 +460,9 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
     total_datasets = len(corpus)
     total_items = sum(d["count"] for d in corpus)
+    tested_total = sum(1 for d in corpus for it in d["items"] if it.get("reproduced") == "yes")
+    packs_path = artifact_dir / "packs-data.json"
+    packs = {p["slug"]: p for p in json.loads(packs_path.read_text(encoding="utf-8"))} if packs_path.is_file() else {}
     roadmap_path = artifact_dir / "roadmap-data.json"
     roadmap_all = json.loads(roadmap_path.read_text(encoding="utf-8")) if roadmap_path.is_file() else []
     live_slugs = {cs["_dataset"]["slug"] for cs in studies}
@@ -527,7 +597,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
       <div class="v2-section__head">
         <div>
           <h2>{total_datasets} US &amp; global public dataset guides</h2>
-          <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every caveat links back to an official publisher page, codebook, or release note. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
+          <p style="margin:0.35rem 0 0;color:var(--muted);font-size:0.92rem;">Every note links to its source: a publisher page or codebook, the code that handles the problem, or a check we ran. {tested_total} of {total_items} were also tried on the real file, and each guide says which. Also available as <a href="llms.txt">llms.txt</a> and <a href="index.json">index.json</a>.</p>
         </div>
         <a class="v2-link-quiet" href="contribute/#caveat">Add a dataset or caveat →</a>
       </div>
@@ -630,7 +700,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
         <div class="v2-orient-col">
           <div class="v2-orient-role">2 minutes · no code</div>
           <h3>Share a dataset caveat</h3>
-          <p>Send one publisher URL, what goes wrong, and what to do instead—we turn it into a verified note in the shared library.</p>
+          <p>Send one publisher URL, what goes wrong, and what to do instead—we turn it into a cited note in the shared library.</p>
           <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a caveat →</a></p>
         </div>
         <div class="v2-orient-col">
@@ -662,7 +732,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             "@type": "WebSite",
             "name": "Kickstand",
             "url": f"{SITE_URL}/",
-            "description": "Collective intelligence for civic data: verified dataset guides, checkable Editor's Receipts, and open civic-data evals for people and AI agents.",
+            "description": "Collective intelligence for civic data: cited dataset guides, checkable Editor's Receipts, and open civic-data evals for people and AI agents.",
         },
         {
             "@context": "https://schema.org",
@@ -698,7 +768,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
     (site_dir / "index.html").write_text(
         page_shell(
             title="Kickstand · Collective intelligence for civic data",
-            description=f"Verified guides for {total_datasets} major US and global public datasets ({total_items} cited caveats), plain show-your-work checks, and open benchmarks for people, cloud AI, and local AI.",
+            description=f"Cited guides for {total_datasets} major US and global public datasets ({total_items} cited caveats), plain show-your-work checks, and open benchmarks for people, cloud AI, and local AI.",
             canonical_path="/",
             prefix="",
             current="home",
@@ -746,9 +816,11 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             all_rows.append(
                 f"<tr><td><code>{esc(it['id'])}</code></td><td><strong>{esc(itype_label)}</strong><br><span class=\"v2-inline-meta\">{esc(fam_label)}</span></td>"
                 f"<td>{esc(it['observation'])}</td><td>{esc(it['action'])}</td>"
-                f"<td><a href=\"{esc(it['source_url'])}\">{esc(it['evidence_kind'] or 'source')}</a> ({esc(it['retrieved'])})</td></tr>"
+                f"<td><a href=\"{esc(it['source_url'])}\">{esc(it['evidence_kind'] or 'source')}</a> ({esc(it['retrieved'])}){'<br><strong>Tried on the real file</strong>' if it.get('reproduced') == 'yes' else ''}</td></tr>"
             )
 
+        tested_n = sum(1 for it in d["items"] if it.get("reproduced") == "yes")
+        pack_before, pack_after = pack_html(packs[slug]) if slug in packs else ("", "")
         ws = cs["worked_scenario"]
         checklist_li = "".join(f"<li>{esc(c)}</li>" for c in cs["agent_checklist"])
         faq_html = "".join(
@@ -758,7 +830,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 
         ds_body = f"""<header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} cited notes</p>
+    <p class="v2-eyebrow">{esc(d['domain'])} · {esc(d['publisher'])} · {d['count']} cited notes{f", {tested_n} tried on the real file" if tested_n else ""}</p>
     <h1>{esc(cs['headline'])}</h1>
     <p class="v2-lead">{esc(cs['who_uses_it'])}</p>
     <div class="v2-direct-answer">
@@ -775,18 +847,20 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
 </header>
 
 <main class="v2-wrap">
+  {pack_before}
+
   <section class="v2-section">
     <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“{esc(ws['question'])}”</p>
     <div class="v2-compare">
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--bad);"><strong>Without these caveats</strong></div>
-        <h3>What a bare AI tool gets wrong</h3>
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>{"The easy mistake" if slug in packs else "Without these caveats"}</strong></div>
+        <h3>{"What goes wrong" if slug in packs else "What a bare AI tool gets wrong"}</h3>
         <p>{esc(ws['naive_agent_mistake'])}</p>
       </div>
       <div class="v2-compare__col">
-        <div class="v2-inline-meta" style="color:var(--ok);"><strong>With a show-your-work check</strong></div>
-        <h3>What catches it before you publish</h3>
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>{"The fix" if slug in packs else "With a show-your-work check"}</strong></div>
+        <h3>{"What to do" if slug in packs else "What catches it before you publish"}</h3>
         <p>{esc(ws['receipt_check'])}</p>
       </div>
     </div>
@@ -812,9 +886,11 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
   </section>
 
   <section class="v2-section">
-    <h2>Common questions</h2>
+    <h2>{"What it cannot answer" if slug in packs else "Common questions"}</h2>
     <div class="v2-faq">{faq_html}</div>
   </section>
+
+  {pack_after}
 
   <section class="v2-section">
     <div class="v2-direct-answer">
@@ -857,7 +933,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
                 ],
             },
         ]
-        cite_str = f'Kickstand (2026). "{d["title"]}: {d["count"]} verified public-data caveats." {SITE_URL}/datasets/{slug}/ (CC BY 4.0)'
+        cite_str = f'Kickstand (2026). "{d["title"]}: {d["count"]} cited public-data notes." {SITE_URL}/datasets/{slug}/ (CC BY 4.0)'
         cite_js = f"""<script>
 (function(){{
   var btn = document.getElementById('copy-dataset-citation');
@@ -897,20 +973,21 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
             f"- **Dataset:** {d['title']} (`{slug}`)",
             f"- **Publisher:** {d['publisher']} ({d['home_url']})",
             f"- **Domain:** {d['domain']}",
-            f"- **Verified public items:** {d['count']}",
+            f"- **Cited notes:** {d['count']}" + (f" ({tested_n} tried on the real file)" if tested_n else ""),
             f"- **Canonical URL:** {SITE_URL}/datasets/{slug}/",
             "",
             "## Direct answer",
             "",
             cs["direct_answer"],
             "",
+            *(pack_md(packs[slug]) if slug in packs else []),
             "## Worked scenario",
             "",
             f"- **Question:** {ws['question']}",
-            f"- **Naive agent mistake:** {ws['naive_agent_mistake']}",
-            f"- **Editor's Receipt check:** {ws['receipt_check']}",
+            f"- **{'Easy mistake' if slug in packs else 'Naive agent mistake'}:** {ws['naive_agent_mistake']}",
+            f"- **{'What to do' if slug in packs else 'Editor'+chr(39)+'s Receipt check'}:** {ws['receipt_check']}",
             "",
-            "## Top verified traps",
+            "## Top caveats",
             "",
         ]
         for t in cs["top_traps"]:
@@ -1161,14 +1238,14 @@ License: Guides & data CC BY 4.0 · Code MIT.
     (ds_root / "index.html").write_text(
         page_shell(
             title=f"Public Civic Dataset Map ({total_map} Datasets) · Kickstand",
-            description=f"{total_datasets} live verified public-data guides ({total_items} cited notes) plus {len(planned_datasets)} planned US civic datasets across 15 domains ready for community caveats and spare-credit AI harvests.",
+            description=f"{total_datasets} live public-data guides ({total_items} cited notes) plus {len(planned_datasets)} planned US civic datasets across 15 domains ready for community caveats and spare-credit AI harvests.",
             canonical_path="/datasets/",
             prefix="../",
             current="datasets",
             body=f"""<header class="v2-hero"><div class="v2-wrap">
   <p class="v2-eyebrow">{total_datasets} live guides ({total_items} cited notes) · {len(planned_datasets)} planned US datasets · CC BY 4.0</p>
   <h1>Public civic dataset map</h1>
-  <p class="v2-lead">Browse all <strong>{total_map} datasets</strong> in Kickstand’s pipeline—{total_datasets} live verified guides plus {len(planned_datasets)} planned US datasets across 15 domains. Every planned page includes civic questions, an initial caveat lead, and a 1-click prompt for contributors with spare AI credits.</p>
+  <p class="v2-lead">Browse all <strong>{total_map} datasets</strong> in Kickstand’s pipeline—{total_datasets} live guides plus {len(planned_datasets)} planned US datasets across 15 domains. Every planned page includes civic questions, an initial caveat lead, and a 1-click prompt for contributors with spare AI credits.</p>
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../contribute/#spare-credits">Contribute with spare AI credits</a>
     <a class="v2-link-quiet" href="../format.html">v1 Taxonomy (7 families, 25 types)</a>
@@ -1436,17 +1513,18 @@ License: Guides & data CC BY 4.0 · Code MIT.
       <h2>Open Civic Eval Suite (<code>civic-suite-v0</code>)</h2>
       <span class="v2-inline-meta">{len(suite_cases)} cases · 16 public sources · {len(suite_types)} v1 issue types · 4 clean controls</span>
     </div>
-    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> Kickstand consistently lifts accuracy (+8 pp to +25 pp) and structured show-your-work summaries (to 83%) across both OpenAI and Google frontier families.</p>
+    <p style="margin:0 0 0.85rem;color:var(--muted);"><strong>Multi-frontier A/B on <code>civic-suite-v0</code> (24 plain-English cases across 3 frontier models):</strong> one older model answered more questions defensibly with Kickstand’s notes in hand. The two newer models show no measurable accuracy gain. These cases are open, cover datasets we already had notes for, and were written by the same project.</p>
     <div class="v2-table-wrap" style="margin-bottom:0.85rem;">
       <table class="v2-table">
-        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>Lift</th><th>Show-your-work (A → B)</th></tr></thead>
+        <thead><tr><th>Model &amp; Scoring</th><th>Arm A · Bare AI (Plain)</th><th>Arm B · Kickstand (Plain)</th><th>What it shows</th></tr></thead>
         <tbody>
-          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td><strong>+25 pp</strong></td><td>—</td></tr>
-          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 / 24 (75%)</td><td><strong>20 / 24 (83%)</strong></td><td><strong>+8 pp</strong></td><td>17% → <strong>83%</strong></td></tr>
-          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td><strong>23 / 24 (96%)</strong></td><td><strong>+8 pp</strong></td><td>46% → <strong>83%</strong></td></tr>
+          <tr><td><strong><code>gpt-6.1-sol</code></strong> <span class="v2-inline-meta">(dual arm-blinded reviewers; 0/8 control alarms)</span></td><td>12 / 24 (50%)</td><td><strong>18 / 24 (75%)</strong></td><td>Six more questions. Over all 48 paired prompts: 11 gained, 2 lost.</td></tr>
+          <tr><td><strong><code>gemini-4-neon</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>18 of 18 answered (6 gave no answer)</td><td>20 of 20 answered (4 gave no answer)</td><td>No accuracy difference. We first published this as 75% → 83%; that gap was runs that returned nothing, mostly at the 180-second limit.</td></tr>
+          <tr><td><strong><code>gpt-6.3-astra</code></strong> <span class="v2-inline-meta">(automated rubric, 180s cap)</span></td><td>21 / 24 (88%)</td><td>23 / 24 (96%)</td><td>Two questions apart, which is within chance.</td></tr>
         </tbody>
       </table>
     </div>
+    <p style="margin:0 0 1rem;color:var(--muted);"><strong>Not shown as a gain:</strong> answers with Kickstand cite sources and show their work far more often, but those prompts asked for exactly that and the comparison prompts did not. Five other tests we ran found no accuracy gain, mostly because the models already got those small, tidy questions right without help.</p>
     <p class="v2-inline-meta" style="margin:0 0 1.25rem;">Blind reviewer agreement: 89/96 (93%) defensible, 16/16 control alarms. {EVAL_SCORECARDS['w14_frontier_codex']['gains_and_losses']} Scope caveat: {EVAL_SCORECARDS['w14_frontier_codex']['caveat']}</p>
     <p style="margin:0 0 1rem;color:var(--muted);">48 paired prompts (plain-language + named-source) including 4 clean controls. Stdlib-only runner, zero credentials required to validate or dry-run. <a href="civic-suite-v0.json">Download all 24 cases (JSON)</a> · <a href="CONTRIBUTING.md">Contributing guide</a> · <a href="https://github.com/lavallee/kickstand/tree/site/collective-intelligence-v2/evals/civic-suite-v0">Browse code on GitHub</a>.</p>
     <div class="v2-table-wrap">
@@ -1498,7 +1576,7 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
       <div class="v2-compare__col">
         <h3>Plain Markdown digest (zero dependencies)</h3>
         <pre class="v2-code">curl -fsSL {SITE_URL}/llms-full.txt -o KICKSTAND.md</pre>
-        <p>Contains all {total_datasets} verified civic dataset case studies ({total_items} public items) in one readable file. Drop it into any project workspace or agent context.</p>
+        <p>Contains all {total_datasets} dataset guides ({total_items} cited notes) in one readable file. Drop it into any project workspace or agent context.</p>
       </div>
       <div class="v2-compare__col">
         <h3>Local MCP server (Claude Code, Codex, Cursor)</h3>
@@ -1655,7 +1733,7 @@ python3 evals/civic-suite-v0/runner.py --help</code>
     (how_dir / "index.html").write_text(
         page_shell(
             title="How Kickstand Works · Collective Intelligence for Civic Data",
-            description="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
+            description="How Kickstand pools cited public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
             canonical_path="/how-it-works/",
             prefix="../",
             current="how",
@@ -1952,7 +2030,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
     llms_lines = [
         "# Kickstand — Collective intelligence for civic data",
         "",
-        "> Verified public-data guides, plain-language problem fixes, checkable Editor's Receipts, and open civic-data evals for people and AI agents. Offline-first; zero private project data leaves your machine.",
+        "> Cited public-data guides, plain-language problem fixes, checkable Editor's Receipts, and open civic-data evals for people and AI agents. Offline-first; zero private project data leaves your machine.",
         "",
         "## Core pages",
         f"- [Home]({SITE_URL}/)",
@@ -1964,7 +2042,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
         f"- [Open Evals & Scorecards]({SITE_URL}/evals/) ([JSON]({SITE_URL}/evals/scorecards.json), [24 open cases JSON]({SITE_URL}/evals/civic-suite-v0.json))",
         f"- [Machine-readable Catalog (JSON)]({SITE_URL}/index.json)",
         "",
-        f"## Civic Dataset Case Studies ({total_datasets} datasets, {total_items} verified items)",
+        f"## Civic Dataset Case Studies ({total_datasets} datasets, {total_items} cited notes)",
     ]
     for cs in studies:
         d = cs["_dataset"]
@@ -1980,7 +2058,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
 
     full_parts = [
         "# Kickstand — Full Public Digest (llms-full.txt)",
-        f"Generated from {total_datasets} verified civic datasets ({total_items} public items).",
+        f"Generated from {total_datasets} civic datasets ({total_items} cited notes).",
         "",
     ]
     for cs in studies:

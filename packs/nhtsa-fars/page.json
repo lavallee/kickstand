@@ -1,0 +1,20 @@
+{
+ "headline": "Traffic deaths (FARS): use the filled-in alcohol values, not test results alone",
+ "problem_title": "Why a FARS count of drunk-driving deaths is lower than the NHTSA figure",
+ "problem_slug": "nhtsa-fars-drunk-driving-deaths-too-low",
+ "direct_answer": "Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA's method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.",
+ "who_uses_it": "Reporters, safety advocates and transport planners studying deadly crashes.",
+ "question": "How many people were killed in drunk-driving crashes?",
+ "lead_note": "nhtsa-fars-02",
+ "titles": {
+  "nhtsa-fars-01": "Joining crashes to vehicles repeats the death count",
+  "nhtsa-fars-02": "Test results alone miss about 4 in 10 drunk-driving deaths",
+  "nhtsa-fars-03": "The alcohol limit is 8 in one file and 80 in another",
+  "nhtsa-fars-04": "The newest year is preliminary and has more blanks",
+  "nhtsa-fars-05": "Speeding deaths include people outside the speeding vehicle",
+  "nhtsa-fars-06": "PEDS is not pedestrian deaths",
+  "nhtsa-fars-07": "Case numbers restart every year",
+  "nhtsa-fars-08": "Unknown ages are stored as 998 and 999",
+  "nhtsa-fars-09": "Only public-road deaths within 30 days are counted"
+ }
+}

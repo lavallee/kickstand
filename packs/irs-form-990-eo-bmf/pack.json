@@ -1,0 +1,306 @@
+{
+ "slug": "irs-form-990-eo-bmf",
+ "retrieved": "2026-12-24",
+ "title": "IRS Exempt Organizations Business Master File extract (EO BMF)",
+ "publisher": "Internal Revenue Service",
+ "home_url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+ "domain": "nonprofits",
+ "edition": "Posted December 8, 2026",
+ "route": {
+  "start_page": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+  "access": "open",
+  "steps": "Download the four region files, eo1.csv to eo4.csv, and stack them; together they are the whole list. Or take one state file such as eo_ny.csv. Do not stack region and state files together: they hold the same organizations. This is the list of organizations, not the Form 990 returns, which are a separate download.",
+  "breaks": "Nothing was blocked; all four region files downloaded with a plain tool name. The server sent no file size for the state files, so we could not compare state and region files without downloading all of them.",
+  "latest_check": "The page prints \"Updated data posting date\". The file is replaced each month and old versions are not listed there, so keep your own copy.",
+  "files": [
+   {
+    "url": "https://www.irs.gov/pub/irs-soi/eo1.csv",
+    "saved": "raw/packs/irs-form-990-eo-bmf/eo1.csv",
+    "sha256": "940690f5a66f4620e835ba71be0f4fc2c56ad19f549d6b4e22c1767cfe526162",
+    "bytes": 49306430,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.irs.gov/pub/irs-soi/eo2.csv",
+    "saved": "raw/packs/irs-form-990-eo-bmf/eo2.csv",
+    "sha256": "d97e07b3c8ffb152b21a0e496a84865b4751c4e82c26b3fb80394b13a087d62e",
+    "bytes": 127588127,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.irs.gov/pub/irs-soi/eo3.csv",
+    "saved": "raw/packs/irs-form-990-eo-bmf/eo3.csv",
+    "sha256": "04968a21fd88623ced3150fd3c438c36beb8b5b3d35b5936c2404bd22395df15",
+    "bytes": 167509257,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.irs.gov/pub/irs-soi/eo4.csv",
+    "saved": "raw/packs/irs-form-990-eo-bmf/eo4.csv",
+    "sha256": "3da1655ccc347cdaa8b81b773a474d7588aeec573df680f9d7409a2bfcdfa007",
+    "bytes": 894682,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per tax-exempt organization (EIN). No EIN repeats across the four region files.",
+  "keys": [
+   "EIN"
+  ],
+  "rows": 1990059,
+  "read_as": "Read every column as text. EIN, ZIP, GROUP, SUBSECTION, FOUNDATION and FILING_REQ_CD have leading zeros. One header row per file. TAX_PERIOD and RULING are YYYYMM. Blank money means no amount on file; zero has a different meaning (see notes)."
+ },
+ "answers": [
+  {
+   "question": "How many 501(c)(3) organizations are there in my state?",
+   "use": "Filter SUBSECTION = 03 and STATE. Say it counts organizations by filing address, and that it includes local chapters under a group ruling (AFFILIATION = 9)."
+  },
+  {
+   "question": "Is this organization on the IRS list of exempt organizations, and as what type?",
+   "use": "Look up the nine-digit EIN as text; read SUBSECTION, FOUNDATION and DEDUCTIBILITY."
+  },
+  {
+   "question": "Which are the largest private foundations?",
+   "use": "PF_FILING_REQ_CD = 1, sort by ASSET_AMT. Do not use REVENUE_AMT, which is blank for almost all of them."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How much did a charity spend, or pay its executives?",
+   "why": "The file has only assets, income and revenue from the latest return.",
+   "instead": "IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page"
+  },
+  {
+   "question": "Which nonprofits lost their exemption?",
+   "why": "Revoked organizations are removed from the file.",
+   "instead": "IRS automatic revocation of exemption list, same bulk data page"
+  },
+  {
+   "question": "How many churches are there?",
+   "why": "Churches do not have to apply, and those that have not are absent.",
+   "instead": "U.S. Religion Census, which counts congregations by county for the religious groups that take part"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Records in the file, December 2026 posting",
+   "probe_key": "rows",
+   "published": 1980059,
+   "unit": "organizations",
+   "source": "s1",
+   "quote": "Record Count: 1,980,059",
+   "difference": "The four region files hold exactly 10,000 more records than the page states, and no EIN repeats. We could not explain the difference.",
+   "computed": 1990059
+  },
+  {
+   "what": "501(c)(3) organizations",
+   "probe_key": "c3_rows",
+   "published": 1596231,
+   "unit": "organizations",
+   "source": "s3",
+   "quote": "753 4,051 1,596,231",
+   "difference": "The published figure is for fiscal year 2025 (ended September 30, 2025). The file was posted more than 14 months later and is 4.3% higher. We did not test the cause.",
+   "computed": 1664429
+  },
+  {
+   "what": "501(c)(4) social welfare organizations",
+   "probe_key": "c4_rows",
+   "published": 69617,
+   "unit": "organizations",
+   "source": "s3",
+   "quote": "(4) Social welfare organizations 69,617",
+   "difference": "1.5% lower than the fiscal year 2025 count. The dates differ by more than 14 months; we did not test the cause.",
+   "computed": 68571
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "EO BMF download page",
+   "url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
+   "saved": "raw/packs/irs-form-990-eo-bmf/eo-bmf-page.html",
+   "sha256": "91c2115fb43a14b26dc05abbbe68fd089bd3dee43d998afc58f227d1ff94a6c9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "EO BMF information sheet (January 2026)",
+   "url": "https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf",
+   "saved": "raw/packs/irs-form-990-eo-bmf/eo-info.pdf",
+   "sha256": "1ebe7a2752b81d3a2f14a0c452a2e5c4d728b42f5226ae374b3f10d3350eeae4",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "IRS Data Book, 2025 (Publication 55-B), table 2-6: tax-exempt organizations",
+   "url": "https://www.irs.gov/pub/irs-pdf/p55b.pdf",
+   "saved": "raw/packs/irs-form-990-eo-bmf/p55b.pdf",
+   "sha256": "c5d69d23ce948231af68f4d99f8820b00c9864f7adf9a288929465b04b710181",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Tax Exempt Organization Search: bulk data downloads",
+   "url": "https://www.irs.gov/charities-non-profits/tax-exempt-organization-search-bulk-data-downloads",
+   "saved": "raw/packs/irs-form-990-eo-bmf/teos-bulk.html",
+   "sha256": "73f83cdb14932c5e69287443951c5a43dc866c07ff5af0a388865a8a3536969e",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "unknowns": [
+  "State files were not downloaded, so we did not check that they add up to the region files.",
+  "FILING_REQ_CD says which return an organization must file, not which one it actually filed.",
+  "A few SUBSECTION codes in the file (00, 82, 91) are not in the information sheet's code table.",
+  "We did not check any amounts against the Form 990 returns themselves."
+ ],
+ "notes": [
+  {
+   "id": "irs-form-990-eo-bmf-01",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "A zero in REVENUE_AMT usually does not show that a charity took in nothing. Of 653,765 charities showing zero, 643,203 are small groups whose filing requirement is the Form 990-N postcard. Another 559,380 are blank, most with no tax period on file.",
+   "action": "Treat zero as \"small, amount not given\" when FILING_REQ_CD is 02, and blank as \"not known\". For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.",
+   "consequence": "Hundreds of thousands of small charities get reported as having no revenue, and the median charity appears to earn nothing.",
+   "source": "s2",
+   "quote": "990 - Required to file Form 990-N - Income less than $50,000 per year",
+   "tested": {
+    "wrong_key": "c3_revenue_zero",
+    "wrong": 653765,
+    "right_key": "c3_revenue_zero_full_filers",
+    "right": 1218,
+    "unit": "501(c)(3) organizations with zero revenue",
+    "says": "Count REVENUE_AMT = 0 and you get 653,765 charities; only 1,218 of them are required to file Form 990 or 990-EZ, the returns this column is taken from."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-02",
+   "family": "source-and-scope",
+   "issue_type": "omitted-variables",
+   "observation": "REVENUE_AMT comes from Forms 990 and 990-EZ only. Private foundations file Form 990-PF, so it is blank for nearly all of them, including the Gates and Ford foundations.",
+   "action": "Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.",
+   "consequence": "Any ranking or filter on revenue silently drops the country's largest foundations.",
+   "source": "s2",
+   "quote": "Amount from Form 990, Part I, Line 12, Col. (Current year) or Part I, Line 9, of Form 990EZ.",
+   "tested": {
+    "wrong_key": "pf_with_revenue",
+    "wrong": 425,
+    "right_key": "pf_with_assets",
+    "right": 120978,
+    "unit": "private foundations with an amount on file, zeros included",
+    "says": "Keep rows with a revenue amount and 425 private foundations remain, about half of them showing zero; 120,978 have an asset amount on file."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-03",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "The file covers every kind of exempt organization: unions, business leagues, social clubs and veterans' posts as well as charities.",
+   "action": "Filter SUBSECTION = 03 before writing \"charities\". The code is text with a leading zero.",
+   "consequence": "The number of charities is overstated by about a fifth.",
+   "source": "s2",
+   "quote": "Subsection Codes are the codes shown under section 501(c) of the Internal Revenue Code of 1986",
+   "tested": {
+    "wrong_key": "rows",
+    "wrong": 1990059,
+    "right_key": "c3_rows",
+    "right": 1664429,
+    "unit": "organizations",
+    "says": "Count all rows as charities and you get 1,990,059; 501(c)(3) organizations number 1,664,429."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-04",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "Local chapters and congregations covered by a parent's group ruling each have their own row, with AFFILIATION = 9.",
+   "action": "Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.",
+   "consequence": "About one in seven 501(c)(3) rows is a local unit of a larger body, so counts of separate charities are too high.",
+   "source": "s2",
+   "quote": "This code is used if the organization is a subordinate in a group ruling.",
+   "tested": {
+    "wrong_key": "c3_rows",
+    "wrong": 1664429,
+    "right_key": "c3_not_subordinates",
+    "right": 1426945,
+    "unit": "501(c)(3) organizations",
+    "says": "Count every 501(c)(3) row and you get 1,664,429; leaving out subordinates of group rulings gives 1,426,945."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-05",
+   "family": "geography-and-joins",
+   "issue_type": "entity-resolution",
+   "observation": "The NTEE subject code is blank for 575,656 organizations, including more than half of those the IRS classes as churches.",
+   "action": "To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.",
+   "consequence": "Subject counts from NTEE miss a large part of the sector, churches especially.",
+   "source": "s2",
+   "quote": "Church 170(b)(1)(A)(i)",
+   "tested": {
+    "wrong_key": "c3_church_ntee_x",
+    "wrong": 128937,
+    "right_key": "c3_foundation_code_church",
+    "right": 294188,
+    "unit": "501(c)(3) organizations the IRS classes as churches",
+    "says": "Of the 294,188 organizations with FOUNDATION = 10 (church), a search for NTEE codes starting with X finds only 128,937."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-06",
+   "family": "parsing-and-types",
+   "issue_type": "corrupted-identifiers",
+   "observation": "59,128 EINs start with zero. Spreadsheets and default CSV readers turn them into shorter numbers.",
+   "action": "Read EIN as text, or pad it back to nine digits, before joining to Form 990 data or a grants list.",
+   "consequence": "Those organizations silently fail to match. About two thirds have addresses in New England or New York.",
+   "source": "s2",
+   "quote": "Employer Identification Number (EIN) is a nine-digit number assigned by the IRS",
+   "tested": {
+    "wrong_key": "eins_matching_after_numeric_import",
+    "wrong": 1930931,
+    "right_key": "distinct_eins",
+    "right": 1990059,
+    "unit": "EINs that still match a nine-digit text EIN",
+    "says": "Import EIN as a number and 1,930,931 still match; as text all 1,990,059 do."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-07",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "Amounts come from each organization's latest return, whatever year that was. Tax periods ending in 2025 hold $3.61 trillion of the $3.75 trillion in 501(c)(3) revenue; the rest is from 2026 or from 2024 and earlier. For 59,945 charities the latest period is before 2024.",
+   "action": "Do not call the column total one year's revenue. State the range of TAX_PERIOD, and use the IRS Statistics of Income tables for a one-year total. Keeping only 2025 periods is not a fix, because it drops organizations whose latest return is for another year.",
+   "consequence": "A total of the column is not revenue for any single year.",
+   "source": "s2",
+   "quote": "This is the tax period of the latest return filed (YYYYMM).",
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-08",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "STATE is the filing address, often a headquarters. Kaiser Foundation Health Plan of Georgia is listed in California.",
+   "action": "Say \"based in\", not \"operating in\". For where the work happens, look at the Form 990 itself.",
+   "consequence": "State totals credit national and regional organizations to the state where their paperwork goes.",
+   "source": "s1",
+   "quote": "which may or may not represent the state(s) in which an organization has operations",
+   "support": "partial"
+  },
+  {
+   "id": "irs-form-990-eo-bmf-09",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Being absent from the file does not mean an organization is not exempt. Churches and some others need not apply, and those that have not are left out.",
+   "action": "Do not call a church or very small group unregistered or illegal because it is missing. Check the revocation list separately.",
+   "consequence": "Legitimate congregations could be reported as not tax-exempt.",
+   "source": "s2",
+   "quote": "Churches and other organizations that are not required under the Code to file an application and that have not filed an application for recognition of exemption.",
+   "support": "supported"
+  }
+ ]
+}

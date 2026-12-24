@@ -1,0 +1,83 @@
+{
+  "slug": "bts-ontime",
+  "headline": "Airline on-time data: two similar tables credit flights to different airlines",
+  "problem_slug": "bts-ontime-reporting-vs-marketing-carrier",
+  "problem_title": "Why BTS on-time data shows half as many American Airlines flights as expected",
+  "direct_answer": "For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.",
+  "who_uses_it": "Travel reporters, airport staff and analysts comparing airline delays and cancellations.",
+  "top_traps": [
+    {
+      "id": "bts-ontime-01",
+      "title": "One table counts who flew, the other who sold the ticket",
+      "what_happens": "Filter AA in the reporting table and you get 91,166 flights; American sold 184,717, counting its regional partners.",
+      "what_to_do": "Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.",
+      "source_url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&QO_fu146_anzr=b0-gvzr",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bts-ontime-02",
+      "title": "The reporting table leaves out six regional airlines",
+      "what_happens": "Count rows in the reporting table and you get 623,037 flights; the marketing table has 686,950.",
+      "what_to_do": "Use the marketing table for domestic totals, and call even that 'flights by reporting airlines and their partners', not all US flights.",
+      "source_url": "https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bts-ontime-03",
+      "title": "Cancelled flights count against the on-time rate",
+      "what_happens": "Average ArrDel15 with blanks dropped and you get 79.99% on time; the published way gives 79.46%.",
+      "what_to_do": "Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.",
+      "source_url": "https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&N44_Qry=E&5ry_Pn44vr4=DDD&5ry_Nv42146=DDD&heY_fryrp6lrn4=FDFJ&heY_fryrp6Z106u=ED",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bts-ontime-04",
+      "title": "Two delay columns give very different averages",
+      "what_happens": "Average ArrDelayMinutes and flights look 14.36 minutes late on average; against the schedule, with early arrivals counted, it is 4.63.",
+      "what_to_do": "Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.",
+      "source_url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bts-ontime-05",
+      "title": "Diverted flights have a blank arrival delay",
+      "what_happens": "Count ArrDelay of 180 or more and you get 6,998 flights; including diverted flights that arrived, it is 7,542.",
+      "what_to_do": "For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.",
+      "source_url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Which airline had the most flights, delays or cancellations last month?",
+    "naive_agent_mistake": "Filter AA in the reporting table and you get 91,166 flights; American sold 184,717, counting its regional partners.",
+    "receipt_check": "Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Scheduled flights by reporting airlines, October 2026 is 623,037 flights.",
+    "Compare your total with the published one: Percent of flights on time, reporting airlines, October 2026 is 79.46 percent.",
+    "Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.",
+    "Use the marketing table for domestic totals, and call even that 'flights by reporting airlines and their partners', not all US flights.",
+    "Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.",
+    "Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.",
+    "For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1."
+  ],
+  "faqs": [
+    {
+      "q": "How do international flights or foreign airlines perform?",
+      "a": "Only domestic flights by the large US airlines are collected. Use instead: The foreign aviation authority or airport concerned"
+    },
+    {
+      "q": "How many passengers were delayed?",
+      "a": "Rows are flights. There are no seat or passenger counts. Use instead: BTS T-100 segment data for monthly passengers by route and airline"
+    },
+    {
+      "q": "How has the number of US flights changed since 1987?",
+      "a": "The set of airlines that report changes from year to year. Use instead: BTS T-100 segment data"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "California nurses against US mean, state file / BLS, percent",
+   "yours": "52.3 / 48.2",
+   "pack": "52.3 / 48.2"
+  },
+  {
+   "what": "Occupations with a 2017 median under $10, zeros removed",
+   "yours": 1,
+   "pack": 1
+  },
+  {
+   "what": "Software developer jobs 2021 to 2022, alone / with testers, percent",
+   "yours": "-8.6 / 5.0",
+   "pack": "-8.6 / 5.0"
+  }
+ ],
+ "changes": [
+  "Note 01, route steps and latest_check: that California moves wages forward is now stated as our inference. The files we have from California do not say it.",
+  "Note 02: the $80 ceiling was measured on statewide rows only; said so.",
+  "Check figure 2: said that it is the same survey republished, not independent confirmation.",
+  "Start page changed: the bare API address returns HTTP 415 when opened."
+ ],
+ "open": [
+  "Ask or find a California document on wage updating before stating it as fact.",
+  "The BLS all-areas file could not be opened, so its suppression symbols are untested."
+ ]
+}

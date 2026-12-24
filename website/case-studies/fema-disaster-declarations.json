@@ -1,0 +1,83 @@
+{
+  "slug": "fema-disaster-declarations",
+  "headline": "FEMA disaster declarations: 1,369 rows for 2024, but only 100 major disasters",
+  "problem_slug": "fema-disaster-declarations-rows-are-not-disasters",
+  "problem_title": "Why does the FEMA disaster file show so many disasters in one year?",
+  "direct_answer": "Download the full version 2 CSV, filter declarationType to DR for major disasters, and count distinct disasterNumber. Each row is one declaration in one county or other area, so counting rows gives 1,369 major disasters for 2024 when there were 100. To find disasters that opened help for individuals, check both ihProgramDeclared and iaProgramDeclared: the second is never set after January 2008.",
+  "who_uses_it": "Reporters, local governments and researchers use it to see which places had federally declared disasters and which kinds of aid were opened.",
+  "top_traps": [
+    {
+      "id": "fema-disaster-declarations-01",
+      "title": "Each row is one area, not one disaster",
+      "what_happens": "Count rows and 2024 had 1,369 major disasters; count distinct disaster numbers and it had 100.",
+      "what_to_do": "Count distinct disasterNumber. Count rows only when the question is about county designations.",
+      "source_url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets.csv",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fema-disaster-declarations-02",
+      "title": "The Individual Assistance flag stops in January 2008",
+      "what_happens": "Filter on iaProgramDeclared and 0 major disasters in fiscal 2015-2024 offered individual help; checking both flags gives 260, of which 58 were for COVID-19.",
+      "what_to_do": "Treat a disaster as opened for individual help when either flag is 1.",
+      "source_url": "https://www.fema.gov/api/open/v1/OpenFemaDataSetFields.csv?$filter=openFemaDataSet%20eq%20%27DisasterDeclarationsSummaries%27",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fema-disaster-declarations-03",
+      "title": "The plain API address returns only 1,000 rows",
+      "what_happens": "Call the API address once and you get 1,000 rows; the full file has 70,707.",
+      "what_to_do": "Download the CSV. If you must use the API, ask for $count=true, page with $skip and $top, and compare your rows with the count.",
+      "source_url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "fema-disaster-declarations-04",
+      "title": "COVID-19 declarations make up most of the 2020 count",
+      "what_happens": "Count every 2020 declaration and there are 237; without COVID-19 there are 72.",
+      "what_to_do": "Show 2020 with and without incidentType='Biological', and say which one you use.",
+      "source_url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "fema-disaster-declarations-05",
+      "title": "Emergencies and fires are mixed in with major disasters",
+      "what_happens": "Count every declaration and 2024 had 182 \"disasters\"; 100 were major disasters.",
+      "what_to_do": "Filter declarationType='DR' for \"disasters\", or name all the types you include.",
+      "source_url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets.csv",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many major disasters were declared last year, and was my county in any of them?",
+    "naive_agent_mistake": "Count rows and 2024 had 1,369 major disasters; count distinct disaster numbers and it had 100.",
+    "receipt_check": "Count distinct disasterNumber. Count rows only when the question is about county designations."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: COVID-19 major disaster declarations as of March 25, 2021 is 58 declarations.",
+    "Compare your total with the published one: Major disaster declarations per fiscal year, average for 2015-2024 is 63 declarations per year.",
+    "Count distinct disasterNumber. Count rows only when the question is about county designations.",
+    "Treat a disaster as opened for individual help when either flag is 1.",
+    "Download the CSV. If you must use the API, ask for $count=true, page with $skip and $top, and compare your rows with the count.",
+    "Show 2020 with and without incidentType='Biological', and say which one you use.",
+    "Filter declarationType='DR' for \"disasters\", or name all the types you include."
+  ],
+  "faqs": [
+    {
+      "q": "How much money did my county get after a disaster?",
+      "a": "This file says what was declared and which programs were opened. It has no dollar amounts. Use instead: OpenFEMA Public Assistance and Individual Assistance datasets"
+    },
+    {
+      "q": "Which requests for a disaster declaration were turned down?",
+      "a": "Only approved declarations are listed. Use instead: OpenFEMA DeclarationDenials"
+    },
+    {
+      "q": "How many wildfires were there?",
+      "a": "It lists only fires for which federal help was approved, and FEMA calls the fire records partial. Use instead: National Interagency Fire Center statistics"
+    }
+  ]
+}

@@ -7,10 +7,19 @@
 <meta name="description" content="In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summin">
 <link rel="canonical" href="https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="Why U.S. Census HS import totals get inflated, misclassified, or silently truncated · Kickstand">
 <meta property="og:description" content="In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summin">
 <meta property="og:url" content="https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why U.S. Census HS import totals get inflated, misclassified, or silently truncated · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why U.S. Census HS import totals get inflated, misclassified, or silently truncated · Kickstand">
+<meta name="twitter:description" content="In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR is a cumulative year-to-date value rather than an isolated monthly figure. Summin">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -71,6 +80,32 @@
   ]
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "US Census International Trade Imports (HS)",
+      "item": "https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
@@ -92,6 +127,7 @@
     </div>
     <div class="v2-actions">
       <a class="v2-btn v2-btn--primary" href="../../problems/census-hs-imports-gen-val-yr-double-counting/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
       <a class="v2-link-quiet" href="https://www.census.gov/foreign-trade/data/index.html">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../census-timeseries-intltrade-imports-hs.md">Plain Markdown (.md)</a>
     </div>
@@ -99,6 +135,8 @@
 </header>
 
 <main class="v2-wrap">
+  
+
   <section class="v2-section">
     <h2>Real example</h2>
     <p class="v2-q" style="margin-top:0.5rem;">“What was the total value of a specific HS commodity arriving in the United States from a trading partner over a full calendar year?”</p>
@@ -177,7 +215,7 @@
       <div class="v2-table-wrap" style="margin-top:0.85rem;">
         <table class="v2-table">
           <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
-          <tbody><tr><td><code>census-timeseries-intltrade-imports-hs-cumulative-value</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>GEN_VAL_YR is a year-to-date measure.</td><td>Use monthly GEN_VAL_MO or a single December GEN_VAL_YR for an annual total.</td><td><a href="https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports">community</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-escape-partner-subcodes</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The trade guide warns that special characters in country subcode filters can be interpreted by the API and return unexpected results.</td><td>URL-encode literal filter punctuation, for example encode a plus as %2B.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-general-vs-consumption</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>General imports measure physical arrivals even when merchandise goes into bonded warehouses or foreign trade zones.</td><td>Use general imports for arrivals and keep the reported measure distinct from imports for consumption.</td><td><a href="https://www.census.gov/foreign-trade/guide/sec2.html">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-key-required</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The Census international trade API guide requires an API key.</td><td>Use an authorized key for observation requests and verify content type before decoding.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-partition-broad-pulls</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The guide warns that requesting all countries and all HS commodities in one download will almost always time out.</td><td>Shard the request by time, commodity or country and reconcile the partitions after retrieval.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-publisher-bulk-layout</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Census offers monthly merchandise import files with HTSUSA commodity, country of origin, and separate value and quantity measures.</td><td>Use the merchandise ZIP and the matching fixed-width layout when API observation access is unavailable. Match grain and measures before substituting.</td><td><a href="https://www.census.gov/foreign-trade/data/dataproducts.html">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-quantity-flag-doc-conflict</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The endpoint metadata labels GEN_QY1_MO_FLAG as a true-zero flag for quantity 2 despite the QY1 in its name.</td><td>Confirm the flag’s semantics against actual observations or with Census before recoding zero or missing quantities.</td><td><a href="https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.json">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-quantity-strings</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The censusapi PR explains that UNIT_QY and _FLAG fields can have digits in their names without being numeric.</td><td>Use declared types and preserve flags and quantity units as strings.</td><td><a href="https://github.com/hrecht/censusapi/pull/77">issue</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-response-header</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The census-trade-warehouse client treats the first row of the Census response as a header and parses the remaining rows into typed dictionaries.</td><td>Validate the returned header and construct columns from it before converting values.</td><td><a href="https://www.census.gov/foreign-trade/data/index.html">code</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-unpublished-corrections</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The Census Bureau publishes a separate list of commodity-specific corrections arising from data-user investigations.</td><td>Check the statistical corrections index for the commodity and period, especially when reproducing a previously downloaded total.</td><td><a href="https://www.census.gov/foreign-trade/statistics/corrections/index.html">publisher</a> (2026-12-05)</td></tr></tbody>
+          <tbody><tr><td><code>census-timeseries-intltrade-imports-hs-cumulative-value</code></td><td><strong>Aggregate and detail rows in the same table</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>GEN_VAL_YR is a year-to-date measure.</td><td>Use monthly GEN_VAL_MO or a single December GEN_VAL_YR for an annual total.</td><td><a href="https://cloud.browserless.io/skills/api.census.gov/retrieve-census-hs-ytd-imports">community</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-escape-partner-subcodes</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The trade guide warns that special characters in country subcode filters can be interpreted by the API and return unexpected results.</td><td>URL-encode literal filter punctuation, for example encode a plus as %2B.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-general-vs-consumption</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>General imports measure physical arrivals even when merchandise goes into bonded warehouses or foreign trade zones.</td><td>Use general imports for arrivals and keep the reported measure distinct from imports for consumption.</td><td><a href="https://www.census.gov/foreign-trade/guide/sec2.html">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-key-required</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The Census international trade API guide requires an API key.</td><td>Use an authorized key for observation requests and verify content type before decoding.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-partition-broad-pulls</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The guide warns that requesting all countries and all HS commodities in one download will almost always time out.</td><td>Shard the request by time, commodity or country and reconcile the partitions after retrieval.</td><td><a href="https://www.census.gov/foreign-trade/reference/guides/Guide_to_International_Trade_Datasets.pdf">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-publisher-bulk-layout</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Census offers monthly merchandise import files with HTSUSA commodity, country of origin, and separate value and quantity measures.</td><td>Use the merchandise ZIP and the matching fixed-width layout when API observation access is unavailable. Match grain and measures before substituting.</td><td><a href="https://www.census.gov/foreign-trade/data/dataproducts.html">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-quantity-flag-doc-conflict</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The endpoint metadata labels GEN_QY1_MO_FLAG as a true-zero flag for quantity 2 despite the QY1 in its name.</td><td>Confirm the flag’s semantics against actual observations or with Census before recoding zero or missing quantities.</td><td><a href="https://api.census.gov/data/timeseries/intltrade/imports/hs/variables.json">publisher</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-quantity-strings</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The censusapi PR explains that UNIT_QY and _FLAG fields can have digits in their names without being numeric.</td><td>Use declared types and preserve flags and quantity units as strings.</td><td><a href="https://github.com/hrecht/censusapi/pull/77">issue</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-response-header</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The census-trade-warehouse client treats the first row of the Census response as a header and parses the remaining rows into typed dictionaries.</td><td>Validate the returned header and construct columns from it before converting values.</td><td><a href="https://github.com/Nishanth-G-Palaniswami/census-trade-warehouse/blob/b44886f5d5e61c4dfdaab6a0adf45fa087239f81/census_trade/census_api.py#L50">code</a> (2026-12-05)</td></tr><tr><td><code>census-timeseries-intltrade-imports-hs-unpublished-corrections</code></td><td><strong>Better official source for this question</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>The Census Bureau publishes a separate list of commodity-specific corrections arising from data-user investigations.</td><td>Check the statistical corrections index for the commodity and period, especially when reproducing a previously downloaded total.</td><td><a href="https://www.census.gov/foreign-trade/statistics/corrections/index.html">publisher</a> (2026-12-05)</td></tr></tbody>
         </table>
       </div>
     </details>
@@ -187,6 +225,8 @@
     <h2>Common questions</h2>
     <div class="v2-faq"><div class="v2-faq__item"><h3>How should I calculate an annual import total from the U.S. Census Bureau HS imports API?</h3><p>Sum the monthly GEN_VAL_MO variable across all twelve months of the year, or pull a single December GEN_VAL_YR observation. Do not sum GEN_VAL_YR across multiple months because it is a cumulative year-to-date measure that counts earlier months repeatedly.</p></div><div class="v2-faq__item"><h3>What is the difference between general imports and imports for consumption in Census trade data?</h3><p>General imports measure physical arrivals of merchandise, including goods entering bonded warehouses or foreign trade zones. Imports for consumption track a distinct measure, so arrival and consumption totals answer different questions and can differ in the same month.</p></div><div class="v2-faq__item"><h3>Why do broad U.S. Census HS import API downloads time out or return incomplete totals?</h3><p>Requesting all countries and all HS commodities in one download almost always times out, and skipping failed partitions silently reduces totals. Shard requests by time, commodity, or country, reconcile all partitions after retrieval, use an authorized API key, and verify the response content type before decoding.</p></div></div>
   </section>
+
+  
 
   <section class="v2-section">
     <div class="v2-direct-answer">
@@ -199,13 +239,16 @@
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -214,6 +257,19 @@
 </footer>
 <script src="../../lib/artoo-kit/kit.js"></script>
 <script src="../../site.js"></script>
-
+<script>
+(function(){
+  var btn = document.getElementById('copy-dataset-citation');
+  if (!btn || !navigator.clipboard) return;
+  var txt = "Kickstand (2026). \"US Census International Trade Imports (HS): 10 cited public-data notes.\" https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/ (CC BY 4.0)";
+  btn.addEventListener('click', function(){
+    navigator.clipboard.writeText(txt).then(function(){
+      var orig = btn.textContent;
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Research payments with a physician as recipient; with a physician as recipient or investigator, each row once",
+   "yours": "$62,512,736.88; $9,311,704,476.76",
+   "pack": "$62,512,736.88; $9,311,704,476.76"
+  },
+  {
+   "what": "Research money on rows naming two or more physician investigators",
+   "yours": "$44.9 million; adding by investigator would give $9.32 billion instead of $9.25 billion, so double counting is small and the pack does not do it",
+   "pack": "not stated before"
+  },
+  {
+   "what": "General payments by recipient type",
+   "yours": "physicians $2,624,554,749.77; hospitals $1,028,480,609.49; practitioners $270,515,603.54",
+   "pack": "same"
+  },
+  {
+   "what": "Rybelsus, first column against all five",
+   "yours": "$1,395,729.42 and $3,035,625.87",
+   "pack": "same"
+  }
+ ],
+ "changes": [
+  "Note 01: says plainly that $9.25 billion of the $9.31 billion was paid to someone other than the physician, almost all institutions; new probe keys back this.",
+  "Note 04: the capital-letters claim had been tested on the first column only; the probe now tests all five (still zero).",
+  "Note 05: test reworded, because some rows repeat one product name across columns. Counting each distinct name once gives $2.74 billion, not $3.11 billion.",
+  "Note 06: says the three Dana-Farber versions differ only in capital letters.",
+  "Note 08: added the data dictionary quote, which describes a 9-digit ZIP.",
+  "Third 'not for' question changed to registered nurses, since nurse practitioners are covered."
+ ],
+ "open": [
+  "Notes 02, 04, 05, 06 and 07 rest on our own measurements only. All were recomputed separately, but CMS prints no matching totals.",
+  "The normal search site blocks simple tools, so its own totals were not compared."
+ ]
+}

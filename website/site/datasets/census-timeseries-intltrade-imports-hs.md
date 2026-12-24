@@ -3,7 +3,7 @@
 - **Dataset:** US Census International Trade Imports (HS) (`census-timeseries-intltrade-imports-hs`)
 - **Publisher:** U.S. Census Bureau (https://www.census.gov/foreign-trade/data/index.html)
 - **Domain:** Trade & Tariffs
-- **Verified public items:** 10
+- **Cited notes:** 10
 - **Canonical URL:** https://kickstand.fyi/datasets/census-timeseries-intltrade-imports-hs/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the U.S. Census Bureau International Trade Imports (HS) dataset, GEN_VAL_YR i
 - **Naive agent mistake:** Pulls twelve monthly rows with GEN_VAL_YR and sums them together (census-timeseries-intltrade-imports-hs-cumulative-value), counting earlier months repeatedly and overstating the annual total.
 - **Editor's Receipt check:** The Editor's Receipt specifies the exact variable aggregated (monthly GEN_VAL_MO summed across all 12 months, or a single December GEN_VAL_YR row), states whether the series is general imports or imports for consumption, and confirms all query partitions succeeded.
 
-## Top verified traps
+## Top caveats
 
 ### GEN_VAL_YR is year-to-date, not a monthly flow (`census-timeseries-intltrade-imports-hs-cumulative-value`)
 - **What happens:** Summing GEN_VAL_YR across multiple months counts earlier months repeatedly and inflates multi-month or annual import totals.

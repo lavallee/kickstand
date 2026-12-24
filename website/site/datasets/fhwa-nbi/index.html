@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FHWA National Bridge Inventory (NBI) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for FHWA National Bridge Inventory (NBI) (Federal Highway Administration (U.S. DOT)). Initial lead: Legacy NBI latitude/longitude fields are packed DDMMSSss integers without decimal points (often misparsed or sign-flipped), and FHWA is tran">
+<title>National Bridge Inventory: culverts have their own rating and are easy to miss · Kickstand</title>
+<meta name="description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
 <link rel="canonical" href="https://kickstand.fyi/datasets/fhwa-nbi/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/fhwa-nbi.md">
-<meta property="og:title" content="FHWA National Bridge Inventory (NBI) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for FHWA National Bridge Inventory (NBI) (Federal Highway Administration (U.S. DOT)). Initial lead: Legacy NBI latitude/longitude fields are packed DDMMSSss integers without decimal points (often misparsed or sign-flipped), and FHWA is tran">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="National Bridge Inventory: culverts have their own rating and are easy to miss · Kickstand">
+<meta property="og:description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
 <meta property="og:url" content="https://kickstand.fyi/datasets/fhwa-nbi/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="National Bridge Inventory: culverts have their own rating and are easy to miss · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="National Bridge Inventory: culverts have their own rating and are easy to miss · Kickstand">
+<meta name="twitter:description" content="Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superst">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "FHWA National Bridge Inventory (NBI)",
-  "description": "Legacy NBI latitude/longitude fields are packed DDMMSSss integers without decimal points (often misparsed or sign-flipped), and FHWA is transitioning from legacy NBI coding to the new SNBI specification.",
+  "name": "National Bridge Inventory (NBI)",
+  "description": "Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration's site did not open for our tool. Poor does not mean closed or unsafe to cross.",
   "url": "https://kickstand.fyi/datasets/fhwa-nbi/",
-  "sameAs": "https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm",
+  "sameAs": "https://www.fhwa.dot.gov/bridge/nbi.cfm",
   "creator": {
     "@type": "Organization",
-    "name": "Federal Highway Administration (U.S. DOT)"
-  }
+    "name": "Federal Highway Administration (FHWA); this copy published by the Bureau of Transportation Statistics (BTS)"
+  },
+  "keywords": [
+    "infrastructure",
+    "fhwa-nbi",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this bridge safe to cross, or about to collapse?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "'Poor' is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction. Use instead: The owner's latest inspection report"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many footbridges, rail bridges or short culverts need repair?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every row in this file carries a highway and meets the 20-foot minimum. Use instead: The local public works, parks or railroad owner"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many bridges got worse in the last year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One edition is one snapshot, and most bridges are not inspected every year. Use instead: Several yearly NBI editions matched on state and structure number, or FHWA's InfoBridge"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "National Bridge Inventory (NBI)",
+      "item": "https://kickstand.fyi/datasets/fhwa-nbi/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Transport, Transit &amp; Safety · Federal Highway Administration (U.S. DOT)</p>
-    <h1>FHWA National Bridge Inventory (NBI)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Bridge point (lat/lon, route, county, state)</span>
-      <span><strong>Cadence:</strong> Annual (released mid-year)</span>
-      <span><strong>Official source:</strong> <a href="https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">infrastructure · Federal Highway Administration (FHWA); this copy published by the Bureau of Transportation Statistics (BTS) · 8 cited notes, 6 tried on the real file</p>
+    <h1>National Bridge Inventory: culverts have their own rating and are easy to miss</h1>
+    <p class="v2-lead">Reporters, engineers and local officials checking bridge condition in a state or county.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration&#x27;s site did not open for our tool. Poor does not mean closed or unsafe to cross.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fhwa-nbi&amp;body=Dataset%3A+fhwa-nbi%0AOfficial+publisher+URL%3A+https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/fhwa-nbi-poor-bridge-count-culverts/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.fhwa.dot.gov/bridge/nbi.cfm">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../fhwa-nbi.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>From the data.gov entry open the BTS &#x27;National Bridge Inventory&#x27; layer and download the CSV (about 282 MB, all states, one row per bridge). Do not take &#x27;National Bridge Inventory Element Data&#x27;, which is a different table about bridge parts. FHWA&#x27;s own site also offers yearly text files per state; we could not open them.</p>
+    <p><strong>What went wrong when we tried:</strong> Every www.fhwa.dot.gov page we asked for returned HTTP 500 to a plain download tool, on two tries for the main download page. www.bts.gov and rosap.ntl.bts.gov returned 403. We did not try to get around this. The copy published by BTS, a sister agency of FHWA, downloaded in full from ArcGIS: ask https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0 and it hands back a temporary link. A rebuilt export may have a different checksum for the same data.</p>
+    <p><strong>Is it the latest?</strong> The layer description states the inventory date (&#x27;as of June 20, 2025&#x27; when opened on 2026-12-24). Check FHWA&#x27;s download page in a browser for a newer year; we could not see whether a 2026 inventory is out.</p>
+    <p><strong>Tested edition:</strong> 2025 inventory, as of June 20, 2025 (BTS National Transportation Atlas Database copy). One row per highway bridge or culvert longer than about 20 feet The file we opened has 624,193 rows.</p>
+    <p><strong>Reading it:</strong> UTF-8 with a byte-order mark, one header row. Read every code column as text: state, county, owner, structure number and ratings have leading zeros or the letter N. Condition ratings run 0 (failed) to 9, with N for not applicable. Lengths are in metres and DECK_AREA in square metres. DATE_OF_INSPECT_090 is month and year with the leading zero already lost (424 = April 2024). State plus structure number repeats in two pairs of rows.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0">https://hub.arcgis.com/api/download/v1/items/bd1b6ee967134ea68fac351cef461b5e/csv?layers=0</a> <span class="v2-inline-meta">fetched 2026-12-24, 282,488,686 bytes, sha256 5b8995a2a35e…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which heavily traveled bridges in our metro are rated in &#x27;Poor&#x27; condition, and how many daily commuters cross them?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Bridges in the national inventory</td><td class="v2-ledger__num">624,193</td><td class="v2-ledger__num"><a href="https://infobridge.fhwa.dot.gov/Data">624,193</a></td><td>bridges</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many bridges in my state or county are in poor condition?</strong> Filter STATE_CODE_001 and COUNTY_CODE_003, then count BRIDGE_CONDITION = &#x27;P&#x27;.</li><li><strong>Who owns the poor bridges here?</strong> Same filter, grouped by OWNER_022: 01 state highway agency, 02 county, 03 town or township, 04 city.</li><li><strong>Which bridges are closed or have weight limits?</strong> OPEN_CLOSED_POSTED_041: K closed, P posted for load, R other restriction.</li><li><strong>How much traffic uses a bridge?</strong> ADT_029 with its count year YEAR_ADT_030. Daily vehicles, not people; do not add across bridges as if they were different drivers.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many bridges in my state are in poor condition?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Use only the three bridge ratings and you get 38,188 poor bridges; adding the culvert rating gives the correct 41,685.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Are federal Infrastructure Investment and Jobs Act bridge funds reaching counties with the highest share of poor-condition bridges?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is the inspection condition rating of the highway bridge I cross on my daily commute?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="fhwa-nbi-01">
+  <div class="v2-inline-meta"><strong>fhwa-nbi-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Culverts have their own condition rating</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Use only the three bridge ratings and you get 38,188 poor bridges; adding the culvert rating gives the correct 41,685.</div>
+    <div><strong>What to do:</strong> Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409">https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409</a></div>
+</article><article class="v2-trap" id="fhwa-nbi-02">
+  <div class="v2-inline-meta"><strong>fhwa-nbi-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>&quot;Structurally deficient&quot; changed meaning in 2018</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Apply the pre-2018 rule and you get 46,433 deficient bridges; the current rule gives 41,685.</div>
+    <div><strong>What to do:</strong> For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join &#x27;poor&#x27; counts to older &#x27;structurally deficient&#x27; counts as one series.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.411">https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.411</a></div>
+</article><article class="v2-trap" id="fhwa-nbi-03">
+  <div class="v2-inline-meta"><strong>fhwa-nbi-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Federal measures weigh bridges by deck area</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Divide poor bridges by all bridges on the National Highway System and you get 2.94%; by deck area, as the federal measure does, it is 4.04%. For all bridges it is 6.68% by count and 4.86% by area.</div>
+    <div><strong>What to do:</strong> Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409">https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409</a></div>
+</article><article class="v2-trap" id="fhwa-nbi-04">
+  <div class="v2-inline-meta"><strong>fhwa-nbi-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>A bridge in a state is not always owned by the state</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Treat Iowa&#x27;s poor bridges as the state agency&#x27;s and you get 4,423; the state highway agency owns 26, and counties own 4,185.</div>
+    <div><strong>What to do:</strong> Filter on OWNER_022 before holding a state agency responsible.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf</a></div>
+</article><article class="v2-trap" id="fhwa-nbi-05">
+  <div class="v2-inline-meta"><strong>fhwa-nbi-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Structure numbers repeat across states</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count distinct structure numbers and you get 569,864 bridges; with the state code it is 624,191 (the file has 624,193 rows, including two repeated pairs).</div>
+    <div><strong>What to do:</strong> Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Bridges in the national inventory is 624,193 bridges.</li><li>Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.</li><li>For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join &#x27;poor&#x27; counts to older &#x27;structurally deficient&#x27; counts as one series.</li><li>Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.</li><li>Filter on OWNER_022 before holding a state agency responsible.</li><li>Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for fhwa-nbi</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>fhwa-nbi-01</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Culverts have N for deck, superstructure and substructure and are rated only in CULVERT_COND_062. This file has 148,555 of them, almost a quarter of all rows.</td><td>Use BRIDGE_CONDITION, or take the lowest of all four ratings while ignoring N.</td><td><a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-02</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>&#x27;Structurally deficient&#x27; changed meaning in 2018. Before then, a low structural evaluation (item 67) or waterway rating (item 71) was enough.</td><td>For 2018 onward count a rating of 4 or less in items 58, 59, 60 or 62 only. Do not join &#x27;poor&#x27; counts to older &#x27;structurally deficient&#x27; counts as one series.</td><td><a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.411">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-03</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Federal condition measures weigh bridges by deck area, not by count. For the National Highway System the two disagree in one direction, and for all bridges in the other.</td><td>Say which one you use. To compare with a federal target or state performance report, use DECK_AREA and HIGHWAY_SYSTEM_104 = 1.</td><td><a href="https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-23.xml?part=490&amp;section=490.409">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-04</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>STATE_CODE_001 says where the bridge is, not who owns it. OWNER_022 code 01 is the state highway agency.</td><td>Filter on OWNER_022 before holding a state agency responsible.</td><td><a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-05</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Structure numbers are unique only within a state. Different states use the same number for different bridges.</td><td>Join and deduplicate on STATE_CODE_001 plus STRUCTURE_NUMBER_008, both as text.</td><td><a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-06</code></td><td><strong>Imprecise coordinates &amp; centroid snapping</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>LAT_016 and LONG_017 are packed degrees, minutes and seconds with no separators: 35271855 means 35 degrees 27 minutes 18.55 seconds. They are not decimal degrees.</td><td>Use LATDD and LONGDD in this copy. In files without them, split the digits before converting, and make longitude negative. Drop the 403 rows with no usable coordinates.</td><td><a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>fhwa-nbi-07</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>The 2025 edition is not a 2025 inspection. Each row carries its last routine inspection date: 24,211 bridges were last inspected in 2025, 313,241 in 2024 and 286,734 in 2023 or earlier. Four rows show a year after 2025 and three have no date.</td><td>Report DATE_OF_INSPECT_090 beside any rating, and describe the edition as &#x27;latest inspection on file as of June 2025&#x27;.</td><td><a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>fhwa-nbi-08</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Poor does not mean closed or restricted. Of 41,685 poor bridges, 2,820 are closed and 19,602 are open with no restriction. Another 767 closed bridges are not rated poor.</td><td>Use OPEN_CLOSED_POSTED_041 for closures and load limits, and BRIDGE_CONDITION for condition. Report them separately.</td><td><a href="https://www.in.gov/dot/div/contracts/standards/bridge_inspection/pubs/1995%20Recording%20and%20Coding%20Guide%20for%20the%20Structural%20Inventory%20and%20Appraisal%20of%20the%20Nations%20Bridges.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is this bridge safe to cross, or about to collapse?</h3><p>&#x27;Poor&#x27; is a condition class. 19,602 of the 41,685 poor bridges are open with no restriction. Use instead: The owner&#x27;s latest inspection report</p></div><div class="v2-faq__item"><h3>How many footbridges, rail bridges or short culverts need repair?</h3><p>Every row in this file carries a highway and meets the 20-foot minimum. Use instead: The local public works, parks or railroad owner</p></div><div class="v2-faq__item"><h3>How many bridges got worse in the last year?</h3><p>One edition is one snapshot, and most bridges are not inspected every year. Use instead: Several yearly NBI editions matched on state and structure number, or FHWA&#x27;s InfoBridge</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>FHWA&#x27;s own text files were not opened, so nothing here is measured on them. The coding guide says NBI can hold extra records for roads passing under a bridge; this BTS copy has none.</li><li>The poor-condition total was not checked against a publisher&#x27;s printed table, because FHWA and BTS pages refused our tool. Our only independent check is the bridge count.</li><li>InfoBridge shows the same number of bridges but does not say on that page which year it loaded.</li><li>18,048 bridges have packed coordinates more than 1 km from the file&#x27;s decimal ones. We did not establish which is right.</li><li>Bridges shared by two states can be listed by both; we did not remove or size these.</li><li>BTS&#x27;s layer details also point to a newer manual, the Specifications for the National Bridge Inventory (SNBI). We did not check whether later editions change columns or codes. The guide quoted here is a 1995 copy; any later corrections by FHWA were not seen.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/fhwa-nbi">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Legacy NBI latitude/longitude fields are packed DDMMSSss integers without decimal points (often misparsed or sign-flipped), and FHWA is transitioning from legacy NBI coding to the new SNBI specification.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#parsing-and-types">Parsing, Types &amp; Identifiers</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>fhwa-nbi</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with FHWA National Bridge Inventory (NBI)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fhwa-nbi&amp;body=Dataset%3A+fhwa-nbi%0AOfficial+publisher+URL%3A+https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for fhwa-nbi →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt fhwa-nbi
-python3 scripts/workflow.py promote fhwa-nbi notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>National Bridge Inventory (NBI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+fhwa-nbi&amp;body=Dataset%3A+fhwa-nbi%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote fhwa-nbi notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote fhwa-nbi notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: FHWA National Bridge Inventory (NBI) (`fhwa-nbi`)\nPublisher: Federal Highway Administration (U.S. DOT)\nOfficial URL: https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm\nInitial lead to verify: Legacy NBI latitude/longitude fields are packed DDMMSSss integers without decimal points (often misparsed or sign-flipped), and FHWA is transitioning from legacy NBI coding to the new SNBI specification.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote fhwa-nbi notes.json";
+  var txt = "Kickstand (2026). \"National Bridge Inventory (NBI): 8 cited public-data notes.\" https://kickstand.fyi/datasets/fhwa-nbi/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for fhwa-nbi ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

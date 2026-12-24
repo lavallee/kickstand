@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why my building permit total is lower than the Census Bureau figure · Kickstand</title>
+<meta name="description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
+<link rel="canonical" href="https://kickstand.fyi/problems/census-bps-units-not-buildings/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/census-bps-units-not-buildings.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why my building permit total is lower than the Census Bureau figure · Kickstand">
+<meta property="og:description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
+<meta property="og:url" content="https://kickstand.fyi/problems/census-bps-units-not-buildings/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why my building permit total is lower than the Census Bureau figure · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why my building permit total is lower than the Census Bureau figure · Kickstand">
+<meta name="twitter:description" content="For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts building">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why my building permit total is lower than the Census Bureau figure",
+  "description": "For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: New privately owned housing units authorized, US, 2025 is 1,431,616 housing units."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Total value of residential permits, US, 2025 is 378.99 billion dollars."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the first block to match published totals. For a local story, check the place file's \"Number of Months Rep\" and compare the two blocks before calling a change real."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c)."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Multiply state-file values by 1,000 before comparing them with county or place values."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many homes were built?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A permit is permission to build. Some are never used, and completion can take years. Use instead: Census New Residential Construction (starts and completions; national and regional only)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much did the housing stock grow?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Demolitions, conversions of existing buildings and manufactured homes are not counted. Use instead: Census Population Estimates Program housing unit estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much affordable or public housing was approved?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Publicly owned housing is excluded and nothing in the file marks rent or income limits. Use instead: HUD Low-Income Housing Tax Credit database or local housing agency records"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Building Permits Survey: new housing units authorized</p>
+  <h1>Why my building permit total is lower than the Census Bureau figure</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/census-bps/">Full census-bps case study (9 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../census-bps-units-not-buildings.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: New privately owned housing units authorized, US, 2025 is 1,431,616 housing units.</li><li>Compare your total with the published one: Total value of residential permits, US, 2025 is 378.99 billion dollars.</li><li>For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.</li><li>Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.</li><li>Use the first block to match published totals. For a local story, check the place file&#x27;s &quot;Number of Months Rep&quot; and compare the two blocks before calling a change real.</li><li>For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).</li><li>Multiply state-file values by 1,000 before comparing them with county or place values.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.census.gov/construction/bps/definitions.html">https://www.census.gov/construction/bps/definitions.html</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How many homes were built?</h3><p>A permit is permission to build. Some are never used, and completion can take years. Use instead: Census New Residential Construction (starts and completions; national and regional only)</p></div><div class="v2-faq__item"><h3>How much did the housing stock grow?</h3><p>Demolitions, conversions of existing buildings and manufactured homes are not counted. Use instead: Census Population Estimates Program housing unit estimates</p></div><div class="v2-faq__item"><h3>How much affordable or public housing was approved?</h3><p>Publicly owned housing is excluded and nothing in the file marks rent or income limits. Use instead: HUD Low-Income Housing Tax Credit database or local housing agency records</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Building Permits Survey: new housing units authorized</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "headline": "EAVS 2024: counting mail votes with column F1d alone misses over half of them",
+ "problem_title": "Why does the EAVS show no mail votes for California in 2024?",
+ "problem_slug": "eac-eavs-mail-votes-f1d-f1g",
+ "direct_answer": "Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.",
+ "who_uses_it": "Election reporters, researchers and voting-rights groups comparing how states and counties run elections.",
+ "question": "How many people voted by mail in November 2024?",
+ "lead_note": "eac-eavs-02",
+ "titles": {
+  "eac-eavs-01": "Negative missing-value codes shrink totals",
+  "eac-eavs-02": "Mail votes are split between columns F1d and F1g",
+  "eac-eavs-03": "National percentages need the same states top and bottom",
+  "eac-eavs-04": "Version 2 corrected Maryland and Indiana",
+  "eac-eavs-05": "Wisconsin codes look like other states' counties",
+  "eac-eavs-06": "Registration transactions are not new voters",
+  "eac-eavs-07": "Some national totals leave out whole states"
+ }
+}

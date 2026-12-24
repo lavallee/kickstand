@@ -1,0 +1,333 @@
+{
+ "slug": "cdc-svi",
+ "title": "CDC/ATSDR Social Vulnerability Index (SVI)",
+ "publisher": "CDC / Agency for Toxic Substances and Disease Registry (ATSDR), GRASP",
+ "home_url": "https://www.atsdr.cdc.gov/place-health/php/svi/index.html",
+ "domain": "health",
+ "edition": "SVI 2022 (built from 2018-2022 American Community Survey), US census tract and county CSVs",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+  "access": "open",
+  "steps": "On the download page choose Year 2022, then Geography. Choose 'United States' to compare places in more than one state, or a single state to rank places only within that state. Then choose Census Tracts, Counties or ZIP Code Tabulation Areas, and CSV. The direct files are under svi.cdc.gov/Documents/Data/2022/csv/: states/SVI_2022_US.csv for all US tracts, states_counties/SVI_2022_US_county.csv for counties, states/Texas.csv for one state's own ranking. Do NOT take a state file such as Texas.csv as an extract of the US file: it has the same column names but different ranks. Puerto Rico is only in its own file, states/PuertoRico.csv.",
+  "breaks": "Nothing was blocked: every file downloaded on the first try with a plain tool identifier. The old address svi.cdc.gov now forwards to atsdr.cdc.gov, but the data files are still served from svi.cdc.gov. The download form is a separate page (svi.cdc.gov/dataDownloads/data-download.html) driven by JavaScript, so a script reading the main page finds no file links.",
+  "latest_check": "Open the Year list on the download form. On 2026-12-24 the newest year was 2022, even though newer survey data exists. SVI has no preliminary release, but CDC does correct files in place; read 'Data correction' at the foot of the download page.",
+  "files": [
+   {
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/SVI_2022_US.csv",
+    "saved": "raw/packs/cdc-svi/SVI_2022_US.csv",
+    "sha256": "58df3dca3d4194879ffbd4b5e753eae48676ef691da1fa669f5fc40c3f79bc6a",
+    "bytes": 61102059,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states_counties/SVI_2022_US_county.csv",
+    "saved": "raw/packs/cdc-svi/SVI_2022_US_county.csv",
+    "sha256": "bc47d244153e359d5c09f621a4bf344a1e593159c16fbd3c28a15461b70a6c0f",
+    "bytes": 2301480,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/Texas.csv",
+    "saved": "raw/packs/cdc-svi/Texas.csv",
+    "sha256": "e6255bb896298afcbb4121eb1301be0c63df8de0efc0986189402db4d5bea22a",
+    "bytes": 4982505,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://svi.cdc.gov/Documents/Data/2022/csv/states/PuertoRico.csv",
+    "saved": "raw/packs/cdc-svi/PuertoRico.csv",
+    "sha256": "76f24a8662d27156fbcbb2425fab5ea3f56d53134d09da2ff4fc88965201d5bb",
+    "bytes": 699536,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://svi.cdc.gov/Documents/Data/2020/csv/states_counties/SVI_2020_US_county.csv",
+    "saved": "raw/packs/cdc-svi/SVI_2020_US_county.csv",
+    "sha256": "96cad6a67f56fbbed8a1d04731027c6692143e9a086f129e3b4dcd9587b59482",
+    "bytes": 2284676,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per census tract in the 50 states and DC (SVI_2022_US.csv). The county file has the same columns and one row per county.",
+  "keys": [
+   "FIPS"
+  ],
+  "rows": 84120,
+  "read_as": "Read ST, STCNTY and FIPS as text; Alabama to Connecticut start with 0. One header row, UTF-8 with a byte-order mark. -999 means no data in any numeric column. Prefixes: E_ count, EP_ percent, EPL_ percentile of one measure, RPL_ percentile of a theme or overall (0 to 1), F_ flag, M_/MP_ margin of error."
+ },
+ "answers": [
+  {
+   "question": "Which counties in the US are the most socially vulnerable?",
+   "use": "SVI_2022_US_county.csv, sort by RPL_THEMES (overall rank, 0 to 1, higher is more vulnerable). Do not build this from the tract file."
+  },
+  {
+   "question": "Which neighborhoods in my state are in its most vulnerable quarter?",
+   "use": "The state's own tract file, e.g. states/Texas.csv, rows with RPL_THEMES >= 0.75."
+  },
+  {
+   "question": "How many people in my county live below 150% of the poverty line, or have no vehicle?",
+   "use": "County file, E_POV150 (people) or E_NOVEH (households), with M_POV150 or M_NOVEH as the 90% margin of error. The survey period is 2018-2022."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Has my county become more vulnerable since 2020?",
+   "why": "Every edition ranks places against each other in that edition, so the average is always about 0.5 and a place can move because others moved.",
+   "instead": "Compare the underlying measures (such as poverty share) from non-overlapping American Community Survey 5-year releases, with margins of error."
+  },
+  {
+   "question": "How many vulnerable people live here?",
+   "why": "SVI scores places, not people. A high-scoring tract contains many residents with none of the listed characteristics.",
+   "instead": "Use the E_ counts for one named characteristic, or Census Bureau Community Resilience Estimates for people by number of risk factors."
+  },
+  {
+   "question": "How likely is this county to have a disaster or heavy losses?",
+   "why": "The file has no hazard or loss data.",
+   "instead": "FEMA National Risk Index."
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "US population (50 states and DC), 2018-2022 survey estimate, summed over tracts",
+   "probe_key": "population_us",
+   "computed": 331097593,
+   "published": 331097593,
+   "unit": "people",
+   "source": "s4",
+   "quote": "0100000US|331097593|",
+   "difference": "Exact match, but a weak check: CDC copies this population figure from the same Census Bureau table. It shows that no tracts are missing or doubled in the file; it says nothing about whether the vulnerability ranks are right."
+  },
+  {
+   "what": "Zero-population tracts kept in the SVI 2022 files, US and Puerto Rico together",
+   "probe_key": "zero_pop_us_and_pr",
+   "computed": 520,
+   "published": 520,
+   "unit": "census tracts",
+   "source": "s1",
+   "quote": "Of these, 520 tracts (including those of Puerto Rico) were re-added to the SVI databases after the ranking procedure.",
+   "difference": "Exact match. CDC is describing its own files here, so this confirms we have the edition its documentation describes, not that the ranks are right."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "CDC/ATSDR SVI 2022 Documentation",
+   "url": "https://www.atsdr.cdc.gov/place-health/media/pdfs/2024/10/SVI2022Documentation.pdf",
+   "saved": "raw/packs/cdc-svi/SVI2022Documentation.pdf",
+   "sha256": "c4cf98150bb26f993d10857b4891ea280380f43515956d66579b61956424c1d5",
+   "bytes": 542662,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "SVI Data & Documentation Download",
+   "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-data-documentation-download.html",
+   "saved": "raw/packs/cdc-svi/svi-download-page.html",
+   "sha256": "6ccb46a3657bd2163f6105113fbd4df9dc7976e5a61ac99714617c8be1a0e196",
+   "bytes": 57378,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "SVI Frequently Asked Questions",
+   "url": "https://www.atsdr.cdc.gov/place-health/php/svi/svi-frequently-asked-questions-faqs.html",
+   "saved": "raw/packs/cdc-svi/svi-faq.html",
+   "sha256": "db90730400bf6b0bdd73927ceb035301a14a8b4d0c999db59e36c605efa437a5",
+   "bytes": 58321,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Census Bureau, ACS 2018-2022 5-year table B01003 Total Population",
+   "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2022/table-based-SF/data/5YRData/acsdt5y2022-b01003.dat",
+   "saved": "raw/packs/cdc-svi/acsdt5y2022-b01003.dat",
+   "sha256": "45f7e8d4fd2e3752d5219924ef01e886bfe70bcbe38524cd81d38abc7d1fa392",
+   "bytes": 18398036,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "SVI data download form",
+   "url": "https://svi.cdc.gov/dataDownloads/data-download.html",
+   "saved": "raw/packs/cdc-svi/data-download.html",
+   "sha256": "3516222c549e4bcd55bc2471bf4c4ea04f3c589f519bb9fce67a400db44ff0de",
+   "bytes": 6692,
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "cdc-svi-01",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "In the 2022 US tract file 778 tracts have an overall rank of -999, meaning no rank. Of these, 275 have residents, about 517,300 people in all. The value is a normal-looking number in the rank columns.",
+   "action": "Drop rows where RPL_THEMES is below 0 before any average, sort or cutoff. Check each EP_ and EPL_ column too; their -999 rows differ.",
+   "consequence": "A 'least vulnerable' cutoff quietly includes empty tracts and tracts with missing data, and averages collapse: Michigan's mean rank comes out as -26.8 instead of 0.44.",
+   "source": "s1",
+   "quote": "A value of -999 in any field either means the value was unavailable from the original census data or we could not calculate a derived value because of unavailable Census data.",
+   "tested": {
+    "wrong_key": "low_quarter_with_sentinel",
+    "wrong": 21619,
+    "right_key": "low_quarter_clean",
+    "right": 20841,
+    "unit": "census tracts",
+    "says": "Filter RPL_THEMES <= 0.25 as is and you get 21,619 least-vulnerable tracts; without the -999 rows it is 20,841."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cdc-svi-02",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "The US file and each state file have identical column names, but RPL_ ranks in the US file are against the whole country and in the state file against that state only. Nothing inside a file says which one it is.",
+   "action": "For a question about one state, use that state's file. For more than one state, use the US file. Never stack state files to make a national list.",
+   "consequence": "The wrong file changes which places qualify, for example for a grant reserved for a state's most vulnerable quarter.",
+   "source": "s1",
+   "quote": "When mapping or analyzing SVI data within a single state, use the state-specific database, in which tracts are ranked only against other tracts in the specified state.",
+   "tested": {
+    "wrong_key": "texas_top_quarter_us_file",
+    "wrong": 2642,
+    "right_key": "texas_top_quarter_state_file",
+    "right": 1708,
+    "unit": "census tracts in Texas",
+    "says": "Filter the US file to Texas and 2,642 tracts score 0.75 or higher; in the Texas file, the state's own top quarter is 1,708 tracts."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cdc-svi-03",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "Ranks in the 2020 and 2022 editions are each relative to that year's places. Between them, 428 counties rose in the poverty ranking (EPL_POV150) although their poverty share (EP_POV150) did not rise.",
+   "action": "Do not subtract RPL_ or EPL_ values between editions. Compare EP_ percentages instead. Allow for margins of error and for the shared survey years: 2016-2020 and 2018-2022 overlap.",
+   "consequence": "A higher rank is reported as worsening conditions when the place stayed the same or improved.",
+   "source": "s2",
+   "quote": "We created the percentile scores included in each database by ranking census tracts relative to other census tracts in the same year. Therefore, percentile scores of different tracts in different years are not comparable.",
+   "tested": {
+    "wrong_key": "counties_poverty_rank_rose",
+    "wrong": 1526,
+    "right_key": "counties_poverty_share_rose",
+    "right": 1100,
+    "unit": "counties, of 3,135 in both editions",
+    "says": "Count rising poverty ranks from 2020 to 2022 and you get 1,526 counties; only 1,100 had a higher estimated poverty share."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cdc-svi-04",
+   "family": "geography-and-joins",
+   "issue_type": "boundary-and-code-changes",
+   "observation": "Connecticut has 8 counties in the 2020 edition (codes 09001 to 09015) and 9 planning regions with new codes in the 2022 edition (09110 to 09190). No Connecticut county or tract code matches between the two.",
+   "action": "Before joining SVI 2022 to older county data, or to any file still using Connecticut counties, count unmatched rows. Use a Census Bureau county-to-planning-region crosswalk or report Connecticut separately.",
+   "consequence": "An ordinary join on FIPS drops the whole state without an error.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "population_matched_2020_2022",
+    "wrong": 327486276,
+    "right_key": "county_population",
+    "right": 331097593,
+    "unit": "people",
+    "says": "Join the 2022 and 2020 county files on FIPS and the matched rows hold 327,486,276 people; the full 2022 file holds 331,097,593. The missing 3.6 million are all of Connecticut."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cdc-svi-05",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "County ranks compare counties with counties and tract ranks compare tracts with tracts. Averaging tract ranks up to a county pulls results to the middle: Harris County, Texas averages 0.64 from its tracts but ranks 0.92 among counties.",
+   "action": "Take county ranks from the county file. Never average RPL_ values into a larger area.",
+   "consequence": "Most high-ranking counties disappear from the list.",
+   "source": "s3",
+   "quote": "The U.S.-based SVI database compares the social vulnerability of a census tract (or ZCTA or county) to all tracts (or ZCTAs or counties) in the United States.",
+   "tested": {
+    "wrong_key": "counties_top_quarter_from_tract_mean",
+    "wrong": 265,
+    "right_key": "counties_top_quarter_county_file",
+    "right": 786,
+    "unit": "counties",
+    "says": "Average tract ranks by county and 265 counties reach 0.75; in CDC's county file 786 do."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cdc-svi-06",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "SVI scores the place, not its residents. In the tracts scoring 0.75 or higher nationally, about a third of residents are below 150% of the poverty line, and 57% of all people below that line live in other tracts.",
+   "action": "Say 'people living in high-vulnerability tracts', not 'vulnerable people'. For people with a given characteristic, sum its E_ column.",
+   "consequence": "Everyone in a high-scoring tract gets described as poor or at risk, and those living elsewhere are left out.",
+   "source": "s1",
+   "quote": "SVI indicates the relative vulnerability of every U.S. census tract.",
+   "tested": {
+    "wrong_key": "people_in_top_quarter_tracts",
+    "wrong": 81426204,
+    "right_key": "poor_in_top_quarter_tracts",
+    "right": 28549337,
+    "unit": "people",
+    "says": "The top-quarter tracts hold 81.4 million people, a figure easily reported as 'vulnerable people'; the file counts 28.5 million of them below 150% of the poverty line."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cdc-svi-07",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "F_TOTAL counts how many of the 16 measures put a tract in the top 10% for that measure. It is not a flag for being highly vulnerable overall; most tracts have at least one.",
+   "action": "For the most vulnerable tenth overall, use RPL_THEMES >= 0.9. Use F_ columns to say which specific measure is extreme.",
+   "consequence": "Reading 'flagged' as 'highly vulnerable' labels 60% of the country's tracts that way.",
+   "source": "s1",
+   "quote": "We calculated the overall flag value for each tract as the number of all variable flags.",
+   "tested": {
+    "wrong_key": "tracts_any_flag",
+    "wrong": 50597,
+    "right_key": "tracts_top_tenth_overall",
+    "right": 8339,
+    "unit": "census tracts",
+    "says": "Count tracts with F_TOTAL above 0 and you get 50,597; the top tenth on the overall rank is 8,339."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cdc-svi-08",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The file named US covers the 50 states and DC. Puerto Rico's 939 tracts and 3.27 million people are only in PuertoRico.csv, ranked among themselves. CDC makes no SVI for the other territories.",
+   "action": "Say '50 states and DC' when reporting US totals. Do not merge Puerto Rico's ranks with the US ranks; its E_ and EP_ columns can be added.",
+   "consequence": "Puerto Rico is left out of national findings without notice, or its separate ranks are compared as though they were national.",
+   "source": "s3",
+   "quote": "this is the only U.S. territory for which we produce SVI because sociodemographic census variables for the other territories",
+   "tested": {
+    "wrong_key": "population_us",
+    "wrong": 331097593,
+    "right_key": "population_us_and_pr",
+    "right": 334369975,
+    "unit": "people",
+    "says": "Treat the US file as covering Puerto Rico and you count 331,097,593 people; with the Puerto Rico file it is 334,369,975."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cdc-svi-09",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "CDC has replaced files under the same edition name. The 2020 files released from 10/27/22 until 12/22/22 had wrong overall ranks, and the 2000 edition's income and overall values were corrected as late as January 2026.",
+   "action": "Note your download date. Replace any SVI 2020 copy saved before 12/22/22, any 2000 copy saved before 1/15/26, and any 2022 copy saved before 12/11/24 if you use MP_CROWD.",
+   "consequence": "A copy of the 2020 or 2000 edition saved in the affected period gives different overall ranks from the current file with the same name. The 2022 correction changed one margin of error and no ranks.",
+   "source": "s2",
+   "quote": "These variables were previously using E_HBURD instead of EP_HBURD in the calculation and thus the values after release on 10/27/22 and before 12/22/22 were incorrect.",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "Only the 2022 tract, county, Texas and Puerto Rico files and the 2020 county file were measured; the 2020 tract file was used only to confirm that no Connecticut tract code carries over. The ZIP Code Tabulation Area, tribal tract and geodatabase files were not opened.",
+  "Neither check figure tests the ranks. The population figure is SVI's own input from the Census Bureau, and the tract count is CDC describing its own file. CDC does not print national results that could be checked separately.",
+  "The ranks were not recalculated from the underlying percentages.",
+  "The server dates the 2022 US tract CSV 2024-11-25, before the correction CDC dates 12/11/24. In the county file, MP_CROWD matches the corrected method (occupied units) much better than the old one, so the county file appears corrected. The tract file was not tested for this.",
+  "Whether or when CDC will publish an edition after 2022 is not stated on the pages read."
+ ]
+}

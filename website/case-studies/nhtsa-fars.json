@@ -1,0 +1,83 @@
+{
+  "slug": "nhtsa-fars",
+  "headline": "Traffic deaths (FARS): use the filled-in alcohol values, not test results alone",
+  "problem_slug": "nhtsa-fars-drunk-driving-deaths-too-low",
+  "problem_title": "Why a FARS count of drunk-driving deaths is lower than the NHTSA figure",
+  "direct_answer": "Use the National CSV zip for a final year; 2023 is the newest final file. Most people in it have no alcohol test value. Counting only drivers with a measured result of .08 or more gives 7,424 deaths, while NHTSA's method, which fills in missing values, gives 12,382. Use MIDRVACC.CSV, total each of its ten estimates, average them, and call the result an estimate.",
+  "who_uses_it": "Reporters, safety advocates and transport planners studying deadly crashes.",
+  "top_traps": [
+    {
+      "id": "nhtsa-fars-02",
+      "title": "Test results alone miss about 4 in 10 drunk-driving deaths",
+      "what_happens": "Count deaths only where a driver's measured result was .08 or more and you get 7,424; NHTSA's method gives 12,381.6, which it prints as 12,382.",
+      "what_to_do": "Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nhtsa-fars-01",
+      "title": "Joining crashes to vehicles repeats the death count",
+      "what_happens": "Sum FATALS after joining crashes to vehicles and you get 64,946 deaths; the correct figure is 41,025.",
+      "what_to_do": "Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nhtsa-fars-03",
+      "title": "The alcohol limit is 8 in one file and 80 in another",
+      "what_happens": "Apply the legal limit as 0.08, as the manual implies, and you get 14,520.5 deaths; with the limit as 8 you get 12,381.6.",
+      "what_to_do": "Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nhtsa-fars-04",
+      "title": "The newest year is preliminary and has more blanks",
+      "what_happens": "Compare measured drunk-driver deaths across the two files and they fall 12.4%; with NHTSA's method the fall is 3.9%.",
+      "what_to_do": "Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "nhtsa-fars-05",
+      "title": "Speeding deaths include people outside the speeding vehicle",
+      "what_happens": "Sum DEATHS on the speeding vehicles and you get 9,247; the figure NHTSA publishes, 11,913, counts everyone killed in those crashes.",
+      "what_to_do": "Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each.",
+      "source_url": "https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813791",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many people were killed in drunk-driving crashes?",
+    "naive_agent_mistake": "Count deaths only where a driver's measured result was .08 or more and you get 7,424; NHTSA's method gives 12,381.6, which it prints as 12,382.",
+    "receipt_check": "Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Traffic deaths, 50 states and DC, 2023 (final) is 41,025 people.",
+    "Compare your total with the published one: Deaths in crashes with a driver at or above .08 alcohol, 2023 is 12,382 people.",
+    "Use MIDRVACC.CSV, compute the total for each of A1 to A10, and average the ten. Say the result is an estimate.",
+    "Sum FATALS from accident.csv before joining, or count person.csv rows with INJ_SEV = 4.",
+    "Test A1 to A10 against 8, not 0.08. ALC_RES in person.csv uses a third scale, thousandths, where .08 is 80.",
+    "Compare fields across years only after checking the unknown share in each. For alcohol use the filled-in files, and hold off on Hispanic-origin trends until the final file.",
+    "Collect the ST_CASE values with SPEEDREL 2 to 5 in any vehicle, then sum crash-level FATALS once each."
+  ],
+  "faqs": [
+    {
+      "q": "How dangerous is this road or city overall, including injuries?",
+      "a": "Only crashes with a death are here. The survivors listed are people who were in a fatal crash. Use instead: The state's crash database, or NHTSA's Crash Report Sampling System for national injury estimates"
+    },
+    {
+      "q": "How many people died in any vehicle incident, including driveways, parking lots and later deaths?",
+      "a": "FARS needs a road open to the public and a death within 30 days. Use instead: CDC WONDER death certificate data; NHTSA's Non-Traffic Surveillance program for off-road incidents"
+    },
+    {
+      "q": "What was the final US death toll for 2024?",
+      "a": "The 2024 file opened here is the preliminary annual file. Use instead: The 2024 Final File once NHTSA releases it"
+    }
+  ]
+}

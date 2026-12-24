@@ -1,0 +1,19 @@
+{
+ "headline": "Census population estimates: do not subtract last year's file from this year's",
+ "problem_title": "Why Census population change is wrong when you compare two years' files",
+ "problem_slug": "census-pep-mixing-vintages",
+ "direct_answer": "Use co-est2025-alldata.csv for counties and states and sub-est2025.csv for cities. Each release revises every year back to 2020, so take both years from the same file. Subtract last year's published figure from this year's and New York State gains 135,179 people from 2024 to 2025; within the 2025 file it gained 1,008.",
+ "who_uses_it": "Local reporters, planners and analysts who need the latest official population of a county or city.",
+ "question": "Did New York State gain population between 2024 and 2025?",
+ "lead_note": "census-pep-01",
+ "titles": {
+  "census-pep-01": "Each release revises every year since 2020",
+  "census-pep-02": "State totals run a release ahead of counties",
+  "census-pep-03": "The old 2010s file creates a false jump in 2020",
+  "census-pep-04": "The city file counts the same people several times",
+  "census-pep-05": "The 2020 columns do not cover a full year",
+  "census-pep-06": "Connecticut's county codes changed",
+  "census-pep-07": "Merged city-counties have two population figures",
+  "census-pep-08": "Migration for 2025 was built from incomplete inputs"
+ }
+}

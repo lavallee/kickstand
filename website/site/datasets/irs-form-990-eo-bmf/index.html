@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF) (Internal Revenue Service (IRS)). Initial lead: Nonprofits operate on staggered fiscal years with filing extensions and amended returns—producing multiple filings per EIN in a calendar yea">
+<title>IRS exempt organizations list: zero revenue rarely means no revenue · Kickstand</title>
+<meta name="description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
 <link rel="canonical" href="https://kickstand.fyi/datasets/irs-form-990-eo-bmf/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/irs-form-990-eo-bmf.md">
-<meta property="og:title" content="IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF) (Internal Revenue Service (IRS)). Initial lead: Nonprofits operate on staggered fiscal years with filing extensions and amended returns—producing multiple filings per EIN in a calendar yea">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="IRS exempt organizations list: zero revenue rarely means no revenue · Kickstand">
+<meta property="og:description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
 <meta property="og:url" content="https://kickstand.fyi/datasets/irs-form-990-eo-bmf/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IRS exempt organizations list: zero revenue rarely means no revenue · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IRS exempt organizations list: zero revenue rarely means no revenue · Kickstand">
+<meta name="twitter:description" content="Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "IRS Form 990 Exempt Organizations & Business Master File (EO BMF)",
-  "description": "Nonprofits operate on staggered fiscal years with filing extensions and amended returns—producing multiple filings per EIN in a calendar year—while churches and small 990-N filers omit detailed financial statements.",
+  "name": "IRS Exempt Organizations Business Master File extract (EO BMF)",
+  "description": "Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as \"amount not given\", and limit revenue statistics to FILING_REQ_CD 01.",
   "url": "https://kickstand.fyi/datasets/irs-form-990-eo-bmf/",
   "sameAs": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf",
   "creator": {
     "@type": "Organization",
-    "name": "Internal Revenue Service (IRS)"
-  }
+    "name": "Internal Revenue Service"
+  },
+  "keywords": [
+    "nonprofits",
+    "irs-form-990-eo-bmf",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much did a charity spend, or pay its executives?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The file has only assets, income and revenue from the latest return. Use instead: IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which nonprofits lost their exemption?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Revoked organizations are removed from the file. Use instead: IRS automatic revocation of exemption list, same bulk data page"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many churches are there?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Churches do not have to apply, and those that have not are absent. Use instead: U.S. Religion Census, which counts congregations by county for the religious groups that take part"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "IRS Exempt Organizations Business Master File extract (EO BMF)",
+      "item": "https://kickstand.fyi/datasets/irs-form-990-eo-bmf/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Safety Net &amp; Nonprofits · Internal Revenue Service (IRS)</p>
-    <h1>IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Organization (EIN), street address, ZIP, state</span>
-      <span><strong>Cadence:</strong> Monthly (EO BMF); monthly/rolling XML batches (Form 990 e-files)</span>
-      <span><strong>Official source:</strong> <a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">nonprofits · Internal Revenue Service · 9 cited notes, 6 tried on the real file</p>
+    <h1>IRS exempt organizations list: zero revenue rarely means no revenue</h1>
+    <p class="v2-lead">Reporters, grant makers and nonprofit analysts looking up or counting tax-exempt organizations.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as &quot;amount not given&quot;, and limit revenue statistics to FILING_REQ_CD 01.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+irs-form-990-eo-bmf&amp;body=Dataset%3A+irs-form-990-eo-bmf%0AOfficial+publisher+URL%3A+https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/irs-form-990-eo-bmf-zero-revenue/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../irs-form-990-eo-bmf.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Download the four region files, eo1.csv to eo4.csv, and stack them; together they are the whole list. Or take one state file such as eo_ny.csv. Do not stack region and state files together: they hold the same organizations. This is the list of organizations, not the Form 990 returns, which are a separate download.</p>
+    <p><strong>What went wrong when we tried:</strong> Nothing was blocked; all four region files downloaded with a plain tool name. The server sent no file size for the state files, so we could not compare state and region files without downloading all of them.</p>
+    <p><strong>Is it the latest?</strong> The page prints &quot;Updated data posting date&quot;. The file is replaced each month and old versions are not listed there, so keep your own copy.</p>
+    <p><strong>Tested edition:</strong> Posted December 8, 2026. One row per tax-exempt organization (EIN). No EIN repeats across the four region files. The file we opened has 1,990,059 rows.</p>
+    <p><strong>Reading it:</strong> Read every column as text. EIN, ZIP, GROUP, SUBSECTION, FOUNDATION and FILING_REQ_CD have leading zeros. One header row per file. TAX_PERIOD and RULING are YYYYMM. Blank money means no amount on file; zero has a different meaning (see notes).</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www.irs.gov/pub/irs-soi/eo1.csv">https://www.irs.gov/pub/irs-soi/eo1.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 49,306,430 bytes, sha256 940690f5a66f…</span></li><li><a href="https://www.irs.gov/pub/irs-soi/eo2.csv">https://www.irs.gov/pub/irs-soi/eo2.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 127,588,127 bytes, sha256 d97e07b3c8ff…</span></li><li><a href="https://www.irs.gov/pub/irs-soi/eo3.csv">https://www.irs.gov/pub/irs-soi/eo3.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 167,509,257 bytes, sha256 04968a21fd88…</span></li><li><a href="https://www.irs.gov/pub/irs-soi/eo4.csv">https://www.irs.gov/pub/irs-soi/eo4.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 894,682 bytes, sha256 3da1655ccc34…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much do local nonprofit hospital executives earn, and how much of a charity&#x27;s budget goes to fundraising versus program grants?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Records in the file, December 2026 posting<br><span class=v2-inline-meta>The four region files hold exactly 10,000 more records than the page states, and no EIN repeats. We could not explain the difference.</span></td><td class="v2-ledger__num">1,990,059</td><td class="v2-ledger__num"><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">1,980,059</a></td><td>organizations</td><td>Does not match</td></tr><tr><td>501(c)(3) organizations<br><span class=v2-inline-meta>The published figure is for fiscal year 2025 (ended September 30, 2025). The file was posted more than 14 months later and is 4.3% higher. We did not test the cause.</span></td><td class="v2-ledger__num">1,664,429</td><td class="v2-ledger__num"><a href="https://www.irs.gov/pub/irs-pdf/p55b.pdf">1,596,231</a></td><td>organizations</td><td>Does not match</td></tr><tr><td>501(c)(4) social welfare organizations<br><span class=v2-inline-meta>1.5% lower than the fiscal year 2025 count. The dates differ by more than 14 months; we did not test the cause.</span></td><td class="v2-ledger__num">68,571</td><td class="v2-ledger__num"><a href="https://www.irs.gov/pub/irs-pdf/p55b.pdf">69,617</a></td><td>organizations</td><td>Does not match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many 501(c)(3) organizations are there in my state?</strong> Filter SUBSECTION = 03 and STATE. Say it counts organizations by filing address, and that it includes local chapters under a group ruling (AFFILIATION = 9).</li><li><strong>Is this organization on the IRS list of exempt organizations, and as what type?</strong> Look up the nine-digit EIN as text; read SUBSECTION, FOUNDATION and DEDUCTIBILITY.</li><li><strong>Which are the largest private foundations?</strong> PF_FILING_REQ_CD = 1, sort by ASSET_AMT. Do not use REVENUE_AMT, which is blank for almost all of them.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many charities had no revenue?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Count REVENUE_AMT = 0 and you get 653,765 charities; only 1,218 of them are required to file Form 990 or 990-EZ, the returns this column is taken from.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How large is the nonprofit human-services sector in our county by total revenue, assets, and NTEE activity code?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is this nonprofit&#x27;s annual revenue, executive pay, and tax-exempt status?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Treat zero as &quot;small, amount not given&quot; when FILING_REQ_CD is 02, and blank as &quot;not known&quot;. For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="irs-form-990-eo-bmf-01">
+  <div class="v2-inline-meta"><strong>irs-form-990-eo-bmf-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Zero revenue usually means a small postcard filer</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count REVENUE_AMT = 0 and you get 653,765 charities; only 1,218 of them are required to file Form 990 or 990-EZ, the returns this column is taken from.</div>
+    <div><strong>What to do:</strong> Treat zero as &quot;small, amount not given&quot; when FILING_REQ_CD is 02, and blank as &quot;not known&quot;. For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a></div>
+</article><article class="v2-trap" id="irs-form-990-eo-bmf-02">
+  <div class="v2-inline-meta"><strong>irs-form-990-eo-bmf-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Private foundations have no revenue figure</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Keep rows with a revenue amount and 425 private foundations remain, about half of them showing zero; 120,978 have an asset amount on file.</div>
+    <div><strong>What to do:</strong> Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a></div>
+</article><article class="v2-trap" id="irs-form-990-eo-bmf-03">
+  <div class="v2-inline-meta"><strong>irs-form-990-eo-bmf-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The list is not only charities</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count all rows as charities and you get 1,990,059; 501(c)(3) organizations number 1,664,429.</div>
+    <div><strong>What to do:</strong> Filter SUBSECTION = 03 before writing &quot;charities&quot;. The code is text with a leading zero.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a></div>
+</article><article class="v2-trap" id="irs-form-990-eo-bmf-04">
+  <div class="v2-inline-meta"><strong>irs-form-990-eo-bmf-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Local chapters have their own rows</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count every 501(c)(3) row and you get 1,664,429; leaving out subordinates of group rulings gives 1,426,945.</div>
+    <div><strong>What to do:</strong> Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a></div>
+</article><article class="v2-trap" id="irs-form-990-eo-bmf-05">
+  <div class="v2-inline-meta"><strong>irs-form-990-eo-bmf-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Topic codes miss more than half of churches</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Of the 294,188 organizations with FOUNDATION = 10 (church), a search for NTEE codes starting with X finds only 128,937.</div>
+    <div><strong>What to do:</strong> To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Records in the file, December 2026 posting is 1,980,059 organizations.</li><li>Compare your total with the published one: 501(c)(3) organizations is 1,596,231 organizations.</li><li>Treat zero as &quot;small, amount not given&quot; when FILING_REQ_CD is 02, and blank as &quot;not known&quot;. For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.</li><li>Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.</li><li>Filter SUBSECTION = 03 before writing &quot;charities&quot;. The code is text with a leading zero.</li><li>Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.</li><li>To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for irs-form-990-eo-bmf</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>irs-form-990-eo-bmf-01</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>A zero in REVENUE_AMT usually does not show that a charity took in nothing. Of 653,765 charities showing zero, 643,203 are small groups whose filing requirement is the Form 990-N postcard. Another 559,380 are blank, most with no tax period on file.</td><td>Treat zero as &quot;small, amount not given&quot; when FILING_REQ_CD is 02, and blank as &quot;not known&quot;. For revenue statistics use FILING_REQ_CD = 01 and say that they cover only organizations required to file Form 990 or 990-EZ.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-02</code></td><td><strong>Missing context / confounders</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>REVENUE_AMT comes from Forms 990 and 990-EZ only. Private foundations file Form 990-PF, so it is blank for nearly all of them, including the Gates and Ford foundations.</td><td>Rank foundations by ASSET_AMT. INCOME_AMT is filled but is a gross figure that adds back the cost of assets sold: the Gates Foundation Trust shows income of $242 billion on assets of $90 billion.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-03</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>The file covers every kind of exempt organization: unions, business leagues, social clubs and veterans&#x27; posts as well as charities.</td><td>Filter SUBSECTION = 03 before writing &quot;charities&quot;. The code is text with a leading zero.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-04</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Local chapters and congregations covered by a parent&#x27;s group ruling each have their own row, with AFFILIATION = 9.</td><td>Decide whether a chapter counts as a separate organization. To count those that are not chapters, drop AFFILIATION = 9; the GROUP number links chapters to their parent.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-05</code></td><td><strong>Inconsistent names &amp; missing join keys</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>The NTEE subject code is blank for 575,656 organizations, including more than half of those the IRS classes as churches.</td><td>To find churches use FOUNDATION = 10, not NTEE codes starting with X. For any subject count from NTEE, report how many are blank.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-06</code></td><td><strong>Stripped leading zeros &amp; type mangling</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>59,128 EINs start with zero. Spreadsheets and default CSV readers turn them into shorter numbers.</td><td>Read EIN as text, or pad it back to nine digits, before joining to Form 990 data or a grants list.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>irs-form-990-eo-bmf-07</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Amounts come from each organization&#x27;s latest return, whatever year that was. Tax periods ending in 2025 hold $3.61 trillion of the $3.75 trillion in 501(c)(3) revenue; the rest is from 2026 or from 2024 and earlier. For 59,945 charities the latest period is before 2024.</td><td>Do not call the column total one year&#x27;s revenue. State the range of TAX_PERIOD, and use the IRS Statistics of Income tables for a one-year total. Keeping only 2025 periods is not a fix, because it drops organizations whose latest return is for another year.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>irs-form-990-eo-bmf-08</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>STATE is the filing address, often a headquarters. Kaiser Foundation Health Plan of Georgia is listed in California.</td><td>Say &quot;based in&quot;, not &quot;operating in&quot;. For where the work happens, look at the Form 990 itself.</td><td><a href="https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf">publisher</a> (2026-12-24)</td></tr><tr><td><code>irs-form-990-eo-bmf-09</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Being absent from the file does not mean an organization is not exempt. Churches and some others need not apply, and those that have not are left out.</td><td>Do not call a church or very small group unregistered or illegal because it is missing. Check the revocation list separately.</td><td><a href="https://www.irs.gov/pub/foia/ig/tege/eo-info.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How much did a charity spend, or pay its executives?</h3><p>The file has only assets, income and revenue from the latest return. Use instead: IRS Form 990 series XML files, on the Tax Exempt Organization Search bulk data page</p></div><div class="v2-faq__item"><h3>Which nonprofits lost their exemption?</h3><p>Revoked organizations are removed from the file. Use instead: IRS automatic revocation of exemption list, same bulk data page</p></div><div class="v2-faq__item"><h3>How many churches are there?</h3><p>Churches do not have to apply, and those that have not are absent. Use instead: U.S. Religion Census, which counts congregations by county for the religious groups that take part</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>State files were not downloaded, so we did not check that they add up to the region files.</li><li>FILING_REQ_CD says which return an organization must file, not which one it actually filed.</li><li>A few SUBSECTION codes in the file (00, 82, 91) are not in the information sheet&#x27;s code table.</li><li>We did not check any amounts against the Form 990 returns themselves.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/irs-form-990-eo-bmf">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Nonprofits operate on staggered fiscal years with filing extensions and amended returns—producing multiple filings per EIN in a calendar year—while churches and small 990-N filers omit detailed financial statements.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#rows-and-duplicates">Rows, Duplicates &amp; Double-Counting</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>irs-form-990-eo-bmf</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with IRS Form 990 Exempt Organizations &amp; Business Master File (EO BMF)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+irs-form-990-eo-bmf&amp;body=Dataset%3A+irs-form-990-eo-bmf%0AOfficial+publisher+URL%3A+https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for irs-form-990-eo-bmf →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt irs-form-990-eo-bmf
-python3 scripts/workflow.py promote irs-form-990-eo-bmf notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>IRS Exempt Organizations Business Master File extract (EO BMF)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+irs-form-990-eo-bmf&amp;body=Dataset%3A+irs-form-990-eo-bmf%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote irs-form-990-eo-bmf notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote irs-form-990-eo-bmf notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: IRS Form 990 Exempt Organizations & Business Master File (EO BMF) (`irs-form-990-eo-bmf`)\nPublisher: Internal Revenue Service (IRS)\nOfficial URL: https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf\nInitial lead to verify: Nonprofits operate on staggered fiscal years with filing extensions and amended returns\u2014producing multiple filings per EIN in a calendar year\u2014while churches and small 990-N filers omit detailed financial statements.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote irs-form-990-eo-bmf notes.json";
+  var txt = "Kickstand (2026). \"IRS Exempt Organizations Business Master File extract (EO BMF): 9 cited public-data notes.\" https://kickstand.fyi/datasets/irs-form-990-eo-bmf/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for irs-form-990-eo-bmf ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

@@ -1,0 +1,19 @@
+{
+ "headline": "National Bridge Inventory: culverts have their own rating and are easy to miss",
+ "problem_title": "Why my count of poor bridges is lower than the National Bridge Inventory total",
+ "problem_slug": "fhwa-nbi-poor-bridge-count-culverts",
+ "direct_answer": "Count rows where BRIDGE_CONDITION is P. Culverts are almost a quarter of the file and are rated only in the culvert column, so a rule built on the deck, superstructure and substructure ratings finds 38,188 poor bridges instead of 41,685. We used the 2025 copy published by the Bureau of Transportation Statistics, because the Federal Highway Administration's site did not open for our tool. Poor does not mean closed or unsafe to cross.",
+ "who_uses_it": "Reporters, engineers and local officials checking bridge condition in a state or county.",
+ "question": "How many bridges in my state are in poor condition?",
+ "lead_note": "fhwa-nbi-01",
+ "titles": {
+  "fhwa-nbi-01": "Culverts have their own condition rating",
+  "fhwa-nbi-02": "\"Structurally deficient\" changed meaning in 2018",
+  "fhwa-nbi-03": "Federal measures weigh bridges by deck area",
+  "fhwa-nbi-04": "A bridge in a state is not always owned by the state",
+  "fhwa-nbi-05": "Structure numbers repeat across states",
+  "fhwa-nbi-06": "LAT_016 and LONG_017 are not decimal degrees",
+  "fhwa-nbi-07": "The 2025 file mostly holds earlier inspections",
+  "fhwa-nbi-08": "Poor does not mean closed"
+ }
+}

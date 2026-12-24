@@ -1,0 +1,33 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "New York 2024-25 change, vintages mixed",
+   "yours": 135179,
+   "pack": 135179
+  },
+  {
+   "what": "New York 2024-25 change, one vintage",
+   "yours": 1008,
+   "pack": 1008
+  },
+  {
+   "what": "City file, all rows, 2025",
+   "yours": 1418626069,
+   "pack": 1418626069
+  },
+  {
+   "what": "Counties whose 2024-25 change reverses direction when vintages are mixed",
+   "yours": 468,
+   "pack": "479 before correction, 468 after"
+  }
+ ],
+ "changes": [
+  "Note 01: 479 counties 'reversed direction' became 468. The probe had counted counties where one of the two changes was exactly zero.",
+  "Note 07: added that the FAQ it quotes says consolidated cities are not shown, while the 2025 file has eight SUMLEV 170 rows."
+ ],
+ "open": [
+  "Both check figures come from Census tables of the same vintage."
+ ]
+}

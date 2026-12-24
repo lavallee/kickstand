@@ -1,0 +1,82 @@
+{
+  "slug": "cfpb-consumer-complaints",
+  "headline": "CFPB complaints: credit reporting is 83% of rows and drives every overall trend",
+  "problem_slug": "cfpb-consumer-complaints-credit-reporting-drives-growth",
+  "problem_title": "Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?",
+  "direct_answer": "Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporting they grew 3.4-fold. Count credit reporting separately, using all three of its product labels. Complaint texts are no longer in this file; the CFPB keeps earlier ones in a separate archive in its FOIA reading room.",
+  "who_uses_it": "Reporters, consumer advocates and researchers looking at how companies respond to complaints.",
+  "top_traps": [
+    {
+      "id": "cfpb-consumer-complaints-02",
+      "title": "Credit reporting drives the overall complaint trend",
+      "what_happens": "All complaints grew 11-fold from 2021 to 2025; without credit reporting they grew 3.4-fold.",
+      "what_to_do": "Show credit reporting separately, and compute trends for other products without it.",
+      "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_2025-cr-annual-report_2026-03.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cfpb-consumer-complaints-01",
+      "title": "Complaint texts moved out of the database to a CFPB archive",
+      "what_happens": "Look for complaint texts in the current file and you find 0; the CFPB's archive has 154,916 for November and December 2024 alone.",
+      "what_to_do": "For complaint texts, download the CFPB's narratives archive, which has the old layout and ends in August 2026. Say that it covers only people who agreed to publish their account.",
+      "source_url": "https://cfpb.github.io/api/ccdb/release-notes.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cfpb-consumer-complaints-03",
+      "title": "Product labels changed in 2017 and 2023",
+      "what_happens": "Filter 2023 on the current label and you get 402,053 credit reporting complaints; all labels together give 1,046,866.",
+      "what_to_do": "Map old and new labels to one group before counting over time. For credit reporting, take every Product that starts with \"Credit reporting\". The 2017 to 2023 label also includes about 5,000 credit repair complaints.",
+      "source_url": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cfpb-consumer-complaints-04",
+      "title": "Credit reporting hides how often people get money back",
+      "what_happens": "Across all 2025 complaints 0.48% ended in monetary relief; without credit reporting it was 3.98%.",
+      "what_to_do": "Work out relief rates within one product, or at least without credit reporting.",
+      "source_url": "https://files.consumerfinance.gov/ccdb/complaints.csv.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "cfpb-consumer-complaints-05",
+      "title": "Merged banks stay under their old names",
+      "what_happens": "Search for Truist and you get 26,315 complaints; with SunTrust and BB&T it is 41,471.",
+      "what_to_do": "List every Company value that matches the current name, former names and merged companies, then decide which to include and say so.",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20191119a.htm",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Are complaints about banks and lenders rising, apart from credit reporting?",
+    "naive_agent_mistake": "All complaints grew 11-fold from 2021 to 2025; without credit reporting they grew 3.4-fold.",
+    "receipt_check": "Show credit reporting separately, and compute trends for other products without it."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Complaints received in 2025 that companies closed with an explanation or relief is 5,416,600 complaints.",
+    "Show credit reporting separately, and compute trends for other products without it.",
+    "For complaint texts, download the CFPB's narratives archive, which has the old layout and ends in August 2026. Say that it covers only people who agreed to publish their account.",
+    "Map old and new labels to one group before counting over time. For credit reporting, take every Product that starts with \"Credit reporting\". The 2017 to 2023 label also includes about 5,000 credit repair complaints.",
+    "Work out relief rates within one product, or at least without credit reporting.",
+    "List every Company value that matches the current name, former names and merged companies, then decide which to include and say so."
+  ],
+  "faqs": [
+    {
+      "q": "Which bank treats customers worst?",
+      "a": "Complaints are not a sample of customers, and large companies get more of them. Use instead: Compare within one product and divide by a size measure such as accounts or deposits, or use CFPB enforcement actions."
+    },
+    {
+      "q": "What did consumers say happened?",
+      "a": "The CFPB announced on August 14, 2026 that it would stop publishing complaint texts here, and its September 2026 release notes say they have been removed. Use instead: The CFPB's own archive of previously published complaints, in its FOIA reading room (https://www.consumerfinance.gov/foia-requests/foia-electronic-reading-room/cfpb-consumer-complaint-database-narratives-archive/). It ends in August 2026 and includes only texts people agreed to publish."
+    },
+    {
+      "q": "How many complaints did the CFPB receive?",
+      "a": "Complaints sent to other regulators, judged not actionable, or returned by companies as fraudulent are not published. For 2025 the CFPB reported about 6,635,400 received; this file has 5,442,901. Use instead: The CFPB's Consumer Response Annual Report."
+    }
+  ]
+}

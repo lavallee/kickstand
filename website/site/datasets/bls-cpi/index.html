@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consumer Price Index (CPI) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for Consumer Price Index (CPI) (U.S. Bureau of Labor Statistics (BLS)). Initial lead: Regional CPI indices measure price change over time—not price level differences between cities—and many metro CPI series are published only ">
+<title>Consumer Price Index: October 2025 is missing and breaks 12-month math · Kickstand</title>
+<meta name="description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
 <link rel="canonical" href="https://kickstand.fyi/datasets/bls-cpi/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/bls-cpi.md">
-<meta property="og:title" content="Consumer Price Index (CPI) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for Consumer Price Index (CPI) (U.S. Bureau of Labor Statistics (BLS)). Initial lead: Regional CPI indices measure price change over time—not price level differences between cities—and many metro CPI series are published only ">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Consumer Price Index: October 2025 is missing and breaks 12-month math · Kickstand">
+<meta property="og:description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
 <meta property="og:url" content="https://kickstand.fyi/datasets/bls-cpi/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Consumer Price Index: October 2025 is missing and breaks 12-month math · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Consumer Price Index: October 2025 is missing and breaks 12-month math · Kickstand">
+<meta name="twitter:description" content="Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the gover">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -23,13 +32,78 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Consumer Price Index (CPI)",
-  "description": "Regional CPI indices measure price change over time—not price level differences between cities—and many metro CPI series are published only bimonthly or semiannually with different base periods.",
+  "description": "Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.",
   "url": "https://kickstand.fyi/datasets/bls-cpi/",
   "sameAs": "https://www.bls.gov/cpi/",
   "creator": {
     "@type": "Organization",
-    "name": "U.S. Bureau of Labor Statistics (BLS)"
-  }
+    "name": "U.S. Bureau of Labor Statistics"
+  },
+  "keywords": [
+    "Prices and inflation",
+    "bls-cpi",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is San Diego more expensive than New York?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each area's index shows change since its own base period, not its price level. Use instead: Bureau of Economic Analysis Regional Price Parities"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a dozen eggs cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An index value is not a dollar price. Use instead: BLS average price series (IDs starting with AP)"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is inflation in my county or small city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only. Use instead: The CPI for your census region or division, labeled as such"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Consumer Price Index (CPI)",
+      "item": "https://kickstand.fyi/datasets/bls-cpi/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Economy, Jobs &amp; Workplace · U.S. Bureau of Labor Statistics (BLS)</p>
-    <h1>Consumer Price Index (CPI)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> metro</span>
-      <span><strong>Cadence:</strong> monthly</span>
-      <span><strong>Official source:</strong> <a href="https://www.bls.gov/cpi/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">Prices and inflation · U.S. Bureau of Labor Statistics · 8 cited notes, 5 tried on the real file</p>
+    <h1>Consumer Price Index: October 2025 is missing and breaks 12-month math</h1>
+    <p class="v2-lead">Reporters, contract and benefits staff, and analysts who adjust dollar amounts for inflation.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-cpi&amp;body=Dataset%3A+bls-cpi%0AOfficial+publisher+URL%3A+https://www.bls.gov/cpi/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/bls-cpi-october-2025-missing/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.bls.gov/cpi/">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../bls-cpi.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>The start page is one working example: the US all-items index, which opens in a browser. By script: POST JSON such as {&quot;seriesid&quot;:[&quot;CUUR0000SA0&quot;],&quot;startyear&quot;:&quot;2017&quot;,&quot;endyear&quot;:&quot;2026&quot;} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. Build the ID as CU (all urban consumers, CPI-U) or CW (wage earners, CPI-W), then U (not seasonally adjusted) or S (adjusted), then R (monthly), then area, then item. U.S. all items: CUUR0000SA0 unadjusted, CUSR0000SA0 adjusted, CWUR0000SA0 for CPI-W. Los Angeles is CUURS49ASA0, New York CUURS12ASA0. Do not take SUUR0000SA0 (chained CPI) or an AP series (average prices in dollars) by mistake. Ask for at most 10 years at a time. In a browser, a person can use the CPI pages on bls.gov.</p>
+    <p><strong>What went wrong when we tried:</strong> On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (cu.data.0.Current). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The copy of the CPI release on www.dol.gov also returned 403, and FRED (fred.stlouisfed.org) reset the connection. The public API v1 at api.bls.gov worked without a key and is where these data come from.</p>
+    <p><strong>Is it the latest?</strong> In the API response the newest observation carries &quot;latest&quot;:&quot;true&quot;. CPI-U and CPI-W without seasonal adjustment are final when released. Seasonally adjusted series and the chained CPI are revised later.</p>
+    <p><strong>Tested edition:</strong> November 2026 indexes (25 series, 2017 to November 2026). One observation per series per month (monthly index value) The file we opened has 2,612 rows.</p>
+    <p><strong>Reading it:</strong> JSON under Results.series[].data[]. Values are text. A value of &quot;-&quot; means not available, so convert it to missing, not zero. period is M01 to M12. Newest first. Most series are on a 1982-84=100 base. In our response no annual average (M13) rows came back.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">https://api.bls.gov/publicAPI/v1/timeseries/data/</a> <span class="v2-inline-meta">fetched 2026-12-24, 233,141 bytes, sha256 b47338c6f0a2…</span></li><li><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">https://api.bls.gov/publicAPI/v1/timeseries/data/</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,605 bytes, sha256 db90779f1dc3…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much faster have grocery, electricity, and shelter costs risen in our metro area compared to the national average?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>CPI-W average for July to September 2026, as used by Social Security</td><td class="v2-ledger__num">328.746</td><td class="v2-ledger__num"><a href="https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html">328.746</a></td><td>index, 1982-84=100</td><td>Match</td></tr><tr><td>CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026</td><td class="v2-ledger__num">326.785</td><td class="v2-ledger__num"><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">326.785</a></td><td>index, 1982-84=100</td><td>Match</td></tr><tr><td>CPI-U, U.S. city average, 2025 annual average (11 months, October missing)</td><td class="v2-ledger__num">321.943</td><td class="v2-ledger__num"><a href="https://www.dir.ca.gov/OPRL/CPI/PresentCCPI.PDF">321.943</a></td><td>index, 1982-84=100</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What is inflation over the past year?</strong> CUUR0000SA0: value for the month divided by the value for the same month a year earlier, minus 1. Match on year and month, not on row position.</li><li><strong>Did prices rise or fall last month?</strong> CUSR0000SA0 (seasonally adjusted): this month divided by last month, minus 1. Say it is seasonally adjusted.</li><li><strong>How fast are prices rising in my metro area?</strong> CUUR plus the area code plus SA0, such as CUURS49ASA0 for Los Angeles. Compare with the same month a year earlier. Metro series are not seasonally adjusted, and most appear only every other month.</li><li><strong>What will a contract or benefit adjustment be?</strong> The exact index, area and months the contract or law names. Social Security uses CPI-W (CWUR0000SA0), averaged over July, August and September.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“What was inflation over the past 12 months?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Drop the missing month and count back 12 rows and September 2026 inflation is 4.0%; matched to September 2025 it is 3.7%.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>What is the right CPI-U deflator to adjust our city&#x27;s 2015–2025 municipal budget and wage series into constant dollars?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is $50,000 in 2015 worth in today&#x27;s dollars?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="bls-cpi-01">
+  <div class="v2-inline-meta"><strong>bls-cpi-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>October 2025 is missing, so counting back 12 rows fails</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Drop the missing month and count back 12 rows and September 2026 inflation is 4.0%; matched to September 2025 it is 3.7%.</div>
+    <div><strong>What to do:</strong> Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm">https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm</a></div>
+</article><article class="v2-trap" id="bls-cpi-03">
+  <div class="v2-inline-meta"><strong>bls-cpi-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Long API requests drop the newest years</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Ask for 2000-2026 and the newest value is 215.949 (December 2009); the current value is 336.040 (November 2026).</div>
+    <div><strong>What to do:</strong> Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">https://api.bls.gov/publicAPI/v1/timeseries/data/</a></div>
+</article><article class="v2-trap" id="bls-cpi-04">
+  <div class="v2-inline-meta"><strong>bls-cpi-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Index points are not percent</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Subtract and you get 12.1, which is index points; the 12-month increase is 3.7 percent.</div>
+    <div><strong>What to do:</strong> Divide the later value by the earlier one and subtract 1. Write &quot;percent&quot; only for that result.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf</a></div>
+</article><article class="v2-trap" id="bls-cpi-05">
+  <div class="v2-inline-meta"><strong>bls-cpi-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Use adjusted data for monthly changes, unadjusted for yearly</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The unadjusted series shows prices down 0.4% in November 2026; seasonally adjusted, they fell 0.1%.</div>
+    <div><strong>What to do:</strong> Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf</a></div>
+</article><article class="v2-trap" id="bls-cpi-06">
+  <div class="v2-inline-meta"><strong>bls-cpi-06</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Social Security raises use CPI-W, not the headline CPI</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Apply the CPI-U to the same quarters and you get 3.5%; the CPI-W gives the official 3.6%.</div>
+    <div><strong>What to do:</strong> Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html">https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: CPI-W average for July to September 2026, as used by Social Security is 328.746 index, 1982-84=100.</li><li>Compare your total with the published one: CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026 is 326.785 index, 1982-84=100.</li><li>Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.</li><li>Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.</li><li>Divide the later value by the earlier one and subtract 1. Write &quot;percent&quot; only for that result.</li><li>Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.</li><li>Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for bls-cpi</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>bls-cpi-01</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>There is no October 2025 CPI for most series: the government shutdown stopped collection. In our file 20 of 25 series carry a &quot;-&quot; for that month, four have no row for it, and gasoline alone has a value. If you drop the missing row, every calculation that counts back 12 rows from November 2025 to October 2026 lands on the wrong month.</td><td>Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.</td><td><a href="https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-cpi-03</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The keyless BLS API returns at most 10 years, and it keeps the earliest years. A request for 2000 to 2026 came back marked REQUEST_SUCCEEDED but ended in December 2009. The only sign is a line in the message field.</td><td>Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.</td><td><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-cpi-04</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>The numbers are index points, not percentages. Subtracting two months gives points, whose size depends on how far the index already is from its base.</td><td>Divide the later value by the earlier one and subtract 1. Write &quot;percent&quot; only for that result.</td><td><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-cpi-05</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>The unadjusted and seasonally adjusted national series differ by one letter (CUUR, CUSR). News reports use the adjusted series for the monthly change and the unadjusted series for the 12-month change.</td><td>Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.</td><td><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-cpi-06</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Social Security&#x27;s cost-of-living increase uses the CPI-W, averaged over the third quarter, not the headline CPI-U.</td><td>Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.</td><td><a href="https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-cpi-07</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Seasonally adjusted values are recalculated every year for the previous five years. Unadjusted CPI-U and CPI-W values are final when released.</td><td>Use the unadjusted series for contracts, rent clauses and anything that must be repeatable. Save a dated copy of any adjusted series you publish.</td><td><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>bls-cpi-08</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>A metro area&#x27;s index does not show how expensive it is. In November 2026 San Diego stood at 407.324 and New York at 365.629, but those numbers only show growth since the base period.</td><td>Compare percent changes between metro areas, not index values.</td><td><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">publisher</a> (2026-12-24)</td></tr><tr><td><code>bls-cpi-09</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Most metro areas are priced every other month. Of the nine we loaded, six had a November 2026 value; San Francisco, Atlanta and Seattle ended in October.</td><td>Check which months exist for your area. Compare with the same month a year earlier, and use two-month changes where the series is every other month.</td><td><a href="https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Is San Diego more expensive than New York?</h3><p>Each area&#x27;s index shows change since its own base period, not its price level. Use instead: Bureau of Economic Analysis Regional Price Parities</p></div><div class="v2-faq__item"><h3>What does a dozen eggs cost?</h3><p>An index value is not a dollar price. Use instead: BLS average price series (IDs starting with AP)</p></div><div class="v2-faq__item"><h3>What is inflation in my county or small city?</h3><p>BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only. Use instead: The CPI for your census region or division, labeled as such</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>We did not open the CPI pages or bulk files on bls.gov because they refused the tool, so series titles, relative importance and the full area list were not checked there.</li><li>We loaded 25 series, including 9 of the local areas. The other local areas and most items were not checked.</li><li>The February 2026 release text is a copy on a DC government site, not one fetched from BLS.</li><li>The API gave no older versions of the seasonally adjusted series, so the size of past revisions was not measured.</li><li>We did not ask California DIR about the April 2026 figure in its table.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/bls-cpi">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Regional CPI indices measure price change over time—not price level differences between cities—and many metro CPI series are published only bimonthly or semiannually with different base periods.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#statistics-and-safety">Statistical Validity &amp; Publication Safety</a> · <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>bls-cpi</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with Consumer Price Index (CPI)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-cpi&amp;body=Dataset%3A+bls-cpi%0AOfficial+publisher+URL%3A+https://www.bls.gov/cpi/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for bls-cpi →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt bls-cpi
-python3 scripts/workflow.py promote bls-cpi notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Consumer Price Index (CPI)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-cpi&amp;body=Dataset%3A+bls-cpi%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote bls-cpi notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote bls-cpi notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: Consumer Price Index (CPI) (`bls-cpi`)\nPublisher: U.S. Bureau of Labor Statistics (BLS)\nOfficial URL: https://www.bls.gov/cpi/\nInitial lead to verify: Regional CPI indices measure price change over time\u2014not price level differences between cities\u2014and many metro CPI series are published only bimonthly or semiannually with different base periods.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote bls-cpi notes.json";
+  var txt = "Kickstand (2026). \"Consumer Price Index (CPI): 8 cited public-data notes.\" https://kickstand.fyi/datasets/bls-cpi/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for bls-cpi ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

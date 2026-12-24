@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EAC Election Administration and Voting Survey (EAVS) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for EAC Election Administration and Voting Survey (EAVS) (U.S. Election Assistance Commission (EAC)). Initial lead: New England and Midwest states report at the town/municipality level rather than county level, and sentinel codes (-88, -99, -999) for &#x27;Not ">
+<title>EAVS 2024: counting mail votes with column F1d alone misses over half of them · Kickstand</title>
+<meta name="description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
 <link rel="canonical" href="https://kickstand.fyi/datasets/eac-eavs/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/eac-eavs.md">
-<meta property="og:title" content="EAC Election Administration and Voting Survey (EAVS) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for EAC Election Administration and Voting Survey (EAVS) (U.S. Election Assistance Commission (EAC)). Initial lead: New England and Midwest states report at the town/municipality level rather than county level, and sentinel codes (-88, -99, -999) for &#x27;Not ">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="EAVS 2024: counting mail votes with column F1d alone misses over half of them · Kickstand">
+<meta property="og:description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
 <meta property="og:url" content="https://kickstand.fyi/datasets/eac-eavs/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EAVS 2024: counting mail votes with column F1d alone misses over half of them · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EAVS 2024: counting mail votes with column F1d alone misses over half of them · Kickstand">
+<meta name="twitter:description" content="Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-m">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "EAC Election Administration and Voting Survey (EAVS)",
-  "description": "New England and Midwest states report at the town/municipality level rather than county level, and sentinel codes (-88, -99, -999) for 'Not Applicable' or 'Data Not Available' will corrupt sums if left as integers.",
+  "name": "Election Administration and Voting Survey (EAVS)",
+  "description": "Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.",
   "url": "https://kickstand.fyi/datasets/eac-eavs/",
-  "sameAs": "https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys",
+  "sameAs": "https://www.eac.gov/research-and-data/studies-and-reports",
   "creator": {
     "@type": "Organization",
-    "name": "U.S. Election Assistance Commission (EAC)"
-  }
+    "name": "U.S. Election Assistance Commission"
+  },
+  "keywords": [
+    "elections",
+    "eac-eavs",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who won, or how many votes did each candidate get?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The survey counts voters and ballots and has no candidate results. Use instead: State certified results, or the MIT Election Data and Science Lab returns."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people newly registered to vote this year?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Registration items cover the roughly two years between general elections, and most transactions are updates to existing records. Use instead: Your state election office's monthly registration statistics; use A3b here for the two-year count of new valid registrations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many poll workers were there in every state?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers. Use instead: The state election office for the states that did not answer."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Election Administration and Voting Survey (EAVS)",
+      "item": "https://kickstand.fyi/datasets/eac-eavs/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Elections, Finance &amp; Lobbying · U.S. Election Assistance Commission (EAC)</p>
-    <h1>EAC Election Administration and Voting Survey (EAVS)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> Local election jurisdiction (county or municipality), state</span>
-      <span><strong>Cadence:</strong> Biennial (even-year federal general elections)</span>
-      <span><strong>Official source:</strong> <a href="https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">elections · U.S. Election Assistance Commission · 7 cited notes, 6 tried on the real file</p>
+    <h1>EAVS 2024: counting mail votes with column F1d alone misses over half of them</h1>
+    <p class="v2-lead">Election reporters, researchers and voting-rights groups comparing how states and counties run elections.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+eac-eavs&amp;body=Dataset%3A+eac-eavs%0AOfficial+publisher+URL%3A+https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/eac-eavs-mail-votes-f1d-f1g/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.eac.gov/research-and-data/studies-and-reports">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../eac-eavs.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>On the Studies and Reports page find the 2024 EAVS section and take the Version 2 CSV, 2024_EAVS_for_Public_Release_nolabel_V2_csv.zip, plus the 2024 codebook and the February 2026 errata note. Do not take the Version 1 files, which are still listed on the same page. Do not take the Policy Survey files unless you want state rules: that is a separate state-level survey.</p>
+    <p><strong>What went wrong when we tried:</strong> Nothing failed. The older address /research-and-data/datasets-codebooks-and-surveys redirects to the Studies and Reports page. The Excel copy writes the missing-value codes as words such as &quot;Does not apply&quot;, so a script written for the CSV will not work on it unchanged.</p>
+    <p><strong>Is it the latest?</strong> Look for a higher version number and a newer errata note on the same page. On December 24, 2026 the newest data was 2024 Version 2. The page already carried the 2026 survey form, but no 2026 results.</p>
+    <p><strong>Tested edition:</strong> 2024 general election, version 2 dataset (February 2026). One row per reporting jurisdiction: usually a county, but a city, town or village in Wisconsin and most of New England, and one row for all of Alaska. Maine has an extra statewide row for overseas and military voters. The file we opened has 6,461 rows.</p>
+    <p><strong>Reading it:</strong> Read FIPSCode as text. Most codes are 10 digits, Wisconsin&#x27;s are 5 with no state prefix, Maine&#x27;s extra row is &quot;23&quot;, and two California rows (Alameda and Calaveras) lost their leading zero. One header row. In every numeric column -77, -88 and -99 mean valid skip, does not apply and data not available; blanks also occur.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip">https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,119,187 bytes, sha256 4073b9f48e17…</span></li><li><a href="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip">https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,076,499 bytes, sha256 7e04f8edc5a1…</span></li><li><a href="https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2.xlsx">https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2.xlsx</a> <span class="v2-inline-meta">fetched 2026-12-24, 13,024,668 bytes, sha256 e0e5ed4e53da…</span></li><li><a href="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx">https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx</a> <span class="v2-inline-meta">fetched 2026-12-24, 59,688 bytes, sha256 8ad78412e20f…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which counties had the highest mail-ballot rejection rates and provisional ballot rejections in the last election?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Voters whose ballots were counted, all states and territories, November 2024</td><td class="v2-ledger__num">158,211,780</td><td class="v2-ledger__num"><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">158,211,780</a></td><td>voters</td><td>Match</td></tr><tr><td>Mail ballots cast and counted, excluding military and overseas ballots</td><td class="v2-ledger__num">46,846,449</td><td class="v2-ledger__num"><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">46,846,449</a></td><td>ballots</td><td>Match</td></tr><tr><td>Confirmation notices sent, version 2 data</td><td class="v2-ledger__num">38,803,086</td><td class="v2-ledger__num"><a href="https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf">38,803,086</a></td><td>notices</td><td>Match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many ballots were counted in my state or county in November 2024?</strong> V2 CSV, F1a, dropping negative values, summed by State_Abbr. In Wisconsin and the New England town states, sum the town rows to reach a county.</li><li><strong>How many people voted by mail, early in person, and on Election Day?</strong> V2 CSV: mail is F1d + F1g, early in person is F1f, Election Day in person is F1b. The mail items are meant to exclude military and overseas ballots. Some states left one or more of these blank (Montana all of them), so name the states missing from each total.</li><li><strong>How many voters were removed from the rolls, and why?</strong> V2 CSV: A12a for the total, then the other A12 columns for reasons. It covers about two years, from the close of registration for the 2022 election to the close for 2024.</li><li><strong>How many mail or provisional ballots were rejected?</strong> V2 CSV: C9a for rejected mail ballots against C1b returned; E1d for rejected provisional ballots against E1a. Use only states with a number in both columns.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How many people voted by mail in November 2024?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Use F1d alone and you get 21.9 million mail ballots; adding F1g gives the published 46.8 million, which still lacks three states.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>How do voter-roll removal rates and polling-place closures vary across jurisdictions covered by former VRA preclearance?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What percentage of mail-in ballots were rejected in my county during the last federal election?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="eac-eavs-02">
+  <div class="v2-inline-meta"><strong>eac-eavs-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Mail votes are split between columns F1d and F1g</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Use F1d alone and you get 21.9 million mail ballots; adding F1g gives the published 46.8 million, which still lacks three states.</div>
+    <div><strong>What to do:</strong> Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf</a></div>
+</article><article class="v2-trap" id="eac-eavs-01">
+  <div class="v2-inline-meta"><strong>eac-eavs-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Negative missing-value codes shrink totals</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Sum column D7a as it stands and you get 488,930 poll workers; drop the negative codes and you get 772,433, the published figure, which itself lacks nine states and territories.</div>
+    <div><strong>What to do:</strong> Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf</a></div>
+</article><article class="v2-trap" id="eac-eavs-03">
+  <div class="v2-inline-meta"><strong>eac-eavs-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>National percentages need the same states top and bottom</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Divide the two national totals and 58.5% of notices went unreturned; keep only states that reported both and it is 68.9%, as in the EAC&#x27;s corrected table.</div>
+    <div><strong>What to do:</strong> For a national percentage, keep only states that have a number in both columns, as the EAC does.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf</a></div>
+</article><article class="v2-trap" id="eac-eavs-04">
+  <div class="v2-inline-meta"><strong>eac-eavs-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Version 2 corrected Maryland and Indiana</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The Version 1 file gives 39.7 million confirmation notices nationally; the corrected Version 2 file gives 38.8 million.</div>
+    <div><strong>What to do:</strong> Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf">https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf</a></div>
+</article><article class="v2-trap" id="eac-eavs-05">
+  <div class="v2-inline-meta"><strong>eac-eavs-05</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Wisconsin codes look like other states&#x27; counties</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Join on the first five characters and Powder River County, Montana has 15,181 ballots, because a Wisconsin town shares its code; it really had 1,123.</div>
+    <div><strong>What to do:</strong> Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County&#x27;s code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Voters whose ballots were counted, all states and territories, November 2024 is 158,211,780 voters.</li><li>Compare your total with the published one: Mail ballots cast and counted, excluding military and overseas ballots is 46,846,449 ballots.</li><li>Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).</li><li>Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.</li><li>For a national percentage, keep only states that have a number in both columns, as the EAC does.</li><li>Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.</li><li>Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County&#x27;s code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 7 cited notes for eac-eavs</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>eac-eavs-01</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>Missing answers are stored as -77, -88 and -99 inside the count columns. In well-reported columns the damage is too small to notice (ballots counted is off by only 913), while in patchy columns it is large.</td><td>Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-02</code></td><td><strong>Key field or concept definition</strong><br><span class="v2-inline-meta">Positive Guidance &amp; Reference</span></td><td>Mail votes are split across two columns. F1g is for places that automatically send every voter a mail ballot, and F1d is for everywhere else. California has no number in F1d, only the code for does not apply, and 13,062,318 in F1g. Vermont, also all-mail, put its votes in F1d.</td><td>Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-03</code></td><td><strong>Silent denominator shifts &amp; eligibility rules</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>Many states answer the bottom half of a percentage but not the top half. Only 32 states and territories reported unreturned confirmation notices, while 48 reported notices sent.</td><td>For a national percentage, keep only states that have a number in both columns, as the EAC does.</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-04</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Version 2 corrected Maryland and Indiana after the main report was printed. Maryland&#x27;s confirmation notices fell from 1,559,430 to 691,613. Eight columns changed; ballots counted and registration totals did not.</td><td>Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.</td><td><a href="https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-05</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>Rows are not all counties. Wisconsin alone has 1,851 of the 6,461 rows, and its FIPSCode values are five-digit place codes with no state prefix. 66 of them equal the first five characters of another state&#x27;s code in this file.</td><td>Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County&#x27;s code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-06</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>A3a counts registration transactions processed over about two years, including address changes, duplicates and rejected forms. Updates to existing records are the largest part.</td><td>Use A3b for new valid registrations, and give the two-year period.</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>eac-eavs-07</code></td><td><strong>Coverage gap or reporting bias</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Some national totals leave out whole states. For registered military and overseas voters (B1a), Alabama, Connecticut, Mississippi, Missouri, North Dakota, the Northern Mariana Islands and Vermont have no number at all. Maine&#x27;s 496 towns are blank because it reports one statewide row, UOCAVA-ME.</td><td>Before quoting a total, count the states with at least one number in that column and name those missing. Keep Maine&#x27;s statewide row when summing.</td><td><a href="https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Who won, or how many votes did each candidate get?</h3><p>The survey counts voters and ballots and has no candidate results. Use instead: State certified results, or the MIT Election Data and Science Lab returns.</p></div><div class="v2-faq__item"><h3>How many people newly registered to vote this year?</h3><p>Registration items cover the roughly two years between general elections, and most transactions are updates to existing records. Use instead: Your state election office&#x27;s monthly registration statistics; use A3b here for the two-year count of new valid registrations.</p></div><div class="v2-faq__item"><h3>How many poll workers were there in every state?</h3><p>Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers. Use instead: The state election office for the states that did not answer.</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Only the 2024 edition was opened. Column numbers and wording changed in earlier editions, and no crosswalk was tested.</li><li>The Stata, SPSS and SAS copies were not opened, and the Excel copy was checked only for its first few rows.</li><li>Turnout rates were not recomputed, because the citizen voting-age population figures come from the Census Bureau and are not in this file.</li><li>Whether local offices answered the questions the same way was not checked. The comment columns explain many oddities and were not reviewed in full.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/eac-eavs">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>New England and Midwest states report at the town/municipality level rather than county level, and sentinel codes (-88, -99, -999) for &#x27;Not Applicable&#x27; or &#x27;Data Not Available&#x27; will corrupt sums if left as integers.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#missing-and-suppression">Missing Values, Suppression &amp; Flags</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#parsing-and-types">Parsing, Types &amp; Identifiers</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>eac-eavs</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with EAC Election Administration and Voting Survey (EAVS)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+eac-eavs&amp;body=Dataset%3A+eac-eavs%0AOfficial+publisher+URL%3A+https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for eac-eavs →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt eac-eavs
-python3 scripts/workflow.py promote eac-eavs notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Election Administration and Voting Survey (EAVS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+eac-eavs&amp;body=Dataset%3A+eac-eavs%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote eac-eavs notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote eac-eavs notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: EAC Election Administration and Voting Survey (EAVS) (`eac-eavs`)\nPublisher: U.S. Election Assistance Commission (EAC)\nOfficial URL: https://www.eac.gov/research-and-data/datasets-codebooks-and-surveys\nInitial lead to verify: New England and Midwest states report at the town/municipality level rather than county level, and sentinel codes (-88, -99, -999) for 'Not Applicable' or 'Data Not Available' will corrupt sums if left as integers.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote eac-eavs notes.json";
+  var txt = "Kickstand (2026). \"Election Administration and Voting Survey (EAVS): 7 cited public-data notes.\" https://kickstand.fyi/datasets/eac-eavs/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for eac-eavs ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

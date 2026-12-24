@@ -1,0 +1,370 @@
+{
+ "slug": "census-pep",
+ "title": "Population Estimates Program: county and city totals",
+ "publisher": "U.S. Census Bureau",
+ "home_url": "https://www.census.gov/programs-surveys/popest.html",
+ "domain": "population",
+ "edition": "Vintage 2025 (county file March 2026, city file May 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html",
+  "access": "open",
+  "steps": "For counties and states, take co-est2025-alldata.csv from popest/datasets/2020-2025/counties/totals/. For cities and towns, take sub-est2025.csv from popest/datasets/2020-2025/cities/totals/; the numbered siblings (sub-est2025_36.csv and so on) are the same data for one state. Do not take a file from an older folder such as 2020-2024 to fill in an earlier year, because the 2025 file already holds every year from 2020. For 2010 to 2019, use the intercensal files under 2010-2020/intercensal/, not co-est2020-alldata.csv.",
+  "breaks": "Direct downloads and directory listings on www2.census.gov worked with a plain tool name and no key. A guessed address for the March 2026 county press release returned 404, so the figures are checked against Census tables instead.",
+  "latest_check": "Look in https://www2.census.gov/programs-surveys/popest/datasets/ for the highest 2020-20XX folder, then check that it holds the level you need. On 2026-12-24 the 2020-2026 folder held only state files (posted 2026-12-17); county and city files were still Vintage 2025. The guidance page lists the next county file for March 2027 and the next city file for May 2027. Every vintage is replaced by the next one.",
+  "files": [
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "saved": "raw/packs/census-pep/co-est2025-alldata.csv",
+    "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+    "bytes": 2071735,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+    "saved": "raw/packs/census-pep/sub-est2025.csv",
+    "sha256": "e3508f5201465913476d4ddf91740f191f7977c9f2614a2a7e30b5fd22027934",
+    "bytes": 7464556,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv",
+    "saved": "raw/packs/census-pep/co-est2024-alldata.csv",
+    "sha256": "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+    "bytes": 1769182,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv",
+    "saved": "raw/packs/census-pep/sub-est2024.csv",
+    "sha256": "af9cd4835c93552a2161fc88bf4d7aa31e81b4f16f7457980b95295cf91e49e9",
+    "bytes": 7087080,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2021/counties/totals/co-est2021-alldata.csv",
+    "saved": "raw/packs/census-pep/co-est2021-alldata.csv",
+    "sha256": "684883133405a88edbd43156382ccd7771fe1d6608b7ea1b992cb28bb6d31c83",
+    "bytes": 645814,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/counties/totals/co-est2020-alldata.csv",
+    "saved": "raw/packs/census-pep/co-est2020-alldata.csv",
+    "sha256": "983708e1b68c8e7c4ecbef4d45137bea34ee286abe07662ccc0d6dfc6411fe83",
+    "bytes": 4012355,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/intercensal/cities/sub-est2020int.csv",
+    "saved": "raw/packs/census-pep/sub-est2020int.csv",
+    "sha256": "b2c63bc23d9a2de337b8c197d569b506fef10b372c8f6c46f7c23cba8284c09e",
+    "bytes": 9346716,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv",
+    "saved": "raw/packs/census-pep/NST-EST2026-ALLDATA.csv",
+    "sha256": "cacbfeec147ad84e830597f231ded7dfce786e671deb5fa7372be3463ab08aec",
+    "bytes": 62800,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "County file: one row per state (SUMLEV 040) or county (SUMLEV 050), with one column per year. City file: one row per area at eight overlapping summary levels.",
+  "keys": [
+   "SUMLEV",
+   "STATE",
+   "COUNTY",
+   "PLACE",
+   "COUSUB",
+   "CONCIT"
+  ],
+  "rows": 3195,
+  "read_as": "The row count is for the county file; the city file has 81,353 rows. Read SUMLEV, STATE, COUNTY, PLACE, COUSUB and CONCIT as text to keep leading zeros. Encoding is Latin-1: reading the county file as UTF-8 fails on Doña Ana County. One header row. There is no United States row in either file."
+ },
+ "answers": [
+  {
+   "question": "How many people live in my county, and how has that changed since 2020?",
+   "use": "co-est2025-alldata.csv, SUMLEV = 050, POPESTIMATE2025, with ESTIMATESBASE2020 (April 1, 2020) as the starting point."
+  },
+  {
+   "question": "Is my county growing from births, from people moving in from other states, or from abroad?",
+   "use": "co-est2025-alldata.csv, SUMLEV = 050, columns NATURALCHG, DOMESTICMIG and INTERNATIONALMIG for 2021 to 2025. The 2020 columns cover only April to June."
+  },
+  {
+   "question": "What is the population of my city?",
+   "use": "sub-est2025.csv, SUMLEV = 162, matched on STATE and PLACE, column POPESTIMATE2025."
+  },
+  {
+   "question": "How do townships or New England towns compare?",
+   "use": "sub-est2025.csv, SUMLEV = 061, matched on STATE, COUNTY and COUSUB. Only 20 states have these rows."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "What is the population of an unincorporated community such as Bethesda, Maryland?",
+   "why": "The city file covers incorporated places and minor civil divisions. The only census-designated place among its 19,483 place rows is Urban Honolulu.",
+   "instead": "ACS 5-year table B01003, or the 2020 Census"
+  },
+  {
+   "question": "What is the population of a neighborhood, census tract or ZIP code?",
+   "why": "The smallest areas in these files are cities, towns and townships.",
+   "instead": "ACS 5-year estimates"
+  },
+  {
+   "question": "How did population change from 2010 to 2019?",
+   "why": "These files start in 2020, and the older Vintage 2020 series was never adjusted to the 2020 Census.",
+   "instead": "The Census 2010-2020 intercensal estimates"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "US resident population, July 1, 2025 (sum of 3,144 counties)",
+   "probe_key": "us_2025",
+   "computed": 341784857,
+   "published": 341784857,
+   "unit": "people",
+   "source": "s1",
+   "quote": "331516113 331578104 332100166 333996304 336755052 340003797 341784857",
+   "difference": ""
+  },
+  {
+   "what": "New York City population, July 1, 2025",
+   "probe_key": "nyc_2025",
+   "computed": 8584629,
+   "published": 8584629,
+   "unit": "people",
+   "source": "s2",
+   "quote": "8805594 8751188 8447958 8362665 8433834 8596825 8584629",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Annual Estimates of the Resident Population for the United States, Regions, States, DC and Puerto Rico (NST-EST2025-POP), January 2026",
+   "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/state/totals/NST-EST2025-POP.xlsx",
+   "saved": "raw/packs/census-pep/NST-EST2025-POP.xlsx",
+   "sha256": "20a556d397a46b484dcc78785482a16d06dbf9159e67971fa69b1244b09c7559",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Incorporated Places of 20,000 or More, Ranked by July 1, 2025 Population (SUB-IP-EST2025-ANNRNK), May 2026",
+   "url": "https://www2.census.gov/programs-surveys/popest/tables/2020-2025/cities/totals/SUB-IP-EST2025-ANNRNK.xlsx",
+   "saved": "raw/packs/census-pep/SUB-IP-EST2025-ANNRNK.xlsx",
+   "sha256": "c696964db3fcbc42db6fc5ef1285c76476fd84024964f5caab6d7f3ec7bf1b9a",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "County Population Totals and Components of Change: 2020-2025",
+   "url": "https://www.census.gov/data/datasets/time-series/demo/popest/2020s-counties-total.html",
+   "saved": "raw/packs/census-pep/counties-page.html",
+   "sha256": "3b17adc489c2dfe01b1d58d9f4fd042e1881b3dad55c3e06c160c33dd6f43962",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Population and Housing Unit Estimates: Guidance for Data Users",
+   "url": "https://www.census.gov/programs-surveys/popest/guidance.html",
+   "saved": "raw/packs/census-pep/guidance.html",
+   "sha256": "01cca58be4945a6ddece22ac844ccdb84f586ce34b80c4516b44012efcda6973",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "SUB-EST2025 file layout",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf",
+   "saved": "raw/packs/census-pep/sub-est2025-layout.pdf",
+   "sha256": "f1d57a5742df4b8c48acba69458c46ff72340c6504f8ba519ec3d0f50cdebbf9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "CO-EST2025-ALLDATA file layout",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/CO-EST2025-ALLDATA.pdf",
+   "saved": "raw/packs/census-pep/co-est2025-layout.pdf",
+   "sha256": "e4505092c49ce54a3b73867f446b341655c8cc137e3d61ed7cce6b4423e6fb90",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "Frequently Asked Questions About Population and Housing Unit Estimates",
+   "url": "https://www.census.gov/programs-surveys/popest/about/faq.html",
+   "saved": "raw/packs/census-pep/faq.html",
+   "sha256": "cee30f627c6c89b788454b920c79ae68c68324deac83eb87d0d485551b3646b3",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "title": "Vintage 2025 Release Notes",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-est-relnotes.pdf",
+   "saved": "raw/packs/census-pep/relnotes2025.pdf",
+   "sha256": "506d7422552b1a622fa1b3d1e7e4d2a426469c54c9185852cbd1e3e81b7e5893",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s9",
+   "title": "Methodology for the United States Population Estimates: Vintage 2025",
+   "url": "https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/methods-statement-v2025.pdf",
+   "saved": "raw/packs/census-pep/methods2025.pdf",
+   "sha256": "dc6ce5fb4229160e6f6575cb5c0893cf306f5845213a1da041be1cab1a1afc78",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "census-pep-01",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "Vintage 2025 revised every year back to 2020, not just the newest one. New York State's July 2024 figure rose by 134,171 between Vintage 2024 and Vintage 2025.",
+   "action": "Take both ends of any change from the same vintage file. Do not subtract last year's published number from this year's.",
+   "consequence": "Mixing vintages reports a revision as growth. It reverses the direction of the 2024 to 2025 change in 468 of 3,144 counties.",
+   "source": "s3",
+   "quote": "With each new release of annual estimates, the entire time series of estimates is revised for all years back to the last census.",
+   "tested": {
+    "wrong_key": "ny_change_2024_25_spliced",
+    "wrong": 135179,
+    "right_key": "ny_change_2024_25_one_vintage",
+    "right": 1008,
+    "unit": "people",
+    "says": "Subtract the Vintage 2024 figure for 2024 from the Vintage 2025 figure for 2025 and New York State appears to gain 135,179 people; within Vintage 2025 it gained 1,008."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "census-pep-02",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "State totals are one vintage ahead of county and city totals for part of each year. On 2026-12-24 state files were Vintage 2026, while county and city files were still Vintage 2025.",
+   "action": "When counties or cities are compared with their state, use the state row inside the county file (SUMLEV 040) until the matching county vintage is out.",
+   "consequence": "A county share or state change that uses both files mixes two different estimates for the same date. For July 2025, Florida differs by 122,750 people between them.",
+   "source": "s4",
+   "quote": "National and State population and demographic components of population change 7/1/2026",
+   "tested": {
+    "wrong_key": "fl_change_2025_26_spliced",
+    "wrong": 201280,
+    "right_key": "fl_change_2025_26_one_vintage",
+    "right": 78530,
+    "unit": "people",
+    "says": "Subtract the county file's 2025 Florida total from the new state file's 2026 total and Florida gains 201,280 people; within Vintage 2026 it gained 78,530."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-pep-03",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "The older county file, co-est2020-alldata.csv, runs to 2020 but was never adjusted to the 2020 Census. For New York State its 2019 figure is 757,190 below the later intercensal figure.",
+   "action": "For 2010 to 2019 use the intercensal estimates, then continue with the current vintage from 2020.",
+   "consequence": "Joining the two decades with the old file creates a false jump in 2020 and can reverse a trend.",
+   "source": "s4",
+   "quote": "The Vintage 2020 estimates were modified to account for differences between these estimates and the results of the 2020 Census, resulting in a consistent time series from the 2010 Census to the 2020 Census.",
+   "tested": {
+    "wrong_key": "ny_change_2019_21_from_vintage2020",
+    "wrong": 372214,
+    "right_key": "ny_change_2019_21_from_intercensal",
+    "right": -384976,
+    "unit": "people",
+    "says": "Join the old 2019 figure to the current 2021 figure and New York State gains 372,214 people; starting from the intercensal 2019 figure it lost 384,976."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-pep-04",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The city file stacks states, counties, places, townships and the pieces of each in one table. The same resident appears in several rows, and Chicago alone has seven rows.",
+   "action": "Filter to one SUMLEV: 162 for cities, 061 for towns and townships. To check a full total, keep rows with PRIMGEO_FLAG = 1, which add up exactly to the national figure.",
+   "consequence": "An unfiltered sum counts people about four times, and a search by city name returns duplicates and partial pieces.",
+   "source": "s5",
+   "quote": "061 = Minor Civil Division 071 = Minor Civil Division place part 157 = County place part 162 = Incorporated place",
+   "tested": {
+    "wrong_key": "subcounty_sum_all_rows",
+    "wrong": 1418626069,
+    "right_key": "subcounty_sum_primitive_rows",
+    "right": 341784857,
+    "unit": "people",
+    "says": "Sum every row of the city file for 2025 and you get 1,418,626,069 people; the non-overlapping rows sum to 341,784,857."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-pep-05",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "The 2020 columns do not cover a normal year. ESTIMATESBASE2020 is April 1, POPESTIMATE2020 is July 1, and flow columns such as BIRTHS2020 cover only April to June (894,123 births, against 3,584,459 in the 2021 column).",
+   "action": "Measure change since the census from ESTIMATESBASE2020. Leave the 2020 flow columns out of annual comparisons, and label the others as July to June years.",
+   "consequence": "Starting at July 2020 leaves out April to June 2020, early in the pandemic, and charting BIRTHS2020 beside BIRTHS2021 shows a fourfold rise that did not happen.",
+   "source": "s6",
+   "quote": "Births in period 4/1/2020 to 6/30/2020 Births in period 7/1/2020 to 6/30/2021",
+   "tested": {
+    "wrong_key": "nyc_change_from_july_2020",
+    "wrong": -166559,
+    "right_key": "nyc_change_from_april_2020",
+    "right": -220965,
+    "unit": "people",
+    "says": "Start from POPESTIMATE2020 and New York City lost 166,559 people by 2025; from the April 1, 2020 base it lost 220,965."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "census-pep-06",
+   "family": "geography-and-joins",
+   "issue_type": "boundary-and-code-changes",
+   "observation": "The Vintage 2025 files use nine Connecticut planning regions (codes 110 to 190). The Vintage 2021 file still used the eight old counties (codes 001 to 015), and no code appears in both.",
+   "action": "Keep Connecticut at state level when joining to data that uses the old counties, or rebuild both sides from towns. Do not match a planning region to an old county.",
+   "consequence": "An inner join silently drops the whole state from the result.",
+   "source": "s9",
+   "quote": "We treat parishes in Louisiana, boroughs in Alaska, planning regions in Connecticut, and several independent cities (in Maryland, Missouri, Nevada, and Virginia) as counties.",
+   "tested": {
+    "wrong_key": "us_2025_after_join_to_vintage2021_counties",
+    "wrong": 338096361,
+    "right_key": "us_2025",
+    "right": 341784857,
+    "unit": "people",
+    "says": "Join 2025 counties to 2021 counties on their codes and the 2025 US total is 338,096,361; the full total is 341,784,857."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-pep-07",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "For merged city-county governments, the SUMLEV 162 row is only the \"balance\", without the smaller cities inside the merged area. The full government is a separate SUMLEV 170 row. The city file has eight such rows, although the Census FAQ says estimates are not shown for consolidated cities.",
+   "action": "Decide which one the story means and name it. Use SUMLEV 170 for everyone under the merged government. Use the balance row to match the Census city rankings.",
+   "consequence": "Louisville, Nashville, Indianapolis and five others can be understated, or can disagree with a figure the local government uses.",
+   "source": "s7",
+   "quote": "Rather, estimates are displayed for the consolidated city \"remainder,\" which is the consolidated city minus the semi-independent incorporated places located within the consolidated city.",
+   "tested": {
+    "wrong_key": "louisville_balance",
+    "wrong": 641962,
+    "right_key": "louisville_consolidated",
+    "right": 795222,
+    "unit": "people",
+    "says": "For the population of the whole Louisville/Jefferson County merged government, the usual city filter gives 641,962; the consolidated-city row gives 795,222."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "census-pep-08",
+   "family": "missing-and-suppression",
+   "issue_type": "quality-and-precision-flags",
+   "observation": "The migration figures for the year ending July 2025 were built from incomplete inputs. The tax file covered 26 weeks of returns instead of 39, and Medicare data for people 65 and over did not arrive.",
+   "action": "Treat DOMESTICMIG2025 as softer than earlier years. Avoid stories that rest on a small turn in domestic migration in that single year.",
+   "consequence": "A small change in the latest year may come from the substitute inputs and could move when the next vintage is released.",
+   "source": "s8",
+   "quote": "As a result, the July 1, 2024 to July 1, 2025 net migration rates for the population aged 65 and older will reflect migration between July 1, 2023, and July 1, 2024.",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "Both check figures come from Census tables of the same vintage, so they confirm that the files were read correctly, not that the estimates are accurate.",
+  "The files carry no margins of error, and the size of likely errors for small places was not assessed.",
+  "The by-age, sex and race files, the housing unit files and the Puerto Rico files were not opened.",
+  "City boundary changes between vintages were not measured."
+ ]
+}

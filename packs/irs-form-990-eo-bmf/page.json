@@ -1,0 +1,20 @@
+{
+ "headline": "IRS exempt organizations list: zero revenue rarely means no revenue",
+ "problem_title": "Why so many charities show zero revenue in the IRS exempt organizations file",
+ "problem_slug": "irs-form-990-eo-bmf-zero-revenue",
+ "direct_answer": "Download the four region files, eo1.csv to eo4.csv, and stack them. In the December 2026 files, 653,765 charities show zero revenue, but only 1,218 of them are required to file Form 990 or 990-EZ, the returns that column is taken from. Most of the rest are small groups that file a postcard. Treat their zero as \"amount not given\", and limit revenue statistics to FILING_REQ_CD 01.",
+ "who_uses_it": "Reporters, grant makers and nonprofit analysts looking up or counting tax-exempt organizations.",
+ "question": "How many charities had no revenue?",
+ "lead_note": "irs-form-990-eo-bmf-01",
+ "titles": {
+  "irs-form-990-eo-bmf-01": "Zero revenue usually means a small postcard filer",
+  "irs-form-990-eo-bmf-02": "Private foundations have no revenue figure",
+  "irs-form-990-eo-bmf-03": "The list is not only charities",
+  "irs-form-990-eo-bmf-04": "Local chapters have their own rows",
+  "irs-form-990-eo-bmf-05": "Topic codes miss more than half of churches",
+  "irs-form-990-eo-bmf-06": "EINs lose their leading zeros in spreadsheets",
+  "irs-form-990-eo-bmf-07": "Dollar amounts come from different years",
+  "irs-form-990-eo-bmf-08": "The state is the filing address, not where the work happens",
+  "irs-form-990-eo-bmf-09": "A missing church is not necessarily unregistered"
+ }
+}

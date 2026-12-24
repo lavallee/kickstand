@@ -1,0 +1,307 @@
+{
+ "slug": "epa-sdwis",
+ "title": "Safe Drinking Water Information System (SDWIS) data from ECHO",
+ "publisher": "U.S. Environmental Protection Agency (EPA)",
+ "home_url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+ "domain": "environment and public health",
+ "edition": "2026Q3 quarterly snapshot, files dated 2026-10-13",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://echo.epa.gov/tools/data-downloads",
+  "access": "open",
+  "steps": "On the ECHO data downloads page take SDWA_latest_downloads.zip (558 MB; 5.2 GB unzipped). Use SDWA_PUB_WATER_SYSTEMS.csv for systems, SDWA_VIOLATIONS_ENFORCEMENT.csv (4.1 GB) for violations and SDWA_GEOGRAPHIC_AREAS.csv for places served. The similarly named SDWA_system_search_download.zip belongs to the search tool and is not this file.",
+  "breaks": "The download worked without a key. The violations file is too large for a spreadsheet. EPA's dashboard help page says it counts systems with at least one uncorrected violation during the year and that calendar-year figures are frozen, but it does not give the exact query or the date of the frozen data.",
+  "latest_check": "SUBMISSIONYEARQUARTER inside the files gives the snapshot (2026Q3 here). The ECHO \"About the Data\" page gives the last and next extract dates; it listed 10/7/2026 and 1/13/2027. The file name never changes.",
+  "files": [
+   {
+    "url": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+    "saved": "raw/packs/epa-sdwis/SDWA_latest_downloads.zip",
+    "sha256": "4d92d5f46b423742d5fd608257dc63ef666a832d9211199c28434cd8f41dccb0",
+    "bytes": 558010511,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "SDWA_PUB_WATER_SYSTEMS: one row per water system, active or not. SDWA_VIOLATIONS_ENFORCEMENT: one row per violation and enforcement action.",
+  "keys": [
+   "PWSID",
+   "PWSID + VIOLATION_ID + ENFORCEMENT_ID (violations file; nearly unique, 919 rows repeat it)"
+  ],
+  "rows": 434757,
+  "read_as": "Comma-separated, quoted, one header row. Read all codes as text (rule 111, contaminant 1040, ZIP codes). Dates are MM/DD/YYYY. A blank NON_COMPL_PER_END_DATE means the violation is still open. The row count is for the systems file."
+ },
+ "answers": [
+  {
+   "question": "Which water systems in my state broke a health standard in a given year?",
+   "use": "Violations file: IS_HEALTH_BASED_IND='Y', NON_COMPL_PER_BEGIN_DATE on or before December 31, and NON_COMPL_PER_END_DATE blank or on or after January 1. Join to the systems file on PWSID, filter PRIMACY_AGENCY_CODE, and list the systems with their dates and rules. Use this to find and name systems, not as an official count: the same method gives 26 percent more systems than EPA's 2023 national report."
+  },
+  {
+   "question": "What is my town water system's violation record?",
+   "use": "Find its PWSID in the systems file, then list distinct VIOLATION_ID for that PWSID with rule, dates and VIOLATION_STATUS."
+  },
+  {
+   "question": "How many community water systems are there, by size?",
+   "use": "Systems file: PWS_ACTIVITY_CODE='A' and PWS_TYPE_CODE='CWS', grouped by POP_CAT_5_CODE."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Is the water at my address safe to drink today?",
+   "why": "It records violations reported by states each quarter. It does not hold most test results, and EPA says it knows of underreporting.",
+   "instead": "The utility's annual Consumer Confidence Report, or a test of the tap"
+  },
+  {
+   "question": "Which neighborhoods does a system serve?",
+   "why": "The file names counties, cities or ZIP codes, not boundaries, and EPA says areas served may be incomplete.",
+   "instead": "EPA Community Water System Service Area Boundaries"
+  },
+  {
+   "question": "What share of the population has bad water?",
+   "why": "Wholesale and retail systems both count the same people, so populations cannot be added.",
+   "instead": "Report the number of systems, or people served by each named system"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Public water systems active in calendar year 2023",
+   "probe_key": "systems_active_in_2023",
+   "computed": 149101,
+   "published": 148541,
+   "unit": "water systems",
+   "source": "s2",
+   "quote": "During calendar year 2023, the number of active PWSs in the U.S. was 148,541.",
+   "difference": "Ours is 0.4 percent higher. We rebuilt 2023 from a 2026 snapshot: systems active now or closed on or after January 1, 2023, and first reported before 2024. EPA used an earlier snapshot."
+  },
+  {
+   "what": "Water systems with any violation in 2023",
+   "probe_key": "systems_any_violation_2023",
+   "computed": 43783,
+   "published": 40982,
+   "unit": "water systems",
+   "source": "s2",
+   "quote": "Nearly twenty-eight percent (40,982) were reported to have violated at least one drinking water standard in 2023.",
+   "difference": "Ours is 6.8 percent higher. EPA's calendar-year figures are frozen, while our file includes later reports and corrections. We could not reproduce EPA's figure exactly."
+  },
+  {
+   "what": "Water systems with a health-based violation in 2023",
+   "probe_key": "systems_health_violation_2023",
+   "computed": 7589,
+   "published": 6045,
+   "unit": "water systems",
+   "source": "s2",
+   "quote": "Four percent (6,045) of the PWSs in the U.S. were reported to have violated a health-based drinking water standard",
+   "difference": "Does not reconcile: use EPA's 6,045, not our 7,589, as the national count. Ours is 26 percent higher. We tried begin dates only (5,249), leaving out Archived violations (6,800), and community systems only (3,650). Late reporting is probably part of it: keeping only violations first reported to EPA by March 2024 gives 6,447. But that same cut makes the count for any violation too low (35,888 against EPA's 40,982), so it is not the full answer."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "SDWIS Data Download Summary and Data Element Dictionary",
+   "url": "https://echo.epa.gov/tools/data-downloads/sdwa-download-summary",
+   "saved": "raw/packs/epa-sdwis/sdwa-download-summary.html",
+   "sha256": "f838ccf4ced3417444250028fe2d7103db064c67e5b5f691f0f0550998805f4c",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "EPA 2023 National Public Water Systems Compliance Report",
+   "url": "https://www.epa.gov/compliance/providing-safe-drinking-water-america-2023-national-public-water-systems-compliance",
+   "saved": "raw/packs/epa-sdwis/acr2023.html",
+   "sha256": "aeba3d5c8500274a95d353d6d975dacb7ee8bec5446b839a05e81e7c8cace84a",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "ECHO Known Data Problems",
+   "url": "https://echo.epa.gov/resources/echo-data/known-data-problems",
+   "saved": "raw/packs/epa-sdwis/known-problems.html",
+   "sha256": "46f3ae9335892cd63b9f0050e89a1a710d688c4b4dce03ff687f1a2fee2ecaa2",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "ECHO About the Data",
+   "url": "https://echo.epa.gov/resources/echo-data/about-the-data",
+   "saved": "raw/packs/epa-sdwis/about-data.html",
+   "sha256": "6068c066d9926c8c007b281b09b9b146bebf4763c8331b63b5e2a6ff55600bdf",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "Census Bureau state population estimates, 2025",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+   "saved": "raw/packs/epa-sdwis/NST-EST2025-ALLDATA.csv",
+   "sha256": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "EPA/State Drinking Water Dashboard Help",
+   "url": "https://echo.epa.gov/help/drinking-water-qlik-dashboard-help",
+   "saved": "raw/packs/epa-sdwis/dashboard-help.html",
+   "sha256": "f5fab028330e781c1d49f23be65cb72362339e1acaf8c55d24c15da30af8c4ac",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "epa-sdwis-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "The violations file repeats a violation once for every enforcement action against it, up to 90 times. Another 1,005,694 rows have an enforcement action and no violation at all.",
+   "action": "Drop rows with a blank VIOLATION_ID, then keep one row per PWSID and VIOLATION_ID before counting.",
+   "consequence": "Row counts measure paperwork: a violation followed up many times looks like many violations.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "violation_file_rows",
+    "wrong": 15550611,
+    "right_key": "violations_by_pwsid_and_violation_id",
+    "right": 5417898,
+    "unit": "violations",
+    "says": "Count the rows and the file has 15,550,611 violations; it has 5,417,898."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "epa-sdwis-02",
+   "family": "parsing-and-types",
+   "issue_type": "corrupted-identifiers",
+   "observation": "VIOLATION_ID is not unique across the country. The same number is used by different water systems.",
+   "action": "Always use PWSID and VIOLATION_ID together to count or join.",
+   "consequence": "Removing duplicates on VIOLATION_ID alone throws away more than half of all violations, and joining on it mixes up systems.",
+   "source": "s1",
+   "quote": "Key fields uniquely identify the records within each file, and may be used to join and relate data between files.",
+   "tested": {
+    "wrong_key": "violations_by_violation_id_alone",
+    "wrong": 2332390,
+    "right_key": "violations_by_pwsid_and_violation_id",
+    "right": 5417898,
+    "unit": "violations",
+    "says": "Count distinct VIOLATION_ID and the file has 2,332,390 violations; with PWSID it has 5,417,898."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "epa-sdwis-03",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Most violations are for late or missing tests, reports or notices, not for breaking a health standard. IS_HEALTH_BASED_IND separates the two. In EPA's own 2023 report, 40,982 systems had some violation and 6,045 had a health-based one.",
+   "action": "Use IS_HEALTH_BASED_IND='Y' for claims about health standards, and report the other failures separately. Health-based also covers required treatment steps that were not done, so check VIOLATION_CATEGORY_CODE before writing that a contaminant was found.",
+   "consequence": "Calling every system with a violation unsafe overstates the problem nearly sevenfold on EPA's own 2023 figures. Missing tests still matter, because nobody knows what was in the water.",
+   "source": "s2",
+   "quote": "Four percent (6,045) of the PWSs in the U.S. were reported to have violated a health-based drinking water standard",
+   "tested": {
+    "wrong_key": "violations_by_pwsid_and_violation_id",
+    "wrong": 5417898,
+    "right_key": "violations_health_based",
+    "right": 566840,
+    "unit": "violations, all years in the file",
+    "says": "Treat every violation as unsafe water and the file has 5,417,898; 566,840 of them, about one in ten, are health-based."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "epa-sdwis-04",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Two thirds of the systems listed no longer operate as public systems. They keep their last population: one entry no longer classed as public still shows 9,000,000 people.",
+   "action": "Filter PWS_ACTIVITY_CODE='A' before counting systems or adding anything up.",
+   "consequence": "Closed systems triple the number of water systems and distort every rate.",
+   "source": "s1",
+   "quote": "A single-character code identifying the current activity status of the public water system.",
+   "tested": {
+    "wrong_key": "rows",
+    "wrong": 434757,
+    "right_key": "active_systems",
+    "right": 143024,
+    "unit": "water systems",
+    "says": "Count rows and the country has 434,757 water systems; 143,024 are active."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "epa-sdwis-05",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "\"Public water system\" includes campgrounds, rest stops, schools and offices with their own supply. Only type CWS serves people where they live.",
+   "action": "Filter PWS_TYPE_CODE='CWS' for questions about utilities or household water.",
+   "consequence": "Two thirds of active systems are not anyone's home supply, so percentages of all systems say little about household water.",
+   "source": "s1",
+   "quote": "A typical example is a campground or a highway rest stop that has its own water source, such as a drinking water well.",
+   "tested": {
+    "wrong_key": "active_systems",
+    "wrong": 143024,
+    "right_key": "active_community",
+    "right": 49342,
+    "unit": "water systems",
+    "says": "Count active systems as utilities and there are 143,024; 49,342 are community systems."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "epa-sdwis-06",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "People can be counted by both the wholesaler and the local system that buys from it. In Massachusetts the regional supplier MWRA is listed with 2,580,000 people, and Boston, one of its customers, with 675,647 more.",
+   "action": "Do not add POPULATION_SERVED_COUNT across systems, and do not try to fix the total by removing wholesalers: many also serve homes directly, and in Massachusetts that leaves 3,186,635 people, less than half the state. Report people served by each named system.",
+   "consequence": "Statewide or national \"people affected\" totals come out too high, by an amount that varies by state.",
+   "source": "s1",
+   "quote": "PWSID of the water system that is selling water to this system through this interconnection.",
+   "tested": {
+    "wrong_key": "ma_community_pop",
+    "wrong": 10829918,
+    "right_key": "ma_residents_2025",
+    "right": 7154084,
+    "unit": "people",
+    "says": "Add up active community systems in Massachusetts and they serve 10,829,918 people; the state has 7,154,084 residents."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "epa-sdwis-07",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "STATE_CODE and the address in the systems file can be those of an owner in another state. The state that regulates a system is in PRIMACY_AGENCY_CODE, and tribal systems overseen by EPA carry a region number there instead of a state.",
+   "action": "Use PRIMACY_AGENCY_CODE to select a state, then decide on purpose whether to add the tribal systems listed under EPA region numbers or NN (Navajo Nation).",
+   "consequence": "Filtering by address brings in other states' systems owned by local companies and leaves out in-state systems owned elsewhere.",
+   "source": "s1",
+   "quote": "In some cases, the address may indicate the mailing address of the system owner.",
+   "tested": {
+    "wrong_key": "active_mailing_address_ca",
+    "wrong": 8259,
+    "right_key": "active_regulated_by_ca",
+    "right": 7226,
+    "unit": "water systems",
+    "says": "Filter STATE_CODE to CA and you get 8,259 active systems; California regulates 7,226. The larger figure includes 157 tribal systems under EPA Region 9."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "epa-sdwis-08",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "Most systems list just one county even when they serve several. Only 174 of 48,485 active community systems with a county list two or more. MWRA lists one county, while the systems that buy from it list seven.",
+   "action": "Treat COUNTY_SERVED as a starting point. For large systems, follow SELLER_PWSID to the customers or use EPA service area boundaries.",
+   "consequence": "A county map credits all of a regional system's customers and violations to one county and shows none in the others.",
+   "source": "s1",
+   "quote": "Note: Data on areas served may be incomplete and have not been quality assured.",
+   "tested": {
+    "wrong_key": "mwra_counties_listed",
+    "wrong": 1,
+    "right_key": "mwra_customer_counties",
+    "right": 7,
+    "unit": "counties",
+    "says": "Read the county field for MWRA and it serves 1 county; the active systems listed as buying from it are in 7."
+   },
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "How EPA computes its health-based total: we get 7,589 systems for 2023 and EPA prints 6,045. None of the definitions we tried matches both that figure and EPA's count for any violation.",
+  "How complete state reporting is. EPA says it is aware of inaccuracies and underreporting.",
+  "Some MWRA customers buy only part of their water or use it as backup, so the seven counties are an upper bound for its regular service.",
+  "Lead and copper samples, site visits and public notice files were not analysed."
+ ]
+}

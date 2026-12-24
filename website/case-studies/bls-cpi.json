@@ -1,0 +1,83 @@
+{
+  "slug": "bls-cpi",
+  "headline": "Consumer Price Index: October 2025 is missing and breaks 12-month math",
+  "problem_slug": "bls-cpi-october-2025-missing",
+  "problem_title": "Why my 12-month CPI inflation rate does not match the published one",
+  "direct_answer": "Use series CUUR0000SA0 from the BLS public API and match each month to the same month a year earlier. BLS could not collect October 2025 prices during the government shutdown, so counting back 12 rows lands on the wrong month. For September 2026 that gives 4.0% inflation; the correct figure is 3.7%. No 12-month change can be calculated for October 2026.",
+  "who_uses_it": "Reporters, contract and benefits staff, and analysts who adjust dollar amounts for inflation.",
+  "top_traps": [
+    {
+      "id": "bls-cpi-01",
+      "title": "October 2025 is missing, so counting back 12 rows fails",
+      "what_happens": "Drop the missing month and count back 12 rows and September 2026 inflation is 4.0%; matched to September 2025 it is 3.7%.",
+      "what_to_do": "Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.",
+      "source_url": "https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-cpi-03",
+      "title": "Long API requests drop the newest years",
+      "what_happens": "Ask for 2000-2026 and the newest value is 215.949 (December 2009); the current value is 336.040 (November 2026).",
+      "what_to_do": "Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.",
+      "source_url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-cpi-04",
+      "title": "Index points are not percent",
+      "what_happens": "Subtract and you get 12.1, which is index points; the 12-month increase is 3.7 percent.",
+      "what_to_do": "Divide the later value by the earlier one and subtract 1. Write \"percent\" only for that result.",
+      "source_url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-cpi-05",
+      "title": "Use adjusted data for monthly changes, unadjusted for yearly",
+      "what_happens": "The unadjusted series shows prices down 0.4% in November 2026; seasonally adjusted, they fell 0.1%.",
+      "what_to_do": "Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.",
+      "source_url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "bls-cpi-06",
+      "title": "Social Security raises use CPI-W, not the headline CPI",
+      "what_happens": "Apply the CPI-U to the same quarters and you get 3.5%; the CPI-W gives the official 3.6%.",
+      "what_to_do": "Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.",
+      "source_url": "https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "What was inflation over the past 12 months?",
+    "naive_agent_mistake": "Drop the missing month and count back 12 rows and September 2026 inflation is 4.0%; matched to September 2025 it is 3.7%.",
+    "receipt_check": "Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: CPI-W average for July to September 2026, as used by Social Security is 328.746 index, 1982-84=100.",
+    "Compare your total with the published one: CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026 is 326.785 index, 1982-84=100.",
+    "Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.",
+    "Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.",
+    "Divide the later value by the earlier one and subtract 1. Write \"percent\" only for that result.",
+    "Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.",
+    "Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier."
+  ],
+  "faqs": [
+    {
+      "q": "Is San Diego more expensive than New York?",
+      "a": "Each area's index shows change since its own base period, not its price level. Use instead: Bureau of Economic Analysis Regional Price Parities"
+    },
+    {
+      "q": "What does a dozen eggs cost?",
+      "a": "An index value is not a dollar price. Use instead: BLS average price series (IDs starting with AP)"
+    },
+    {
+      "q": "What is inflation in my county or small city?",
+      "a": "BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only. Use instead: The CPI for your census region or division, labeled as such"
+    }
+  ]
+}

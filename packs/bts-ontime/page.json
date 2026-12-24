@@ -1,0 +1,18 @@
+{
+ "headline": "Airline on-time data: two similar tables credit flights to different airlines",
+ "problem_title": "Why BTS on-time data shows half as many American Airlines flights as expected",
+ "problem_slug": "bts-ontime-reporting-vs-marketing-carrier",
+ "direct_answer": "For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.",
+ "who_uses_it": "Travel reporters, airport staff and analysts comparing airline delays and cancellations.",
+ "question": "Which airline had the most flights, delays or cancellations last month?",
+ "lead_note": "bts-ontime-01",
+ "titles": {
+  "bts-ontime-01": "One table counts who flew, the other who sold the ticket",
+  "bts-ontime-02": "The reporting table leaves out six regional airlines",
+  "bts-ontime-03": "Cancelled flights count against the on-time rate",
+  "bts-ontime-04": "Two delay columns give very different averages",
+  "bts-ontime-05": "Diverted flights have a blank arrival delay",
+  "bts-ontime-06": "The set of reporting airlines changed in 2018",
+  "bts-ontime-07": "A month not yet released downloads as a web page"
+ }
+}

@@ -1,0 +1,285 @@
+{
+ "slug": "fhfa-hpi",
+ "title": "FHFA House Price Index (master file)",
+ "publisher": "Federal Housing Finance Agency",
+ "home_url": "https://www.fhfa.gov/data/hpi",
+ "domain": "housing",
+ "edition": "2026Q3 and September 2026 release (November 24, 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.fhfa.gov/data/hpi/datasets",
+  "access": "open",
+  "steps": "On the datasets page, under \"Master HPI Data\", take the CSV (hpi_master.csv). For the national, division, state and 100-metro headline series filter hpi_type = traditional, hpi_flavor = purchase-only, then choose frequency. The master file has no county, ZIP code or tract rows: those are separate annual files on the same page. For a whole metro that FHFA splits into divisions, take hpi_po_multid_metro.xlsx, not hpi_po_metro.xlsx.",
+  "breaks": "The CSV, side files, report PDF and FAQ all downloaded on the first try with a plain tool name as the user agent. One monthly document link on the datasets page (hpi-fy-2026-q3-september-data) returned 403; it was not needed. The page lists dated older master files (2026q2m04 onward), but the HTML had no download link for them that we could find.",
+  "latest_check": "The highest yr and period in the file give the edition; the cover of the latest report gives the release date. Every release revises earlier periods. FHFA first published the 2026Q2 one-year change as 2.1%; this file gives 2.23%. The next monthly release was scheduled for December 29, 2026, and the next quarterly one for February 23, 2027.",
+  "files": [
+   {
+    "url": "https://www.fhfa.gov/hpi/download/monthly/hpi_master.csv",
+    "saved": "raw/packs/fhfa-hpi/hpi_master.csv",
+    "sha256": "a90f6cd7967de3e93b7005ca6fd2dcb7ac289ee18c329db24d4d1e1ea2d662aa",
+    "retrieved": "2026-12-24",
+    "bytes": 17265646
+   },
+   {
+    "url": "https://www.fhfa.gov/hpi/download/quarterly_datasets/hpi_po_multid_metro.xlsx",
+    "saved": "raw/packs/fhfa-hpi/hpi_po_multid_metro.xlsx",
+    "sha256": "923e9950fb47c1f7c15495cbc7d541c1b9b91ea46aa2669ac9cd39c0243a1e64",
+    "retrieved": "2026-12-24",
+    "bytes": 78894
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per index type, flavor, frequency, place and period",
+  "keys": [
+   "hpi_type",
+   "hpi_flavor",
+   "frequency",
+   "level",
+   "place_id",
+   "yr",
+   "period"
+  ],
+  "rows": 187213,
+  "read_as": "CSV, UTF-8, one header row. Read place_id as text (it mixes USA, DV_ENC, state letters and five-digit metro codes). index_sa is blank for all-transactions, manufactured and non-metro rows. `note` often holds only a tab character."
+ },
+ "answers": [
+  {
+   "question": "How much have home prices risen in the US or my state over the past year?",
+   "use": "hpi_master.csv: traditional, purchase-only, quarterly, place_id = USA or the state letters; index_sa for the latest quarter divided by the same quarter a year earlier, minus 1."
+  },
+  {
+   "question": "How does my metro area compare with others?",
+   "use": "hpi_master.csv: level = MSA, purchase-only, quarterly (100 metros and divisions) or all-transactions (410). For the 13 metros split into divisions use the hpi_*_multid_metro.xlsx files."
+  },
+  {
+   "question": "What has happened to US prices month by month?",
+   "use": "hpi_master.csv: purchase-only, monthly, level = USA or Census Division, index_sa. States and metros have no monthly series."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "What does a typical house cost here?",
+   "why": "The file holds index levels, not dollars, and levels depend on the base date.",
+   "instead": "Census American Community Survey median home value, or local sales records"
+  },
+  {
+   "question": "How have prices changed in my county, ZIP code or tract?",
+   "why": "The master file stops at metro areas.",
+   "instead": "FHFA's annual developmental files (hpi_at_county.xlsx, hpi_at_zip5.xlsx, hpi_at_tract.csv), which use all-transactions data"
+  },
+  {
+   "question": "Have homes become more expensive after inflation?",
+   "why": "The index is in nominal terms.",
+   "instead": "Divide by a consumer price index; FHFA suggests CPI All Items Less Shelter (CUUR0000SA0L2)"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "US house price change, 2025Q3 to 2026Q3, purchase-only, seasonally adjusted",
+   "probe_key": "us_po_sa_q3_yoy",
+   "computed": 2.52,
+   "published": 2.52,
+   "unit": "percent",
+   "source": "s2",
+   "quote": "2.52%\n2.23%\n1.95%\n2.01%\n2.47%",
+   "difference": ""
+  },
+  {
+   "what": "States with higher prices than a year earlier, 2026Q3",
+   "probe_key": "states_up_yoy",
+   "computed": 48,
+   "published": 48,
+   "unit": "states",
+   "source": "s2",
+   "quote": "House prices rose in 48 states between the third quarter of 2025 and the third quarter of 2026.",
+   "difference": ""
+  },
+  {
+   "what": "Of the 100 largest metros and divisions, number with higher prices than a year earlier, 2026Q3",
+   "probe_key": "po_metros_up_yoy",
+   "computed": 82,
+   "published": 82,
+   "unit": "metro areas and divisions",
+   "source": "s2",
+   "quote": "House prices rose in 82 of the 100 largest metropolitan areas over the previous four quarters.",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "FHFA HPI frequently asked questions",
+   "url": "https://www.fhfa.gov/faqs/hpi",
+   "saved": "raw/packs/fhfa-hpi/faq.html",
+   "sha256": "9ac97cd1854e1869cb5cdf8fd91a14cdbb2c1d92cbff097de1d3040a7be5a9ad",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "FHFA HPI quarterly report, 2026Q3 and September 2026",
+   "url": "https://www.fhfa.gov/document/d/hpi/fhfa-house-price-index-report-2026q3",
+   "saved": "raw/packs/fhfa-hpi/report-2026q3.pdf",
+   "sha256": "d2f61a7d3ff066a33ca57d7b371396b898c153cc7a59ea9eccf084934c19c2ea",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Data dictionary for the master file",
+   "url": "https://www.fhfa.gov/document/d/hpi/hpi_dictionary.xlsx",
+   "saved": "raw/packs/fhfa-hpi/hpi_dictionary.xlsx",
+   "sha256": "388ac3dbc639f7d2dab5a44bb05d7ec2b1a894e6612e2aa036bc915108970084",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Specifications for the downloadable files",
+   "url": "https://www.fhfa.gov/document/d/hpi/hpi_specifications.xlsx",
+   "saved": "raw/packs/fhfa-hpi/hpi_specifications.xlsx",
+   "sha256": "ba61d2a56f72b32fa54cc13202aa0b45c20055b0ee3eb7194316ccbb2c6be0db",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "FHFA HPI datasets page",
+   "url": "https://www.fhfa.gov/data/hpi/datasets",
+   "saved": "raw/packs/fhfa-hpi/datasets-page.html",
+   "sha256": "1e686c49be0dc3af7a1e2cbf25a3398b831f23c17a528424155cde3b1c62f915",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "FHFA news release for 2026Q2",
+   "url": "https://www.fhfa.gov/news/news-release/u.s.-house-prices-rise-2.1-percent-year-over-year-up-0.3-percent-quarter-over-quarter",
+   "saved": "raw/packs/fhfa-hpi/release-2026q2.html",
+   "sha256": "a2bd37589fc05e5142dd9433e299d5605a8faae85a7bb8077da0c91e2a171286",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "fhfa-hpi-01",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "Monthly and quarterly rows share one table, and `period` is a month number in one and a quarter number in the other. In the 2026Q3 file, USA purchase-only 2026 period 3 appears twice: March (monthly) and the third quarter (quarterly).",
+   "action": "Always filter `frequency` before `period`. For \"Q3\" use frequency = quarterly and period = 3.",
+   "consequence": "The one-year change you report belongs to March, two quarters earlier than you say.",
+   "source": "s3",
+   "quote": "Period is either 1 through 4 for quarterly or 1 through 12 for monthly data.",
+   "tested": {
+    "wrong_key": "us_po_sa_monthly_period3_yoy",
+    "wrong": 2.03,
+    "right_key": "us_po_sa_q3_yoy",
+    "right": 2.52,
+    "unit": "percent change over one year, US purchase-only, seasonally adjusted",
+    "says": "Take period 3 of 2026 from the monthly rows and you get 2.03% (March); the third-quarter change is 2.52%, the figure FHFA published."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhfa-hpi-02",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "One master file holds purchase-only, all-transactions (adds refinance appraisals) and expanded-data indexes for the same places. In 2026Q3 they disagree on the direction of the one-year change in 10 of the 100 metro areas that have both purchase-only and all-transactions series.",
+   "action": "Use hpi_type = traditional, hpi_flavor = purchase-only and `index_sa` to match FHFA headlines. Purchase-only covers only 100 metro areas and divisions; elsewhere use all-transactions or expanded-data and name the index you used.",
+   "consequence": "The same metro shows a mild dip or the steepest fall among the 100 largest, depending on an unstated filter.",
+   "source": "s1",
+   "quote": "Adds appraisal values from refinance mortgages to the Purchase-Only data sample.",
+   "tested": {
+    "wrong_key": "dc_division_47764_at_yoy",
+    "wrong": -1.36,
+    "right_key": "dc_division_47764_po_yoy",
+    "right": -4.9,
+    "unit": "percent change over one year, Washington, DC-MD division, 2026Q3",
+    "says": "Use the all-transactions rows for Washington, DC-MD and prices fell 1.36%; the purchase-only index FHFA headlines shows a 4.90% fall."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fhfa-hpi-03",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "For 13 of the largest metros (New York, Los Angeles, Chicago, Dallas, Washington and others) the master file has only metropolitan divisions, marked \"(MSAD)\", under their own five-digit codes. The whole-metro code, such as 47900 for Washington, has no rows.",
+   "action": "For a whole-metro figure in those 13 areas take hpi_po_multid_metro.xlsx (or the _at_ or _exp_ version). Do not relabel a division as the metro area, and do not average divisions.",
+   "consequence": "A join on metro codes silently loses the largest metros, or a division gets reported as the whole region.",
+   "source": "s1",
+   "quote": "FHFA's metro-level data files include indexes for Metropolitan Divisions where applicable, rather than a single index for the corresponding MSA.",
+   "tested": {
+    "wrong_key": "dc_division_47764_po_yoy",
+    "wrong": -4.9,
+    "right_key": "dc_msa_47900_po_yoy",
+    "right": -1.63,
+    "unit": "percent change over one year, purchase-only, seasonally adjusted, 2026Q3",
+    "says": "Report the only Washington row in the master file and \"the Washington metro\" fell 4.90%; the whole metro area (47900, in the side file) fell 1.63%."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhfa-hpi-04",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "The indexes start from different base dates: 100 is 1991Q1 for quarterly purchase-only (January 1991 for monthly), 1980Q1 for all-transactions US, division and state series, and 1995Q1 for all-transactions metro series. The file has no column saying so.",
+   "action": "Before comparing two series, divide each by its own value in a shared quarter. Do not subtract or chart raw levels together.",
+   "consequence": "All-transactions looks like it has risen far more than purchase-only when, since 1991, it has risen slightly less.",
+   "source": "s4",
+   "quote": "Index (NSA; 1980Q1=100)",
+   "tested": {
+    "wrong_key": "us_at_level_q3",
+    "wrong": 723.22,
+    "right_key": "us_at_level_q3_rebased_1991q1",
+    "right": 431.23,
+    "unit": "index level, US 2026Q3, not seasonally adjusted; the purchase-only level is 442.19",
+    "says": "Set the raw all-transactions level of 723.22 beside purchase-only at 442.19 and it looks 64% higher; put on the same 1991Q1 base it is 431.23, slightly lower."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fhfa-hpi-05",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "The level is growth since a base quarter, not a price. On purchase-only levels in 2026Q3 Montana ranks 1st of 51 (737.64) and California 32nd (419.97); on all-transactions levels California ranks 8th and Montana 16th.",
+   "action": "Report percent changes between two dates. Never rank places by index level as if it were cost, and never write the level as thousands of dollars.",
+   "consequence": "A reader is told homes cost more in Montana than in California, when the numbers only show growth since the base date.",
+   "source": "s1",
+   "quote": "The FHFA HPI measures average price changes for sales or refinancings of the same properties over time.",
+   "support": "partial"
+  },
+  {
+   "id": "fhfa-hpi-06",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "The file carries both `index_nsa` and `index_sa`. Between neighbouring quarters the unadjusted series mostly shows the spring selling season. All-transactions rows have no adjusted value at all (`index_sa` is blank).",
+   "action": "Use `index_sa` for quarter-to-quarter or month-to-month changes. If only `index_nsa` exists, compare with the same quarter a year earlier.",
+   "consequence": "An ordinary spring is written up as a price surge.",
+   "source": "s1",
+   "quote": "We design the seasonal adjustment to remove recurring calendar year patterns or seasonal variation from the HPI",
+   "tested": {
+    "wrong_key": "us_po_q2_qoq_nsa",
+    "wrong": 2.06,
+    "right_key": "us_po_q2_qoq_sa",
+    "right": 0.37,
+    "unit": "percent change, 2026Q1 to 2026Q2, US purchase-only",
+    "says": "Use index_nsa and US prices rose 2.06% in one quarter; seasonally adjusted they rose 0.37%."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fhfa-hpi-07",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "The published dictionary does not match the file. It lists column 11 as \"Median Price ($)\", but column 11 of the CSV is `rstderr`, a relative standard error filled only on the 58,630 expanded-data metro rows. There is no price column in the CSV, and the CSV's 12th column, `note`, is not described.",
+   "action": "Go by the header row in the CSV. Treat `rstderr` as an uncertainty measure and do not look for prices in this file.",
+   "consequence": "Someone mapping columns by the dictionary reads standard errors as median prices in dollars.",
+   "source": "s3",
+   "quote": "median transaction price in dollars",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "The annual county, ZIP code and tract files were not opened.",
+  "The JSON, XML and SQL copies of the master file were not compared with the CSV.",
+  "The size of revisions was looked at for one quarter only (US, 2026Q2).",
+  "The base quarters come from the specifications workbook; the 1980Q1 and 1995Q1 bases were spot-checked, not proved for every series.",
+  "The check figures come from a report FHFA builds from the same estimates, so they confirm the filter, not the index method."
+ ]
+}

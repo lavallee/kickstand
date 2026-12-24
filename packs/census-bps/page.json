@@ -1,0 +1,20 @@
+{
+ "headline": "Building Permits Survey: count the Units columns, not the Bldgs columns",
+ "problem_title": "Why my building permit total is lower than the Census Bureau figure",
+ "problem_slug": "census-bps-units-not-buildings",
+ "direct_answer": "For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.",
+ "who_uses_it": "Housing reporters, planners and analysts tracking new homes permitted by state, county or city.",
+ "question": "How many new homes were permitted in my county last year?",
+ "lead_note": "census-bps-01",
+ "titles": {
+  "census-bps-01": "Bldgs counts buildings; Units counts homes",
+  "census-bps-02": "The state file also holds US, region and division rows",
+  "census-bps-03": "The \"rep\" columns leave out offices that did not report",
+  "census-bps-04": "Twelve monthly files do not add up to the annual total",
+  "census-bps-05": "The state file gives value in thousands of dollars",
+  "census-bps-06": "Connecticut switched to nine new county codes in 2023",
+  "census-bps-07": "\"Harris County\" in the place file is only the unincorporated part",
+  "census-bps-08": "New York City is five rows, one per borough",
+  "census-bps-09": "Nye County, Nevada is missing from the county file"
+ }
+}

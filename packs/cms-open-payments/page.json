@@ -1,0 +1,20 @@
+{
+ "headline": "CMS Open Payments: a third of the general payments total did not go to physicians",
+ "problem_title": "Why is the Open Payments total higher than what doctors were paid?",
+ "problem_slug": "cms-open-payments-total-is-not-all-doctors",
+ "direct_answer": "Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.",
+ "who_uses_it": "Reporters, researchers, patients and hospital compliance staff use it to see what drug and device companies gave doctors and teaching hospitals.",
+ "question": "How much did drug and device companies pay doctors last year?",
+ "lead_note": "cms-open-payments-02",
+ "titles": {
+  "cms-open-payments-01": "Research money names the doctor but is paid to institutions",
+  "cms-open-payments-02": "The general payments total includes hospitals and other practitioners",
+  "cms-open-payments-03": "The $14.67 billion headline includes the value of ownership stakes",
+  "cms-open-payments-04": "A drug can be in any of five product columns",
+  "cms-open-payments-05": "Adding up drug totals counts the same payment more than once",
+  "cms-open-payments-06": "Hospital names vary; use the Medicare number",
+  "cms-open-payments-07": "One company can report under several names",
+  "cms-open-payments-08": "ZIP codes come in two lengths in one column",
+  "cms-open-payments-09": "The June file still holds records companies later delete"
+ }
+}

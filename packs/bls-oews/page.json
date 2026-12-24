@@ -1,0 +1,19 @@
+{
+ "headline": "Occupational wages (OEWS): state files and BLS files use different dates",
+ "problem_title": "Why state wage figures for an occupation do not match BLS figures",
+ "problem_slug": "bls-oews-state-file-wage-mismatch",
+ "direct_answer": "Take both sides of a pay comparison from BLS, or both from the same state file. California's 2026 file puts nurses' mean pay at $74.27 an hour, against $72.25 in the BLS May 2025 estimates. Set the state figure beside the national one and California nurses appear to earn 52.3% more; with BLS for both it is 48.2%. New York says it moves its wages to a later date; that California does so is our inference.",
+ "who_uses_it": "Reporters, job seekers, workforce boards and employers comparing pay by occupation and place.",
+ "question": "How does pay for nurses here compare with the national average?",
+ "lead_note": "bls-oews-01",
+ "titles": {
+  "bls-oews-01": "State files can carry later wages than BLS",
+  "bls-oews-02": "Zeros in older California files mean \"not published\"",
+  "bls-oews-03": "California rows mix totals, groups and two pay types",
+  "bls-oews-04": "Occupation codes split between 2021 and 2022",
+  "bls-oews-05": "The BLS Los Angeles metro area includes Orange County",
+  "bls-oews-06": "The BLS API holds only the newest year",
+  "bls-oews-07": "Each edition pools three years of responses",
+  "bls-oews-08": "New York documents disagree on \"experienced wage\""
+ }
+}

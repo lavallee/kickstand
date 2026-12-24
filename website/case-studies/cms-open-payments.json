@@ -1,0 +1,83 @@
+{
+  "slug": "cms-open-payments",
+  "headline": "CMS Open Payments: a third of the general payments total did not go to physicians",
+  "problem_slug": "cms-open-payments-total-is-not-all-doctors",
+  "problem_title": "Why is the Open Payments total higher than what doctors were paid?",
+  "direct_answer": "Use the general payments file and keep only rows where Covered_Recipient_Type is Covered Recipient Physician. In 2025 the whole file adds up to $3.92 billion, but physicians received $2.62 billion; the rest went to teaching hospitals and to practitioners such as nurse practitioners. Report research separately: $9.31 billion names a physician, but almost all of it was paid to institutions.",
+  "who_uses_it": "Reporters, researchers, patients and hospital compliance staff use it to see what drug and device companies gave doctors and teaching hospitals.",
+  "top_traps": [
+    {
+      "id": "cms-open-payments-02",
+      "title": "The general payments total includes hospitals and other practitioners",
+      "what_happens": "Sum the general file and call it payments to doctors and you get $3.92 billion; physicians received $2.62 billion.",
+      "what_to_do": "Filter Covered_Recipient_Type before writing 'paid to doctors'. Report teaching hospitals separately, and check whether one payment drives a change between years.",
+      "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "cms-open-payments-01",
+      "title": "Research money names the doctor but is paid to institutions",
+      "what_happens": "Search only the recipient columns and you find $62.5 million in research payments to physicians; add the investigator columns and $9.31 billion names a physician, counting each payment once. Over 99 percent of the $9.31 billion was paid to someone else, mostly institutions.",
+      "what_to_do": "Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.",
+      "source_url": "https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cms-open-payments-03",
+      "title": "The $14.67 billion headline includes the value of ownership stakes",
+      "what_happens": "Add all three files and you get $14.67 billion 'paid'; general and research payments together are $13.42 billion.",
+      "what_to_do": "For money paid, add the general and research files only. Report ownership separately as the value of interests held.",
+      "source_url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "cms-open-payments-04",
+      "title": "A drug can be in any of five product columns",
+      "what_happens": "Search only the first product column for Rybelsus and you get $1.40 million; searching all five gives $3.04 million.",
+      "what_to_do": "Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.",
+      "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "cms-open-payments-05",
+      "title": "Adding up drug totals counts the same payment more than once",
+      "what_happens": "Stack the five product columns and sum, and product-linked general payments total $3.11 billion; counting each payment once gives $2.39 billion.",
+      "what_to_do": "A drug's total can be given as 'payments that mention it'. Do not add drug totals together; for a group of drugs, count each Record_ID once.",
+      "source_url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How much did drug and device companies pay doctors last year?",
+    "naive_agent_mistake": "Sum the general file and call it payments to doctors and you get $3.92 billion; physicians received $2.62 billion.",
+    "receipt_check": "Filter Covered_Recipient_Type before writing 'paid to doctors'. Report teaching hospitals separately, and check whether one payment drives a change between years."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Companies making payments, all three files, program year 2025 is 1,833 companies.",
+    "Compare your total with the published one: Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators) is 667,898 physicians.",
+    "Filter Covered_Recipient_Type before writing 'paid to doctors'. Report teaching hospitals separately, and check whether one payment drives a change between years.",
+    "Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.",
+    "For money paid, add the general and research files only. Report ownership separately as the value of interests held.",
+    "Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.",
+    "A drug's total can be given as 'payments that mention it'. Do not add drug totals together; for a group of drugs, count each Record_ID once."
+  ],
+  "faqs": [
+    {
+      "q": "Did the payments change what this doctor prescribes?",
+      "a": "The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper. Use instead: Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause."
+    },
+    {
+      "q": "What is this doctor's total income from industry?",
+      "a": "Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years. Use instead: No public total exists; use the doctor's own journal or employer disclosures alongside this."
+    },
+    {
+      "q": "How much did companies pay registered nurses, pharmacists or patient groups?",
+      "a": "Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only. Use instead: IRS Form 990 filings for nonprofit groups; there is no national file for the others."
+    }
+  ]
+}

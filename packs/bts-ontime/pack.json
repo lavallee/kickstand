@@ -1,0 +1,282 @@
+{
+ "slug": "bts-ontime",
+ "title": "Airline On-Time Performance",
+ "publisher": "Bureau of Transportation Statistics (BTS), US Department of Transportation",
+ "home_url": "https://www.transtats.bts.gov/Tables.asp?QO_VQ=EFD&QO_anzr=Nv4yv0r%FDb0-gvzr%FDcr4s14zn0pr%FDQn6n&QO_fu146_anzr=b0-gvzr",
+ "domain": "aviation",
+ "edition": "October 2026, reporting-carrier and marketing-carrier files",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+  "access": "open",
+  "steps": "Each month is one zip. Reporting-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_<year>_<month>.zip, month without a leading zero. It lists flights by the airline that flew them, for the larger airlines only. Marketing-carrier table: https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_<year>_<month>.zip. It lists flights by the brand that sold them and includes more regional partners. Pick one; do not add them together, because the same flights are in both.",
+  "breaks": "The direct zip addresses worked. Asking for a month not yet released returns HTTP 404 with a 108 KB web page, which a script will save under the .zip name. www.bts.gov and www.transportation.gov, which hold the press releases and the Air Travel Consumer Report, returned 403 to a plain download tool.",
+  "latest_check": "Open https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp: the heading names the newest month (October 2026 on 2026-12-24). The files carry no preliminary flag; we did not check whether past months are revised.",
+  "files": [
+   {
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_10.zip",
+    "saved": "raw/packs/bts-ontime/reporting_2026_10.zip",
+    "sha256": "7f876bd9087b402e9cb16cc9d91cca9a87f5b9f521ca60631512342e043b8b7a",
+    "retrieved": "2026-12-24",
+    "bytes": 31951907
+   },
+   {
+    "url": "https://transtats.bts.gov/PREZIP/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_10.zip",
+    "saved": "raw/packs/bts-ontime/marketing_2026_10.zip",
+    "sha256": "d517456a856e7fa7851cca0bed8ff91e4a9d8fb7fdc750dbc498c60b1f128f98",
+    "retrieved": "2026-12-24",
+    "bytes": 37396439
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per scheduled domestic flight, including cancelled and diverted ones. The row count given is the reporting-carrier table.",
+  "keys": [
+   "FlightDate",
+   "Reporting_Airline",
+   "Flight_Number_Reporting_Airline",
+   "OriginAirportID",
+   "CRSDepTime"
+  ],
+  "read_as": "CSV inside the zip, one header row, ending in a comma that creates an empty last column. Clock times are local hhmm; read them as text to keep leading zeros. Delay fields are blank, not zero, for cancelled and diverted flights. In the marketing file the header 'Operating_Airline ' ends in a space.",
+  "rows": 623037
+ },
+ "answers": [
+  {
+   "question": "What share of flights arrived on time last month?",
+   "use": "Count ArrDel15 = 0 and divide by all rows. On time means less than 15 minutes late."
+  },
+  {
+   "question": "Which airline cancels the most?",
+   "use": "Sum Cancelled divided by rows, by Marketing_Airline_Network in the marketing table (the brand on the ticket) or by Reporting_Airline in the reporting table (who flew it)."
+  },
+  {
+   "question": "How bad are delays at my airport?",
+   "use": "Filter OriginAirportID for departures (DepDelay, DepDel15) or DestAirportID for arrivals (ArrDelay, ArrDel15)."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How do international flights or foreign airlines perform?",
+   "why": "Only domestic flights by the large US airlines are collected.",
+   "instead": "The foreign aviation authority or airport concerned"
+  },
+  {
+   "question": "How many passengers were delayed?",
+   "why": "Rows are flights. There are no seat or passenger counts.",
+   "instead": "BTS T-100 segment data for monthly passengers by route and airline"
+  },
+  {
+   "question": "How has the number of US flights changed since 1987?",
+   "why": "The set of airlines that report changes from year to year.",
+   "instead": "BTS T-100 segment data"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Scheduled flights by reporting airlines, October 2026",
+   "probe_key": "reporting_flights",
+   "computed": 623037,
+   "published": 623037,
+   "unit": "flights",
+   "source": "s1",
+   "quote": "1,178 623,037",
+   "difference": ""
+  },
+  {
+   "what": "Percent of flights on time, reporting airlines, October 2026",
+   "probe_key": "reporting_on_time_pct_all_scheduled",
+   "computed": 79.46,
+   "published": 79.46,
+   "unit": "percent",
+   "source": "s1",
+   "quote": "October 495,055 79.46%",
+   "difference": ""
+  },
+  {
+   "what": "Percent of flights on time, marketing airlines, October 2026",
+   "probe_key": "marketing_on_time_pct_all_scheduled",
+   "computed": 79.8,
+   "published": 79.8,
+   "unit": "percent",
+   "source": "s2",
+   "quote": "On Time: 79.80",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "BTS monthly on-time table, reporting operating carriers, 2026",
+   "url": "https://www.transtats.bts.gov/HomeDrillChart_Month.asp?5ry_lrn4=FDFJ&N44_Qry=E&5ry_Pn44vr4=DDD&5ry_Nv42146=DDD&heY_fryrp6lrn4=FDFJ&heY_fryrp6Z106u=ED",
+   "saved": "raw/packs/bts-ontime/month2026.html",
+   "sha256": "c18e359c62466e629c29fc32ff7cf509ba70d67e0d424a73bea2e83af9892c65",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "BTS on-time statistics and delay causes, October 2026",
+   "url": "https://www.transtats.bts.gov/ot_delay/OT_DelayCause1.asp",
+   "saved": "raw/packs/bts-ontime/cause.html",
+   "sha256": "33810ce699c28c9e8be26029be20f5d4ecb0213871348a2eb09fbc07df0aa46e",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Field list, reporting-carrier table",
+   "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGJ&QO_fu146_anzr=b0-gvzr",
+   "saved": "raw/packs/bts-ontime/fields_reporting.html",
+   "sha256": "c9cda93524722561b2d3a66b70d48fc82ebb786c51618d979a85f99d4f9abb0b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Field list, marketing-carrier table",
+   "url": "https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&QO_fu146_anzr=b0-gvzr",
+   "saved": "raw/packs/bts-ontime/fields_marketing.html",
+   "sha256": "6a0e2837f40ce2ff3e474907869c0ccdae7f619a62535c06aa15c2cbfa523c86",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "BTS yearly on-time table, January to October, 2017-2026",
+   "url": "https://www.transtats.bts.gov/HomeDrillChart.asp",
+   "saved": "raw/packs/bts-ontime/home.html",
+   "sha256": "43b394397d404238f91685eb488b8d23861899e5ab35c212ec8009d03090e057",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "Page returned for a month not yet released",
+   "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_11.zip",
+   "saved": "raw/packs/bts-ontime/not_released_2026_11.html",
+   "sha256": "20516591fefc9591ebb7760d88c0902ce6388dc40ece637a3c04c7e4d0dae721",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "bts-ontime-01",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "BTS publishes two tables under nearly the same name. The reporting table credits a flight to the airline that flew it; the marketing table credits it to the brand that sold it.",
+   "action": "Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.",
+   "consequence": "In October 2026 the reporting table makes Southwest the largest airline; in the marketing table American, Delta and United are all larger.",
+   "source": "s4",
+   "quote": "Unique Marketing Carrier Code.",
+   "tested": {
+    "wrong_key": "reporting_AA",
+    "wrong": 91166,
+    "right_key": "marketing_AA",
+    "right": 184717,
+    "unit": "American Airlines flights, October 2026",
+    "says": "Filter AA in the reporting table and you get 91,166 flights; American sold 184,717, counting its regional partners."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bts-ontime-02",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The reporting table leaves out some regional airlines. Six that appear in the marketing table (codes 9E, C5, G7, PT, QX and YV) are absent, with 63,889 flights in October 2026.",
+   "action": "Use the marketing table for domestic totals, and call even that 'flights by reporting airlines and their partners', not all US flights.",
+   "consequence": "Small cities served only by those partners look as if they have fewer flights or none.",
+   "source": "s2",
+   "quote": "The numbers are for the marketing, reporting operating, and codeshare carriers from January 2018",
+   "tested": {
+    "wrong_key": "reporting_flights",
+    "wrong": 623037,
+    "right_key": "marketing_flights",
+    "right": 686950,
+    "unit": "scheduled flights, October 2026",
+    "says": "Count rows in the reporting table and you get 623,037 flights; the marketing table has 686,950."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bts-ontime-03",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "ArrDel15 is blank for cancelled and diverted flights. BTS keeps those flights in the denominator, so they count against the on-time rate.",
+   "action": "Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.",
+   "consequence": "The error grows in bad months. From BTS's own January 2026 row, 409,747 on time out of 544,003 flights is 75.3%; leaving out cancelled and diverted flights gives 79.2%.",
+   "source": "s1",
+   "quote": "October 495,055 79.46% 123,819 19.87% 2,985 0.48% 1,178 623,037",
+   "tested": {
+    "wrong_key": "reporting_on_time_pct_blanks_dropped",
+    "wrong": 79.99,
+    "right_key": "reporting_on_time_pct_all_scheduled",
+    "right": 79.46,
+    "unit": "percent on time, October 2026",
+    "says": "Average ArrDel15 with blanks dropped and you get 79.99% on time; the published way gives 79.46%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bts-ontime-04",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "There are two arrival delay columns. ArrDelay is negative for early flights; ArrDelayMinutes sets early flights to 0. In October 2026, 394,723 of 623,037 flights arrived early.",
+   "action": "Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.",
+   "consequence": "The three averages differ widely, and 'the average delay' could be any of them: 4.63, 14.36 or 67.02 minutes.",
+   "source": "s3",
+   "quote": "Difference in minutes between scheduled and actual arrival time. Early arrivals set to 0.",
+   "tested": {
+    "wrong_key": "reporting_mean_arr_delay_floored",
+    "wrong": 14.36,
+    "right_key": "reporting_mean_arr_delay_signed",
+    "right": 4.63,
+    "unit": "minutes, average arrival against schedule, October 2026",
+    "says": "Average ArrDelayMinutes and flights look 14.36 minutes late on average; against the schedule, with early arrivals counted, it is 4.63."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bts-ontime-05",
+   "family": "source-and-scope",
+   "issue_type": "omitted-variables",
+   "observation": "ArrDelay is blank for every diverted flight, even one that later reached its destination. That delay is in DivArrDelay. In October 2026, 951 of 1,178 diverted flights got there, 276.9 minutes late on average.",
+   "action": "For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.",
+   "consequence": "Some of the worst delays vanish from any ranking or count of long delays.",
+   "source": "s3",
+   "quote": "The ArrDelay column remains NULL for all diverted flights.",
+   "tested": {
+    "wrong_key": "reporting_three_hours_late_arrdelay_only",
+    "wrong": 6998,
+    "right_key": "reporting_three_hours_late_with_diversions",
+    "right": 7542,
+    "unit": "flights three or more hours late, October 2026",
+    "says": "Count ArrDelay of 180 or more and you get 6,998 flights; including diverted flights that arrived, it is 7,542."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bts-ontime-06",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "The number of airlines that report changes. BTS lists 12 in 2017 and 18 in 2018, and its January to October flight count rises from 4,756,254 to 6,026,122 between those years.",
+   "action": "Compare the same airlines across years, or use rates and say the set of airlines changed.",
+   "consequence": "A 27% jump in flights in 2018 can be mistaken for growth in air travel.",
+   "source": "s5",
+   "quote": "12 in 2017, 18 in 2018",
+   "support": "supported"
+  },
+  {
+   "id": "bts-ontime-07",
+   "family": "source-and-scope",
+   "issue_type": "access-and-api-quirks",
+   "observation": "A month that is not out yet returns a web page, not a zip. On 2026-12-24 November 2026 gave HTTP 404 and an error page of about 108 KB.",
+   "action": "Check the HTTP status, or that the file opens as a zip, before counting a month as downloaded.",
+   "consequence": "A loop over months saves the error page as a .zip and fails later, or skips the month without saying so.",
+   "source": "s6",
+   "quote": "A syntax or application error has occurred.",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "Only October 2026 was opened, a month with few cancellations. Column names in older files were not checked.",
+  "The rule deciding which airlines must report was not confirmed: the pages describing it refused our tool.",
+  "The Air Travel Consumer Report could not be opened, so our figures are checked against BTS web tables only.",
+  "Whether BTS revises months after release was not checked."
+ ]
+}

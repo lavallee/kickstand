@@ -1,0 +1,19 @@
+{
+ "headline": "FEMA disaster declarations: 1,369 rows for 2024, but only 100 major disasters",
+ "problem_title": "Why does the FEMA disaster file show so many disasters in one year?",
+ "problem_slug": "fema-disaster-declarations-rows-are-not-disasters",
+ "direct_answer": "Download the full version 2 CSV, filter declarationType to DR for major disasters, and count distinct disasterNumber. Each row is one declaration in one county or other area, so counting rows gives 1,369 major disasters for 2024 when there were 100. To find disasters that opened help for individuals, check both ihProgramDeclared and iaProgramDeclared: the second is never set after January 2008.",
+ "who_uses_it": "Reporters, local governments and researchers use it to see which places had federally declared disasters and which kinds of aid were opened.",
+ "question": "How many major disasters were declared last year, and was my county in any of them?",
+ "lead_note": "fema-disaster-declarations-01",
+ "titles": {
+  "fema-disaster-declarations-01": "Each row is one area, not one disaster",
+  "fema-disaster-declarations-02": "The Individual Assistance flag stops in January 2008",
+  "fema-disaster-declarations-03": "The plain API address returns only 1,000 rows",
+  "fema-disaster-declarations-04": "COVID-19 declarations make up most of the 2020 count",
+  "fema-disaster-declarations-05": "Emergencies and fires are mixed in with major disasters",
+  "fema-disaster-declarations-06": "County code 000 often means tribal land, not the whole state",
+  "fema-disaster-declarations-07": "The year column is the federal fiscal year",
+  "fema-disaster-declarations-08": "One storm has many disaster numbers and several names"
+ }
+}

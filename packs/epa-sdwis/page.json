@@ -1,0 +1,19 @@
+{
+ "headline": "EPA drinking water data: only about one in ten violations is health-based",
+ "problem_title": "Why does EPA data show so many drinking water violations?",
+ "problem_slug": "epa-sdwis-most-violations-are-not-health-based",
+ "direct_answer": "Download SDWA_latest_downloads.zip from EPA's ECHO site and count each violation once, by PWSID and VIOLATION_ID. The file holds 5,417,898 violations, but only 566,840 are health-based; the rest are mostly late or missing tests, reports and notices. Filter IS_HEALTH_BASED_IND to Y before writing about unsafe water. For a national count of systems, quote EPA's annual report, because the file does not reproduce it.",
+ "who_uses_it": "Reporters, water advocates and state analysts use it to look up the violation record of a public water system.",
+ "question": "Has my town's water system broken a health standard?",
+ "lead_note": "epa-sdwis-03",
+ "titles": {
+  "epa-sdwis-01": "One violation can fill up to 90 rows",
+  "epa-sdwis-02": "Violation numbers repeat across water systems",
+  "epa-sdwis-03": "Most violations are missed tests or paperwork, not health standards",
+  "epa-sdwis-04": "Two thirds of the systems listed are no longer active",
+  "epa-sdwis-05": "Most public water systems do not supply homes",
+  "epa-sdwis-06": "Adding up people served counts some people twice",
+  "epa-sdwis-07": "The state column can be the owner's address",
+  "epa-sdwis-08": "Large regional systems list only one county"
+ }
+}

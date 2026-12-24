@@ -1,0 +1,36 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Poor bridges, all four ratings / without culverts",
+   "yours": "41685 / 38188",
+   "pack": "41685 / 38188"
+  },
+  {
+   "what": "Pre-2018 rule",
+   "yours": 46433,
+   "pack": 46433
+  },
+  {
+   "what": "NHS poor share by length times width, percent",
+   "yours": 4.04,
+   "pack": 4.04
+  },
+  {
+   "what": "Last inspected in 2023 or earlier",
+   "yours": 286734,
+   "pack": 286723
+  }
+ ],
+ "changes": [
+  "Note 07: the count of bridges last inspected in 2023 or earlier missed 11 with 1990s dates. Corrected from 286,723 to 286,734 in the note and the probe.",
+  "Note 07: test removed. Comparing all rows with rows inspected in 2025 was not a mistake anyone would make in that form.",
+  "Note 03: quote replaced with the passage defining the poor-condition measure; the formula itself is an image in the rule text.",
+  "Route: said that BTS published the copy we used."
+ ],
+ "open": [
+  "The poor-bridge total was not checked against an FHWA table.",
+  "Confirm in a browser whether FHWA has released a 2026 inventory before publishing."
+ ]
+}

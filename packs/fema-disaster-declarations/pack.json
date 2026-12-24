@@ -1,0 +1,306 @@
+{
+ "slug": "fema-disaster-declarations",
+ "title": "OpenFEMA Disaster Declarations Summaries, version 2",
+ "publisher": "Federal Emergency Management Agency (FEMA)",
+ "home_url": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2",
+ "domain": "weather and disasters",
+ "edition": "Version 2, full CSV downloaded 2026-12-24 (declarations from 1953 to December 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv",
+  "access": "open",
+  "steps": "Download the full CSV from the version 2 address. Do not use the plain API address for totals: it returns 1,000 rows. The separate FemaWebDisasterDeclarations file (version 1) has one row per declaration and no counties; FemaWebDeclarationAreas is a much larger file for a different purpose.",
+  "breaks": "The CSV and API worked with no key. FEMA's web pages describing the dataset, the API and the declaration process refused our tool (HTTP 403 Access Denied), so field definitions were taken from FEMA's own machine-readable catalog on the same open API. The version 1 address for this dataset returns 404.",
+  "latest_check": "Look up DisasterDeclarationsSummaries in the OpenFemaDataSets catalog: check version (2), depDate (blank means not being retired) and lastDataSetRefresh. The feed is updated all day, so record your download time. Recent disasters gain counties later.",
+  "files": [
+   {
+    "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries.csv",
+    "saved": "raw/packs/fema-disaster-declarations/DisasterDeclarationsSummaries.csv",
+    "sha256": "747e33b661b8ef5e866971a75b95c461bc1a63392f14b12be86acaf465eee80f",
+    "bytes": 24915582,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+    "saved": "raw/packs/fema-disaster-declarations/default.json",
+    "sha256": "5a14f5c315c13ba4b53a100f9e3fcd39f70391046d99c78d2ebb77d65455b42c",
+    "bytes": 914030,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries?$count=true&$top=1",
+    "saved": "raw/packs/fema-disaster-declarations/count.json",
+    "sha256": "21132f47e021162676565cbb186758ea4ca3f4de165ac2fca10181b68539cbaa",
+    "bytes": 1173,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per declaration per designated area (county, reservation, other area, or whole state)",
+  "keys": [
+   "disasterNumber",
+   "fipsStateCode",
+   "fipsCountyCode",
+   "placeCode"
+  ],
+  "rows": 70707,
+  "read_as": "UTF-8, one header row. Read fipsStateCode, fipsCountyCode and placeCode as text to keep leading zeros. Flags are 1 and 0 in the CSV. fipsCountyCode 000 means the whole state or a place that is not a county."
+ },
+ "answers": [
+  {
+   "question": "How many major disasters were declared in a year?",
+   "use": "Filter declarationType='DR' and the year of declarationDate, then count distinct disasterNumber. Name the year type: calendar or fiscal."
+  },
+  {
+   "question": "Which counties were covered by a given disaster?",
+   "use": "Filter disasterNumber. List designatedArea and build the county code from fipsStateCode and fipsCountyCode where it is not 000; handle 000 rows separately."
+  },
+  {
+   "question": "Which disasters opened help for individuals and households?",
+   "use": "declarationType='DR' and either ihProgramDeclared or iaProgramDeclared equal to 1; count distinct disasterNumber."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "How much money did my county get after a disaster?",
+   "why": "This file says what was declared and which programs were opened. It has no dollar amounts.",
+   "instead": "OpenFEMA Public Assistance and Individual Assistance datasets"
+  },
+  {
+   "question": "Which requests for a disaster declaration were turned down?",
+   "why": "Only approved declarations are listed.",
+   "instead": "OpenFEMA DeclarationDenials"
+  },
+  {
+   "question": "How many wildfires were there?",
+   "why": "It lists only fires for which federal help was approved, and FEMA calls the fire records partial.",
+   "instead": "National Interagency Fire Center statistics"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "COVID-19 major disaster declarations as of March 25, 2021",
+   "probe_key": "covid_major_disasters_to_2021_03_25",
+   "computed": 58,
+   "published": 58,
+   "unit": "declarations",
+   "source": "s3",
+   "quote": "March 25, 2021: FEMA Announces Cost Share Adjustments for all 58 Major Disaster Declarations for COVID-19 Recovery",
+   "difference": ""
+  },
+  {
+   "what": "Major disaster declarations per fiscal year, average for 2015-2024",
+   "probe_key": "major_disasters_per_year_fy2015_2024",
+   "computed": 63.5,
+   "published": 63,
+   "unit": "declarations per year",
+   "source": "s4",
+   "quote": "an average of 63 in the most recent ten fiscal years",
+   "difference": "The Congressional Research Service prints a whole number; ours is 63.5, so its unrounded figure may differ slightly. It used this same FEMA dataset as of October 1, 2024, so this checks the counting method and is not independent evidence."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "OpenFEMA dataset catalog",
+   "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets.csv",
+   "saved": "raw/packs/fema-disaster-declarations/DataSets.csv",
+   "sha256": "3b1f4f11d528056b0b182cc9f88ad2ab46e860b1a4d82c8f310e3eee93fe7c7c",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "OpenFEMA field definitions for this dataset",
+   "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSetFields.csv?$filter=openFemaDataSet%20eq%20%27DisasterDeclarationsSummaries%27",
+   "saved": "raw/packs/fema-disaster-declarations/fields.csv",
+   "sha256": "1037ca3febd3f2caa40f82ec387530422f23043ea9b35ba45993f55b83c3b784",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Department of Homeland Security, Coordinating the Federal Response (archived COVID-19 page)",
+   "url": "https://www.dhs.gov/archive/coronavirus/federal-response",
+   "saved": "raw/packs/fema-disaster-declarations/dhs-incident.html",
+   "sha256": "1ac399c94efdfd1d987324bb638154d2cbc4ead693834ea2f949ebfd2f3a7edc",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "Congressional Research Service IF12834, FEMA: Increased Demand and Capacity Strains",
+   "url": "https://www.everycrsreport.com/files/2025-01-02_IF12834_8e92084caee09d739a9898808ab4d0cc794ff499.html",
+   "saved": "raw/packs/fema-disaster-declarations/IF12834.html",
+   "sha256": "e7785a174ccc7f77a8cdc1fc07247e151c27e1fd138d19dec39e5d172b10d545",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "OpenFEMA plain API response, no parameters",
+   "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+   "saved": "raw/packs/fema-disaster-declarations/default.json",
+   "sha256": "5a14f5c315c13ba4b53a100f9e3fcd39f70391046d99c78d2ebb77d65455b42c",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "fema-disaster-declarations-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "Each row is one declaration in one designated area, so one hurricane fills dozens of rows.",
+   "action": "Count distinct disasterNumber. Count rows only when the question is about county designations.",
+   "consequence": "Counting rows as disasters overstates them more than tenfold.",
+   "source": "s1",
+   "quote": "The dataset includes declared recovery programs and geographic areas",
+   "tested": {
+    "wrong_key": "major_disaster_rows_2024",
+    "wrong": 1369,
+    "right_key": "major_disasters_2024",
+    "right": 100,
+    "unit": "major disasters",
+    "says": "Count rows and 2024 had 1,369 major disasters; count distinct disaster numbers and it had 100."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fema-disaster-declarations-02",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "iaProgramDeclared reads like the flag for all Individual Assistance, but no major disaster declared after January 8, 2008 has it set. Newer ones use ihProgramDeclared, which is never set before November 2002. Neither column covers the whole period.",
+   "action": "Treat a disaster as opened for individual help when either flag is 1.",
+   "consequence": "Using only the obvious column says that nobody got individual help in any recent disaster. Using only the newer column misses the older ones: 640 major disasters since 1953 instead of 1,797.",
+   "source": "s2",
+   "quote": "To determine which FEMA events have been authorized to receive Individual Assistance, use both ihProgramDeclared and iaProgramDeclared.",
+   "tested": {
+    "wrong_key": "individual_help_fy2015_2024_ia_flag_only",
+    "wrong": 0,
+    "right_key": "individual_help_fy2015_2024_either_flag",
+    "right": 260,
+    "unit": "major disasters",
+    "says": "Filter on iaProgramDeclared and 0 major disasters in fiscal 2015-2024 offered individual help; checking both flags gives 260, of which 58 were for COVID-19."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fema-disaster-declarations-03",
+   "family": "source-and-scope",
+   "issue_type": "access-and-api-quirks",
+   "observation": "The plain API address returns 1,000 rows of mixed dates and, unless asked for a count, a metadata count of 0. Nothing in the response says that rows are missing.",
+   "action": "Download the CSV. If you must use the API, ask for $count=true, page with $skip and $top, and compare your rows with the count.",
+   "consequence": "A script that calls the address once analyses 1.4 percent of the file and appears to work.",
+   "source": "s5",
+   "quote": "\"top\":1000,\"filter\":\"\",\"format\":\"json\",\"metadata\":true,\"orderby\":\"\",\"entityname\":\"DisasterDeclarationsSummaries\",\"version\":\"v2\",\"url\":\"/api/open/v2/DisasterDeclarationsSummaries\",\"count\":0",
+   "tested": {
+    "wrong_key": "rows_from_plain_api_call",
+    "wrong": 1000,
+    "right_key": "rows",
+    "right": 70707,
+    "unit": "rows",
+    "says": "Call the API address once and you get 1,000 rows; the full file has 70,707."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fema-disaster-declarations-04",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "COVID-19 produced 108 emergency declarations on March 13, 2020 and 59 major disaster declarations by March 28, 2021. FEMA gives them incidentType Biological.",
+   "action": "Show 2020 with and without incidentType='Biological', and say which one you use.",
+   "consequence": "2020 looks like a record year for storms and fires when most of the declarations were for the pandemic.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "dr_em_2020",
+    "wrong": 237,
+    "right_key": "dr_em_2020_without_covid",
+    "right": 72,
+    "unit": "major disaster and emergency declarations",
+    "says": "Count every 2020 declaration and there are 237; without COVID-19 there are 72."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fema-disaster-declarations-05",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "The file mixes three kinds of declaration: major disaster (DR), emergency (EM) and fire management (FM). Emergencies are often declared before a storm, for a place that later also gets a major disaster.",
+   "action": "Filter declarationType='DR' for \"disasters\", or name all the types you include.",
+   "consequence": "Counting all three as disasters inflates the total and counts some storms twice in the same state.",
+   "source": "s1",
+   "quote": "features all three disaster declaration types: major disaster, emergency, and fire management assistance",
+   "tested": {
+    "wrong_key": "all_declarations_2024",
+    "wrong": 182,
+    "right_key": "major_disasters_2024",
+    "right": 100,
+    "unit": "declarations",
+    "says": "Count every declaration and 2024 had 182 \"disasters\"; 100 were major disasters."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "fema-disaster-declarations-06",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "County code 000 does not only mean statewide. Of 1,623 rows with 000, only 464 are labelled Statewide; the other 1,159 are mostly tribal lands and other places without a county code.",
+   "action": "Before a county join, set the 000 rows aside. Spread Statewide rows to all counties if that suits the question, and report tribal areas by placeCode and designatedArea.",
+   "consequence": "A county map silently loses tribal declarations and disasters declared for a whole state. All 15 of the California disasters lost in the test below were declared for tribal lands.",
+   "source": "s2",
+   "quote": "Indian Reservations are not counties and thus will not have a FIPS county code, please utilize the placeCode field instead",
+   "tested": {
+    "wrong_key": "ca_major_disasters_since_2000_county_rows_only",
+    "wrong": 38,
+    "right_key": "ca_major_disasters_since_2000",
+    "right": 53,
+    "unit": "major disasters",
+    "says": "Keep only rows with a county code and California has 38 major disasters since 2000; it has 53."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fema-disaster-declarations-07",
+   "family": "time-and-releases",
+   "issue_type": "overlapping-periods",
+   "observation": "fyDeclared is the federal fiscal year, which starts on October 1. It is the only ready-made year column in the file.",
+   "action": "Take the calendar year from declarationDate unless the report you compare with uses fiscal years.",
+   "consequence": "Autumn hurricanes move into the following year, and totals do not match a calendar-year report.",
+   "source": "s2",
+   "quote": "Fiscal year in which the disaster was declared",
+   "tested": {
+    "wrong_key": "major_disasters_fy2024",
+    "wrong": 88,
+    "right_key": "major_disasters_2024",
+    "right": 100,
+    "unit": "major disasters",
+    "says": "Group by fyDeclared and 2024 has 88 major disasters; by calendar date it has 100."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "fema-disaster-declarations-08",
+   "family": "geography-and-joins",
+   "issue_type": "entity-resolution",
+   "observation": "One storm gets a separate disaster number for each state and type, and its title changes as the storm strengthens or weakens. Helene appears both as a hurricane and as a tropical storm.",
+   "action": "Group by incidentId to find everything declared for one storm; do not search the title.",
+   "consequence": "A title search misses states: Tennessee, Virginia and West Virginia do not appear at all in the test below. Adding up disaster numbers makes one storm look like many.",
+   "source": "s2",
+   "quote": "Unique identifier for an incident. Incidents are events that may or may not become declared disasters.",
+   "tested": {
+    "wrong_key": "helene_title_hurricane_helene",
+    "wrong": 8,
+    "right_key": "helene_declarations_by_incident_id",
+    "right": 15,
+    "unit": "declarations",
+    "says": "Search titles for \"Hurricane Helene\" in 2024 and you find 8 declarations; its incidentId has 15."
+   },
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "FEMA's own web pages were blocked to our tool, so guidance printed only there was not read.",
+  "No FEMA report of yearly totals was found that we could open; the second check figure comes from the Congressional Research Service using the same data.",
+  "FemaWebDisasterDeclarations listed five more disaster numbers than this file on the same day, all 1967-1979 typhoons with state code FM; we did not find out why.",
+  "How accurate the records entered by hand for years before 1998 are.",
+  "incidentId was tested on Helene only."
+ ]
+}

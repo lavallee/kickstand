@@ -7,10 +7,19 @@
 <meta name="description" content="Four ways to contribute to Kickstand&#x27;s shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.">
 <link rel="canonical" href="https://kickstand.fyi/contribute/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/contribute.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="Contribute · Kickstand — Collective Intelligence for Civic Data">
 <meta property="og:description" content="Four ways to contribute to Kickstand&#x27;s shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.">
 <meta property="og:url" content="https://kickstand.fyi/contribute/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Contribute · Kickstand — Collective Intelligence for Civic Data — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contribute · Kickstand — Collective Intelligence for Civic Data">
+<meta name="twitter:description" content="Four ways to contribute to Kickstand&#x27;s shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../lib/artoo-kit/base.css">
@@ -18,7 +27,20 @@
 <link rel="stylesheet" href="../lib/artoo-kit/components.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../v2.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Contribute · Kickstand — Collective Intelligence for Civic Data",
+  "description": "Four ways to contribute to Kickstand's shared civic-data knowledge: submit a 2-minute dataset caveat (no code), add an AI benchmark case, improve skills/loaders, or steward a dataset.",
+  "url": "https://kickstand.fyi/contribute/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Kickstand",
+    "url": "https://kickstand.fyi/"
+  }
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
@@ -59,7 +81,7 @@
         <h3>Start here</h3>
         <p>Open a pre-filled issue on GitHub—no Git commands or formatting required. Maintainers verify the official link and merge it into the shared library and offline digest.</p>
         <p style="margin-top:0.85rem;"><a class="v2-btn v2-btn--primary" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+%5Bdataset+name%5D&amp;body=Dataset+name%3A%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled caveat form on GitHub →</a></p>
-        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="../datasets/">Check our 18 existing dataset guides first →</a></p>
+        <p style="margin-top:0.75rem;"><a class="v2-link-quiet" href="../datasets/">Check our 44 existing dataset guides first →</a></p>
       </div>
     </div>
   </section>
@@ -69,21 +91,23 @@
     <div class="v2-prose-2col" style="margin-top:1rem;">
       <div>
         <h3>Turn unused quota into verified civic knowledge</h3>
-        <p>Have leftover weekly or monthly Claude, Codex, Gemini, or ChatGPT quota? Pick any of the <strong>146 planned US datasets</strong> on the <a href="../datasets/">public dataset map</a>, copy its dataset-specific harvest prompt, and run it locally:</p>
+        <p>Have leftover weekly or monthly Claude, Codex, Gemini, or ChatGPT quota? Pick any of the <strong>127 planned US datasets</strong> on the <a href="../datasets/">public dataset map</a>, copy its dataset-specific harvest prompt, and run it locally:</p>
         <code class="v2-cmd">git clone https://github.com/lavallee/kickstand.git
 cd kickstand
 python3 scripts/workflow.py prompt epa-tri
 # Run prompt in your AI tool, save JSON array to notes.json:
 python3 scripts/workflow.py promote epa-tri notes.json</code>
-        <p><a class="v2-link-quiet" href="../datasets/">Browse all 146 planned US datasets →</a></p>
+        <p><a class="v2-link-quiet" href="../datasets/">Browse all 127 planned US datasets →</a></p>
       </div>
       <div>
-        <h3>Recommended models &amp; reasoning levels</h3>
-        <p>Based on our multi-family benchmarks, here is what works best per credit:</p>
+        <h3>Tested models, reasoning levels &amp; prompts</h3>
+        <p>We benchmarked 6 model and reasoning lanes across 3 planned US datasets (EPA TRI, OpenFEMA NFIP, HUD FMR; 18 controlled runs):</p>
         <ul>
-          <li><strong>Deep dataset harvesting (verifying codebooks, release breaks &amp; joins):</strong> Web-enabled frontier models at <strong>Medium–High reasoning</strong> (e.g., Claude Opus/Sonnet, OpenAI GPT-6.3 Astra / Codex, Gemini 4 Neon Medium–High).</li>
-          <li><strong>Single-caveat drafting &amp; JSON formatting:</strong> Fast models at <strong>Low–Medium reasoning</strong> (e.g., Claude Haiku/Sonnet, Gemini 4 Carbon, GPT-6 Luna) — paired with <code>workflow.py promote</code> to verify schema.</li>
-          <li><strong>Avoid for unverified harvesting:</strong> Small models without live web access (prone to stale years or guessed URLs). Always check that every <code>source_url</code> actually resolves.</li>
+          <li><strong>Prompt rule (biggest lever):</strong> Always inline the 25 valid v1 slugs and set a <strong>3-search / no-PDF cap</strong> (<code>workflow.py prompt</code> and our Copy button now do this). Without a cap, 14 of 15 runs stalled browsing; with it, top lanes hit <strong>100% completion, 100% v1 schema validity, and 100% live official URLs</strong>.</li>
+          <li><strong>Fastest &amp; crispest prose:</strong> <strong>GPT-6.3 Astra</strong> (default medium) — 3/3 completed, 30/30 valid notes, 8/8 live official URLs, ~2.2 min/dataset.</li>
+          <li><strong>Broadest primary-source verification:</strong> <strong>Gemini 4 Neon (High)</strong> — 3/3 completed, 30/30 valid notes, <strong>21/21 distinct live official URLs</strong> (~7 official pages/dataset), ~3.2 min/dataset.</li>
+          <li><strong>Best low-cost / spare-credits lane:</strong> <strong>DeepSeek Flash (MiniMax Coding Plan)</strong> — 3/3 completed, 30/30 valid notes, 9/9 live official URLs, ~3.0 min/dataset; caught concrete codebook and changelog breaks (e.g., FEMA NFIP V2 deprecation).</li>
+          <li><strong>Reasoning-level tip on mid-tier models:</strong> On <strong>Gemini 4 Carbon</strong>, use <strong>Low reasoning</strong> (2/3 completed) rather than Medium (0/3 timed out past 4 min). Always run <code>workflow.py promote</code> before opening a PR.</li>
         </ul>
       </div>
     </div>
@@ -172,13 +196,16 @@ python3 evals/civic-suite-v0/runner.py --help</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../how-it-works/">How it works</a> ·
       <a href="../datasets/">Dataset map</a> ·
+      <a href="../consolidators/">Trusted consolidators</a> ·
+      <a href="../problems/">Problem guides</a> ·
       <a href="../contribute/">Contribute</a> ·
       <a href="../format.html">Format spec</a> ·
+      <a href="../privacy/">Privacy</a> ·
       <a href="../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>

@@ -1,0 +1,83 @@
+{
+  "slug": "census-saipe",
+  "headline": "SAIPE poverty estimates: most one-year county changes are inconclusive",
+  "problem_slug": "census-saipe-county-change-inconclusive",
+  "problem_title": "Why most one-year changes in SAIPE county poverty rates are inconclusive",
+  "direct_answer": "Use est25all.txt for counties and states and ussd25.txt for school districts. County rates come from a statistical model and carry a 90 percent interval. Between 2024 and 2025 the rate was higher in 1,207 counties, but in only 31 was the rise larger than the combined margin of error. Report a change only when it passes that test.",
+  "who_uses_it": "Reporters, school officials and local analysts who need poverty figures for small counties and school districts.",
+  "top_traps": [
+    {
+      "id": "census-saipe-02",
+      "title": "Most one-year county changes are inconclusive",
+      "what_happens": "Compare the 2024 and 2025 rates directly and poverty rose in 1,207 counties; in only 31 was the rise larger than the combined margin of error. The other rises are inconclusive, not disproved.",
+      "what_to_do": "Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.",
+      "source_url": "https://www.census.gov/programs-surveys/saipe/guidance/comparisons.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-saipe-01",
+      "title": "School district populations overlap",
+      "what_happens": "Sum total population over all school districts and the US has 364,164,425 people; the 2025 population estimate is 341,784,857.",
+      "what_to_do": "Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.",
+      "source_url": "https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/school-districts/overview-school-district.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-saipe-03",
+      "title": "The \"all\" file mixes US, state and county rows",
+      "what_happens": "Sum the poverty column over the whole file and you get 117,792,548 people; the national figure is 39,264,183.",
+      "what_to_do": "Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.",
+      "source_url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/state-county/2025-estimate-layout.txt",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-saipe-04",
+      "title": "The district spreadsheet includes Puerto Rico; the text file does not",
+      "what_happens": "Sum the spreadsheet and 7,614,241 school-age children are in poverty; the national SAIPE figure for the 50 states and DC is 7,448,175.",
+      "what_to_do": "Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.",
+      "source_url": "https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/school-district/2025-district-layout.txt",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-saipe-05",
+      "title": "Connecticut's county codes changed in 2022",
+      "what_happens": "Keep only counties that match the 2021 file and 38,933,937 people are in poverty in 2025; all counties together have 39,264,179.",
+      "what_to_do": "For trends that cross 2022, show Connecticut as a state only, or start in 2022.",
+      "source_url": "https://www.census.gov/programs-surveys/saipe/technical-documentation/methodology/estimation-changes/2022-change.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Did poverty rise in my county last year?",
+    "naive_agent_mistake": "Compare the 2024 and 2025 rates directly and poverty rose in 1,207 counties; in only 31 was the rise larger than the combined margin of error. The other rises are inconclusive, not disproved.",
+    "receipt_check": "Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: People in poverty, US, 2025 (sum of 3,143 counties) is 39,264,183 people.",
+    "Compare your total with the published one: Highest county median household income, 2025 (Loudoun County, Virginia) is 191,457 dollars.",
+    "Turn each interval into a margin (half its width), combine the two years as the square root of the sum of squares, and report only larger changes. The Census Bureau calls this an approximate upper bound, so some real changes may be missed.",
+    "Add up the child columns, never the total population column. Take state and national population from the Population Estimates Program.",
+    "Use rows with county code 0 for states (state code 00 is the US) and rows with any other county code for counties.",
+    "Drop the row with state code 72 from the spreadsheet when the total should match the 50 states and DC.",
+    "For trends that cross 2022, show Connecticut as a state only, or start in 2022."
+  ],
+  "faqs": [
+    {
+      "q": "What is the poverty rate in my city, ZIP code or neighborhood?",
+      "a": "SAIPE covers only states, counties and school districts. Use instead: ACS 5-year table B17001"
+    },
+    {
+      "q": "How many students enrolled in my district or charter school are poor?",
+      "a": "Estimates count children living inside the boundary, whether or not they attend the district's schools. Use instead: NCES Common Core of Data, school counts of students eligible for free or reduced-price lunch. That is a different measure from poverty."
+    },
+    {
+      "q": "How does poverty differ by race or education in my county?",
+      "a": "The files have only age groups and median household income. Use instead: ACS 5-year tables B17001A to B17001I (race and Hispanic origin) and B17003 (education)"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "eac-eavs",
+  "headline": "EAVS 2024: counting mail votes with column F1d alone misses over half of them",
+  "problem_slug": "eac-eavs-mail-votes-f1d-f1g",
+  "problem_title": "Why does the EAVS show no mail votes for California in 2024?",
+  "direct_answer": "Use the Version 2 CSV from February 2026. Mail votes are split: F1d alone gives 21.9 million, while F1d plus F1g gives the published 46.8 million, because all-mail places such as California report in F1g. Add the two columns after dropping negative codes. Iowa, Mississippi and Montana reported neither, so even the published total is incomplete.",
+  "who_uses_it": "Election reporters, researchers and voting-rights groups comparing how states and counties run elections.",
+  "top_traps": [
+    {
+      "id": "eac-eavs-02",
+      "title": "Mail votes are split between columns F1d and F1g",
+      "what_happens": "Use F1d alone and you get 21.9 million mail ballots; adding F1g gives the published 46.8 million, which still lacks three states.",
+      "what_to_do": "Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).",
+      "source_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "eac-eavs-01",
+      "title": "Negative missing-value codes shrink totals",
+      "what_happens": "Sum column D7a as it stands and you get 488,930 poll workers; drop the negative codes and you get 772,433, the published figure, which itself lacks nine states and territories.",
+      "what_to_do": "Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.",
+      "source_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "eac-eavs-03",
+      "title": "National percentages need the same states top and bottom",
+      "what_happens": "Divide the two national totals and 58.5% of notices went unreturned; keep only states that reported both and it is 68.9%, as in the EAC's corrected table.",
+      "what_to_do": "For a national percentage, keep only states that have a number in both columns, as the EAC does.",
+      "source_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "eac-eavs-04",
+      "title": "Version 2 corrected Maryland and Indiana",
+      "what_happens": "The Version 1 file gives 39.7 million confirmation notices nationally; the corrected Version 2 file gives 38.8 million.",
+      "what_to_do": "Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.",
+      "source_url": "https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "eac-eavs-05",
+      "title": "Wisconsin codes look like other states' counties",
+      "what_happens": "Join on the first five characters and Powder River County, Montana has 15,181 ballots, because a Wisconsin town shares its code; it really had 1,123.",
+      "what_to_do": "Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County's code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.",
+      "source_url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many people voted by mail in November 2024?",
+    "naive_agent_mistake": "Use F1d alone and you get 21.9 million mail ballots; adding F1g gives the published 46.8 million, which still lacks three states.",
+    "receipt_check": "Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159)."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Voters whose ballots were counted, all states and territories, November 2024 is 158,211,780 voters.",
+    "Compare your total with the published one: Mail ballots cast and counted, excluding military and overseas ballots is 46,846,449 ballots.",
+    "Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).",
+    "Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.",
+    "For a national percentage, keep only states that have a number in both columns, as the EAC does.",
+    "Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.",
+    "Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County's code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand."
+  ],
+  "faqs": [
+    {
+      "q": "Who won, or how many votes did each candidate get?",
+      "a": "The survey counts voters and ballots and has no candidate results. Use instead: State certified results, or the MIT Election Data and Science Lab returns."
+    },
+    {
+      "q": "How many people newly registered to vote this year?",
+      "a": "Registration items cover the roughly two years between general elections, and most transactions are updates to existing records. Use instead: Your state election office's monthly registration statistics; use A3b here for the two-year count of new valid registrations."
+    },
+    {
+      "q": "How many poll workers were there in every state?",
+      "a": "Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers. Use instead: The state election office for the states that did not answer."
+    }
+  ]
+}

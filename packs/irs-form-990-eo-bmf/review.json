@@ -1,0 +1,42 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Rows and distinct EINs in the four region files",
+   "yours": 1990059,
+   "pack": 1990059
+  },
+  {
+   "what": "501(c)(3) rows with zero revenue",
+   "yours": 653765,
+   "pack": 653765
+  },
+  {
+   "what": "Of those, FILING_REQ_CD = 01",
+   "yours": 1218,
+   "pack": 1218
+  },
+  {
+   "what": "Of those, FILING_REQ_CD = 02",
+   "yours": 643203,
+   "pack": 643203
+  },
+  {
+   "what": "Churches (FOUNDATION 10) with an NTEE X code",
+   "yours": 128937,
+   "pack": "not in the original pack"
+  }
+ ],
+ "changes": [
+  "Check figures: removed the guess that the page's 1,980,059 is a typing error and the assumption that growth explains the 501(c)(3) gap; both are now stated as unexplained or untested.",
+  "Note 01: both numbers reproduced. Reworded 'full return' to 'Form 990 or 990-EZ' (code 01 covers both), and 'no return on file' to 'no tax period on file', which is what was measured.",
+  "Note 02: 425 and 120,978 count amounts on file including zeros, so 'usable amount' was wrong and was changed.",
+  "Note 05: the old test compared all religious groups (207,248) with churches (294,188), two different groups. It now shows how many of the same 294,188 churches an NTEE search finds: 128,937.",
+  "Note 07: removed the test. Its 'right' figure (2025 periods only) is not a correct one-year total, since it drops organizations whose latest return is for 2024 or 2026."
+ ],
+ "open": [
+  "The page's record count is 10,000 below the files. Publish it as an unexplained difference, not as an IRS error.",
+  "The amounts were not compared with actual returns, so why small filers show zero is inferred from the filing codes."
+ ]
+}

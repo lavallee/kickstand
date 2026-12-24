@@ -1,0 +1,19 @@
+{
+ "headline": "CFPB complaints: credit reporting is 83% of rows and drives every overall trend",
+ "problem_title": "Why did CFPB consumer complaints grow 11-fold from 2021 to 2025?",
+ "problem_slug": "cfpb-consumer-complaints-credit-reporting-drives-growth",
+ "direct_answer": "Use the full complaints.csv.zip, not the filtered export, which stops at 100,000 rows. All complaints grew 11-fold from 2021 to 2025, but without credit reporting they grew 3.4-fold. Count credit reporting separately, using all three of its product labels. Complaint texts are no longer in this file; the CFPB keeps earlier ones in a separate archive in its FOIA reading room.",
+ "who_uses_it": "Reporters, consumer advocates and researchers looking at how companies respond to complaints.",
+ "question": "Are complaints about banks and lenders rising, apart from credit reporting?",
+ "lead_note": "cfpb-consumer-complaints-02",
+ "titles": {
+  "cfpb-consumer-complaints-01": "Complaint texts moved out of the database to a CFPB archive",
+  "cfpb-consumer-complaints-02": "Credit reporting drives the overall complaint trend",
+  "cfpb-consumer-complaints-03": "Product labels changed in 2017 and 2023",
+  "cfpb-consumer-complaints-04": "Credit reporting hides how often people get money back",
+  "cfpb-consumer-complaints-05": "Merged banks stay under their old names",
+  "cfpb-consumer-complaints-06": "Hidden ZIP digits remove nearly a third of Maine",
+  "cfpb-consumer-complaints-07": "The newest weeks are still filling in",
+  "cfpb-consumer-complaints-08": "Complaints are not people, and some are false or repeated"
+ }
+}

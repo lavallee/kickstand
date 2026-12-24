@@ -3,7 +3,7 @@
 - **Dataset:** US Census American Community Survey (ACS 5-Year) (`acs-5year`)
 - **Publisher:** U.S. Census Bureau (https://www.census.gov/programs-surveys/acs)
 - **Domain:** Demographics & Housing
-- **Verified public items:** 48
+- **Cited notes:** 48
 - **Canonical URL:** https://kickstand.fyi/datasets/acs-5year/
 
 ## Direct answer
@@ -16,7 +16,7 @@ The U.S. Census Bureau advises against comparing overlapping 5-year American Com
 - **Naive agent mistake:** An unguided agent pulls the 2018–2022 and 2019–2023 ACS 5-Year releases for B19013_001E, subtracts the two nominal point estimates for each tract, and ranks the tracts by raw dollar gain—violating acs-5year-moe-period-overlap by comparing windows that share four of five sample years, while also omitting 90% margins of error (acs-5year-moe-report) and inflation rebasing (acs-5year-11).
 - **Editor's Receipt check:** Editor's Receipt flag (acs-5year-moe-period-overlap): The 2018–2022 and 2019–2023 ACS 5-Year releases overlap on four sample years; switch to nonoverlapping 5-year windows (such as 2015–2019 vs. 2020–2024), rebase both editions to a common dollar year, and test tract differences against their 90% margins of error before ranking gains.
 
-## Top verified traps
+## Top caveats
 
 ### Overlapping 5-year windows share sample years (`acs-5year-moe-period-overlap`)
 - **What happens:** Adjacent ACS 5-Year releases share sample years for the same geography, which obscures real change and invalidates the independence assumption behind a standard two-estimate significance test.

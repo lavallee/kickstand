@@ -1,0 +1,19 @@
+{
+ "headline": "NOAA Storm Events: skip the B for billions and most of 2023's damage disappears",
+ "problem_title": "Why is my NOAA Storm Events damage total billions of dollars too low?",
+ "problem_slug": "noaa-storm-events-damage-total-too-low",
+ "direct_answer": "Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.",
+ "who_uses_it": "Reporters, emergency managers, insurers and researchers use it to look up storm reports, deaths, injuries and damage by place and date.",
+ "question": "How much property damage did storms cause in my state last year?",
+ "lead_note": "noaa-storm-events-02",
+ "titles": {
+  "noaa-storm-events-01": "The folder holds several full copies of the same year",
+  "noaa-storm-events-02": "Damage ends in K, M or B, and the guide shows only K and M",
+  "noaa-storm-events-03": "A blank damage field is not zero damage",
+  "noaa-storm-events-04": "Direct and indirect deaths are separate columns",
+  "noaa-storm-events-05": "Most event types were not recorded before 1996",
+  "noaa-storm-events-06": "Forecast zone numbers can look like county codes",
+  "noaa-storm-events-07": "One storm fills many rows",
+  "noaa-storm-events-08": "Two-digit years send 1950s storms into the 2050s"
+ }
+}

@@ -3,7 +3,7 @@
 - **Dataset:** NCES Common Core of Data (CCD) (`nces-ccd`)
 - **Publisher:** National Center for Education Statistics (https://nces.ed.gov/ccd/)
 - **Domain:** Education (National)
-- **Verified public items:** 34
+- **Cited notes:** 34
 - **Canonical URL:** https://kickstand.fyi/datasets/nces-ccd/
 
 ## Direct answer
@@ -16,7 +16,7 @@ In the National Center for Education Statistics Common Core of Data (CCD), summi
 - **Naive agent mistake:** An unguided agent downloads the CCD school-level membership file, filters to the district, and sums enrollment across all school rows (trap nces-ccd-05). That rollup omits students served by the district who are not assigned to any school in the school universe, understating total district enrollment.
 - **Editor's Receipt check:** An Editor's Receipt checks the CCD source level and flags that district enrollment was rolled up from the school universe instead of read from the district membership file (nces-ccd-05), prompting the analyst to switch to the LEA-level membership product before publication.
 
-## Top verified traps
+## Top caveats
 
 ### District enrollment can exceed summed school totals (`nces-ccd-05`)
 - **What happens:** Some students served by a school district are not assigned to any school in the CCD school universe. Summing school-level enrollment rows therefore produces a figure that can legitimately differ from the district's actual enrollment count.

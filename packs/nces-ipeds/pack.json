@@ -1,0 +1,355 @@
+{
+ "slug": "nces-ipeds",
+ "retrieved": "2026-12-24",
+ "title": "IPEDS complete data files",
+ "publisher": "National Center for Education Statistics (NCES), U.S. Department of Education",
+ "home_url": "https://nces.ed.gov/ipeds/use-the-data",
+ "domain": "education",
+ "edition": "2023-24 collection: fall 2023 enrollment, final release (January 2026), with 2022-23 completions, 12-month enrollment and finance, and fall 2022 enrollment for the finance comparison",
+ "route": {
+  "start_page": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?year=-1",
+  "access": "open",
+  "steps": "On the Complete Data Files page, pick the year and take the file named for the survey: HD (directory), EF…A (fall enrollment), EFFY (12-month enrollment), C…_A (degrees), F…_F1A, _F2 and _F3 (finance), FLAGS (who reports for whom). Take the matching _Dict zip too. When the zip holds two CSVs, use the one ending in _rv: that is the final release. The one without a suffix is the earlier provisional release.",
+  "breaks": "The page redirects in a loop for a client that does not keep cookies; it loaded once cookies were kept. File downloads need no cookies: https://nces.ed.gov/ipeds/complete-data-files/EF2023A.zip works directly. In the 2024 Digest of Education Statistics, table 303.10 loaded, but the seven other tables we tried returned 404. The complete-data-files address returned 404 for EF2022A.zip; the older https://nces.ed.gov/ipeds/datacenter/data/EF2022A.zip worked, so follow the link on the page rather than guessing the address.",
+  "latest_check": "The table at the top of the Complete Data Files page lists provisional and final years for each survey. On December 24, 2026 fall enrollment was final through 2023 and provisional for 2024, and new files for 2025-26 directory data were posted. A zip with only one CSV has had only one release.",
+  "files": [
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/HD2023.zip",
+    "saved": "raw/packs/nces-ipeds/HD2023.zip",
+    "sha256": "4373206ec5294a7ccbb7b8cabfd190d9e3f1878831cf2be79f0ed9498121c23f",
+    "bytes": 1055326,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2023A.zip",
+    "saved": "raw/packs/nces-ipeds/EF2023A.zip",
+    "sha256": "0238ff58ddf603b8606b1b131311e0b569323b787c395dc83b7830c987096cb0",
+    "bytes": 6501851,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/EFFY2023.zip",
+    "saved": "raw/packs/nces-ipeds/EFFY2023.zip",
+    "sha256": "12a114278b150ef180d8ca58f4be01b11fb1c961542b4c30028db3885f7cb973",
+    "bytes": 6937052,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A.zip",
+    "saved": "raw/packs/nces-ipeds/C2023_A.zip",
+    "sha256": "7319183cc51750c2ec39f2f419a54b16e26a81b464d5e407e1adf880e4fa3758",
+    "bytes": 8635209,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/FLAGS2023.zip",
+    "saved": "raw/packs/nces-ipeds/FLAGS2023.zip",
+    "sha256": "77f23ec720ab080284ad48448ccdd819da990efe0e152990054fc0d22e5a601e",
+    "bytes": 80624,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F1A.zip",
+    "saved": "raw/packs/nces-ipeds/F2223_F1A.zip",
+    "sha256": "f2780fba8023850ede7e5496351d71164bbf9ab2665f72f499bfb93182d12f5b",
+    "bytes": 1618761,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F2.zip",
+    "saved": "raw/packs/nces-ipeds/F2223_F2.zip",
+    "sha256": "c13009bc73ecf9a4c2404a88fd76752bdb4c8f6ee28f2fea4f34ca70f17c4cc7",
+    "bytes": 1282676,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F3.zip",
+    "saved": "raw/packs/nces-ipeds/F2223_F3.zip",
+    "sha256": "29663faabf503d830faa2e0b75041639072e3bc40b4e27a0720bfcde65bd9fa2",
+    "bytes": 524300,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://nces.ed.gov/ipeds/datacenter/data/EF2022A.zip",
+    "saved": "raw/packs/nces-ipeds/EF2022A.zip",
+    "sha256": "971fe8fad82ca03fbb1a72938fd7b2798176083734a100b6186d79bb537a0aba",
+    "bytes": 6000331,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "EF2023A: one row per institution (UNITID) and student level (EFALEVEL). Other files: HD one row per institution; C one row per institution, CIPCODE, MAJORNUM and AWLEVEL.",
+  "keys": [
+   "UNITID",
+   "EFALEVEL"
+  ],
+  "rows": 115190,
+  "read_as": "Read UNITID, OPEID and CIPCODE as text. HD files start with a UTF-8 byte-order mark, so use utf-8-sig or the first column name is misread. Columns starting with X are flags for the number that follows (R = reported; letters such as P, N, L, K mean imputed). The row count here is ef2023a_rv.csv."
+ },
+ "answers": [
+  {
+   "question": "How many students were in US colleges in fall 2023?",
+   "use": "ef2023a_rv.csv, EFALEVEL = 1, sum EFTOTLT, joined to HD2023 with DEGGRANT = 1, PSET4FLG 1 or 3 and FIPS 56 or below."
+  },
+  {
+   "question": "How many bachelor's degrees were awarded in 2022-23?",
+   "use": "c2023_a_RV.csv, AWLEVEL = 5, CIPCODE = 99, MAJORNUM = 1, sum CTOTALT."
+  },
+  {
+   "question": "How much does a public university spend?",
+   "use": "Look for its UNITID in F2223_F1A (F1C191) and, if absent, in F2223_F2 (F2E131). Check PRCH_F and IDX_F in FLAGS2023 to see which campuses the figure covers."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "What do graduates earn?",
+   "why": "IPEDS collects nothing on earnings.",
+   "instead": "College Scorecard"
+  },
+  {
+   "question": "What is the latest enrollment, this term?",
+   "why": "The newest fall file on December 24, 2026 is provisional fall 2024.",
+   "instead": "National Student Clearinghouse Research Center, Clearinghouse Enrollment Insights"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Fall 2023 enrollment, degree-granting institutions, 50 states and DC (provisional file)",
+   "probe_key": "fall_total_digest_universe_prov",
+   "published": 19039584,
+   "unit": "students",
+   "source": "s1",
+   "quote": "2023 19,039,584 11,578,021 7,461,563",
+   "difference": "",
+   "computed": 19039584
+  },
+  {
+   "what": "Fall 2023 enrollment of women, same institutions (provisional file)",
+   "probe_key": "fall_women_digest_universe_prov",
+   "published": 10973084,
+   "unit": "students",
+   "source": "s1",
+   "quote": "8,066,500 10,973,084 57.6",
+   "difference": "",
+   "computed": 10973084
+  },
+  {
+   "what": "Fall 2023 enrollment, same institutions, final file",
+   "probe_key": "fall_total_digest_universe_final",
+   "published": 19039584,
+   "unit": "students",
+   "source": "s1",
+   "quote": "2023 19,039,584 11,578,021 7,461,563",
+   "difference": "The Digest table matches the provisional file exactly. The final file is 1,150 lower because colleges revised their numbers.",
+   "computed": 19038434
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Digest of Education Statistics 2024, table 303.10",
+   "url": "https://nces.ed.gov/programs/digest/d24/tables/dt24_303.10.asp",
+   "saved": "raw/packs/nces-ipeds/dt24_303.10.html",
+   "sha256": "3e815d270abb0840e9e762b2f2856ac8ec454b284141ecd6ce6dc36f124a9cab",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Complete Data Files page (release table and file list)",
+   "url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx?year=-1",
+   "saved": "raw/packs/nces-ipeds/datafiles.html",
+   "sha256": "bf7cf05ec568f74b5647779f7e3dcc18716a780afb362b1d2515e5093f504fdf",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "EF2023A dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/EF2023A_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_EF2023A_Dict/ef2023a.xlsx",
+   "sha256": "3cbb32854fb5b02c64e922f980623c9fa359149d3d5be6267ee399da2b432b61",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "HD2023 dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/HD2023_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_HD2023_Dict/hd2023.xlsx",
+   "sha256": "1ef3e1a585a3c6d3c897a5072a2138cfe74cc4eb04585b8e7fe2c4b77d750763",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "EFFY2023 dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/EFFY2023_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_EFFY2023_Dict/effy2023.xlsx",
+   "sha256": "c6ed2bd7d2beb34213bef005112a6c1c7cb72ff2482a0a8e511b16a40274de40",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "C2023_A dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/C2023_A_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_C2023_A_Dict/c2023_a.xlsx",
+   "sha256": "b7494eaf3743b3f83a87d9ac7fe92d9c31df5d321bb73b29842225e1a89820a9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "FLAGS2023 dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/FLAGS2023_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_FLAGS2023_Dict/flags2023.xlsx",
+   "sha256": "5a5adf72ee761953f56e59a2932f7132eacc19dc06123a7322707ca14e5857bc",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s8",
+   "title": "F2223_F2 dictionary",
+   "url": "https://nces.ed.gov/ipeds/complete-data-files/F2223_F2_Dict.zip",
+   "saved": "raw/packs/nces-ipeds/x_F2223_F2_Dict/f2223_f2.xlsx",
+   "sha256": "2f1b0187ab9a34625902d796bd04f6a93a25aacb23603e93c16bdb1d63e8dc84",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "unknowns": [
+  "We found no published 2022-23 figure for completions, 12-month enrollment or finance to compare with; the 2023 Digest degree table marks 2022-23 as a projection.",
+  "Imputation made almost no difference to fall 2023 headcount: 6 small institutions, 463 students. We did not measure it for finance, graduation rates or staffing.",
+  "Files before 2022-23 were not opened, and the admissions, aid, graduation-rate and staff files were not opened.",
+  "Finance totals can include hospitals and research, so spending per student is not a teaching cost."
+ ],
+ "notes": [
+  {
+   "id": "nces-ipeds-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The degrees file mixes detail and totals: CIPCODE 99 is the total of all programs, stored as an ordinary row, and second majors (MAJORNUM = 2) sit alongside first majors.",
+   "action": "For degrees awarded, use CIPCODE = 99 and MAJORNUM = 1. For one subject, drop CIPCODE 99 and decide whether to include second majors.",
+   "consequence": "The total comes out at more than twice the real number of degrees.",
+   "source": "s6",
+   "quote": "Each record is uniquely defined by the variables IPEDS ID (UNITID), classification of instructional program (CIPCODE), first or second major (MAJORNUM) and award level (AWLEVEL).",
+   "tested": {
+    "wrong_key": "bachelors_all_rows",
+    "wrong": 4164318,
+    "right_key": "bachelors_cip99_first_major",
+    "right": 1985762,
+    "unit": "bachelor's degrees, 2022-23",
+    "says": "Filter to bachelor's and sum CTOTALT and you get 4,164,318; the total row for first majors gives 1,985,762."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-02",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "Some campuses do not file their own finance survey. Their row is missing from the finance file and the money is on the parent's row, while enrollment is often still reported campus by campus. In 2022-23, 210 institutions were in this position and none had a finance row.",
+   "action": "Before dividing money by students, use PRCH_F and IDX_F in the FLAGS file to add up enrollment for every campus the parent reports for. Match the years: 2022-23 finance goes with fall 2022 enrollment. Check hospital spending (F2E091) before calling the result a cost of education.",
+   "consequence": "Spending per student at the parent campus looks far too high. Even the corrected Penn State figure is not a teaching cost: $4.0 billion of its $8.1 billion is hospital services.",
+   "source": "s7",
+   "quote": "The child institution record will not have data because it is included with the parent.",
+   "tested": {
+    "wrong_key": "penn_state_expense_per_student_own",
+    "wrong": 161917,
+    "right_key": "penn_state_expense_per_student_family",
+    "right": 91929,
+    "unit": "dollars of total expenses, hospitals included, 2022-23, per fall 2022 student",
+    "says": "Divide Penn State main campus expenses by its own enrollment and you get $161,917; using all 22 campuses the figure covers gives $91,929. Both include hospital spending."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-03",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "Finance is split across files by accounting standard, not by public or private. In 2022-23, 18 public institutions, including Penn State and Pittsburgh, are in the F2 file with the private nonprofits.",
+   "action": "For public institutions, combine F1A and F2 and filter on CONTROL = 1 from the HD file. The column names differ: F1C191 and F2E131.",
+   "consequence": "Two of Pennsylvania's largest public universities drop out without any warning.",
+   "source": "s8",
+   "quote": "There are some public institutions that use the FASB model and are also included.",
+   "tested": {
+    "wrong_key": "public_expenses_f1a_only",
+    "wrong": 464873589237,
+    "right_key": "public_expenses_f1a_plus_f2",
+    "right": 481447541716,
+    "unit": "dollars of total expenses, public institutions, 2022-23",
+    "says": "Use F1A alone and public institutions spent $464.9 billion; adding the public ones in F2 gives $481.4 billion."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-04",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "The directory file lists every institution in the system, including system offices, schools that grant no degrees, and those outside the 50 states.",
+   "action": "To match published college counts and totals, keep DEGGRANT = 1, PSET4FLG 1 or 3, and FIPS 56 or below. Older guides say PSET4FLG = 1 only.",
+   "consequence": "A count of directory rows overstates the number of US colleges by more than half.",
+   "source": "s4",
+   "quote": "universe of institutitons includes Title IV primarily postsecondary and Title IV not primarily postsecondary institutions ( PSET4FLG in (1,3))",
+   "tested": {
+    "wrong_key": "institutions_all_rows",
+    "wrong": 6163,
+    "right_key": "institutions_degree_granting_us",
+    "right": 3908,
+    "unit": "institutions, 2023-24",
+    "says": "Count rows in HD2023 and you get 6,163; degree-granting colleges in the 50 states and DC number 3,908."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-05",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "There are two enrollment counts. Fall enrollment is a snapshot around October 15. Twelve-month enrollment (EFFY) counts everyone enrolled at any time from July to June.",
+   "action": "Use the fall count to compare with most published totals. Use the 12-month count for colleges with rolling starts, and name which one you used.",
+   "consequence": "Mixing the two in one comparison creates a gap of millions of students that is only a difference in definition.",
+   "source": "s5",
+   "quote": "This file contains the unduplicated headcount of students enrolled over the 12-month period (July 1, 2022 - June 30, 2023)",
+   "tested": {
+    "wrong_key": "year12_total_final",
+    "wrong": 25301631,
+    "right_key": "fall_total_all_institutions_final",
+    "right": 19703588,
+    "unit": "students, all institutions in each file",
+    "says": "Use 12-month 2022-23 enrollment as if it were the fall count and you get 25.3 million; fall 2023 is 19.7 million. Part of the gap is the different year."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-06",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "A zip can hold both releases: ef2023a.csv is provisional and ef2023a_rv.csv is final. The national total barely moves, but single colleges can move a lot, and 143 changed.",
+   "action": "Use the _rv file for work on individual colleges. Use the provisional file only to reproduce a published NCES table.",
+   "consequence": "A story about one campus can be off by thousands of students.",
+   "source": "s3",
+   "quote": "While the final release data offer the most up to date data, these data may not match tables from the First Look web tables based on provisional release data.",
+   "tested": {
+    "wrong_key": "cu_boulder_fall_prov",
+    "wrong": 41432,
+    "right_key": "cu_boulder_fall_final",
+    "right": 37485,
+    "unit": "students, University of Colorado Boulder, fall 2023",
+    "says": "Open the file without a suffix and CU Boulder has 41,432 students; the final file says 37,485."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "nces-ipeds-07",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "Each institution has many enrollment rows: a total, then undergraduates, graduates, full-time, part-time and more. The same student appears in several.",
+   "action": "Filter to EFALEVEL = 1 for all students before grouping or summing.",
+   "consequence": "Grouping by college and summing counts each student about eight times.",
+   "source": "s3",
+   "quote": "Records are uniquely defined by the variables IPEDS ID (UNITID), and the attendance status and level of student (EFALEVEL).",
+   "tested": {
+    "wrong_key": "fall_all_rows_final",
+    "wrong": 161965976,
+    "right_key": "fall_total_all_institutions_final",
+    "right": 19703588,
+    "unit": "students, fall 2023, all institutions",
+    "says": "Sum EFTOTLT over all rows and you get 162.0 million; EFALEVEL = 1 gives 19.7 million."
+   },
+   "support": "supported"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "noaa-storm-events",
+  "headline": "NOAA Storm Events: skip the B for billions and most of 2023's damage disappears",
+  "problem_slug": "noaa-storm-events-damage-total-too-low",
+  "problem_title": "Why is my NOAA Storm Events damage total billions of dollars too low?",
+  "direct_answer": "Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.",
+  "who_uses_it": "Reporters, emergency managers, insurers and researchers use it to look up storm reports, deaths, injuries and damage by place and date.",
+  "top_traps": [
+    {
+      "id": "noaa-storm-events-02",
+      "title": "Damage ends in K, M or B, and the guide shows only K and M",
+      "what_happens": "Convert only K and M and 2023 property damage is $7,130 million; including the two B rows it is $16,630 million.",
+      "what_to_do": "Convert K, M and B, and stop with an error if any other ending appears.",
+      "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "noaa-storm-events-01",
+      "title": "The folder holds several full copies of the same year",
+      "what_happens": "Load every 2023 details file and you get 226,779 events; the newest file alone has 75,593.",
+      "what_to_do": "For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.",
+      "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "noaa-storm-events-03",
+      "title": "A blank damage field is not zero damage",
+      "what_happens": "Treat blanks as zero and 61,927 events in 2023 \"caused no property damage\"; only 44,097 were recorded as zero.",
+      "what_to_do": "Count blanks as unknown and report how many there are next to any damage total.",
+      "source_url": "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "noaa-storm-events-04",
+      "title": "Direct and indirect deaths are separate columns",
+      "what_happens": "Add both columns and 2023 has 1,463 deaths; direct deaths are 1,056, against 1,050 in the official summary.",
+      "what_to_do": "Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.",
+      "source_url": "https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "noaa-storm-events-05",
+      "title": "Most event types were not recorded before 1996",
+      "what_happens": "Count all events and storms rose 137.2 percent from 1995 to 1996; for the three types present in both years the rise was 8.2 percent.",
+      "what_to_do": "Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone.",
+      "source_url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How much property damage did storms cause in my state last year?",
+    "naive_agent_mistake": "Convert only K and M and 2023 property damage is $7,130 million; including the two B rows it is $16,630 million.",
+    "receipt_check": "Convert K, M and B, and stop with an error if any other ending appears."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: Property damage, US, 2023, millions of dollars is 16,628.79 million dollars.",
+    "Compare your total with the published one: Direct weather deaths, US, 2023 is 1,050 deaths.",
+    "Convert K, M and B, and stop with an error if any other ending appears.",
+    "For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.",
+    "Count blanks as unknown and report how many there are next to any damage total.",
+    "Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.",
+    "Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone."
+  ],
+  "faqs": [
+    {
+      "q": "Have floods, heat waves or winter storms become more common since 1950?",
+      "a": "In these files only tornadoes, hail and thunderstorm wind appear before 1996. Use instead: NOAA climate records, such as nClimGrid or station data from NCEI"
+    },
+    {
+      "q": "What was the full economic cost of a hurricane?",
+      "a": "Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them. Use instead: National Hurricane Center storm reports, or insured-loss and federal aid data"
+    },
+    {
+      "q": "How many heat deaths did my city really have?",
+      "a": "These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024. Use instead: Death-certificate data from CDC WONDER or the county medical examiner"
+    }
+  ]
+}

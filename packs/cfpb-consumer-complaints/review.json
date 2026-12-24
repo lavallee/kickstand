@@ -1,0 +1,43 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Rows and distinct Complaint IDs (DuckDB)",
+   "yours": "20,078,363; 20,078,363",
+   "pack": "20,078,363 rows"
+  },
+  {
+   "what": "2025 complaints; credit reporting among them",
+   "yours": "5,442,901; 4,810,277",
+   "pack": "5,442,901; 4,810,277"
+  },
+  {
+   "what": "2025 monetary relief share, all; without credit reporting",
+   "yours": "0.480%; 3.984%",
+   "pack": "0.48%; 3.98%"
+  },
+  {
+   "what": "Maine 2024, full ZIP; all",
+   "yours": "1,188; 1,738",
+   "pack": "1,188; 1,738"
+  },
+  {
+   "what": "Complaint texts in the CFPB archive, Nov-Dec 2024",
+   "yours": "154,916 of 591,058 rows (csv reader)",
+   "pack": "154,916 of 591,058 rows"
+  }
+ ],
+ "changes": [
+  "Note 01: the removal is confirmed by the CFPB's August 14, 2026 announcement and September 2026 release notes, but the pack missed that the CFPB moved earlier texts to a public archive. Corrected, sourced and tested on one archive file.",
+  "not_for: points to the CFPB archive, not to an unnamed old copy; duplicates dropped as a reason for the received/published gap, because the CFPB leaves them out of its received count too.",
+  "Note 08: now says the increases coincide with AI tools, as the CFPB words it, not that such tools are filling the system.",
+  "Notes 06 and 07: unmeasured claims softened.",
+  "Probe: one pass over eight columns with pyarrow, about 28 seconds including the archive file (was about 90). Every earlier key has the same value."
+ ],
+ "open": [
+  "The archive page says it ends August 14, 2026, but the August file also holds rows received up to August 31, and only 1 of its 667,140 rows has a text. The CFPB does not explain either.",
+  "The 0.3% gap in the check figure has a likely but unconfirmed cause.",
+  "The file is replaced about daily, so these totals will drift."
+ ]
+}

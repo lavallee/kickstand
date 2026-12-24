@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local Area Unemployment Statistics (LAUS) (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for Local Area Unemployment Statistics (LAUS) (U.S. Bureau of Labor Statistics (BLS)). Initial lead: Sub-state LAUS figures are model-based estimates by place of residence (not workplace), are NOT seasonally adjusted at the county/city level">
+<title>Local unemployment (LAUS): most county rates are not seasonally adjusted · Kickstand</title>
+<meta name="description" content="Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angel">
 <link rel="canonical" href="https://kickstand.fyi/datasets/bls-laus/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/bls-laus.md">
-<meta property="og:title" content="Local Area Unemployment Statistics (LAUS) (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for Local Area Unemployment Statistics (LAUS) (U.S. Bureau of Labor Statistics (BLS)). Initial lead: Sub-state LAUS figures are model-based estimates by place of residence (not workplace), are NOT seasonally adjusted at the county/city level">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Local unemployment (LAUS): most county rates are not seasonally adjusted · Kickstand">
+<meta property="og:description" content="Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angel">
 <meta property="og:url" content="https://kickstand.fyi/datasets/bls-laus/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Local unemployment (LAUS): most county rates are not seasonally adjusted · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Local unemployment (LAUS): most county rates are not seasonally adjusted · Kickstand">
+<meta name="twitter:description" content="Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angel">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -23,13 +32,78 @@
   "@context": "https://schema.org",
   "@type": "Dataset",
   "name": "Local Area Unemployment Statistics (LAUS)",
-  "description": "Sub-state LAUS figures are model-based estimates by place of residence (not workplace), are NOT seasonally adjusted at the county/city level, and are revised annually in spring benchmarking.",
+  "description": "Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angeles County, unadjusted figures show 13,000 more unemployed people in November 2026 than in October; the adjusted figures show 1,500 fewer. October 2025 was never collected, so no October 2026 yearly change can be calculated.",
   "url": "https://kickstand.fyi/datasets/bls-laus/",
   "sameAs": "https://www.bls.gov/lau/",
   "creator": {
     "@type": "Organization",
-    "name": "U.S. Bureau of Labor Statistics (BLS)"
-  }
+    "name": "U.S. Bureau of Labor Statistics with state workforce agencies"
+  },
+  "keywords": [
+    "Jobs and unemployment",
+    "bls-laus",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many jobs are in my county, or how many did employers add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LAUS counts residents by where they live, not jobs by where they are. Use instead: BLS Quarterly Census of Employment and Wages for counties; Current Employment Statistics for metro areas"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the unemployment rate for Black or young workers in my city?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The files we opened have no age, sex, race or education columns. Use instead: American Community Survey 5-year estimates"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many people are collecting unemployment benefits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unemployed people here include many who do not receive benefits. Use instead: Your state workforce agency's unemployment insurance claims data"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Local Area Unemployment Statistics (LAUS)",
+      "item": "https://kickstand.fyi/datasets/bls-laus/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Economy, Jobs &amp; Workplace · U.S. Bureau of Labor Statistics (BLS)</p>
-    <h1>Local Area Unemployment Statistics (LAUS)</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> county</span>
-      <span><strong>Cadence:</strong> monthly</span>
-      <span><strong>Official source:</strong> <a href="https://www.bls.gov/lau/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">Jobs and unemployment · U.S. Bureau of Labor Statistics with state workforce agencies · 9 cited notes, 6 tried on the real file</p>
+    <h1>Local unemployment (LAUS): most county rates are not seasonally adjusted</h1>
+    <p class="v2-lead">Local reporters, workforce boards and economic development staff following unemployment in counties and cities.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Look up your county in the BLS public API, and compare a month with the same month a year earlier. Most county figures are not seasonally adjusted. In Los Angeles County, unadjusted figures show 13,000 more unemployed people in November 2026 than in October; the adjusted figures show 1,500 fewer. October 2025 was never collected, so no October 2026 yearly change can be calculated.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-laus&amp;body=Dataset%3A+bls-laus%0AOfficial+publisher+URL%3A+https://www.bls.gov/lau/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/bls-laus-county-seasonal-adjustment/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.bls.gov/lau/">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../bls-laus.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>The start page is one working example: the Manhattan unemployment rate, which opens in a browser. Any county or larger city, by script: POST {&quot;seriesid&quot;:[&quot;LAUCN360610000000003&quot;],&quot;startyear&quot;:&quot;2017&quot;,&quot;endyear&quot;:&quot;2026&quot;} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. A county ID is LAUCN + 5-digit county FIPS + eight zeros + a two-digit measure (03 rate, 04 unemployed, 06 labor force), 20 characters in all. A city ID is LAUCT + 7-digit place code + six zeros + the measure. LASST and LAUST are state series, adjusted and unadjusted. All counties and places in California: the monthly CSV at https://data.ca.gov/dataset/local-area-unemployment-statistics-laus. The second CSV on that page holds only seasonally adjusted metro areas, so do not take it for counties. All U.S. counties, yearly: the USDA Economic Research Service workbook, but it stopped at 2023 when we downloaded it.</p>
+    <p><strong>What went wrong when we tried:</strong> On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (la.area_type). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The BLS API v1, data.ca.gov and ers.usda.gov all worked. California&#x27;s own labor market site (labormarketinfo.edd.ca.gov) failed certificate checks, so we did not use it.</p>
+    <p><strong>Is it the latest?</strong> The newest month is preliminary: footnote code P in the API, Status = Preliminary in the California file. Some county series in the API end a month before the state series. California&#x27;s Benchmark column shows which yearly revision you have (2025 here).</p>
+    <p><strong>Tested edition:</strong> California monthly file dated 2026-12-18 (through November 2026, preliminary, 2025 benchmark), plus 25 BLS series for 2017-2026. California monthly file: one row per area, month and seasonal-adjustment status The file we opened has 229,048 rows.</p>
+    <p><strong>Reading it:</strong> UTF-8 CSV with one header row. No area codes, only names. Date_Numeric is MM/YYYY text. Counts are mostly rounded to hundreds, rates are percent. There are no rows at all for October 2025. In the BLS API that month is &quot;-&quot;.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv">https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 24,893,265 bytes, sha256 1492a07d0cb7…</span></li><li><a href="https://publish.data.ca.gov/dataset/74b655ae-6158-41ab-81ef-a02984a17cc1/resource/0d49b0b6-a012-4041-82cb-acebd0d3e8b4/download/laborforceandunemployment_annual_20261124.csv">https://publish.data.ca.gov/dataset/74b655ae-6158-41ab-81ef-a02984a17cc1/resource/0d49b0b6-a012-4041-82cb-acebd0d3e8b4/download/laborforceandunemployment_annual_20261124.csv</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,633,120 bytes, sha256 aaeb8eae8b97…</span></li><li><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">https://api.bls.gov/publicAPI/v1/timeseries/data/</a> <span class="v2-inline-meta">fetched 2026-12-24, 255,699 bytes, sha256 5aebc76403b6…</span></li><li><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">https://api.bls.gov/publicAPI/v1/timeseries/data/</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,139 bytes, sha256 6807e573150e…</span></li><li><a href="https://www.ers.usda.gov/media/5494/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.xlsx?v=15768">https://www.ers.usda.gov/media/5494/unemployment-and-median-household-income-for-the-united-states-states-and-counties-2000-23.xlsx?v=15768</a> <span class="v2-inline-meta">fetched 2026-12-24, 2,888,683 bytes, sha256 a997974255a8…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>Which rural counties still have unemployment rates double the state average despite a tight national labor market?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Unemployment rate, Bronx County, October 2026, not seasonally adjusted (API value against New York&#x27;s release)</td><td class="v2-ledger__num">6.7</td><td class="v2-ledger__num"><a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">6.7</a></td><td>percent</td><td>Match</td></tr><tr><td>Unemployment rate, New York County (Manhattan), October 2026, not seasonally adjusted (API value against New York&#x27;s release)</td><td class="v2-ledger__num">4.5</td><td class="v2-ledger__num"><a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">4.5</a></td><td>percent</td><td>Match</td></tr><tr><td>Unemployed residents, Los Angeles County, November 2026, preliminary (California file against BLS API)<br><span class=v2-inline-meta>California rounds its counts to the nearest hundred; BLS gives the unrounded estimate.</span></td><td class="v2-ledger__num">243,500</td><td class="v2-ledger__num"><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">243,506</a></td><td>people</td><td>Within 0.5%</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>What is my county&#x27;s unemployment rate, and is it better than a year ago?</strong> API series LAUCN + county FIPS + 0000000003, comparing the same month in both years. In the California file: Area Type = County, Seasonally Adjusted(Y/N) = N.</li><li><strong>How many people are out of work in my city?</strong> API series LAUCT + place code + 00000004, or the California file with Area Type = Sub-County Place. It counts residents, wherever they work.</li><li><strong>Which county has the highest unemployment this year?</strong> California annual file, Area Type = County, latest Year, sorted by Unemployment Rate. Yearly averages avoid seasonal farm and tourism swings.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“Is my county&#x27;s unemployment rate going up?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>The unadjusted rows show 13,000 more unemployed people in one month; seasonally adjusted, there were 1,500 fewer.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Did our county&#x27;s unemployment rate drop because residents found jobs or because workers left the labor force?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What is the current unemployment rate in my county?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="bls-laus-01">
+  <div class="v2-inline-meta"><strong>bls-laus-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Unadjusted monthly changes include normal seasonal swings</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> The unadjusted rows show 13,000 more unemployed people in one month; seasonally adjusted, there were 1,500 fewer.</div>
+    <div><strong>What to do:</strong> Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates</a></div>
+</article><article class="v2-trap" id="bls-laus-02">
+  <div class="v2-inline-meta"><strong>bls-laus-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>October 2025 is missing, so counting back 12 rows fails</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count back 12 rows and the rate fell 1.7 points; matched to September 2025 it fell 1.4 points.</div>
+    <div><strong>What to do:</strong> Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates</a></div>
+</article><article class="v2-trap" id="bls-laus-03">
+  <div class="v2-inline-meta"><strong>bls-laus-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Los Angeles County appears twice in the California file</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Add up every county row and you get 1,191,020 unemployed; with unadjusted rows only it is 958,920, close to the state&#x27;s 959,300.</div>
+    <div><strong>What to do:</strong> Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus">https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus</a></div>
+</article><article class="v2-trap" id="bls-laus-04">
+  <div class="v2-inline-meta"><strong>bls-laus-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Past years are revised</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Set the new 2025 rate against the older 2023 figure and Alameda County rose 0.6 points; with both years from the current file it rose 0.9.</div>
+    <div><strong>What to do:</strong> Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://dlr.sd.gov/lmic/lb/program_and_resource_overviews/lbart_jan2024_benchmarking.aspx">https://dlr.sd.gov/lmic/lb/program_and_resource_overviews/lbart_jan2024_benchmarking.aspx</a></div>
+</article><article class="v2-trap" id="bls-laus-05">
+  <div class="v2-inline-meta"><strong>bls-laus-05</strong> · probe · retrieved 2026-12-24</div>
+  <h3>Averaging county rates does not give the state rate</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Average the 58 county rates and you get 5.7%; the state rate is 4.9%.</div>
+    <div><strong>What to do:</strong> Add up unemployed people and labor force across the counties, then divide.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv">https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Unemployment rate, Bronx County, October 2026, not seasonally adjusted (API value against New York&#x27;s release) is 6.7 percent.</li><li>Compare your total with the published one: Unemployment rate, New York County (Manhattan), October 2026, not seasonally adjusted (API value against New York&#x27;s release) is 4.5 percent.</li><li>Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.</li><li>Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.</li><li>Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.</li><li>Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.</li><li>Add up unemployed people and labor force across the counties, then divide.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 9 cited notes for bls-laus</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>bls-laus-01</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Most county figures are not seasonally adjusted. The California file has both versions for Los Angeles County, and they tell different stories for November 2026 (preliminary): the unadjusted rate rose from 4.6 to 4.9 while the adjusted rate stayed at 4.6.</td><td>Compare an unadjusted month with the same month a year earlier. For a month-to-month story, use an adjusted series if one exists and say so.</td><td><a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-02</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>October 2025 does not exist: the household survey was not collected during the shutdown. The API shows &quot;-&quot;. The California file simply has no rows for that month, so nothing warns you.</td><td>Match on month and year, not on a 12-row shift. Do not report a year-over-year change for October 2026.</td><td><a href="https://dol.ny.gov/state-labor-department-releases-preliminary-october-2026-area-unemployment-rates">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-03</code></td><td><strong>Amended filings, memo rows &amp; duplicate records</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>Los Angeles County appears twice every month in the California file, once unadjusted and once adjusted. It is the only county that does.</td><td>Filter Seasonally Adjusted(Y/N) = N before adding up or ranking counties.</td><td><a href="https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-04</code></td><td><strong>Preliminary data, lags &amp; errata</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Past years change. The 2023 rate differs between a USDA workbook dated January 2025 and today&#x27;s California file in 49 of 58 counties, by 0.3 points or more in 20 of them.</td><td>Take every year of a comparison from one download made on one date. Do not add a new year to an old spreadsheet.</td><td><a href="https://dlr.sd.gov/lmic/lb/program_and_resource_overviews/lbart_jan2024_benchmarking.aspx">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-05</code></td><td><strong>Averaging averages or summing medians/rates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>A plain average of county rates gives a county of a few hundred workers the same weight as Los Angeles.</td><td>Add up unemployed people and labor force across the counties, then divide.</td><td><a href="https://publish.data.ca.gov/dataset/59218446-5760-4683-b52e-f6210021840a/resource/b4bc4656-7866-420f-8d87-4eda4c9996ed/download/laborforceandunemployment_monthly_20261218.csv">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-06</code></td><td><strong>API default, pagination cap, or access barrier</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>BLS series IDs must be the exact length. A Los Angeles County ID with one zero missing still returned REQUEST_SUCCEEDED, with an empty list and a line in the message field.</td><td>Check that the ID has 20 characters, and treat an empty data list as an error.</td><td><a href="https://api.bls.gov/publicAPI/v1/timeseries/data/">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>bls-laus-07</code></td><td><strong>Margins of error &amp; modeled small-area estimates</strong><br><span class="v2-inline-meta">Statistical Validity &amp; Publication Safety</span></td><td>City and town figures are not surveyed directly. They are split out of larger areas. The California file goes down to 934 places, and 67 of them show 0% unemployment for October 2026; none has a labor force above 2,700.</td><td>Avoid ranking small places. State the labor force beside the rate, and treat 0% as a product of rounding or estimation.</td><td><a href="https://data.ca.gov/api/3/action/package_show?id=local-area-unemployment-statistics-laus">publisher</a> (2026-12-24)</td></tr><tr><td><code>bls-laus-08</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>USDA offers the easiest national county file, but on 2026-12-24 its download page still linked a 2000-23 workbook while its documentation page described data through 2025.</td><td>Read the last year in the file itself. For 2024 onward, use the BLS API or the state&#x27;s own file.</td><td><a href="https://www.ers.usda.gov/data-products/county-level-data-sets/county-level-data-sets-download-data">publisher</a> (2026-12-24)</td></tr><tr><td><code>bls-laus-09</code></td><td><strong>Overlapping or mismatched time windows</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>Annual averages for 2025 rest on 11 months, because October is missing.</td><td>Add a footnote to 2025 annual figures, and do not present small 2024-2025 differences as findings.</td><td><a href="https://www.ers.usda.gov/data-products/county-level-data-sets/documentation">publisher</a> (2026-12-24)</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How many jobs are in my county, or how many did employers add?</h3><p>LAUS counts residents by where they live, not jobs by where they are. Use instead: BLS Quarterly Census of Employment and Wages for counties; Current Employment Statistics for metro areas</p></div><div class="v2-faq__item"><h3>What is the unemployment rate for Black or young workers in my city?</h3><p>The files we opened have no age, sex, race or education columns. Use instead: American Community Survey 5-year estimates</p></div><div class="v2-faq__item"><h3>How many people are collecting unemployment benefits?</h3><p>Unemployed people here include many who do not receive benefits. Use instead: Your state workforce agency&#x27;s unemployment insurance claims data</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>We did not open the LAUS bulk files, area code list or methodology on bls.gov because they refused the tool.</li><li>Every whole-file test uses California. Other states&#x27; files may be laid out differently.</li><li>The revision test compares a USDA workbook dated 31 January 2025 with the current California file. It covers all changes between those dates, and we did not separate their causes.</li><li>The API returned a limited sample of counties and cities (25 series in one request), not every area.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/bls-laus">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Sub-state LAUS figures are model-based estimates by place of residence (not workplace), are NOT seasonally adjusted at the county/city level, and are revised annually in spring benchmarking.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#source-and-scope">Source &amp; Scope</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a> · <a href="../../format.html#statistics-and-safety">Statistical Validity &amp; Publication Safety</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>bls-laus</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with Local Area Unemployment Statistics (LAUS)? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-laus&amp;body=Dataset%3A+bls-laus%0AOfficial+publisher+URL%3A+https://www.bls.gov/lau/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for bls-laus →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt bls-laus
-python3 scripts/workflow.py promote bls-laus notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Local Area Unemployment Statistics (LAUS)</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+bls-laus&amp;body=Dataset%3A+bls-laus%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote bls-laus notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote bls-laus notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: Local Area Unemployment Statistics (LAUS) (`bls-laus`)\nPublisher: U.S. Bureau of Labor Statistics (BLS)\nOfficial URL: https://www.bls.gov/lau/\nInitial lead to verify: Sub-state LAUS figures are model-based estimates by place of residence (not workplace), are NOT seasonally adjusted at the county/city level, and are revised annually in spring benchmarking.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote bls-laus notes.json";
+  var txt = "Kickstand (2026). \"Local Area Unemployment Statistics (LAUS): 9 cited public-data notes.\" https://kickstand.fyi/datasets/bls-laus/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for bls-laus ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

@@ -1,0 +1,288 @@
+{
+ "slug": "eac-eavs",
+ "title": "Election Administration and Voting Survey (EAVS)",
+ "publisher": "U.S. Election Assistance Commission",
+ "home_url": "https://www.eac.gov/research-and-data/studies-and-reports",
+ "domain": "elections",
+ "edition": "2024 general election, version 2 dataset (February 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://www.eac.gov/research-and-data/studies-and-reports",
+  "access": "open",
+  "steps": "On the Studies and Reports page find the 2024 EAVS section and take the Version 2 CSV, 2024_EAVS_for_Public_Release_nolabel_V2_csv.zip, plus the 2024 codebook and the February 2026 errata note. Do not take the Version 1 files, which are still listed on the same page. Do not take the Policy Survey files unless you want state rules: that is a separate state-level survey.",
+  "breaks": "Nothing failed. The older address /research-and-data/datasets-codebooks-and-surveys redirects to the Studies and Reports page. The Excel copy writes the missing-value codes as words such as \"Does not apply\", so a script written for the CSV will not work on it unchanged.",
+  "latest_check": "Look for a higher version number and a newer errata note on the same page. On December 24, 2026 the newest data was 2024 Version 2. The page already carried the 2026 survey form, but no 2026 results.",
+  "files": [
+   {
+    "url": "https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip",
+    "saved": "raw/packs/eac-eavs/2024_EAVS_for_Public_Release_nolabel_V2_csv.zip",
+    "sha256": "4073b9f48e1791d44a78ddc543379f6c040c31ce733dfa47676330b4d7f6d6df",
+    "bytes": 2119187,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip",
+    "saved": "raw/packs/eac-eavs/2024_EAVS_for_Public_Release_nolabel_V1_csv.zip",
+    "sha256": "7e04f8edc5a11c54b5692e714bc31f6e3609436af4c50ba1d4e5679f74486743",
+    "bytes": 2076499,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.eac.gov/sites/default/files/2026-02/2024_EAVS_for_Public_Release_V2.xlsx",
+    "saved": "raw/packs/eac-eavs/2024_EAVS_for_Public_Release_V2.xlsx",
+    "sha256": "e0e5ed4e53da207b206b07a48ea37841a7fa10d2f7ad4a5bb4ecf4d2bb3b702c",
+    "bytes": 13024668,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx",
+    "saved": "raw/packs/eac-eavs/2024_EAVS_Codebook.xlsx",
+    "sha256": "8ad78412e20f930c750b34f5123edef40b57a56f2088c44321080247025aac24",
+    "bytes": 59688,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One row per reporting jurisdiction: usually a county, but a city, town or village in Wisconsin and most of New England, and one row for all of Alaska. Maine has an extra statewide row for overseas and military voters.",
+  "keys": [
+   "FIPSCode"
+  ],
+  "rows": 6461,
+  "read_as": "Read FIPSCode as text. Most codes are 10 digits, Wisconsin's are 5 with no state prefix, Maine's extra row is \"23\", and two California rows (Alameda and Calaveras) lost their leading zero. One header row. In every numeric column -77, -88 and -99 mean valid skip, does not apply and data not available; blanks also occur."
+ },
+ "answers": [
+  {
+   "question": "How many ballots were counted in my state or county in November 2024?",
+   "use": "V2 CSV, F1a, dropping negative values, summed by State_Abbr. In Wisconsin and the New England town states, sum the town rows to reach a county."
+  },
+  {
+   "question": "How many people voted by mail, early in person, and on Election Day?",
+   "use": "V2 CSV: mail is F1d + F1g, early in person is F1f, Election Day in person is F1b. The mail items are meant to exclude military and overseas ballots. Some states left one or more of these blank (Montana all of them), so name the states missing from each total."
+  },
+  {
+   "question": "How many voters were removed from the rolls, and why?",
+   "use": "V2 CSV: A12a for the total, then the other A12 columns for reasons. It covers about two years, from the close of registration for the 2022 election to the close for 2024."
+  },
+  {
+   "question": "How many mail or provisional ballots were rejected?",
+   "use": "V2 CSV: C9a for rejected mail ballots against C1b returned; E1d for rejected provisional ballots against E1a. Use only states with a number in both columns."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Who won, or how many votes did each candidate get?",
+   "why": "The survey counts voters and ballots and has no candidate results.",
+   "instead": "State certified results, or the MIT Election Data and Science Lab returns."
+  },
+  {
+   "question": "How many people newly registered to vote this year?",
+   "why": "Registration items cover the roughly two years between general elections, and most transactions are updates to existing records.",
+   "instead": "Your state election office's monthly registration statistics; use A3b here for the two-year count of new valid registrations."
+  },
+  {
+   "question": "How many poll workers were there in every state?",
+   "why": "Nine states and territories gave no number, including Wisconsin. One of them, Washington, told the EAC it does not use poll workers.",
+   "instead": "The state election office for the states that did not answer."
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Voters whose ballots were counted, all states and territories, November 2024",
+   "probe_key": "ballots_counted",
+   "published": 158211780,
+   "unit": "voters",
+   "source": "s1",
+   "quote": "211,144,275 244,271,230 158,211,780",
+   "difference": "",
+   "computed": 158211780
+  },
+  {
+   "what": "Mail ballots cast and counted, excluding military and overseas ballots",
+   "probe_key": "mail_counted_f1d_plus_f1g",
+   "published": 46846449,
+   "unit": "ballots",
+   "source": "s1",
+   "quote": "52,816,493 46,846,449 48,872,528",
+   "difference": "",
+   "computed": 46846449
+  },
+  {
+   "what": "Confirmation notices sent, version 2 data",
+   "probe_key": "confirmation_notices_v2",
+   "published": 38803086,
+   "unit": "notices",
+   "source": "s2",
+   "quote": "Nationally, 38,803,086 confirmation notices were sent between the 2022 general election and the month before the 2024 general election",
+   "difference": "",
+   "computed": 38803086
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "2024 EAVS Comprehensive Report (July 2025 PDF)",
+   "url": "https://www.eac.gov/sites/default/files/2025-07/2024_EAVS_Report_508.pdf",
+   "saved": "raw/packs/eac-eavs/2024_EAVS_Report_508.pdf",
+   "sha256": "72c0cc1a1b197bd3751dbaf4249f6dbd911f6de4818873c4e5ca875e7cf9bb7e",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Errata note for the 2024 EAVS report and dataset, February 12, 2026",
+   "url": "https://www.eac.gov/sites/default/files/2026-02/Errata_Note_2024_EAVS_v2.pdf",
+   "saved": "raw/packs/eac-eavs/Errata_Note_2024_EAVS_v2.pdf",
+   "sha256": "6429ddbb4073ae7566777cae8240feff335a4428891919f4cf2bd55a4a801e5e",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "EAC Studies and Reports page",
+   "url": "https://www.eac.gov/research-and-data/studies-and-reports",
+   "saved": "raw/packs/eac-eavs/studies-and-reports.html",
+   "sha256": "aef099298113305cb369f53bdfd8eec2467c800d77137c2d2661504221739eff",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "2024 EAVS survey form, with definitions of each item",
+   "url": "https://www.eac.gov/sites/default/files/2024-04/2024_EAVS_FINAL_508c.pdf",
+   "saved": "raw/packs/eac-eavs/2024_EAVS_FINAL_508c.pdf",
+   "sha256": "dfd7e835432c1a1b669e17cbaed5a3e3f8642e3be91160658183bba311c8e6d4",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "eac-eavs-01",
+   "family": "missing-and-suppression",
+   "issue_type": "sentinel-values",
+   "observation": "Missing answers are stored as -77, -88 and -99 inside the count columns. In well-reported columns the damage is too small to notice (ballots counted is off by only 913), while in patchy columns it is large.",
+   "action": "Turn every negative value into missing before any sum, average or minimum. Do not take a correct ballot total as proof that the other columns are clean.",
+   "consequence": "The poll worker total comes out 37% too low.",
+   "source": "s1",
+   "quote": "When summing the EAVS data, either at a state or a national level, analysts should take care to treat these missingness codes as missing items and not as negative numbers.",
+   "tested": {
+    "wrong_key": "poll_workers_codes_summed",
+    "right_key": "poll_workers",
+    "unit": "poll workers",
+    "says": "Sum column D7a as it stands and you get 488,930 poll workers; drop the negative codes and you get 772,433, the published figure, which itself lacks nine states and territories.",
+    "wrong": 488930,
+    "right": 772433
+   },
+   "support": "partial"
+  },
+  {
+   "id": "eac-eavs-02",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "Mail votes are split across two columns. F1g is for places that automatically send every voter a mail ballot, and F1d is for everywhere else. California has no number in F1d, only the code for does not apply, and 13,062,318 in F1g. Vermont, also all-mail, put its votes in F1d.",
+   "action": "Add F1d and F1g to count mail voting, and say that Iowa, Mississippi and Montana reported neither. Column C8a, mail ballots counted, does have Iowa (220,041) and Montana (430,159).",
+   "consequence": "Counting only F1d misses more than half of reported mail voters and makes California look as if nobody voted by mail.",
+   "source": "s1",
+   "quote": "Total Mail Ballots Cast and Counted (Excluding UOCAVA) uses the sum of questions F1d and F1g.",
+   "tested": {
+    "wrong_key": "mail_counted_f1d_only",
+    "right_key": "mail_counted_f1d_plus_f1g",
+    "unit": "ballots",
+    "says": "Use F1d alone and you get 21.9 million mail ballots; adding F1g gives the published 46.8 million, which still lacks three states.",
+    "wrong": 21866550,
+    "right": 46846449
+   },
+   "support": "partial"
+  },
+  {
+   "id": "eac-eavs-03",
+   "family": "statistics-and-safety",
+   "issue_type": "denominator-and-eligibility",
+   "observation": "Many states answer the bottom half of a percentage but not the top half. Only 32 states and territories reported unreturned confirmation notices, while 48 reported notices sent.",
+   "action": "For a national percentage, keep only states that have a number in both columns, as the EAC does.",
+   "consequence": "Dividing one national total by the other mixes in states that never answered, and understates the rate.",
+   "source": "s1",
+   "quote": "Only states that had data for both the numerator and denominator for a calculation were included when reporting percentages at the national level.",
+   "tested": {
+    "wrong_key": "unreturned_pct_plain_division",
+    "right_key": "unreturned_pct_matched_states",
+    "unit": "percent of notices sent",
+    "says": "Divide the two national totals and 58.5% of notices went unreturned; keep only states that reported both and it is 68.9%, as in the EAC's corrected table.",
+    "wrong": 58.5,
+    "right": 68.9
+   },
+   "support": "partial"
+  },
+  {
+   "id": "eac-eavs-04",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "Version 2 corrected Maryland and Indiana after the main report was printed. Maryland's confirmation notices fell from 1,559,430 to 691,613. Eight columns changed; ballots counted and registration totals did not.",
+   "action": "Use the Version 2 file and check list-maintenance figures against the February 2026 errata note, not the 2025 report.",
+   "consequence": "The Version 1 file, and the main report's tables, overstate notices sent by about 868,000.",
+   "source": "s2",
+   "quote": "The corrections listed below are reflected in Version 2 of the 2024 EAVS dataset released in February 2026.",
+   "tested": {
+    "wrong_key": "confirmation_notices_v1",
+    "right_key": "confirmation_notices_v2",
+    "unit": "notices",
+    "says": "The Version 1 file gives 39.7 million confirmation notices nationally; the corrected Version 2 file gives 38.8 million.",
+    "wrong": 39670903,
+    "right": 38803086
+   },
+   "support": "supported"
+  },
+  {
+   "id": "eac-eavs-05",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "Rows are not all counties. Wisconsin alone has 1,851 of the 6,461 rows, and its FIPSCode values are five-digit place codes with no state prefix. 66 of them equal the first five characters of another state's code in this file.",
+   "action": "Pad codes to 10 digits and take the first five as the county only outside Wisconsin. Separately check the seven Illinois and Missouri city rows: Danville, Illinois starts with Wabash County's code. For Wisconsin, use the county named after the last dash in Jurisdiction_Name, and handle places marked MULTIPLE COUNTIES by hand.",
+   "consequence": "A join on the first five characters puts Wisconsin towns in other states' counties and drops the rest of Wisconsin.",
+   "source": "s1",
+   "quote": "Wisconsin reported data at the city, town, and village levels. Connecticut, Maine, Massachusetts, New Hampshire, and Vermont reported data at the town or township level.",
+   "tested": {
+    "wrong_key": "powder_river_mt_first5_join",
+    "right_key": "powder_river_mt",
+    "unit": "ballots counted",
+    "says": "Join on the first five characters and Powder River County, Montana has 15,181 ballots, because a Wisconsin town shares its code; it really had 1,123.",
+    "wrong": 15181,
+    "right": 1123
+   },
+   "support": "partial"
+  },
+  {
+   "id": "eac-eavs-06",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "A3a counts registration transactions processed over about two years, including address changes, duplicates and rejected forms. Updates to existing records are the largest part.",
+   "action": "Use A3b for new valid registrations, and give the two-year period.",
+   "consequence": "Reporting A3a as new voters overstates new registrations about fourfold.",
+   "source": "s1",
+   "quote": "More than half of all registration transactions involved updates to existing voter registration records, and one-quarter were new and valid registrations.",
+   "tested": {
+    "wrong_key": "registration_transactions",
+    "right_key": "new_valid_registrations",
+    "unit": "registrations",
+    "says": "Call A3a new registrations and you report 103.5 million; new valid registrations (A3b) were 26.2 million.",
+    "wrong": 103512313,
+    "right": 26185294
+   },
+   "support": "supported"
+  },
+  {
+   "id": "eac-eavs-07",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Some national totals leave out whole states. For registered military and overseas voters (B1a), Alabama, Connecticut, Mississippi, Missouri, North Dakota, the Northern Mariana Islands and Vermont have no number at all. Maine's 496 towns are blank because it reports one statewide row, UOCAVA-ME.",
+   "action": "Before quoting a total, count the states with at least one number in that column and name those missing. Keep Maine's statewide row when summing.",
+   "consequence": "A total can be read as national when it is only a minimum, and a state with no answer can be ranked as if it had zero.",
+   "source": "s1",
+   "quote": "In total, 739 jurisdictions in 12 states did not report data in B1",
+   "support": "partial"
+  }
+ ],
+ "unknowns": [
+  "Only the 2024 edition was opened. Column numbers and wording changed in earlier editions, and no crosswalk was tested.",
+  "The Stata, SPSS and SAS copies were not opened, and the Excel copy was checked only for its first few rows.",
+  "Turnout rates were not recomputed, because the citizen voting-age population figures come from the Census Bureau and are not in this file.",
+  "Whether local offices answered the questions the same way was not checked. The comment columns explain many oddities and were not reviewed in full."
+ ]
+}

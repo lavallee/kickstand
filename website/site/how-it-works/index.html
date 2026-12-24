@@ -4,13 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Kickstand Works · Collective Intelligence for Civic Data</title>
-<meta name="description" content="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
+<meta name="description" content="How Kickstand pools cited public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
 <link rel="canonical" href="https://kickstand.fyi/how-it-works/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/how-it-works.md">
+<meta property="og:site_name" content="Kickstand">
 <meta property="og:title" content="How Kickstand Works · Collective Intelligence for Civic Data">
-<meta property="og:description" content="How Kickstand pools community-verified public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
+<meta property="og:description" content="How Kickstand pools cited public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
 <meta property="og:url" content="https://kickstand.fyi/how-it-works/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How Kickstand Works · Collective Intelligence for Civic Data — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Kickstand Works · Collective Intelligence for Civic Data">
+<meta name="twitter:description" content="How Kickstand pools cited public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../lib/artoo-kit/base.css">
@@ -18,7 +27,20 @@
 <link rel="stylesheet" href="../lib/artoo-kit/components.css">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="../v2.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "How Kickstand Works · Collective Intelligence for Civic Data",
+  "description": "How Kickstand pools cited public-data caveats, plain show-your-work checks, and open benchmarks inside the AI tools journalists, analysts, and civic developers already use.",
+  "url": "https://kickstand.fyi/how-it-works/",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Kickstand",
+    "url": "https://kickstand.fyi/"
+  }
+}
+</script>
 </head>
 <body>
 <nav class="site-nav" aria-label="Primary">
@@ -36,7 +58,7 @@
   <div class="v2-actions">
     <a class="v2-btn v2-btn--primary" href="../contribute/">Contribute a caveat</a>
     <a class="v2-link-quiet" href="../start.html">Setup &amp; install</a>
-    <a class="v2-link-quiet" href="../datasets/">Browse 18 datasets</a>
+    <a class="v2-link-quiet" href="../datasets/">Browse 44 datasets</a>
     <a class="v2-link-quiet" href="../how-it-works.md">Plain Markdown (.md)</a>
   </div>
 </div></header>
@@ -111,7 +133,7 @@
       <div class="v2-orient-col">
         <div class="v2-orient-role">Policy analysts &amp; nonprofits</div>
         <h3>Use shared caveats in browser or desktop workflows</h3>
-        <p>Copy any of the 18 community dataset guides or the show-your-work prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
+        <p>Copy any of the 44 community dataset guides or the show-your-work prompt straight into Claude, ChatGPT, or an R/Excel workflow—no terminal required.</p>
       </div>
       <div class="v2-orient-col">
         <div class="v2-orient-role">Developers &amp; AI researchers</div>
@@ -254,7 +276,7 @@
         <h3>Three core building blocks</h3>
         <ul>
           <li><strong>Open benchmark suite:</strong> 24 pinned public tasks (plain-English + named-dataset prompts) with clean controls.</li>
-          <li><strong>Community caveat library:</strong> 397 cited methodology notes across 18 US and global datasets compiled into an offline digest.</li>
+          <li><strong>Community caveat library:</strong> 626 cited methodology notes across 44 US and global datasets compiled into an offline digest.</li>
           <li><strong>Agent skills &amp; loaders:</strong> Local skills, prompts, and MCP loaders scored reproducibly against the benchmark.</li>
         </ul>
       </div>
@@ -277,6 +299,7 @@ python3 evals/civic-suite-v0/runner.py --help</code>
         <ul>
           <li><strong>A community-maintained library of dataset caveats</strong> compiled for people and AI tools.</li>
           <li><strong>A plain show-your-work check format</strong> so teams can verify AI data answers against official sources and math before publishing.</li>
+          <li><strong>Guardrails for local AI</strong> — clear dataset instructions and open evals help people work confidently with smaller offline models (Ollama, LM Studio) when sensitive or embargoed files cannot leave their machine.</li>
           <li><strong>An open civic-data benchmark</strong> so developers and newsrooms can measure what actually reduces errors.</li>
           <li><strong>A link layer</strong> connecting established civic-data organizations to exact dataset editions.</li>
         </ul>
@@ -297,13 +320,16 @@ python3 evals/civic-suite-v0/runner.py --help</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../how-it-works/">How it works</a> ·
       <a href="../datasets/">Dataset map</a> ·
+      <a href="../consolidators/">Trusted consolidators</a> ·
+      <a href="../problems/">Problem guides</a> ·
       <a href="../contribute/">Contribute</a> ·
       <a href="../format.html">Format spec</a> ·
+      <a href="../privacy/">Privacy</a> ·
       <a href="../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>

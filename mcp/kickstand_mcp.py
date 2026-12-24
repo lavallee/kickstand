@@ -6,6 +6,7 @@ directory, and show-your-work check skill to any MCP-compatible agent harness (C
 Codex, Cursor, or local Ollama/LM Studio runners).
 
 Tools exposed:
+- kickstand_start: From a plain-English question to the official file, a total to check against, and the traps that matter.
 - kickstand_list_datasets: List all covered civic datasets and note counts.
 - kickstand_search_caveats: Search caveats by dataset slug, v1 issue family, or keyword.
 - kickstand_find_consolidators: Wayfind to vetted civic-data consolidation/enrichment projects (e.g. OpenElections, IPUMS/NHGIS, Urban Institute Education Data Portal) with open lineage and provenance.
@@ -18,16 +19,32 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from search import Index  # noqa: E402
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CORPUS_PATH = REPO_ROOT / "website" / "corpus-data.json"
 CONSOLIDATORS_PATH = REPO_ROOT / "website" / "consolidators-data.json"
 SKILL_PATH = REPO_ROOT / "skills" / "editors-receipt" / "SKILL.md"
 
-CORPUS = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
+INDEX = Index()
+CORPUS = INDEX.corpus
 CONSOLIDATORS = json.loads(CONSOLIDATORS_PATH.read_text(encoding="utf-8")) if CONSOLIDATORS_PATH.is_file() else []
 SKILL_TEXT = SKILL_PATH.read_text(encoding="utf-8") if SKILL_PATH.is_file() else ""
 
 TOOLS = [
+    {
+        "name": "kickstand_start",
+        "description": "Call this first, before searching the web or downloading anything, when a question needs US public or civic data. Takes the question in plain English and returns the most likely official datasets, how to get the right file, a published total to check your work against, what the data cannot answer, and the notes that matter for this question.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "question": {"type": "string", "description": "The question as the person asked it, or a dataset name or URL."},
+                "limit": {"type": "integer", "description": "How many datasets to return (default 3, max 5)."},
+            },
+            "required": ["question"],
+            "additionalProperties": False,
+        },
+    },
     {
         "name": "kickstand_list_datasets",
         "description": "List all public civic datasets in Kickstand's offline v1 caveat library with publisher, domain, and cited note counts.",
@@ -35,14 +52,14 @@ TOOLS = [
     },
     {
         "name": "kickstand_search_caveats",
-        "description": "Search Kickstand's offline civic-data caveats by dataset slug, v1 issue family, issue_type, or free-text keyword.",
+        "description": "Search Kickstand's offline civic-data notes, best match first, in ordinary words or by dataset slug and v1 issue family.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "dataset": {"type": "string", "description": "Optional dataset slug (e.g. acs-5year, bls-qcew, hmda, fec-bulk)."},
                 "family": {"type": "string", "description": "Optional v1 issue family slug (e.g. missing-and-suppression, rows-and-duplicates)."},
-                "query": {"type": "string", "description": "Optional free-text keyword (e.g. suppression, MOE, 99999, NIBRS, source=66)."},
-                "limit": {"type": "integer", "description": "Max items to return (default 15, max 50)."},
+                "query": {"type": "string", "description": "Ordinary words or a code, e.g. 'compare ACS years', 'suppressed employment', -9999."},
+                "limit": {"type": "integer", "description": "Max items to return (default 8, max 50)."},
             },
             "additionalProperties": False,
         },
@@ -82,38 +99,20 @@ def handle_tool_call(name: str, args: dict) -> str:
         ]
         return json.dumps({"datasets": rows, "total_notes": sum(r["notes"] for r in rows)}, indent=2)
 
+    if name == "kickstand_start":
+        found = INDEX.start(args.get("question") or "", min(max(int(args.get("limit") or 3), 1), 5))
+        note = "" if found else "Kickstand lists no dataset for this. That is not evidence that none exists."
+        return json.dumps({"datasets": found, "note": note}, indent=2, ensure_ascii=False)
+
     if name == "kickstand_search_caveats":
-        ds_filter = (args.get("dataset") or "").strip().lower()
-        fam_filter = (args.get("family") or "").strip().lower()
-        q = (args.get("query") or "").strip().lower()
-        limit = min(max(int(args.get("limit") or 15), 1), 50)
-        matches = []
-        for d in CORPUS:
-            if ds_filter and ds_filter not in d["slug"].lower() and ds_filter not in d["title"].lower():
-                continue
-            for it in d["items"]:
-                if fam_filter and it.get("family") != fam_filter:
-                    continue
-                blob = f"{d['slug']} {d['title']} {it.get('family','')} {it.get('issue_type','')} {it.get('observation','')} {it.get('action','')}".lower()
-                if q and q not in blob:
-                    continue
-                matches.append(
-                    {
-                        "dataset": d["slug"],
-                        "id": it["id"],
-                        "family": it.get("family"),
-                        "issue_type": it.get("issue_type"),
-                        "observation": it["observation"],
-                        "action": it["action"],
-                        "source_url": it["source_url"],
-                        "retrieved": it["retrieved"],
-                    }
-                )
-                if len(matches) >= limit:
-                    break
-            if len(matches) >= limit:
-                break
-        return json.dumps({"count": len(matches), "caveats": matches}, indent=2)
+        matches = INDEX.find_notes(
+            query=(args.get("query") or "").strip(),
+            dataset=(args.get("dataset") or "").strip(),
+            family=(args.get("family") or "").strip().lower(),
+            limit=min(max(int(args.get("limit") or 8), 1), 50),
+        )
+        note = "" if matches else "No matching notes. That is not evidence that the data is clean."
+        return json.dumps({"count": len(matches), "caveats": matches, "note": note}, indent=2, ensure_ascii=False)
 
     if name == "kickstand_find_consolidators":
         q = (args.get("query") or "").strip().lower()

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added 23 tested packs (`packs/`): a downloaded file, a total checked against the publisher, and measured mistakes.
+- MCP: `kickstand_start`, and ranked search in place of whole-phrase matching.
+- The skill reads the dataset guides, not only the older report directory.
+- Corrected benchmark claims, and linked 122 notes to the exact source they describe.
+
 ### Divergence from an upstream
 
 - **`derived_from.hash` — the fetch receipt.** A `sha256:<64 hex>` of the

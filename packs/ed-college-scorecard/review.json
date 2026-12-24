@@ -1,0 +1,40 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Ten-year earnings student count, all rows",
+   "yours": 14546855,
+   "pack": 14546855
+  },
+  {
+   "what": "Same, one value per OPEID6",
+   "yours": 7026086,
+   "pack": 7026086
+  },
+  {
+   "what": "Bachelor's nursing earnings count, all rows",
+   "yours": 385561,
+   "pack": 385561
+  },
+  {
+   "what": "Same, one value per OPEID6",
+   "yours": 175078,
+   "pack": 175078
+  },
+  {
+   "what": "Pell share weighted by enrollment, percent",
+   "yours": 36.6,
+   "pack": 36.6
+  }
+ ],
+ "changes": [
+  "not_for: removed the unsourced claim that some state data systems publish campus-level earnings.",
+  "Note 06: the 52% Pell figure covers colleges with 500 or fewer undergraduates, not below 500.",
+  "Note 05: says that a few of the missing figures are NA, not privacy suppression. Note 08: 'some colleges' tightened to 'a small number'."
+ ],
+ "open": [
+  "The institution count behind the earnings check is one lower than published (3,928 against 3,929); not explained.",
+  "PSEO was confirmed to exist and to depend on data-sharing agreements; its figures were not opened."
+ ]
+}

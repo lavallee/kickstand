@@ -1,0 +1,304 @@
+{
+ "slug": "bls-cpi",
+ "title": "Consumer Price Index (CPI)",
+ "publisher": "U.S. Bureau of Labor Statistics",
+ "home_url": "https://www.bls.gov/cpi/",
+ "domain": "Prices and inflation",
+ "edition": "November 2026 indexes (25 series, 2017 to November 2026)",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0",
+  "access": "bot-blocked",
+  "steps": "The start page is one working example: the US all-items index, which opens in a browser. By script: POST JSON such as {\"seriesid\":[\"CUUR0000SA0\"],\"startyear\":\"2017\",\"endyear\":\"2026\"} to https://api.bls.gov/publicAPI/v1/timeseries/data/; no key is needed. Build the ID as CU (all urban consumers, CPI-U) or CW (wage earners, CPI-W), then U (not seasonally adjusted) or S (adjusted), then R (monthly), then area, then item. U.S. all items: CUUR0000SA0 unadjusted, CUSR0000SA0 adjusted, CWUR0000SA0 for CPI-W. Los Angeles is CUURS49ASA0, New York CUURS12ASA0. Do not take SUUR0000SA0 (chained CPI) or an AP series (average prices in dollars) by mistake. Ask for at most 10 years at a time. In a browser, a person can use the CPI pages on bls.gov.",
+  "breaks": "On 2026-12-24 the plain tool identifier Kickstand-Harvest/1.0 got HTTP 403 (a page titled Access Denied) from www.bls.gov and download.bls.gov (cu.data.0.Current). The page cites the BLS usage policy for bots. We did not add contact details or try to get around it. The copy of the CPI release on www.dol.gov also returned 403, and FRED (fred.stlouisfed.org) reset the connection. The public API v1 at api.bls.gov worked without a key and is where these data come from.",
+  "latest_check": "In the API response the newest observation carries \"latest\":\"true\". CPI-U and CPI-W without seasonal adjustment are final when released. Seasonally adjusted series and the chained CPI are revised later.",
+  "files": [
+   {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "saved": "raw/packs/bls-cpi/api-cpi-2017-2026.json",
+    "sha256": "b47338c6f0a2b4b95415014681fd9755a64e4af8396efa89473ebf5ba14c27f0",
+    "bytes": 233141,
+    "retrieved": "2026-12-24"
+   },
+   {
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+    "saved": "raw/packs/bls-cpi/api-cpi-asked-2000-2026.json",
+    "sha256": "db90779f1dc3fc64835bb8903a8528907903ef8217eef8cb5f4a6d7ae78bdb09",
+    "bytes": 10605,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "One observation per series per month (monthly index value)",
+  "keys": [
+   "seriesID",
+   "year",
+   "period"
+  ],
+  "read_as": "JSON under Results.series[].data[]. Values are text. A value of \"-\" means not available, so convert it to missing, not zero. period is M01 to M12. Newest first. Most series are on a 1982-84=100 base. In our response no annual average (M13) rows came back.",
+  "rows": 2612
+ },
+ "answers": [
+  {
+   "question": "What is inflation over the past year?",
+   "use": "CUUR0000SA0: value for the month divided by the value for the same month a year earlier, minus 1. Match on year and month, not on row position."
+  },
+  {
+   "question": "Did prices rise or fall last month?",
+   "use": "CUSR0000SA0 (seasonally adjusted): this month divided by last month, minus 1. Say it is seasonally adjusted."
+  },
+  {
+   "question": "How fast are prices rising in my metro area?",
+   "use": "CUUR plus the area code plus SA0, such as CUURS49ASA0 for Los Angeles. Compare with the same month a year earlier. Metro series are not seasonally adjusted, and most appear only every other month."
+  },
+  {
+   "question": "What will a contract or benefit adjustment be?",
+   "use": "The exact index, area and months the contract or law names. Social Security uses CPI-W (CWUR0000SA0), averaged over July, August and September."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Is San Diego more expensive than New York?",
+   "why": "Each area's index shows change since its own base period, not its price level.",
+   "instead": "Bureau of Economic Analysis Regional Price Parities"
+  },
+  {
+   "question": "What does a dozen eggs cost?",
+   "why": "An index value is not a dollar price.",
+   "instead": "BLS average price series (IDs starting with AP)"
+  },
+  {
+   "question": "What is inflation in my county or small city?",
+   "why": "BLS publishes indexes for the nation, regions, city-size classes and 23 selected local areas only.",
+   "instead": "The CPI for your census region or division, labeled as such"
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "CPI-W average for July to September 2026, as used by Social Security",
+   "probe_key": "w_q3_2026",
+   "computed": 328.746,
+   "published": 328.746,
+   "unit": "index, 1982-84=100",
+   "source": "s2",
+   "quote": "The arithmetic mean for the calendar quarter ending September 30, 2026, is 328.746",
+   "difference": ""
+  },
+  {
+   "what": "CPI-U, U.S. city average, all items, not seasonally adjusted, February 2026",
+   "probe_key": "u_feb_2026",
+   "computed": 326.785,
+   "published": 326.785,
+   "unit": "index, 1982-84=100",
+   "source": "s1",
+   "quote": "increased 2.4 percent over the last 12 months to an index level of 326.785",
+   "difference": ""
+  },
+  {
+   "what": "CPI-U, U.S. city average, 2025 annual average (11 months, October missing)",
+   "probe_key": "avg_2025",
+   "computed": 321.943,
+   "published": 321.943,
+   "unit": "index, 1982-84=100",
+   "source": "s3",
+   "quote": "137.293 321.943",
+   "difference": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "BLS Consumer Price Index Summary, February 2026 (copy posted by the DC Department of Energy and Environment)",
+   "url": "https://doee.dc.gov/sites/default/files/dc/sites/doee/service_content/attachments/Consumer%20Price%20Index%20Summary%20-%20Feb2026.pdf",
+   "saved": "raw/packs/bls-cpi/dc-cpi-summary-2026-02.pdf",
+   "sha256": "f7613fd6e2c7a213e3f872df88457816493beb886b7e1ea79370ed139510f3f9",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Social Security Administration, Cost-of-Living Increase and Other Determinations for 2027 (Federal Register)",
+   "url": "https://www.federalregister.gov/documents/full_text/html/2026/10/26/2026-21796.html",
+   "saved": "raw/packs/bls-cpi/fr-cola-2027.html",
+   "sha256": "37874671f6bd3faed1a33ba7ad33319059282f10a5f1650ada827295e29573c3",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "California Department of Industrial Relations, Consumer Price Index table 2025-2026",
+   "url": "https://www.dir.ca.gov/OPRL/CPI/PresentCCPI.PDF",
+   "saved": "raw/packs/bls-cpi/dir-present-ccpi.pdf",
+   "sha256": "ad5b032e2aefb5475f059e6a4bf1097e8b4c8ba1e4007676c06b0d5ee132f98b",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "California DIR notice on the missing October 2025 CPI",
+   "url": "https://www.dir.ca.gov/OPRL/CPI/12-16-2025(CCPI).htm",
+   "saved": "raw/packs/bls-cpi/dir-notice-2025-12-16.html",
+   "sha256": "86f6133e038011159f2234e0ee38ccb0596f4869579586873e2a791057490537",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "BLS API response to a request for 2000-2026",
+   "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+   "saved": "raw/packs/bls-cpi/api-cpi-asked-2000-2026.json",
+   "sha256": "db90779f1dc3fc64835bb8903a8528907903ef8217eef8cb5f4a6d7ae78bdb09",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "BLS access-denied page",
+   "url": "https://www.bls.gov/cpi/",
+   "saved": "raw/packs/bls-cpi/bls-403.html",
+   "sha256": "be8dac9b8d78280ca69e15576a6a930f53d8bfb50fa4d0c8d2ee533172cd7ec6",
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s7",
+   "title": "California Department of Industrial Relations, CPI percent changes 2025-2026",
+   "url": "https://www.dir.ca.gov/OPRL/CPI/PresentCCPIchange.PDF",
+   "saved": "raw/packs/bls-cpi/dir-present-ccpi-change.pdf",
+   "sha256": "7b80809e8f09e20429a27f38b8246f0b7ecac056b656aefba06e2aa45b91839e",
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "bls-cpi-01",
+   "family": "time-and-releases",
+   "issue_type": "series-break",
+   "observation": "There is no October 2025 CPI for most series: the government shutdown stopped collection. In our file 20 of 25 series carry a \"-\" for that month, four have no row for it, and gasoline alone has a value. If you drop the missing row, every calculation that counts back 12 rows from November 2025 to October 2026 lands on the wrong month.",
+   "action": "Join each month to the same calendar month a year earlier. Do not use a 12-row shift. Report no 12-month change for October 2026.",
+   "consequence": "Inflation for those months is measured over 13 months and comes out wrong with no error message.",
+   "source": "s4",
+   "quote": "could not collect October 2025 reference period survey data",
+   "tested": {
+    "wrong_key": "yoy_sep_2026_shift12",
+    "wrong": 4.0,
+    "right_key": "yoy_sep_2026",
+    "right": 3.7,
+    "unit": "percent, 12-month change, September 2026",
+    "says": "Drop the missing month and count back 12 rows and September 2026 inflation is 4.0%; matched to September 2025 it is 3.7%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-cpi-03",
+   "family": "source-and-scope",
+   "issue_type": "access-and-api-quirks",
+   "observation": "The keyless BLS API returns at most 10 years, and it keeps the earliest years. A request for 2000 to 2026 came back marked REQUEST_SUCCEEDED but ended in December 2009. The only sign is a line in the message field.",
+   "action": "Request 10 years or fewer at a time, read the message field, and check that the newest month is the one you expect.",
+   "consequence": "A script that takes the newest value returned would report a 2009 price level as current.",
+   "source": "s5",
+   "quote": "Year range has been reduced to the system-allowed limit of 10 years.",
+   "tested": {
+    "wrong_key": "asked_2000_2026_newest_value",
+    "wrong": 215.949,
+    "right_key": "u_nov_2026",
+    "right": 336.04,
+    "unit": "index, 1982-84=100",
+    "says": "Ask for 2000-2026 and the newest value is 215.949 (December 2009); the current value is 336.040 (November 2026)."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-cpi-04",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "The numbers are index points, not percentages. Subtracting two months gives points, whose size depends on how far the index already is from its base.",
+   "action": "Divide the later value by the earlier one and subtract 1. Write \"percent\" only for that result.",
+   "consequence": "A difference in points reads like a much higher inflation rate.",
+   "source": "s1",
+   "quote": "Movements of the indexes from 1 month to another are usually expressed as percent changes rather than changes in index points",
+   "tested": {
+    "wrong_key": "points_sep_2026",
+    "wrong": 12.1,
+    "right_key": "yoy_sep_2026",
+    "right": 3.7,
+    "unit": "index points against percent, September 2025 to September 2026",
+    "says": "Subtract and you get 12.1, which is index points; the 12-month increase is 3.7 percent."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-cpi-05",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "The unadjusted and seasonally adjusted national series differ by one letter (CUUR, CUSR). News reports use the adjusted series for the monthly change and the unadjusted series for the 12-month change.",
+   "action": "Use CUSR0000SA0 for month-to-month changes and CUUR0000SA0 for 12-month changes, and say which one you used.",
+   "consequence": "The unadjusted monthly change includes ordinary seasonal price movement, so it can overstate a rise or fall.",
+   "source": "s1",
+   "quote": "For analyzing short-term price trends in the economy, seasonally adjusted changes are usually preferred",
+   "tested": {
+    "wrong_key": "mom_nov_2026_nsa",
+    "wrong": -0.4,
+    "right_key": "mom_nov_2026_sa",
+    "right": -0.1,
+    "unit": "percent, change from October to November 2026",
+    "says": "The unadjusted series shows prices down 0.4% in November 2026; seasonally adjusted, they fell 0.1%."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "bls-cpi-06",
+   "family": "source-and-scope",
+   "issue_type": "sibling-or-secondary-source",
+   "observation": "Social Security's cost-of-living increase uses the CPI-W, averaged over the third quarter, not the headline CPI-U.",
+   "action": "Average CWUR0000SA0 for July, August and September, round to three decimals, and compare with the same average a year earlier.",
+   "consequence": "The headline index gives a slightly different raise, and the published figure is set to a tenth of a percent.",
+   "source": "s2",
+   "quote": "we follow precedent by continuing to use the CPI-W",
+   "tested": {
+    "wrong_key": "cola_cpi_u",
+    "wrong": 3.5,
+    "right_key": "cola_cpi_w",
+    "right": 3.6,
+    "unit": "percent, cost-of-living increase effective December 2026",
+    "says": "Apply the CPI-U to the same quarters and you get 3.5%; the CPI-W gives the official 3.6%."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "bls-cpi-07",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "Seasonally adjusted values are recalculated every year for the previous five years. Unadjusted CPI-U and CPI-W values are final when released.",
+   "action": "Use the unadjusted series for contracts, rent clauses and anything that must be repeatable. Save a dated copy of any adjusted series you publish.",
+   "consequence": "A clause or chart built on adjusted values will not match the same series downloaded a year later.",
+   "source": "s1",
+   "quote": "BLS advises against the use of seasonally adjusted data in escalation agreements because seasonally adjusted series are revised annually for five years.",
+   "support": "partial"
+  },
+  {
+   "id": "bls-cpi-08",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "A metro area's index does not show how expensive it is. In November 2026 San Diego stood at 407.324 and New York at 365.629, but those numbers only show growth since the base period.",
+   "action": "Compare percent changes between metro areas, not index values.",
+   "consequence": "Ranking cities by index value produces a false cost-of-living ranking.",
+   "source": "s1",
+   "quote": "Area indexes do not measure differences in the level of prices among cities; they only measure the average change in prices for each area since the base period.",
+   "support": "supported"
+  },
+  {
+   "id": "bls-cpi-09",
+   "family": "source-and-scope",
+   "issue_type": "coverage-and-reporting-bias",
+   "observation": "Most metro areas are priced every other month. Of the nine we loaded, six had a November 2026 value; San Francisco, Atlanta and Seattle ended in October.",
+   "action": "Check which months exist for your area. Compare with the same month a year earlier, and use two-month changes where the series is every other month.",
+   "consequence": "Filling the gaps or calling a two-month change \"monthly\" misstates local inflation.",
+   "source": "s1",
+   "quote": "Prices of most other commodities and services are collected every month in the three largest geographic areas and every other month in other areas.",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "We did not open the CPI pages or bulk files on bls.gov because they refused the tool, so series titles, relative importance and the full area list were not checked there.",
+  "We loaded 25 series, including 9 of the local areas. The other local areas and most items were not checked.",
+  "The February 2026 release text is a copy on a DC government site, not one fetched from BLS.",
+  "The API gave no older versions of the seasonally adjusted series, so the size of past revisions was not measured.",
+  "We did not ask California DIR about the April 2026 figure in its table."
+ ]
+}

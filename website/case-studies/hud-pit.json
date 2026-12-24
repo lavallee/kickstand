@@ -1,0 +1,83 @@
+{
+  "slug": "hud-pit",
+  "headline": "HUD homeless counts: the 2021 total is not a full count",
+  "problem_slug": "hud-pit-2021-count-drop",
+  "problem_title": "Why HUD data seems to show homelessness falling by a third in 2021",
+  "direct_answer": "Use HUD's Point-in-Time counts by Continuum of Care, and leave 2021 out of any overall trend. In January 2021 many areas did not count people living outside because of COVID-19, so the total appears to fall 34.4% from 2020; the sheltered count fell 8.0%. This pack tested the 2007-2024 workbook from a copy on a private site, because HUD's site blocks plain downloads. HUD has since published 2025 data.",
+  "who_uses_it": "Reporters, service providers and local governments describing homelessness in an area on one night in January.",
+  "top_traps": [
+    {
+      "id": "hud-pit-01",
+      "title": "The 2021 total leaves out many people living outside",
+      "what_happens": "Compare Overall Homeless and it fell 34.4%, mostly because many areas did not count people outside; the sheltered count, which was still taken, fell 8.0%.",
+      "what_to_do": "Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only.",
+      "source_url": "https://files.hudexchange.info/reports/published/CoC_PopSub_NatlTerrDC_2021.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hud-pit-02",
+      "title": "Total rows sit inside the data and double the sum",
+      "what_happens": "Sum the Overall Homeless column as it stands and you get 1,542,960; without the Total row it is 771,480.",
+      "what_to_do": "Keep only rows whose CoC Number looks like AA-000 (allow a trailing \"a\" for MO-604a). In the state workbook keep two-letter codes only.",
+      "source_url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    },
+    {
+      "id": "hud-pit-03",
+      "title": "\"Los Angeles City & County\" is not all of the county",
+      "what_happens": "Use CA-600 alone and you get 71,201; adding the three city CoCs gives 75,308, within 4 of the 75,312 the local agency published.",
+      "what_to_do": "Look for neighbouring CoCs inside the same county before giving a county figure, and check the local agency's own county total. For Los Angeles County add the four CoCs.",
+      "source_url": "https://www.lahsa.org/news?article=977-unsheltered-homelessness-drops-in-los-angeles-county",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hud-pit-04",
+      "title": "Kansas City is filed wholly under Missouri",
+      "what_happens": "Add up the KS- rows and Kansas has 2,567 homeless people; the state workbook gives 2,793.",
+      "what_to_do": "Use the companion state workbook for state totals. Do not group CoC rows by the code prefix. Missouri and Kansas were the only states where the two disagreed in the 2020, 2021 and 2024 sheets.",
+      "source_url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "hud-pit-05",
+      "title": "Some mergers look like sudden growth",
+      "what_happens": "Match on the code alone and NY-525 goes from nothing to 527, a rise of 527 people; add its three predecessors in 2018 (419) and the rise is 108.",
+      "what_to_do": "Before a trend, list codes missing from any year and use the \"CoC Mergers\" sheet to add predecessors to the surviving code. Do not rely on its year column to pick the first merged sheet.",
+      "source_url": "https://www.nhipdata.org/local/upload/file/2007-2024-PIT-Counts-by-CoC%20-%20Final.xlsx",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "probe"
+    }
+  ],
+  "worked_scenario": {
+    "question": "Did homelessness really fall during the first year of the pandemic?",
+    "naive_agent_mistake": "Compare Overall Homeless and it fell 34.4%, mostly because many areas did not count people outside; the sheltered count, which was still taken, fell 8.0%.",
+    "receipt_check": "Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: People homeless, US and territories, January 2024 is 771,480 people.",
+    "Compare your total with the published one: People homeless as reported, US and territories, January 2021 is 380,657 people.",
+    "Leave 2021 out of any trend in overall or unsheltered homelessness. If you need 2021, compare Sheltered Total Homeless only.",
+    "Keep only rows whose CoC Number looks like AA-000 (allow a trailing \"a\" for MO-604a). In the state workbook keep two-letter codes only.",
+    "Look for neighbouring CoCs inside the same county before giving a county figure, and check the local agency's own county total. For Los Angeles County add the four CoCs.",
+    "Use the companion state workbook for state totals. Do not group CoC rows by the code prefix. Missouri and Kansas were the only states where the two disagreed in the 2020, 2021 and 2024 sheets.",
+    "Before a trend, list codes missing from any year and use the \"CoC Mergers\" sheet to add predecessors to the surviving code. Do not rely on its year column to pick the first merged sheet."
+  ],
+  "faqs": [
+    {
+      "q": "How many people were homeless at any time in the year?",
+      "a": "This is a count on a single night. Use instead: HUD's AHAR Part 2, which gives estimates over a full year"
+    },
+    {
+      "q": "How many homeless people are there in my city or county?",
+      "a": "Rows are CoC areas, which can be smaller or larger than a county or cover most of a state. Use instead: The local CoC's own count report"
+    },
+    {
+      "q": "How many children are doubled up with relatives or in motels?",
+      "a": "The count covers shelters, transitional housing, safe havens and places not meant for living. Use instead: School district homeless student counts under the McKinney-Vento Act (U.S. Department of Education)"
+    }
+  ]
+}

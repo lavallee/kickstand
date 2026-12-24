@@ -1,0 +1,33 @@
+{
+ "reviewed": "2026-12-24",
+ "reviewer": "Claude, separate session from the author; same model family",
+ "recomputed": [
+  {
+   "what": "Deaths, 2023",
+   "yours": 41025,
+   "pack": 41025
+  },
+  {
+   "what": "Alcohol deaths, ten totals averaged separately",
+   "yours": 12381.6,
+   "pack": 12381.6
+  },
+  {
+   "what": "Alcohol deaths, measured drivers only",
+   "yours": 7424,
+   "pack": 7424
+  },
+  {
+   "what": "Speeding deaths, 2023",
+   "yours": 11913,
+   "pack": 11913
+  }
+ ],
+ "changes": [
+  "Sources s1 and s2: titles now say the saved PDFs had stray lines before the header removed.",
+  "No numbers changed. Pedestrian deaths (7,367) also match the NHTSA table."
+ ],
+ "open": [
+  "The start page refuses plain tools but is meant for browsers; we did not open it in one."
+ ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "census-bps",
+  "headline": "Building Permits Survey: count the Units columns, not the Bldgs columns",
+  "problem_slug": "census-bps-units-not-buildings",
+  "problem_title": "Why my building permit total is lower than the Census Bureau figure",
+  "direct_answer": "For a full year take the annual file, such as co2025a.txt for counties, and add its four Units columns. The first column for each structure type counts buildings: adding those gives 951,960 for 2025, while 1,431,616 homes were permitted. Use the first block of columns, which includes estimates for offices that did not report, and say so.",
+  "who_uses_it": "Housing reporters, planners and analysts tracking new homes permitted by state, county or city.",
+  "top_traps": [
+    {
+      "id": "census-bps-01",
+      "title": "Bldgs counts buildings; Units counts homes",
+      "what_happens": "Add the Bldgs columns and you get 951,960; the number of homes permitted is 1,431,616.",
+      "what_to_do": "For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.",
+      "source_url": "https://www.census.gov/construction/bps/definitions.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-bps-02",
+      "title": "The state file also holds US, region and division rows",
+      "what_happens": "Sum the state file and you get 5,730,262 units; the US row says 1,431,616.",
+      "what_to_do": "Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.",
+      "source_url": "https://www2.census.gov/econ/bps/Documentation/stateasc.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-bps-03",
+      "title": "The \"rep\" columns leave out offices that did not report",
+      "what_happens": "Use the \"rep\" columns and Hudson County permitted 308 homes; the published estimate is 3,352, because Jersey City reported no months.",
+      "what_to_do": "Use the first block to match published totals. For a local story, check the place file's \"Number of Months Rep\" and compare the two blocks before calling a change real.",
+      "source_url": "https://www.census.gov/construction/bps/about.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-bps-04",
+      "title": "Twelve monthly files do not add up to the annual total",
+      "what_happens": "Add the 12 monthly county files and you get 1,416,106; the final annual file gives 1,431,616. The December year-to-date file gives 1,426,723.",
+      "what_to_do": "For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).",
+      "source_url": "https://www.census.gov/construction/bps/about.html",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    },
+    {
+      "id": "census-bps-05",
+      "title": "The state file gives value in thousands of dollars",
+      "what_happens": "Read the US value in the state file as dollars and you get $379 million; the county file adds up to $379 billion.",
+      "what_to_do": "Multiply state-file values by 1,000 before comparing them with county or place values.",
+      "source_url": "https://www2.census.gov/econ/bps/Documentation/stateasc.pdf",
+      "retrieved": "2026-12-24",
+      "evidence_kind": "publisher"
+    }
+  ],
+  "worked_scenario": {
+    "question": "How many new homes were permitted in my county last year?",
+    "naive_agent_mistake": "Add the Bldgs columns and you get 951,960; the number of homes permitted is 1,431,616.",
+    "receipt_check": "For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists."
+  },
+  "agent_checklist": [
+    "Compare your total with the published one: New privately owned housing units authorized, US, 2025 is 1,431,616 housing units.",
+    "Compare your total with the published one: Total value of residential permits, US, 2025 is 378.99 billion dollars.",
+    "For homes, add the four Units columns (1-unit, 2-units, 3-4 units, 5+ units) from the first block. No total column exists.",
+    "Keep rows with a numeric state code of 56 or less for states, or take the row coded US for the nation.",
+    "Use the first block to match published totals. For a local story, check the place file's \"Number of Months Rep\" and compare the two blocks before calling a change real.",
+    "For a full year use the annual file (co2025a.txt). For the current year use the latest year-to-date file (ending in y). Do not add up the monthly files (ending in c).",
+    "Multiply state-file values by 1,000 before comparing them with county or place values."
+  ],
+  "faqs": [
+    {
+      "q": "How many homes were built?",
+      "a": "A permit is permission to build. Some are never used, and completion can take years. Use instead: Census New Residential Construction (starts and completions; national and regional only)"
+    },
+    {
+      "q": "How much did the housing stock grow?",
+      "a": "Demolitions, conversions of existing buildings and manufactured homes are not counted. Use instead: Census Population Estimates Program housing unit estimates"
+    },
+    {
+      "q": "How much affordable or public housing was approved?",
+      "a": "Publicly owned housing is excluded and nothing in the file marks rent or income limits. Use instead: HUD Low-Income Housing Tax Credit database or local housing agency records"
+    }
+  ]
+}

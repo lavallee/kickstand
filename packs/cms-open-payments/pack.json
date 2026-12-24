@@ -1,0 +1,328 @@
+{
+ "slug": "cms-open-payments",
+ "title": "CMS Open Payments (industry payments to doctors and teaching hospitals)",
+ "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+ "home_url": "https://www.cms.gov/priorities/key-initiatives/open-payments",
+ "domain": "health",
+ "edition": "Program year 2025, first publication of 30 June 2026",
+ "retrieved": "2026-12-24",
+ "route": {
+  "start_page": "https://catalog.data.gov/dataset/2025-general-payment-data",
+  "access": "open",
+  "steps": "Download https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip (1.2 GB). It holds three data files and a README: OP_DTL_GNRL (general payments such as meals, fees and royalties, 9.2 GB unpacked), OP_DTL_RSRCH (research) and OP_DTL_OWNRSHP (ownership stakes). For 'payments to doctors' start with GNRL. Do NOT treat OWNRSHP as payments. In the file name, PGYR is the year payments were made and P06302026 is the publication date. The data.gov pages for 2025 general, research and ownership data link to the same CSVs one by one.",
+  "breaks": "openpaymentsdata.cms.gov, the normal search and download site, returned 403 Access Denied to a plain tool identifier on every page tried, including its dataset list. download.cms.gov, which holds the files, was open, and data.gov listed the addresses. A guessed file name returned 404, so take the exact name from data.gov.",
+  "latest_check": "CMS publishes a new year by 30 June and refreshes it the following January. Check 'Last Modified' and the program year on https://www.cms.gov/priorities/key-initiatives/open-payments/data, and the P-date in the file name. The file opened here is the first publication of 2025; the refresh had not appeared on the pages read.",
+  "files": [
+   {
+    "url": "https://download.cms.gov/openpayments/PGYR2025_P06302026_06032026.zip",
+    "saved": "raw/packs/cms-open-payments/PGYR2025_P06302026_06032026.zip",
+    "sha256": "03e143773654b26380c240f4111ed69b7834d4cbc7c6f4e29a22c76fd701f4de",
+    "bytes": 1204513778,
+    "retrieved": "2026-12-24"
+   }
+  ]
+ },
+ "shape": {
+  "grain": "General file: one row per payment, or per group of similar payments, from one company to one recipient. Rows do not equal individual payments; see Number_of_Payments_Included_in_Total_Amount.",
+  "keys": [
+   "Record_ID"
+  ],
+  "rows": 16131856,
+  "read_as": "Comma-separated, one header row, quoted fields. Read NPI, profile ID, CCN, ZIP, NDC and Record_ID as text. Dates are MM/DD/YYYY; amounts are plain dollars. Blanks mean not applicable. The general file has 16.1 million rows, and Excel stops at 1,048,576. Load only the columns you need."
+ },
+ "answers": [
+  {
+   "question": "How much did companies pay a particular doctor in 2025, not counting research?",
+   "use": "OP_DTL_GNRL, filter Covered_Recipient_NPI or Covered_Recipient_Profile_ID, sum Total_Amount_of_Payment_USDollars, split by Nature_of_Payment_or_Transfer_of_Value."
+  },
+  {
+   "question": "Which companies paid doctors the most, and for what?",
+   "use": "OP_DTL_GNRL, Covered_Recipient_Type = 'Covered Recipient Physician', group by Applicable_Manufacturer_or_Applicable_GPO_Making_Payment_ID and Nature_of_Payment_or_Transfer_of_Value."
+  },
+  {
+   "question": "Which research payments name this doctor?",
+   "use": "OP_DTL_RSRCH, match the ID against Covered_Recipient_Profile_ID and all five Principal_Investigator_N_Profile_ID columns. Describe the result as research funding associated with the doctor, not income."
+  },
+  {
+   "question": "How much was spent on payments linked to a drug?",
+   "use": "OP_DTL_GNRL, match the name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns, and count each row once."
+  }
+ ],
+ "not_for": [
+  {
+   "question": "Did the payments change what this doctor prescribes?",
+   "why": "The file has no prescriptions, and CMS says a financial tie does not by itself show anything improper.",
+   "instead": "Join by NPI to CMS Medicare Part D Prescribers by Provider, and report an association, not a cause."
+  },
+  {
+   "question": "What is this doctor's total income from industry?",
+   "why": "Only reportable payments from covered drug and device makers and group purchasing organizations are included. Some research payments can be withheld for up to four years.",
+   "instead": "No public total exists; use the doctor's own journal or employer disclosures alongside this."
+  },
+  {
+   "question": "How much did companies pay registered nurses, pharmacists or patient groups?",
+   "why": "Recipients are physicians, six kinds of advanced practitioners (such as nurse practitioners and physician assistants) and teaching hospitals only.",
+   "instead": "IRS Form 990 filings for nonprofit groups; there is no national file for the others."
+  }
+ ],
+ "check_figures": [
+  {
+   "what": "Companies making payments, all three files, program year 2025",
+   "probe_key": "companies",
+   "computed": 1833,
+   "published": 1833,
+   "unit": "companies",
+   "source": "s1",
+   "quote": "1,833 companies making payments",
+   "difference": ""
+  },
+  {
+   "what": "Physicians with payment records, program year 2025 (general and research recipients plus owners; excludes people named only as principal investigators)",
+   "probe_key": "physicians",
+   "computed": 667898,
+   "published": 667898,
+   "unit": "physicians",
+   "source": "s1",
+   "quote": "667,898 total physicians with payment records",
+   "difference": ""
+  },
+  {
+   "what": "General payments, program year 2025",
+   "probe_key": "general_usd",
+   "computed": 3923550962.8,
+   "published": 3920000000,
+   "unit": "US dollars",
+   "source": "s1",
+   "quote": "$3.92 Billion General Payments",
+   "difference": "CMS prints the figure rounded; the computed total rounds to it."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "CMS Open Payments Data Overview",
+   "url": "https://www.cms.gov/priorities/key-initiatives/open-payments/data",
+   "saved": "raw/packs/cms-open-payments/data-overview.html",
+   "sha256": "fc344b24400bc30e8aca70f8c1a15ab83c6e897cf7b5056dfbe5b30ab7f22ff1",
+   "bytes": 209384,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s2",
+   "title": "Open Payments Methodology Overview & Data Dictionary",
+   "url": "https://www.cms.gov/files/document/methodology-data-dictionary-document.pdf",
+   "saved": "raw/packs/cms-open-payments/methodology-data-dictionary.pdf",
+   "sha256": "30ef9bdc99f14e99f3e4a2c04898c906890f199839c589de76e1d5dbdba0480e",
+   "bytes": 1306579,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s3",
+   "title": "Open Payments Program Year 2025 Data Publication Tutorial",
+   "url": "https://www.cms.gov/files/document/open-payments-program-year-2025-data-publication-tutorial.pdf",
+   "saved": "raw/packs/cms-open-payments/py2025-tutorial.pdf",
+   "sha256": "60809ebe91905ad08840f3e5849513939b37953327a12ebdef14b24ca449b3ee",
+   "bytes": 2588452,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s4",
+   "title": "data.gov: 2025 General Payment Data",
+   "url": "https://catalog.data.gov/dataset/2025-general-payment-data",
+   "saved": "raw/packs/cms-open-payments/datagov-2025-general-payment-data.html",
+   "sha256": "b4e3bd35357da2d8de94deb880be05c789207d61f8f08ca809a0620a30d06143",
+   "bytes": 139878,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s5",
+   "title": "data.gov: 2025 Research Payment Data",
+   "url": "https://catalog.data.gov/dataset/2025-research-payment-data",
+   "saved": "raw/packs/cms-open-payments/datagov-2025-research-payment-data.html",
+   "sha256": "108a4cde95e81dd8368525c36c959d12b15c2dd2135eaaeaa602c65fe544d4c9",
+   "bytes": 137539,
+   "retrieved": "2026-12-24"
+  },
+  {
+   "id": "s6",
+   "title": "data.gov: 2025 Ownership Payment Data",
+   "url": "https://catalog.data.gov/dataset/2025-ownership-payment-data",
+   "saved": "raw/packs/cms-open-payments/datagov-2025-ownership-payment-data.html",
+   "sha256": "125b58c1bd3ce8b07e24b8fb4aa484a550e2a60ae0bec52da792e21e541f4274",
+   "bytes": 137594,
+   "retrieved": "2026-12-24"
+  }
+ ],
+ "notes": [
+  {
+   "id": "cms-open-payments-01",
+   "family": "rows-and-duplicates",
+   "issue_type": "unit-of-analysis-mismatch",
+   "observation": "Research payments usually name an institution as the recipient and put the doctor in one of five principal investigator columns. In 2025 only $62.5 million was paid to physicians directly. Another $9.25 billion names a physician as an investigator, and nearly all of it was paid to hospitals, universities, research companies and other organizations.",
+   "action": "Search the recipient ID and all five Principal_Investigator_N_Profile_ID columns. Count each row once, even when it names several investigators. Call it research funding that names the doctor, never money the doctor was paid.",
+   "consequence": "Looking up only the recipient makes a heavily funded researcher appear to have none; calling the full sum personal income is the opposite error.",
+   "source": "s2",
+   "quote": "Information is provided for up to five principal investigators associated with the payment.",
+   "tested": {
+    "wrong_key": "research_physician_recipient_usd",
+    "wrong": 62512736.88,
+    "right_key": "research_physician_recipient_or_pi_usd",
+    "right": 9311704476.76,
+    "unit": "US dollars",
+    "says": "Search only the recipient columns and you find $62.5 million in research payments to physicians; add the investigator columns and $9.31 billion names a physician, counting each payment once. Over 99 percent of the $9.31 billion was paid to someone else, mostly institutions."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cms-open-payments-02",
+   "family": "rows-and-duplicates",
+   "issue_type": "mixed-totals-and-subtotals",
+   "observation": "The general file mixes physicians, advanced practitioners and teaching hospitals. In 2025 hospitals took $1.03 billion of $3.92 billion, and royalties to one hospital, the Hospital of the University of Pennsylvania, were $541 million of that.",
+   "action": "Filter Covered_Recipient_Type before writing 'paid to doctors'. Report teaching hospitals separately, and check whether one payment drives a change between years.",
+   "consequence": "The total overstates payments to doctors by half, and a single hospital's royalties can look like a national trend.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "general_usd",
+    "wrong": 3923550962.8,
+    "right_key": "general_physician_usd",
+    "right": 2624554749.77,
+    "unit": "US dollars",
+    "says": "Sum the general file and call it payments to doctors and you get $3.92 billion; physicians received $2.62 billion."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-03",
+   "family": "parsing-and-types",
+   "issue_type": "ambiguous-units-and-scales",
+   "observation": "CMS's headline of $14.67 billion for 2025 adds the ownership file's Value_of_Interest, $1.25 billion. That is what a stake is worth, not money paid during the year.",
+   "action": "For money paid, add the general and research files only. Report ownership separately as the value of interests held.",
+   "consequence": "Stock values are reported as payments.",
+   "source": "s1",
+   "quote": "$14.67 Billion Total Value of Records Published in 2026 Payment Amount by Type $3.92 Billion General Payments $9.50 Billion Research Payments $1.25 Billion Ownership/Investment Interest",
+   "tested": {
+    "wrong_key": "all_three_usd",
+    "wrong": 14670985192.09,
+    "right_key": "general_plus_research_usd",
+    "right": 13420786021.69,
+    "unit": "US dollars",
+    "says": "Add all three files and you get $14.67 billion 'paid'; general and research payments together are $13.42 billion."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-04",
+   "family": "guidance-and-reference",
+   "issue_type": "field-reference",
+   "observation": "A payment can be linked to up to five products, each in its own column. A drug can sit in any of the five, and Rybelsus is only in slot 2 or later in more than half of its rows. Spelling case also varies: no 2025 general payment row writes it RYBELSUS in capitals.",
+   "action": "Match the product name, ignoring case, in all five Name_of_Drug_or_Biological_or_Device_or_Medical_Supply columns.",
+   "consequence": "A drug usually listed second is badly undercounted, while one always listed first (Eliquis, in 2025) is not affected, so comparisons between drugs are skewed.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "rybelsus_slot1_usd",
+    "wrong": 1395729.42,
+    "right_key": "rybelsus_any_slot_usd",
+    "right": 3035625.87,
+    "unit": "US dollars",
+    "says": "Search only the first product column for Rybelsus and you get $1.40 million; searching all five gives $3.04 million."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-05",
+   "family": "statistics-and-safety",
+   "issue_type": "non-additive-measures",
+   "observation": "When a payment lists several products, the file gives one amount and no split. In 2025, 2.3 million general payment rows name two or more products.",
+   "action": "A drug's total can be given as 'payments that mention it'. Do not add drug totals together; for a group of drugs, count each Record_ID once.",
+   "consequence": "Reshaping the five columns into rows and summing counts the same dollars up to five times. Some rows also repeat one product name in several columns, so even a single drug can be counted twice.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "product_usd_counted_per_product",
+    "wrong": 3105918298.03,
+    "right_key": "product_usd_counted_once",
+    "right": 2394250226.61,
+    "unit": "US dollars",
+    "says": "Stack the five product columns and sum, and product-linked general payments total $3.11 billion; counting each payment once gives $2.39 billion."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-06",
+   "family": "geography-and-joins",
+   "issue_type": "entity-resolution",
+   "observation": "Hospital names are not standardized. Dana-Farber appears three ways under one Medicare number (CCN 220162), differing only in capital letters, while 'Good Samaritan Hospital' covers five different hospitals.",
+   "action": "Group by Teaching_Hospital_CCN, stored as text, and use the name only as a label.",
+   "consequence": "Grouping by name splits one hospital into several and merges unrelated ones.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "dana_farber_one_spelling_usd",
+    "wrong": 48477545.81,
+    "right_key": "dana_farber_ccn_usd",
+    "right": 63050097.5,
+    "unit": "US dollars",
+    "says": "Group by the name exactly as typed and Dana-Farber's largest line shows $48.5 million in general payments; by CCN it is $63.1 million."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-07",
+   "family": "geography-and-joins",
+   "issue_type": "entity-resolution",
+   "observation": "A parent company can report through several legal entities, each with its own ID. Novo Nordisk has four in the 2025 general file, and the foreign parent paid more than the US company, mostly one $55 million acquisition payment to a physician.",
+   "action": "List every entity containing the parent's name, and check known subsidiaries with different names (such as Janssen for Johnson & Johnson). State which ones you added.",
+   "consequence": "A company's total is understated, or its largest payment is missed.",
+   "source": null,
+   "quote": null,
+   "tested": {
+    "wrong_key": "novo_nordisk_inc_usd",
+    "wrong": 36753822.93,
+    "right_key": "novo_nordisk_all_usd",
+    "right": 98909546.23,
+    "unit": "US dollars",
+    "says": "Take only 'Novo Nordisk Inc' and you get $36.8 million in general payments; all four Novo Nordisk entities total $98.9 million."
+   },
+   "support": "supported"
+  },
+  {
+   "id": "cms-open-payments-08",
+   "family": "geography-and-joins",
+   "issue_type": "geography-mismatch",
+   "observation": "CMS's data dictionary describes Recipient_Zip_Code as a 9-digit ZIP, but the column mixes five-digit ZIPs and ZIP+4; 6.8 million of the 16.1 million general rows have the longer form.",
+   "action": "Compare the first five characters, read as text.",
+   "consequence": "An exact match or a join to a ZIP table silently drops the longer codes.",
+   "source": "s2",
+   "quote": "The 9-digit zip code for the primary practice/business location of the physician or teaching hospital (covered recipient)",
+   "tested": {
+    "wrong_key": "zip_77030_exact_usd",
+    "wrong": 22307672.74,
+    "right_key": "zip_77030_prefix_usd",
+    "right": 33635998.72,
+    "unit": "US dollars",
+    "says": "Filter for ZIP 77030 (Houston's medical center) exactly and you get $22.3 million; matching the first five digits gives $33.6 million."
+   },
+   "support": "partial"
+  },
+  {
+   "id": "cms-open-payments-09",
+   "family": "time-and-releases",
+   "issue_type": "preliminary-and-revisions",
+   "observation": "The June file is a first publication. Records that companies delete between the end of May and the end of December stay in it and disappear in the January refresh. This pack uses the June 2026 file.",
+   "action": "Before publishing a named doctor's or company's figure, check whether a refreshed file is out and look the record up again. Quote the publication date from the file name.",
+   "consequence": "A story can rest on a payment the company has already withdrawn.",
+   "source": "s3",
+   "quote": "Records deleted between May 31st and December 31st are included in the initial June publication and will be removed during the annual data refresh",
+   "support": "supported"
+  }
+ ],
+ "unknowns": [
+  "Only program year 2025 was opened, so differences from earlier years were not measured.",
+  "Whether 403 responses from openpaymentsdata.cms.gov depend on the tool identifier or on the network address was not tested; no workaround was attempted.",
+  "The separate Covered Recipient Profile Supplement file was not opened.",
+  "CMS prints totals but not breakdowns by product, hospital or company on the pages read, so the figures in the tested notes have no published counterpart.",
+  "Product totals rely on names as typed by companies; misspellings were not searched for."
+ ]
+}

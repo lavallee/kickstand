@@ -1,0 +1,20 @@
+{
+ "headline": "CDC Social Vulnerability Index: US and state files rank the same tract differently",
+ "problem_title": "Why does a census tract have a different SVI score in the US file and the state file?",
+ "problem_slug": "cdc-svi-us-file-vs-state-file-ranks",
+ "direct_answer": "To rank places inside one state, download that state's own SVI file; to compare places in different states, use the United States file. Both have the same column names, but the ranks are against different sets of tracts. In the 2022 edition, 2,642 Texas tracts score 0.75 or higher in the US file and 1,708 do in the Texas file. Remove rows with a rank of -999 first: that value means no rank.",
+ "who_uses_it": "Health departments, emergency planners, grant writers and reporters use it to find places where people may need more help in a disaster or disease outbreak.",
+ "question": "Which neighborhoods are in my state's most vulnerable quarter?",
+ "lead_note": "cdc-svi-02",
+ "titles": {
+  "cdc-svi-01": "A rank of -999 means no rank, not low vulnerability",
+  "cdc-svi-02": "US and state files rank the same tract against different places",
+  "cdc-svi-03": "A higher rank than in 2020 does not mean conditions got worse",
+  "cdc-svi-04": "Connecticut drops out when you join the 2022 and 2020 editions",
+  "cdc-svi-05": "Averaging tract ranks does not give the county rank",
+  "cdc-svi-06": "People in a high-scoring tract are not all vulnerable people",
+  "cdc-svi-07": "F_TOTAL counts extreme measures; it is not an overall flag",
+  "cdc-svi-08": "The file named US leaves out Puerto Rico",
+  "cdc-svi-09": "CDC has corrected SVI files without changing the edition name"
+ }
+}

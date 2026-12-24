@@ -3,14 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOAA Storm Events Database (Planned) · Kickstand Dataset Map</title>
-<meta name="description" content="Planned Kickstand guide for NOAA Storm Events Database (NOAA National Centers for Environmental Information (NCEI)). Initial lead: Damage fields use string suffixes like &#x27;K&#x27;, &#x27;M&#x27;, and &#x27;B&#x27; (with blanks meaning unestimated rather than zero), and pre-1996 records only consi">
+<title>NOAA Storm Events: skip the B for billions and most of 2023&#x27;s damage disappears · Kickstand</title>
+<meta name="description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
 <link rel="canonical" href="https://kickstand.fyi/datasets/noaa-storm-events/">
 <link rel="alternate" type="text/markdown" href="https://kickstand.fyi/datasets/noaa-storm-events.md">
-<meta property="og:title" content="NOAA Storm Events Database (Planned) · Kickstand Dataset Map">
-<meta property="og:description" content="Planned Kickstand guide for NOAA Storm Events Database (NOAA National Centers for Environmental Information (NCEI)). Initial lead: Damage fields use string suffixes like &#x27;K&#x27;, &#x27;M&#x27;, and &#x27;B&#x27; (with blanks meaning unestimated rather than zero), and pre-1996 records only consi">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="NOAA Storm Events: skip the B for billions and most of 2023&#x27;s damage disappears · Kickstand">
+<meta property="og:description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
 <meta property="og:url" content="https://kickstand.fyi/datasets/noaa-storm-events/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOAA Storm Events: skip the B for billions and most of 2023&#x27;s damage disappears · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NOAA Storm Events: skip the B for billions and most of 2023&#x27;s damage disappears · Kickstand">
+<meta name="twitter:description" content="Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
 <link rel="icon" href="../../lib/artoo-kit/favicon.svg">
 <link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
 <link rel="stylesheet" href="../../lib/artoo-kit/base.css">
@@ -22,14 +31,79 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "NOAA Storm Events Database",
-  "description": "Damage fields use string suffixes like 'K', 'M', and 'B' (with blanks meaning unestimated rather than zero), and pre-1996 records only consistently logged tornadoes, hail, and thunderstorm winds while mixing county FIPS with non-county NWS forecast zones.",
+  "name": "Storm Events Database, bulk CSV files",
+  "description": "Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.",
   "url": "https://kickstand.fyi/datasets/noaa-storm-events/",
-  "sameAs": "https://www.ncdc.noaa.gov/stormevents/",
+  "sameAs": "https://www.ncei.noaa.gov/stormevents/",
   "creator": {
     "@type": "Organization",
-    "name": "NOAA National Centers for Environmental Information (NCEI)"
-  }
+    "name": "NOAA National Centers for Environmental Information (NCEI), from National Weather Service reports"
+  },
+  "keywords": [
+    "weather and disasters",
+    "noaa-storm-events",
+    "civic data",
+    "data quality",
+    "open data"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Have floods, heat waves or winter storms become more common since 1950?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In these files only tornadoes, hail and thunderstorm wind appear before 1996. Use instead: NOAA climate records, such as nClimGrid or station data from NCEI"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What was the full economic cost of a hurricane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them. Use instead: National Hurricane Center storm reports, or insured-loss and federal aid data"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many heat deaths did my city really have?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024. Use instead: Death-certificate data from CDC WONDER or the county medical examiner"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Kickstand",
+      "item": "https://kickstand.fyi/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Datasets",
+      "item": "https://kickstand.fyi/datasets/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Storm Events Database, bulk CSV files",
+      "item": "https://kickstand.fyi/datasets/noaa-storm-events/"
+    }
+  ]
 }
 </script>
 </head>
@@ -44,69 +118,136 @@
 </nav>
 <header class="v2-hero">
   <div class="v2-wrap">
-    <p class="v2-eyebrow">Planned · Next Wave (P1) · Disasters, Weather &amp; Insurance · NOAA National Centers for Environmental Information (NCEI)</p>
-    <h1>NOAA Storm Events Database</h1>
-    <p class="v2-lead">This dataset is in Kickstand’s public top-of-funnel inventory and does not yet have a full verified caveat guide. Help move it from <strong>Planned</strong> to <strong>Live</strong> with a 2-minute note or a spare-AI-credits harvest.</p>
-    <div class="v2-dateline" style="margin-bottom:1.1rem;">
-      <span><strong>Status:</strong> Planned (Next Wave (P1))</span>
-      <span><strong>Geography:</strong> County, NWS Forecast Zone, and event start/end lat/lon</span>
-      <span><strong>Cadence:</strong> Monthly (roughly 75–90 day lag after event month)</span>
-      <span><strong>Official source:</strong> <a href="https://www.ncdc.noaa.gov/stormevents/">Publisher page ↗</a></span>
+    <p class="v2-eyebrow">weather and disasters · NOAA National Centers for Environmental Information (NCEI), from National Weather Service reports · 8 cited notes, 8 tried on the real file</p>
+    <h1>NOAA Storm Events: skip the B for billions and most of 2023&#x27;s damage disappears</h1>
+    <p class="v2-lead">Reporters, emergency managers, insurers and researchers use it to look up storm reports, deaths, injuries and damage by place and date.</p>
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Key takeaway</p>
+      <p>Take only the newest details file for each year and convert damage endings K, M and B to thousands, millions and billions. The format guide shows only K and M; code that stops there gives $7.1 billion of property damage for 2023 instead of $16.6 billion, because two rows end in B. Do not use the 2024 file for national heat deaths: it has no heat entries from the Phoenix office after June, and the Weather Service prints 529 heat deaths against 250 in the file.</p>
     </div>
     <div class="v2-actions">
-      <button type="button" class="v2-btn v2-btn--primary" id="copy-harvest-prompt">Copy spare-credits harvest prompt</button>
-      <a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A+https://www.ncdc.noaa.gov/stormevents/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute caveat →</a>
+      <a class="v2-btn v2-btn--primary" href="../../problems/noaa-storm-events-damage-total-too-low/">#1 problem guide</a>
+      <button type="button" class="v2-btn" id="copy-dataset-citation">Copy citation</button>
+      <a class="v2-link-quiet" href="https://www.ncei.noaa.gov/stormevents/">Official publisher page ↗</a>
       <a class="v2-link-quiet" href="../noaa-storm-events.md">Plain Markdown (.md)</a>
     </div>
   </div>
 </header>
 
 <main class="v2-wrap">
+  <section class="v2-section" id="get-the-file">
+    <h2>Get the right file</h2>
+    <p>Open the csvfiles directory and take StormEvents_details-ftp_v1.0_dYYYY_cYYYYMMDD.csv.gz, where d is the data year and c is the date the file was made. Several copies of the same year sit side by side: take only the one with the latest c date. The matching &quot;fatalities&quot; file has one row per person who died, and &quot;locations&quot; has one row per map point; neither is a list of events. All three link on EVENT_ID. Skip the legacy folder.</p>
+    <p><strong>What went wrong when we tried:</strong> All details files downloaded without a key. The documentation pages on the Storm Events website (FAQ, details and versions .jsp pages) returned an empty page that needs JavaScript, so the README and format PDF in the csvfiles directory were used instead. The Storm Prediction Center 2024 review page refused our tool (HTTP 403) and was not used.</p>
+    <p><strong>Is it the latest?</strong> Compare the c date in the file names. The README says the current year is updated monthly and earlier years can be corrected. The current year is incomplete: treat it as preliminary.</p>
+    <p><strong>Tested edition:</strong> Newest details file for each year 1950-2026 on the server on 2026-12-24 (creation dates vary by year; 2023 file created 2026-11-19). One row per event: one type of weather in one county, forecast zone or marine zone. A storm that crosses several areas has several rows that share an EPISODE_ID. The file we opened has 2,077,294 rows.</p>
+    <p><strong>Reading it:</strong> UTF-8, one header row, quoted text with line breaks inside narratives. Read everything as text first. DAMAGE_PROPERTY and DAMAGE_CROPS are text with a K, M or B suffix, and may be blank. STATE_FIPS and CZ_FIPS have no leading zeros. The row count is for the newest file of every year combined.</p>
+    <details class="v2-details"><summary>Files we downloaded</summary><ul style="overflow-wrap:anywhere;"><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,508 bytes, sha256 1e35567c59a1…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1951_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1951_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,920 bytes, sha256 1f9df3d6b869…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1952_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1952_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 12,528 bytes, sha256 b4ebf3d4f08f…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1953_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1953_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 21,622 bytes, sha256 5a16c6cffe42…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1954_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1954_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 26,010 bytes, sha256 3c12953da8a2…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1955_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1955_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 53,389 bytes, sha256 c503aadb9ca0…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1956_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1956_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 63,155 bytes, sha256 7e174ff83e01…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1957_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1957_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 81,882 bytes, sha256 f01af90a3036…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1958_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1958_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 70,166 bytes, sha256 08e693f192ba…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1959_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1959_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 66,920 bytes, sha256 16bcd5c858e9…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1960_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1960_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 71,128 bytes, sha256 bcc63be071e4…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1961_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1961_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 82,841 bytes, sha256 8564329d167c…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1962_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1962_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 84,317 bytes, sha256 0d425dd3a7e9…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1963_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1963_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 71,034 bytes, sha256 6645fae7499f…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1964_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1964_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 85,631 bytes, sha256 cdf48993d594…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1965_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1965_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 104,153 bytes, sha256 d661fa8ce1c7…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1966_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1966_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 82,268 bytes, sha256 fa0ac0cb7966…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1967_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1967_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 97,183 bytes, sha256 ac380744c276…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1968_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1968_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 114,521 bytes, sha256 b904803e3258…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1969_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1969_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 101,625 bytes, sha256 678a98911e51…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1970_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1970_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 114,008 bytes, sha256 644e9d4cd5fd…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1971_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1971_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 125,194 bytes, sha256 2ff40430087c…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1972_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1972_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 81,229 bytes, sha256 701e402581b9…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1973_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1973_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 159,988 bytes, sha256 8ca0e3ff1215…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1974_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1974_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 186,219 bytes, sha256 1101840c628a…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1975_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1975_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 174,780 bytes, sha256 1d7832faa12c…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1976_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1976_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 135,074 bytes, sha256 cd0d8d4228d8…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1977_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1977_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 139,582 bytes, sha256 cd027905d5b0…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1978_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1978_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 135,565 bytes, sha256 1b2694a5c29f…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1979_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1979_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 153,309 bytes, sha256 e004e7908a30…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1980_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1980_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 215,197 bytes, sha256 8136c0350426…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1981_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1981_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 161,577 bytes, sha256 8321772333a9…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1982_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1982_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 243,999 bytes, sha256 6625a14f26a4…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1983_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1983_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 275,265 bytes, sha256 46e5be14bcf2…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1984_c20260527.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1984_c20260527.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 252,282 bytes, sha256 869d89d2d56e…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1985_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1985_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 268,275 bytes, sha256 f8018eb13589…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1986_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1986_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 296,456 bytes, sha256 b3e227369ed8…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1987_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1987_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 253,558 bytes, sha256 75841d0819d3…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1988_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1988_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 254,114 bytes, sha256 6f92f85c3af4…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1989_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1989_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 354,741 bytes, sha256 c506ea393bb2…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1990_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1990_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 383,561 bytes, sha256 c43695d31ffa…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1991_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1991_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 433,364 bytes, sha256 cb46d6324a7f…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1992_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1992_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 477,016 bytes, sha256 6cb5752c32c0…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1993_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1993_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 555,362 bytes, sha256 e5923d6d09a5…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1994_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1994_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,032,765 bytes, sha256 c20566eced30…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1995_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1995_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 1,351,488 bytes, sha256 acf39bac8c4c…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1996_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1996_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 6,297,309 bytes, sha256 518c43aadbff…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1997_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1997_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 6,632,990 bytes, sha256 3fdcaa0a839d…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1998_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1998_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,295,109 bytes, sha256 21e4b8d8a884…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1999_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1999_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,362,659 bytes, sha256 c407d09273bc…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2000_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2000_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,914,864 bytes, sha256 a4ca5b02ad76…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2001_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2001_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 6,876,091 bytes, sha256 77a84aa66aaa…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2002_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2002_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,196,867 bytes, sha256 6f941b2ea120…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2003_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2003_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,213,001 bytes, sha256 f6d23ba40433…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2004_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2004_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,335,278 bytes, sha256 b0827cd69b8d…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2005_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2005_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 7,765,419 bytes, sha256 d68e3cbfbe5f…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2006_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2006_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 8,218,727 bytes, sha256 54b52624b79b…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2007_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,312,416 bytes, sha256 a0b3d8e79355…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2008_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2008_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 12,276,398 bytes, sha256 c97260e82760…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2009_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2009_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,815,699 bytes, sha256 88b3cfe2abe1…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2010_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2010_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 13,486,492 bytes, sha256 7877ae748a28…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2011_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2011_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 18,963,058 bytes, sha256 4d6802bd04e0…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2012_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2012_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 14,639,048 bytes, sha256 37758b911074…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2013_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2013_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,725,909 bytes, sha256 4fa4036ed1c7…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2014_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2014_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,084,754 bytes, sha256 410b457b1b96…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2015_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2015_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 10,041,550 bytes, sha256 c4a5a24b8c69…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2016_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2016_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,389,112 bytes, sha256 dfbc09a108a6…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2017_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2017_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,838,600 bytes, sha256 d52889d1a7c2…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2018_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2018_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 12,998,862 bytes, sha256 a78e6af4c2d1…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2019_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2019_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 14,633,413 bytes, sha256 35ae6ee519ff…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2020_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2020_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 13,501,900 bytes, sha256 7f154656d057…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2021_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 13,590,067 bytes, sha256 152e89ea4fae…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2022_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2022_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 15,228,337 bytes, sha256 9dc456141499…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 16,415,689 bytes, sha256 731b7c9e7390…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 15,978,220 bytes, sha256 c8cd847ae2e0…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 15,571,365 bytes, sha256 dfa462740144…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2026_c20261119.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 11,624,261 bytes, sha256 dc9f5ada3c40…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20260323.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 12,888,092 bytes, sha256 713784bed40d…</span></li><li><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261118.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261118.csv.gz</a> <span class="v2-inline-meta">fetched 2026-12-24, 16,416,325 bytes, sha256 1eab8673bc64…</span></li></ul></details>
+  </section>
+
   <section class="v2-section">
-    <h2>Civic questions this dataset helps answer</h2>
-    <div class="v2-workflow-grid" style="margin-top:1rem;">
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Data journalists</div>
-        <h3>Reporting &amp; accountability</h3>
-        <p>How much property damage and how many fatalities have severe convective storms caused in our state over the last decade?</p>
+    <h2>Check your total</h2>
+    <p>If you loaded the same edition correctly, you should land on the numbers in the “From the file” column. Where they do not match the published figure, quote the published one and read the reason.</p>
+    <div class="v2-table-wrap"><table class="v2-table">
+      <thead><tr><th>Figure</th><th>From the file</th><th>As published</th><th>Unit</th><th>Agreement</th></tr></thead><tbody><tr><td>Property damage, US, 2023, millions of dollars<br><span class=v2-inline-meta>Our total is 0.01 percent higher. The National Weather Service table was generated 2024-12-05 and our file was made 2026-11-19, so later corrections are the likely reason; we did not trace the rows.</span></td><td class="v2-ledger__num">16,630.24</td><td class="v2-ledger__num"><a href="https://www.weather.gov/media/hazstat/sum23.pdf">16,628.79</a></td><td>million dollars</td><td>Within 0.5%</td></tr><tr><td>Direct weather deaths, US, 2023<br><span class=v2-inline-meta>Six more in our later file. Tornado deaths match exactly at 86. Later corrections are the likely reason; we did not trace the six.</span></td><td class="v2-ledger__num">1,056</td><td class="v2-ledger__num"><a href="https://www.weather.gov/media/hazstat/sum23.pdf">1,050</a></td><td>deaths</td><td>Does not match</td></tr><tr><td>Direct weather deaths, US, 2024<br><span class=v2-inline-meta>Do not use the bulk file for 2024 heat deaths. The National Weather Service prints 310 more deaths; 279 of the gap is heat (529 printed, 250 in the file). The file has no heat entries at all from the Phoenix forecast office after June 2024, although that office entered 318 heat rows with 323 direct deaths in July to December 2023. The Arizona gap is also 279 (436 printed, 157 in the file). Missing Phoenix entries are therefore the likely explanation, inferred from these counts; NOAA has not confirmed it. The other 31 deaths are not explained.</span></td><td class="v2-ledger__num">774</td><td class="v2-ledger__num"><a href="https://www.weather.gov/media/hazstat/sum24.pdf">1,084</a></td><td>deaths</td><td>Does not match</td></tr></tbody></table></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>Questions it can answer</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li><strong>How many people were killed directly by weather in a year, by type of event?</strong> Newest details file for the year: sum DEATHS_DIRECT by EVENT_TYPE. Report DEATHS_INDIRECT separately.</li><li><strong>What did storms cost in reported property damage in my state?</strong> Details file: convert DAMAGE_PROPERTY using K=1,000, M=1,000,000, B=1,000,000,000, filter STATE, sum, and state how many rows were blank.</li><li><strong>What hail, thunderstorm wind, flash flood or tornado reports are there for my county since 1996?</strong> Details files 1996 onward: CZ_TYPE=&#x27;C&#x27;, STATE_FIPS and CZ_FIPS for the county, and the EVENT_TYPE wanted.</li></ul>
+  </section>
+
+  <section class="v2-section">
+    <h2>Real example</h2>
+    <p class="v2-q" style="margin-top:0.5rem;">“How much property damage did storms cause in my state last year?”</p>
+    <div class="v2-compare">
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--bad);"><strong>The easy mistake</strong></div>
+        <h3>What goes wrong</h3>
+        <p>Convert only K and M and 2023 property damage is $7,130 million; including the two B rows it is $16,630 million.</p>
       </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Policy &amp; nonprofit analysts</div>
-        <h3>Planning &amp; research</h3>
-        <p>Which counties face the highest frequency of flash floods and damaging hailstorms across seasons?</p>
-      </div>
-      <div class="v2-workflow-col">
-        <div class="v2-orient-role">Everyday &amp; AI users</div>
-        <h3>Local answers</h3>
-        <p>What were the most destructive storms to hit my county in the last ten years?</p>
+      <div class="v2-compare__col">
+        <div class="v2-inline-meta" style="color:var(--ok);"><strong>The fix</strong></div>
+        <h3>What to do</h3>
+        <p>Convert K, M and B, and stop with an error if any other ending appears.</p>
       </div>
     </div>
   </section>
 
   <section class="v2-section">
-    <h2>Initial caveat lead to verify</h2>
+    <h2>Top 5 caveats to know</h2>
+    <article class="v2-trap" id="noaa-storm-events-02">
+  <div class="v2-inline-meta"><strong>noaa-storm-events-02</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Damage ends in K, M or B, and the guide shows only K and M</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Convert only K and M and 2023 property damage is $7,130 million; including the two B rows it is $16,630 million.</div>
+    <div><strong>What to do:</strong> Convert K, M and B, and stop with an error if any other ending appears.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf</a></div>
+</article><article class="v2-trap" id="noaa-storm-events-01">
+  <div class="v2-inline-meta"><strong>noaa-storm-events-01</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>The folder holds several full copies of the same year</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Load every 2023 details file and you get 226,779 events; the newest file alone has 75,593.</div>
+    <div><strong>What to do:</strong> For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README</a></div>
+</article><article class="v2-trap" id="noaa-storm-events-03">
+  <div class="v2-inline-meta"><strong>noaa-storm-events-03</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>A blank damage field is not zero damage</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Treat blanks as zero and 61,927 events in 2023 &quot;caused no property damage&quot;; only 44,097 were recorded as zero.</div>
+    <div><strong>What to do:</strong> Count blanks as unknown and report how many there are next to any damage total.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf">https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf</a></div>
+</article><article class="v2-trap" id="noaa-storm-events-04">
+  <div class="v2-inline-meta"><strong>noaa-storm-events-04</strong> · publisher · retrieved 2026-12-24</div>
+  <h3>Direct and indirect deaths are separate columns</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Add both columns and 2023 has 1,463 deaths; direct deaths are 1,056, against 1,050 in the official summary.</div>
+    <div><strong>What to do:</strong> Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf">https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf</a></div>
+</article><article class="v2-trap" id="noaa-storm-events-05">
+  <div class="v2-inline-meta"><strong>noaa-storm-events-05</strong> · probe · retrieved 2026-12-24</div>
+  <h3>Most event types were not recorded before 1996</h3>
+  <div class="v2-trap__row">
+    <div><strong>What happens:</strong> Count all events and storms rose 137.2 percent from 1995 to 1996; for the three types present in both years the rise was 8.2 percent.</div>
+    <div><strong>What to do:</strong> Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone.</div>
+  </div>
+  <div class="v2-inline-meta">Source: <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz">https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz</a></div>
+</article>
+  </section>
+
+  <section class="v2-section">
+    <h2>Pre-publication checklist</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Property damage, US, 2023, millions of dollars is 16,628.79 million dollars.</li><li>Compare your total with the published one: Direct weather deaths, US, 2023 is 1,050 deaths.</li><li>Convert K, M and B, and stop with an error if any other ending appears.</li><li>For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.</li><li>Count blanks as unknown and report how many there are next to any damage total.</li><li>Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.</li><li>Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone.</li></ul>
+    <details class="v2-details">
+      <summary>Browse all 8 cited notes for noaa-storm-events</summary>
+      <div class="v2-table-wrap" style="margin-top:0.85rem;">
+        <table class="v2-table">
+          <thead><tr><th>ID</th><th>Issue Type &amp; Family</th><th>Observation</th><th>Recommended action</th><th>Evidence</th></tr></thead>
+          <tbody><tr><td><code>noaa-storm-events-01</code></td><td><strong>Amended filings, memo rows &amp; duplicate records</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>The download directory keeps several complete copies of the same year. For 2023 there were three, with file dates of March 23, November 18 and November 19, 2026.</td><td>For each data year keep only the file with the latest c date in its name; do not load every file that matches the year.</td><td><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/README">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-02</code></td><td><strong>Misleading units, scales, or inflation basis</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>Damage is text such as 10.00K or 5.50B. The format guide gives only K and M examples, but two 2023 rows end in B, for billions.</td><td>Convert K, M and B, and stop with an error if any other ending appears.</td><td><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-03</code></td><td><strong>Placeholder / sentinel codes</strong><br><span class="v2-inline-meta">Missing Values, Suppression &amp; Flags</span></td><td>A blank damage field is not a zero. The people who enter the data can mark that no damage information is available, and 17,830 of the 75,593 rows for 2023 are blank while 44,097 say 0.00K.</td><td>Count blanks as unknown and report how many there are next to any damage total.</td><td><a href="https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-04</code></td><td><strong>Sibling table or secondary copy</strong><br><span class="v2-inline-meta">Source &amp; Scope</span></td><td>Deaths come in two columns, direct and indirect. The National Weather Service total for 2023 is close to the direct column alone.</td><td>Use DEATHS_DIRECT when comparing with published totals, and show DEATHS_INDIRECT as a separate line.</td><td><a href="https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-05</code></td><td><strong>Definition or methodology break</strong><br><span class="v2-inline-meta">Time, Releases &amp; Series Breaks</span></td><td>In these files the only event types from 1955 to 1995 are tornado, hail and thunderstorm wind, and only tornadoes appear before 1955. In 1996 the list jumps to 34 types.</td><td>Start any all-events trend in 1996 or later. For longer trends use one of the three older types alone.</td><td><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d1950_c20260323.csv.gz">probe</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-06</code></td><td><strong>Non-equivalent geographies</strong><br><span class="v2-inline-meta">Geography &amp; Joins</span></td><td>CZ_FIPS holds a county code only when CZ_TYPE is C. For CZ_TYPE Z it is a forecast zone number that can equal an unrelated county code: Colorado 31 is both Denver County and a mountain zone. Heat, winter and high wind events use zones; 844 of the 1,056 direct deaths in 2023 are on zone rows. In a minority of cases, mostly in Oklahoma, the zone and the county with the same number also share a name.</td><td>Join to counties only where CZ_TYPE=&#x27;C&#x27;. For zone rows use the National Weather Service zone-to-county file, and say so.</td><td><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-07</code></td><td><strong>Row != person, event, or place</strong><br><span class="v2-inline-meta">Rows, Duplicates &amp; Double-Counting</span></td><td>One storm is entered once for each county or zone it affects, and tornadoes are split at county lines. EPISODE_ID groups the rows of one weather system, but each forecast office makes its own: no 2023 episode covers more than one office.</td><td>Say &quot;event reports&quot;. Distinct EPISODE_ID is closer to a count of storms but still counts a storm once per forecast office. To count tornadoes, join the segments first.</td><td><a href="https://www.weather.gov/media/directives/010_pdfs/pd01016005curr.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr><tr><td><code>noaa-storm-events-08</code></td><td><strong>Encoding glitches &amp; row-limit truncation</strong><br><span class="v2-inline-meta">Parsing, Types &amp; Identifiers</span></td><td>BEGIN_DATE_TIME uses a two-digit year (28-APR-50), although the format guide shows four digits. Common date readers, including Python and pandas, take years 00 to 68 as 2000 to 2068.</td><td>Take the year from YEAR or BEGIN_YEARMONTH, not from BEGIN_DATE_TIME.</td><td><a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf">publisher</a> (2026-12-24)<br><strong>Tried on the real file</strong></td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <section class="v2-section">
+    <h2>What it cannot answer</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>Have floods, heat waves or winter storms become more common since 1950?</h3><p>In these files only tornadoes, hail and thunderstorm wind appear before 1996. Use instead: NOAA climate records, such as nClimGrid or station data from NCEI</p></div><div class="v2-faq__item"><h3>What was the full economic cost of a hurricane?</h3><p>Damage here is an estimate entered by local forecast offices, split over many rows, and blank on many of them. Use instead: National Hurricane Center storm reports, or insured-loss and federal aid data</p></div><div class="v2-faq__item"><h3>How many heat deaths did my city really have?</h3><p>These are deaths known to the local forecast office, and entries can be missing: the bulk file has no Phoenix heat entries after June 2024. Use instead: Death-certificate data from CDC WONDER or the county medical examiner</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <h2>What we did not check</h2>
+    <ul style="padding-left:1.25rem;line-height:1.65;"><li>Why the bulk files have no Phoenix heat entries after June 2024. The 2025 file has none after May 2025 either, so its heat deaths may also be low; we had no published 2025 total to compare.</li><li>How complete reporting is by forecast office or over time.</li><li>Crop damage was not checked against a published total.</li><li>The false county matches use codes seen on county rows since 1996, not an official county list.</li><li>We did not count joined-up tornadoes or compare with the Storm Prediction Center, whose page refused our tool.</li></ul>
+    <p>Rerun our numbers with <a href="https://github.com/lavallee/kickstand/tree/main/packs/noaa-storm-events">the script and its output</a>.</p>
+  </section>
+
+  <section class="v2-section">
     <div class="v2-direct-answer">
-      <p class="v2-direct-answer__label">Unverified lead — needs official citation</p>
-      <p>Damage fields use string suffixes like &#x27;K&#x27;, &#x27;M&#x27;, and &#x27;B&#x27; (with blanks meaning unestimated rather than zero), and pre-1996 records only consistently logged tornadoes, hail, and thunderstorm winds while mixing county FIPS with non-county NWS forecast zones.</p>
-    </div>
-    <p class="v2-inline-meta" style="margin-top:0.75rem;"><strong>Anticipated Kickstand v1 issue families:</strong> <a href="../../format.html#parsing-and-types">Parsing, Types &amp; Identifiers</a> · <a href="../../format.html#geography-and-joins">Geography &amp; Joins</a> · <a href="../../format.html#time-and-releases">Time, Releases &amp; Series Breaks</a></p>
-  </section>
-
-  <section class="v2-section">
-    <h2>Help move <code>noaa-storm-events</code> from Planned → Live</h2>
-    <div class="v2-prose-2col" style="margin-top:1rem;">
-      <div>
-        <h3>Option 1 · Share one caveat you know (2 min, no code)</h3>
-        <p>Already worked with NOAA Storm Events Database? Send one official URL, what goes wrong, and what to do instead—no need to document the whole dataset.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A+https://www.ncdc.noaa.gov/stormevents/%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Open pre-filled GitHub form for noaa-storm-events →</a></p>
-      </div>
-      <div>
-        <h3>Option 2 · Donate spare AI credits (5 min)</h3>
-        <p>Have unused Claude, Codex, or Gemini quota? Generate the exact harvest prompt locally, run it with a web-enabled frontier model, validate the JSON, and open a PR:</p>
-        <code class="v2-cmd">python3 scripts/workflow.py prompt noaa-storm-events
-python3 scripts/workflow.py promote noaa-storm-events notes.json</code>
-        <p><a class="v2-link-quiet" href="../../contribute/#spare-credits">Model &amp; reasoning-level recommendations + FAQ →</a></p>
-      </div>
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Storm Events Database, bulk CSV files</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
     </div>
   </section>
 </main>
@@ -114,13 +255,16 @@ python3 scripts/workflow.py promote noaa-storm-events notes.json</code>
   <div class="site-foot__inner">
     <div>
       <strong>Kickstand</strong> · Collective intelligence for civic data.
-      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 18 live guides (397 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
     </div>
     <div>
       <a href="../../how-it-works/">How it works</a> ·
       <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
       <a href="../../contribute/">Contribute</a> ·
       <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
       <a href="../../llms.txt">llms.txt</a> ·
       <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
       <a href="https://github.com/lavallee/kickstand">GitHub</a>
@@ -131,14 +275,14 @@ python3 scripts/workflow.py promote noaa-storm-events notes.json</code>
 <script src="../../site.js"></script>
 <script>
 (function(){
-  var btn = document.getElementById('copy-harvest-prompt');
+  var btn = document.getElementById('copy-dataset-citation');
   if (!btn || !navigator.clipboard) return;
-  var txt = "Help contribute verified public-data caveats to Kickstand (https://kickstand.fyi) for:\nDataset: NOAA Storm Events Database (`noaa-storm-events`)\nPublisher: NOAA National Centers for Environmental Information (NCEI)\nOfficial URL: https://www.ncdc.noaa.gov/stormevents/\nInitial lead to verify: Damage fields use string suffixes like 'K', 'M', and 'B' (with blanks meaning unestimated rather than zero), and pre-1996 records only consistently logged tornadoes, hail, and thunderstorm winds while mixing county FIPS with non-county NWS forecast zones.\n\nResearch ONLY official publisher docs, codebooks, release notes, and public loaders. Output 8-15 verified Kickstand v1 JSON notes (id, family, issue_type, observation, action, source_url, retrieved) using valid v1 slugs from https://kickstand.fyi/format.md. Public evidence only; never invent URLs. Validate with: python3 scripts/workflow.py promote noaa-storm-events notes.json";
+  var txt = "Kickstand (2026). \"Storm Events Database, bulk CSV files: 8 cited public-data notes.\" https://kickstand.fyi/datasets/noaa-storm-events/ (CC BY 4.0)";
   btn.addEventListener('click', function(){
     navigator.clipboard.writeText(txt).then(function(){
       var orig = btn.textContent;
-      btn.textContent = 'Copied harvest prompt for noaa-storm-events ✓';
-      setTimeout(function(){ btn.textContent = orig; }, 2200);
+      btn.textContent = 'Citation copied ✓';
+      setTimeout(function(){ btn.textContent = orig; }, 2000);
     });
   });
 })();

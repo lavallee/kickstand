@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why BTS on-time data shows half as many American Airlines flights as expected · Kickstand</title>
+<meta name="description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
+<link rel="canonical" href="https://kickstand.fyi/problems/bts-ontime-reporting-vs-marketing-carrier/">
+<link rel="alternate" type="text/markdown" href="https://kickstand.fyi/problems/bts-ontime-reporting-vs-marketing-carrier.md">
+<meta property="og:site_name" content="Kickstand">
+<meta property="og:title" content="Why BTS on-time data shows half as many American Airlines flights as expected · Kickstand">
+<meta property="og:description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
+<meta property="og:url" content="https://kickstand.fyi/problems/bts-ontime-reporting-vs-marketing-carrier/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kickstand.fyi/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Why BTS on-time data shows half as many American Airlines flights as expected · Kickstand — Kickstand open civic data commons">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why BTS on-time data shows half as many American Airlines flights as expected · Kickstand">
+<meta name="twitter:description" content="For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and ">
+<meta name="twitter:image" content="https://kickstand.fyi/og-card.png">
+<link rel="icon" href="../../lib/artoo-kit/favicon.svg">
+<link rel="stylesheet" href="../../lib/artoo-kit/tokens.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/base.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/article.css">
+<link rel="stylesheet" href="../../lib/artoo-kit/components.css">
+<link rel="stylesheet" href="../../site.css">
+<link rel="stylesheet" href="../../v2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Why BTS on-time data shows half as many American Airlines flights as expected",
+  "description": "For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Scheduled flights by reporting airlines, October 2026 is 623,037 flights."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Compare your total with the published one: Percent of flights on time, reporting airlines, October 2026 is 79.46 percent."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use the marketing table for domestic totals, and call even that 'flights by reporting airlines and their partners', not all US flights."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1."
+    },
+    {
+      "@type": "HowToStep",
+      "text": "For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do international flights or foreign airlines perform?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only domestic flights by the large US airlines are collected. Use instead: The foreign aviation authority or airport concerned"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many passengers were delayed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rows are flights. There are no seat or passenger counts. Use instead: BTS T-100 segment data for monthly passengers by route and airline"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How has the number of US flights changed since 1987?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The set of airlines that report changes from year to year. Use instead: BTS T-100 segment data"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true"></span>Kickstand</a>
+  <button class="nav-toggle" type="button" aria-label="Menu">menu</button>
+  <div class="nav-links">
+    <a href="../../how-it-works/">How it works</a> <a href="../../datasets/">Datasets</a> <a href="../../receipt/">Show-your-work</a> <a href="../../evals/">Open Evals</a> <a href="../../contribute/">Contribute</a> <a href="../../start.html">Install</a> <a href="https://github.com/lavallee/kickstand">GitHub</a>
+  </div>
+  <button data-theme-toggle class="nav-toggle spacer" type="button" aria-label="Toggle light or dark theme">theme</button>
+</nav>
+<header class="v2-hero"><div class="v2-wrap">
+  <p class="v2-eyebrow">Problem guide · Airline On-Time Performance</p>
+  <h1>Why BTS on-time data shows half as many American Airlines flights as expected</h1>
+  <div class="v2-direct-answer">
+    <p class="v2-direct-answer__label">Short answer</p>
+    <p>For questions about the airline on the ticket, use the marketing-carrier table. The reporting-carrier table credits each flight to the airline that flew it and leaves out some regional partners. In October 2026 it shows 91,166 American Airlines flights; the marketing table shows 184,717. Do not add the two tables together, because the same flights are in both.</p>
+  </div>
+  <div class="v2-actions">
+    <a class="v2-btn v2-btn--primary" href="../../datasets/bts-ontime/">Full bts-ontime case study (7 items)</a>
+    <a class="v2-link-quiet" href="../../receipt/">Check with Editor’s Receipt</a>
+    <a class="v2-link-quiet" href="../bts-ontime-reporting-vs-marketing-carrier.md">Markdown (.md)</a>
+  </div>
+</div></header>
+<main class="v2-wrap">
+  <section class="v2-section">
+    <h2>How to verify before publishing</h2>
+    <ol style="padding-left:1.25rem;line-height:1.65;"><li>Compare your total with the published one: Scheduled flights by reporting airlines, October 2026 is 623,037 flights.</li><li>Compare your total with the published one: Percent of flights on time, reporting airlines, October 2026 is 79.46 percent.</li><li>Use the marketing table for questions about the airline on the ticket, and the reporting table for who operated the aircraft or for history before 2018.</li><li>Use the marketing table for domestic totals, and call even that &#x27;flights by reporting airlines and their partners&#x27;, not all US flights.</li><li>Divide ArrDel15 = 0 by all rows, not by the rows where ArrDel15 is filled in.</li><li>Use ArrDelay for how arrivals compare with the schedule. If you use ArrDelayMinutes, say early arrivals were counted as zero. For how long a late flight runs, average only flights with ArrDel15 = 1.</li><li>For long delays, fill ArrDelay from DivArrDelay where DivReachedDest = 1.</li></ol>
+    <p class="v2-inline-meta" style="margin-top:1rem;">Primary source: <a href="https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&amp;QO_fu146_anzr=b0-gvzr">https://www.transtats.bts.gov/DL_SelectFields.aspx?gnoyr_VQ=FGK&amp;QO_fu146_anzr=b0-gvzr</a> (retrieved 2026-12-24).</p>
+  </section>
+  <section class="v2-section">
+    <h2>Common questions</h2>
+    <div class="v2-faq"><div class="v2-faq__item"><h3>How do international flights or foreign airlines perform?</h3><p>Only domestic flights by the large US airlines are collected. Use instead: The foreign aviation authority or airport concerned</p></div><div class="v2-faq__item"><h3>How many passengers were delayed?</h3><p>Rows are flights. There are no seat or passenger counts. Use instead: BTS T-100 segment data for monthly passengers by route and airline</p></div><div class="v2-faq__item"><h3>How has the number of US flights changed since 1987?</h3><p>The set of airlines that report changes from year to year. Use instead: BTS T-100 segment data</p></div></div>
+  </section>
+
+  <section class="v2-section">
+    <div class="v2-direct-answer">
+      <p class="v2-direct-answer__label">Help keep this guide current</p>
+      <p>Spotted a release break, new column caveat, or missing source in <strong>Airline On-Time Performance</strong>? <a href="https://github.com/lavallee/kickstand/issues/new?title=Caveat%3A+noaa-storm-events&amp;body=Dataset%3A+noaa-storm-events%0AOfficial+publisher+URL%3A%0AWhat+goes+wrong%3A%0AWhat+to+do+instead%3A">Submit a 2-minute cited note on GitHub →</a> or see <a href="../../contribute/">all ways to contribute</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div>
+      <strong>Kickstand</strong> · Collective intelligence for civic data.
+      Initiated by <a href="https://github.com/lavallee">Marc Lavallee</a> · 44 live guides (626 cited notes) · Code: <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a> · Guides &amp; taxonomy: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+    </div>
+    <div>
+      <a href="../../how-it-works/">How it works</a> ·
+      <a href="../../datasets/">Dataset map</a> ·
+      <a href="../../consolidators/">Trusted consolidators</a> ·
+      <a href="../../problems/">Problem guides</a> ·
+      <a href="../../contribute/">Contribute</a> ·
+      <a href="../../format.html">Format spec</a> ·
+      <a href="../../privacy/">Privacy</a> ·
+      <a href="../../llms.txt">llms.txt</a> ·
+      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="../../lib/artoo-kit/kit.js"></script>
+<script src="../../site.js"></script>
+
+</body>
+</html>
