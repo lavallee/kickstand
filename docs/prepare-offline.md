@@ -4,6 +4,8 @@ Small AI models that run on your own computer make many mistakes with raw govern
 
 In our tests, a small model working offline answered 48 of 48 new questions correctly from tables made this way, against 37 of 48 from the raw files. That was one 35-billion-parameter model and eight well-known US datasets. A smaller model stayed unreliable even with clean tables.
 
+**Check first whether you need to.** Preparing helps when files are awkward: codes instead of words, several rows for one thing, a figure that has to be worked out. When we tested one reporting job with IRS files that already had one row per organization, the small model did as well from the files as they came, 21 of 24, as from any prepared version. If a file opens as a plain table you can read, take it and its documentation offline and skip the conversion.
+
 ## 1. Online: download and prepare
 
 Give a strong AI assistant this instruction, with the job in general terms ("check a list of organizations against the government's records", not whose list or why):

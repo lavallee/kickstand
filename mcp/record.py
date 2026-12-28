@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import argparse
 import bz2
-import csv
 import datetime
 import gzip
 import hashlib
@@ -22,9 +21,13 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
+import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+SLOW = 30  # seconds: a script slower than this is run once, not twice
 OPENERS = {".gz": gzip.open, ".xz": lzma.open, ".bz2": bz2.open}
 # Runs the script with a hook that notes each file it opens. Files opened by a separate program, or by a library's own
 # compiled code, are not seen; names written in the script are added to cover most of those.
@@ -49,40 +52,31 @@ finally:
 """
 
 
-def whole(path: Path) -> str:
-    """'' if a compressed file can be read to its end, otherwise what went wrong."""
+def look(path: Path) -> tuple[str, str]:
+    """One pass over a file: (a line describing it, what is wrong with it or ''). Reading a compressed file to its end shows it is whole."""
+    h, lines, problem = hashlib.sha256(), 0, ""
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 22), b""):
+            h.update(block)
+    kind = path.suffix.lower()
+    text = path.name.lower().removesuffix(kind if kind in OPENERS else "").endswith((".csv", ".tsv", ".txt"))
     try:
-        if path.suffix.lower() == ".zip":
+        if kind == ".zip":
             with zipfile.ZipFile(path) as z:
                 bad = z.testzip()
-            return f"damaged inside: {bad}" if bad else ""
-        if path.suffix.lower() in OPENERS:
-            with OPENERS[path.suffix.lower()](path, "rb") as f:
-                while f.read(1 << 22):
-                    pass
-    except (EOFError, OSError, lzma.LZMAError, zipfile.BadZipFile, ValueError) as e:
-        return f"cut short or damaged ({e})"
-    return ""
-
-
-def describe(path: Path, problem: str = "") -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
+            problem = f"damaged inside: {bad}" if bad else ""
+        elif kind in OPENERS or text:
+            with OPENERS.get(kind, open)(path, "rb") as f:
+                while block := f.read(1 << 22):
+                    lines += block.count(b"\n")
+    except (EOFError, OSError, lzma.LZMAError, zlib.error, zipfile.BadZipFile) as e:
+        problem = f"cut short or damaged ({e})"
     out = f"- **{path.name}**, {path.stat().st_size:,} bytes, sha256 `{h.hexdigest()[:16]}`"
     if problem:
-        return f"{out}: **NOT WHOLE, {problem}**"
-    plain = path.name.lower().removesuffix(path.suffix.lower()) if path.suffix.lower() in OPENERS else path.name.lower()
-    if plain.endswith(".csv"):
-        with OPENERS.get(path.suffix.lower(), open)(path, "rt", encoding="utf-8", errors="replace", newline="") as f:
-            try:
-                rows = csv.reader(f)
-                head = next(rows, [])
-                out += f": {sum(1 for _ in rows):,} rows, {len(head)} columns"
-            except csv.Error:
-                pass
-    return out
+        out += f": **NOT WHOLE, {problem}**"
+    elif text:
+        out += f": {lines:,} lines"
+    return out, problem
 
 
 def run(script: Path) -> tuple[int, str, list[list[str]]]:
@@ -116,16 +110,20 @@ def printed(answer: str, output: str) -> bool:
 
 def record(script: Path, data: list[Path], question: str = "", answer: str = "") -> tuple[str, dict]:
     source = script.read_text(encoding="utf-8", errors="replace")
+    began = time.monotonic()
     code, first, opened = run(script)
-    again = run(script)
+    took = time.monotonic() - began
     files = data_files(opened, source, data, script)
-    broken = {f: w for f in files if (w := whole(f))}
+    with ThreadPoolExecutor(4) as pool:
+        second = pool.submit(run, script) if took <= SLOW else None
+        looked = list(pool.map(look, files))
+        same = second.result()[:2] == (code, first) if second else None
     warned = [x.strip() for x in first.splitlines() if re.search(r"warn|truncat|corrupt|incomplete|cut short|damaged", x, re.I)][:5]
     facts = {
         "ran": code == 0,
-        "same_twice": again[:2] == (code, first),
+        "same_twice": same,
         "answer_printed": bool(answer) and code == 0 and printed(answer, first),
-        "files_whole": not broken,
+        "files_whole": not any(problem for _, problem in looked),
         "no_warnings": not warned,
         "files": [str(f) for f in files],
     }
@@ -137,7 +135,7 @@ def record(script: Path, data: list[Path], question: str = "", answer: str = "")
         out += [f"**Answer given:** {answer}", ""]
     out += [
         f"- The script ran without an error: **{yes(facts['ran'])}**",
-        f"- Run twice, it printed the same thing: **{yes(facts['same_twice'])}**",
+        f"- Run twice, it printed the same thing: **{'not checked, it takes ' + format(took, '.0f') + ' seconds' if same is None else yes(same)}**",
         *([f"- The answer given is in what it printed: **{yes(facts['answer_printed'])}**"] if answer else []),
         f"- Every compressed file it used can be read to the end: **{yes(facts['files_whole'])}**",
         *([f"- **It printed a warning. Read this first:** {' / '.join(warned)[:600]}"] if warned else []),
@@ -151,7 +149,7 @@ def record(script: Path, data: list[Path], question: str = "", answer: str = "")
         "",
         "## Files it used",
         "",
-        *([describe(f, broken.get(f, "")) for f in files] or ["- None seen. Ask which files the script reads."]),
+        *([line for line, _ in looked] or ["- None seen. Ask which files the script reads."]),
         "",
         "## What it printed",
         "",
@@ -181,4 +179,4 @@ if __name__ == "__main__":
     text, facts = record(x.script, x.data, x.question, x.answer)
     x.out.write_text(text, encoding="utf-8") if x.out else print(text)
     # 0 means only that nothing went wrong with the run and its files, never that the answer is right
-    raise SystemExit(0 if all(facts[k] for k in ("ran", "same_twice", "files_whole", "no_warnings")) and (facts["answer_printed"] or not x.answer) else 1)
+    raise SystemExit(0 if all(facts[k] for k in ("ran", "files_whole", "no_warnings")) and facts["same_twice"] is not False and (facts["answer_printed"] or not x.answer) else 1)
