@@ -4,6 +4,11 @@
 
 - Added 23 tested packs (`packs/`): a downloaded file, a total checked against the publisher, and measured mistakes.
 - MCP: `kickstand_start`, and ranked search in place of whole-phrase matching.
+- `kickstand_start` is now one entry point. It offers up to six datasets, or says Kickstand has nothing and how to proceed, then gives
+  one short brief. It recognizes files you already have and points to clean tables on your computer. Replies are about a seventh as long.
+- `kickstand_compare` tests whether two survey estimates differ by more than their margins of error.
+- `mcp/record.py` reruns an analysis script and writes down the files it opened, whether they are whole, and what it printed.
+- `docs/prepare-offline.md`: how to have a strong AI assistant prepare public data before you work offline.
 - The skill reads the dataset guides, not only the older report directory.
 - Corrected benchmark claims, and linked 122 notes to the exact source they describe.
 

@@ -1,43 +1,108 @@
 #!/usr/bin/env python3
 """Run an analysis script and write down what actually ran, for an editor (stdlib only, no network, nothing uploaded).
 
-  python3 mcp/record.py analysis.py --data prep/orgs.csv payments.csv --question "How many..." --answer 12 --out record.md
+  python3 mcp/record.py analysis.py --question "How many..." --answer 12 --out record.md
 
-The record is made from the run, not from anybody's description of it. It shows that the script gives the answer from these files.
-It cannot show that the script asks the right question.
+The record is made from the run, not from anybody's description of it. It lists the files the script really opened and whether
+each one is whole. It cannot show that the answer is right.
 """
 
 from __future__ import annotations
 
 import argparse
+import bz2
 import csv
 import datetime
 import gzip
 import hashlib
+import json
+import lzma
+import os
 import re
 import subprocess
 import sys
+import tempfile
+import zipfile
 from pathlib import Path
 
+OPENERS = {".gz": gzip.open, ".xz": lzma.open, ".bz2": bz2.open}
+# Runs the script with a hook that notes each file it opens. Files opened by a separate program, or by a library's own
+# compiled code, are not seen; names written in the script are added to cover most of those.
+WATCH = """
+import json, os, runpy, sys
+log, script = sys.argv[1:3]
+seen = {}
+def hook(event, args):
+    if event == "open" and isinstance(args[0], (str, bytes)):
+        seen[os.path.abspath(os.fsdecode(args[0]))] = bool((args[2] or 0) & (os.O_WRONLY | os.O_RDWR)) or None
+    elif event == "sqlite3.connect":
+        seen[os.path.abspath(os.fsdecode(args[0]))] = None
+sys.addaudithook(hook)
+sys.argv = [script]
+sys.path[0] = os.path.dirname(os.path.abspath(script))
+try:
+    runpy.run_path(script, run_name="__main__")
+finally:
+    found = [[p for p, w in list(seen.items()) if not w], [p for p, w in list(seen.items()) if w]]
+    with open(log, "w") as f:
+        json.dump(found, f)
+"""
 
-def describe(path: Path) -> str:
+
+def whole(path: Path) -> str:
+    """'' if a compressed file can be read to its end, otherwise what went wrong."""
+    try:
+        if path.suffix.lower() == ".zip":
+            with zipfile.ZipFile(path) as z:
+                bad = z.testzip()
+            return f"damaged inside: {bad}" if bad else ""
+        if path.suffix.lower() in OPENERS:
+            with OPENERS[path.suffix.lower()](path, "rb") as f:
+                while f.read(1 << 22):
+                    pass
+    except (EOFError, OSError, lzma.LZMAError, zipfile.BadZipFile, ValueError) as e:
+        return f"cut short or damaged ({e})"
+    return ""
+
+
+def describe(path: Path, problem: str = "") -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     out = f"- **{path.name}**, {path.stat().st_size:,} bytes, sha256 `{h.hexdigest()[:16]}`"
-    name = path.name.lower()
-    if name.endswith((".csv", ".csv.gz")):
-        with (gzip.open if name.endswith(".gz") else open)(path, "rt", encoding="utf-8", errors="replace", newline="") as f:
-            rows = csv.reader(f)
-            head = next(rows, [])
-            out += f": {sum(1 for _ in rows):,} rows, {len(head)} columns"
+    if problem:
+        return f"{out}: **NOT WHOLE, {problem}**"
+    plain = path.name.lower().removesuffix(path.suffix.lower()) if path.suffix.lower() in OPENERS else path.name.lower()
+    if plain.endswith(".csv"):
+        with OPENERS.get(path.suffix.lower(), open)(path, "rt", encoding="utf-8", errors="replace", newline="") as f:
+            try:
+                rows = csv.reader(f)
+                head = next(rows, [])
+                out += f": {sum(1 for _ in rows):,} rows, {len(head)} columns"
+            except csv.Error:
+                pass
     return out
 
 
-def run(script: Path) -> tuple[int, str]:
-    p = subprocess.run([sys.executable, str(script)], capture_output=True, text=True, timeout=900)
-    return p.returncode, (p.stdout + ("\n" + p.stderr if p.returncode else "")).strip()
+def run(script: Path) -> tuple[int, str, list[list[str]]]:
+    with tempfile.TemporaryDirectory() as d:
+        log = Path(d) / "opened.json"
+        p = subprocess.run([sys.executable, "-c", WATCH, str(log), str(script)], capture_output=True, text=True, timeout=900)
+        opened = json.loads(log.read_text()) if log.exists() else [[], []]
+    return p.returncode, (p.stdout + ("\n" + p.stderr if p.returncode else "")).strip(), opened
+
+
+def data_files(opened: list[list[str]], source: str, given: list[Path], script: Path) -> list[Path]:
+    """The files the script opened, those it names, and those the person listed. Python's own files are left out."""
+    skip = ("/usr/", "/proc/", "/sys/", "/dev/", "/etc/", os.path.abspath(sys.prefix) + os.sep, os.path.abspath(sys.base_prefix) + os.sep)
+    named = re.findall(r"""["']([^"'\n]+\.(?:csv|tsv|xlsx?|txt|dat|zip|json|parquet|db|sqlite|dta|sav)(?:\.(?:gz|xz|bz2))?)["']""", source)
+    read, written = opened
+    out = {}
+    for p in [*given, *(Path(x) for x in read if not x.startswith(skip)), *(Path(x) for x in named if os.path.abspath(x) not in written)]:
+        if p.is_file() and p.suffix not in (".py", ".pyc", ".so", ".pth") and "site-packages" not in p.parts and p.resolve() != script.resolve():
+            out.setdefault(p.resolve(), p)
+    return list(out.values())
 
 
 def printed(answer: str, output: str) -> bool:
@@ -50,38 +115,49 @@ def printed(answer: str, output: str) -> bool:
 
 
 def record(script: Path, data: list[Path], question: str = "", answer: str = "") -> tuple[str, dict]:
-    code, first = run(script)
-    again = run(script)
     source = script.read_text(encoding="utf-8", errors="replace")
-    unnamed = sorted({m for m in re.findall(r"[\w./-]+\.(?:csv|xlsx?|txt|dat|zip|json|parquet)(?:\.gz)?\b", source) if Path(m).name not in {d.name for d in data}})
-    facts = {"ran": code == 0, "same_twice": again == (code, first), "answer_printed": bool(answer) and code == 0 and printed(answer, first), "other_files": unnamed}
+    code, first, opened = run(script)
+    again = run(script)
+    files = data_files(opened, source, data, script)
+    broken = {f: w for f in files if (w := whole(f))}
+    warned = [x.strip() for x in first.splitlines() if re.search(r"warn|truncat|corrupt|incomplete|cut short|damaged", x, re.I)][:5]
+    facts = {
+        "ran": code == 0,
+        "same_twice": again[:2] == (code, first),
+        "answer_printed": bool(answer) and code == 0 and printed(answer, first),
+        "files_whole": not broken,
+        "no_warnings": not warned,
+        "files": [str(f) for f in files],
+    }
     yes = lambda b: "yes" if b else "NO"
-    out = ["# What ran", ""]
+    out = ["# What ran", "", "This shows how the answer was made. It does not show that the answer is right: a script can run cleanly and still be wrong.", ""]
     if question:
         out += [f"**Question:** {question}", ""]
     if answer:
         out += [f"**Answer given:** {answer}", ""]
     out += [
         f"- The script ran without an error: **{yes(facts['ran'])}**",
-        f"- Run twice, it gave the same result: **{yes(facts['same_twice'])}**",
+        f"- Run twice, it printed the same thing: **{yes(facts['same_twice'])}**",
         *([f"- The answer given is in what it printed: **{yes(facts['answer_printed'])}**"] if answer else []),
-        *([f"- It names files not listed below: {', '.join(unnamed)}"] if unnamed else []),
+        f"- Every compressed file it used can be read to the end: **{yes(facts['files_whole'])}**",
+        *([f"- **It printed a warning. Read this first:** {' / '.join(warned)[:600]}"] if warned else []),
         "",
-        "## Files used",
+        "## Before you rely on it",
         "",
-        *[describe(d) for d in data],
+        "- Does the script answer the question that was asked, for the right people, place and dates?",
+        "- Does a total from it match one the publisher prints?",
+        "- Look up two or three of the results by hand in the publisher's own search page or report.",
+        "- What was left out, and would it change the answer?",
+        "",
+        "## Files it used",
+        "",
+        *([describe(f, broken.get(f, "")) for f in files] or ["- None seen. Ask which files the script reads."]),
         "",
         "## What it printed",
         "",
         "```",
         first[:4000],
         "```",
-        "",
-        "## Still for a person to check",
-        "",
-        "- Does the script answer the question that was asked, for the right people, place and dates?",
-        "- Does a total from it match one the publisher prints?",
-        "- What was left out, and would it change the answer?",
         "",
         "## The script",
         "",
@@ -97,11 +173,12 @@ def record(script: Path, data: list[Path], question: str = "", answer: str = "")
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     a.add_argument("script", type=Path)
-    a.add_argument("--data", nargs="*", type=Path, default=[])
+    a.add_argument("--data", nargs="*", type=Path, default=[], help="files to list even if the script does not open them")
     a.add_argument("--question", default="")
     a.add_argument("--answer", default="")
     a.add_argument("--out", type=Path)
     x = a.parse_args()
     text, facts = record(x.script, x.data, x.question, x.answer)
     x.out.write_text(text, encoding="utf-8") if x.out else print(text)
-    raise SystemExit(0 if facts["ran"] and facts["same_twice"] and (facts["answer_printed"] or not x.answer) else 1)
+    # 0 means only that nothing went wrong with the run and its files, never that the answer is right
+    raise SystemExit(0 if all(facts[k] for k in ("ran", "same_twice", "files_whole", "no_warnings")) and (facts["answer_printed"] or not x.answer) else 1)

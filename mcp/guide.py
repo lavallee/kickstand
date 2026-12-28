@@ -64,7 +64,6 @@ class Guide:
     def __init__(self, index: Index | None = None, tables: str | None = None) -> None:
         self.ix = index or Index()
         self.words = _load("lookup-words.json", {})
-        self.consolidators = _load("consolidators-data.json", [])
         self.tables = Path(tables or os.environ.get("KICKSTAND_TABLES") or "/nonexistent")
         self.known = {d["slug"]: d for d in self.ix.datasets}
         self.corpus = {d["slug"]: d for d in self.ix.corpus}
@@ -153,8 +152,7 @@ class Guide:
         else:
             out.append("- Find the agency that collects the figure and use its own file, not a copy on another site.")
             out.append("- Read its documentation first, and find out what one row is before counting.")
-            hits = [c for c in self.consolidators if len(set(words(question)) & set(words(f"{c['name']} {c['domain']} {c['replaces_raw']}"))) >= 2][:2]
-            out += [f"- {c['name']} may have this already cleaned: {c['home_url']}" for c in hits]
+            out.append("- Someone may have cleaned it already: search kickstand_find_consolidators by topic.")
         out.append(f"- {CHECK_AGAIN}")
         out.append(f"- To take a public dataset offline, prepare it first: {RECIPE}")
         return out

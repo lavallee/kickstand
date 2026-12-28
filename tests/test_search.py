@@ -1,5 +1,6 @@
 """Lookup must answer ordinary questions, and stay quiet when it has nothing."""
 
+import gzip
 import json
 import subprocess
 import sys
@@ -106,6 +107,25 @@ class SearchTest(unittest.TestCase):
             script.write_text(f"import csv\nprint('sum', sum(int(r['n']) for r in csv.DictReader(open({str(data)!r}))))\n")
             self.assertTrue(record(script, [data], answer="3")[1]["answer_printed"])
             self.assertFalse(record(script, [data], answer="4")[1]["answer_printed"])
+
+    def test_record_lists_what_was_read_and_flags_a_cut_file(self):
+        with tempfile.TemporaryDirectory() as t:
+            whole = gzip.compress(b"a\n" + b"".join(b"%d\n" % (n * 7919 % 1000) for n in range(20000)))
+            for name, content, ok in (("whole.csv.gz", whole, True), ("cut.csv.gz", whole[: len(whole) // 2], False)):
+                data, script = Path(t) / name, Path(t) / "s.py"
+                data.write_bytes(content)
+                script.write_text(f"import gzip\nn = 0\ntry:\n    for _ in gzip.open({str(data)!r}): n += 1\nexcept EOFError:\n    pass\nopen({str(Path(t) / 'made.txt')!r}, 'w').write('x')\nprint('rows')\n")
+                text, facts = record(script, [])
+                self.assertEqual([Path(f).name for f in facts["files"]], [name])
+                self.assertEqual(facts["files_whole"], ok)
+                self.assertEqual("NOT WHOLE" in text, not ok)
+                self.assertIn("does not show that the answer is right", text)
+
+    def test_record_puts_a_printed_warning_first(self):
+        with tempfile.TemporaryDirectory() as t:
+            script = Path(t) / "s.py"
+            script.write_text("print('WARNING: file is truncated')\nprint(3)\n")
+            self.assertFalse(record(script, [], answer="3")[1]["no_warnings"])
 
     def test_server_answers(self):
         calls = [("kickstand_start", {"question": "county wages by industry"}), ("kickstand_compare", {"old": 1, "old_margin": 0.1, "new": 2, "new_margin": 0.1})]
