@@ -1,0 +1,7215 @@
+{
+  "acs-5year": {
+    "answers": "Compare income, rent, commuting and population across US neighborhoods, towns and larger areas using five years of survey responses, updated yearly.",
+    "say": [
+      "ACS",
+      "ACS 5-year",
+      "Census survey",
+      "neighborhood demographics",
+      "median household income",
+      "who lives here",
+      "poverty rate",
+      "rent burden",
+      "commute times",
+      "languages spoken",
+      "education levels",
+      "foreign born",
+      "home values",
+      "block groups",
+      "ZCTA",
+      "small area estimates",
+      "ACS5"
+    ],
+    "not_for": [
+      {
+        "what": "Single-year figures for large cities",
+        "instead": "acs-1year"
+      },
+      {
+        "what": "Exact headcounts by block",
+        "instead": "decennial-census"
+      },
+      {
+        "what": "Individual tax returns",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "county_subdivision",
+      "city",
+      "place",
+      "zip",
+      "tract",
+      "block_group",
+      "congressional_district",
+      "school_district",
+      "tribal_area"
+    ],
+    "country": "US"
+  },
+  "bls-qcew": {
+    "answers": "Compare quarterly job counts, workplaces and average pay by industry across US counties and states, plus overall totals for metro areas.",
+    "say": [
+      "QCEW",
+      "BLS",
+      "covered employment",
+      "county jobs",
+      "local industries",
+      "average weekly wages",
+      "employer counts",
+      "worksites",
+      "payroll",
+      "industry pay",
+      "NAICS",
+      "job growth",
+      "where people work",
+      "employment concentration",
+      "establishments"
+    ],
+    "not_for": [
+      {
+        "what": "Unemployment among residents",
+        "instead": "bls-laus"
+      },
+      {
+        "what": "Pay by occupation",
+        "instead": "bls-oews"
+      },
+      {
+        "what": "Named employers and salaries",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "micro",
+      "county"
+    ],
+    "country": "US"
+  },
+  "fec-bulk": {
+    "answers": "Follow donations to US federal campaigns and committee spending by election cycle, with donor ZIP codes and frequent filing updates.",
+    "say": [
+      "FEC",
+      "campaign contributions",
+      "who funds my senator",
+      "political donors",
+      "campaign cash",
+      "PACs",
+      "super PAC",
+      "individual contributions",
+      "itemized donations",
+      "independent expenditures",
+      "outside spending",
+      "campaign coffers",
+      "committee receipts",
+      "House races",
+      "presidential fundraising",
+      "money in politics",
+      "FEC filings",
+      "campaign finance"
+    ],
+    "not_for": [
+      {
+        "what": "State legislative campaign donations",
+        "instead": "opensecrets-state-campaign-finance"
+      },
+      {
+        "what": "Lobbying fees",
+        "instead": "senate-lda-lobbying"
+      },
+      {
+        "what": "Every small donor's name",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "congressional_district",
+      "city",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "cdc-places": {
+    "answers": "Compare yearly estimates of adult health, habits and access to care across US counties, towns, census tracts and ZIP code areas.",
+    "say": [
+      "CDC PLACES",
+      "local health",
+      "diabetes rates",
+      "obesity",
+      "smoking",
+      "high blood pressure",
+      "uninsured adults",
+      "poor mental health",
+      "asthma",
+      "preventive care",
+      "checkups",
+      "physical inactivity",
+      "neighborhood health",
+      "health disparities",
+      "ZCTA",
+      "chronic disease",
+      "PLACES",
+      "local disease rates"
+    ],
+    "not_for": [
+      {
+        "what": "Actual neighborhood patient counts",
+        "instead": null
+      },
+      {
+        "what": "Survey responses by state",
+        "instead": "cdc-brfss"
+      },
+      {
+        "what": "Deaths by cause",
+        "instead": "cdc-wonder-mortality"
+      }
+    ],
+    "places": [
+      "county",
+      "city",
+      "place",
+      "tract",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "nces-ccd": {
+    "answers": "Look up enrollment, teachers and school locations for US public schools and districts each school year.",
+    "say": [
+      "CCD",
+      "NCES",
+      "public school directory",
+      "school size",
+      "student counts",
+      "enrollment by grade",
+      "pupil teacher ratio",
+      "school district lookup",
+      "charter schools",
+      "school IDs",
+      "LEA",
+      "student demographics",
+      "teacher staffing",
+      "free lunch",
+      "school addresses"
+    ],
+    "not_for": [
+      {
+        "what": "Test results and graduation rates",
+        "instead": "ed-edfacts"
+      },
+      {
+        "what": "Suspensions by race",
+        "instead": "ed-crdc"
+      },
+      {
+        "what": "Private school enrollment",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "school_district",
+      "school"
+    ],
+    "country": "US"
+  },
+  "hmda": {
+    "answers": "Compare mortgage applications, approvals, denials and loan terms by lender and borrower background across US census tracts each year.",
+    "say": [
+      "HMDA",
+      "home loans",
+      "mortgage denials",
+      "who gets approved",
+      "redlining",
+      "mortgage lending",
+      "lender market share",
+      "loan applications",
+      "refinancing",
+      "loan amount",
+      "interest rates",
+      "racial lending gaps",
+      "home purchase loans",
+      "origination",
+      "FFIEC",
+      "LAR",
+      "CFPB",
+      "home lending"
+    ],
+    "not_for": [
+      {
+        "what": "Borrowers' names or street addresses",
+        "instead": null
+      },
+      {
+        "what": "House price trends",
+        "instead": "fhfa-hpi"
+      },
+      {
+        "what": "Mortgage servicing complaints",
+        "instead": "cfpb-consumer-complaints"
+      }
+    ],
+    "places": [
+      "state",
+      "metro",
+      "county",
+      "tract"
+    ],
+    "country": "US"
+  },
+  "fbi-ucr-nibrs": {
+    "answers": "Compare crimes and arrests reported by participating US police agencies each year, with preliminary updates during the year.",
+    "say": [
+      "FBI crime data",
+      "UCR",
+      "NIBRS",
+      "crime rate",
+      "violent crime",
+      "property crime",
+      "police reports",
+      "arrest counts",
+      "homicides",
+      "burglaries",
+      "car theft",
+      "robbery",
+      "clearance rates",
+      "reported offenses",
+      "crime trends",
+      "ORI"
+    ],
+    "not_for": [
+      {
+        "what": "Crimes never reported to police",
+        "instead": "bjs-ncvs"
+      },
+      {
+        "what": "Chicago incident locations",
+        "instead": "chi-ijzp-q8t2"
+      },
+      {
+        "what": "Prison populations",
+        "instead": "bjs-nps"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "nyc-311": {
+    "answers": "Find New York City complaints about noise, heat and other services since 2020, with daily updates by address and borough.",
+    "say": [
+      "NYC 311",
+      "311 calls",
+      "service requests",
+      "noise complaints",
+      "no heat",
+      "hot water",
+      "street potholes",
+      "rats",
+      "missed trash pickup",
+      "illegal parking",
+      "blocked driveway",
+      "broken streetlight",
+      "complaint status",
+      "agency response time",
+      "community board"
+    ],
+    "not_for": [
+      {
+        "what": "Emergency 911 calls",
+        "instead": null
+      },
+      {
+        "what": "Police crime reports",
+        "instead": "nyc-qgea-i56i"
+      },
+      {
+        "what": "Confirmed building violations",
+        "instead": "local-building-permits-code-enforcement"
+      }
+    ],
+    "places": [
+      "city",
+      "borough",
+      "community_board",
+      "zip",
+      "address",
+      "point"
+    ],
+    "country": "New York City"
+  },
+  "nyc-qgea-i56i": {
+    "answers": "Explore crimes reported to New York City police since 2006 by type, date, precinct and approximate block in yearly releases.",
+    "say": [
+      "NYPD",
+      "NYC crime map",
+      "police complaints",
+      "crime reports",
+      "felonies",
+      "misdemeanors",
+      "precinct crime",
+      "robberies",
+      "assaults",
+      "grand larceny",
+      "stolen cars",
+      "borough crime trends",
+      "offense location",
+      "historic crimes",
+      "NYPD complaint data",
+      "reported crime",
+      "NYC crime statistics",
+      "police precinct"
+    ],
+    "not_for": [
+      {
+        "what": "Noise and sanitation complaints",
+        "instead": "nyc-311"
+      },
+      {
+        "what": "Exact victim addresses",
+        "instead": null
+      },
+      {
+        "what": "Police misconduct complaints",
+        "instead": null
+      }
+    ],
+    "places": [
+      "city",
+      "borough",
+      "precinct",
+      "block",
+      "intersection",
+      "point"
+    ],
+    "country": "New York City"
+  },
+  "noaa-ghcn-daily": {
+    "answers": "Look up daily temperatures, rainfall, snowfall and other past weather at individual stations around the world.",
+    "say": [
+      "GHCN",
+      "GHCN-Daily",
+      "GHCN-D",
+      "NOAA",
+      "weather history",
+      "how much did it rain",
+      "record heat",
+      "daily highs",
+      "overnight lows",
+      "snow totals",
+      "snow depth",
+      "precipitation",
+      "weather station",
+      "freeze days",
+      "climate records",
+      "historical rainfall"
+    ],
+    "not_for": [
+      {
+        "what": "Tomorrow's forecast",
+        "instead": null
+      },
+      {
+        "what": "US storm damage reports",
+        "instead": "noaa-storm-events"
+      },
+      {
+        "what": "Current drought severity in the US",
+        "instead": "us-drought-monitor"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "station",
+      "point"
+    ],
+    "country": "world"
+  },
+  "irs-zip-soi": {
+    "answers": "See income, deductions and taxes reported on US tax returns by ZIP code and income bracket for each available tax year.",
+    "say": [
+      "IRS SOI",
+      "tax statistics",
+      "ZIP code income",
+      "adjusted gross income",
+      "AGI",
+      "tax filers",
+      "tax brackets",
+      "taxable income",
+      "capital gains",
+      "charitable deductions",
+      "earned income credit",
+      "EITC",
+      "refunds",
+      "number of returns",
+      "wealthy ZIP codes"
+    ],
+    "not_for": [
+      {
+        "what": "Named taxpayers",
+        "instead": null
+      },
+      {
+        "what": "Median household income",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Where taxpayers moved",
+        "instead": "irs-migration"
+      }
+    ],
+    "places": [
+      "state",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "chi-ijzp-q8t2": {
+    "answers": "Map Chicago police reports since 2001 by block, beat or neighborhood, updated daily with about a week's delay.",
+    "say": [
+      "Chicago crime",
+      "CPD",
+      "police blotter",
+      "crime map",
+      "incident reports",
+      "crime on my block",
+      "beat",
+      "ward crime",
+      "community area",
+      "burglary",
+      "battery",
+      "car theft",
+      "arrest made",
+      "domestic incidents",
+      "IUCR"
+    ],
+    "not_for": [
+      {
+        "what": "This morning's incidents",
+        "instead": null
+      },
+      {
+        "what": "Exact house numbers",
+        "instead": null
+      },
+      {
+        "what": "Comparable national crime rates",
+        "instead": "fbi-ucr-nibrs"
+      }
+    ],
+    "places": [
+      "city",
+      "block",
+      "beat",
+      "police_district",
+      "ward",
+      "community_area",
+      "point"
+    ],
+    "country": "Chicago"
+  },
+  "ucdp-ged": {
+    "answers": "Trace deadly clashes and attacks on civilians worldwide from 1989 through 2025, with dates, estimated deaths and locations sometimes down to villages.",
+    "say": [
+      "UCDP",
+      "GED",
+      "Uppsala",
+      "armed conflict",
+      "civil war",
+      "battle deaths",
+      "war casualties",
+      "civilian killings",
+      "political violence",
+      "armed groups",
+      "clashes",
+      "conflict map",
+      "where fighting happened",
+      "organized violence",
+      "one-sided violence",
+      "georeferenced events",
+      "armed violence"
+    ],
+    "not_for": [
+      {
+        "what": "Peaceful demonstrations",
+        "instead": null
+      },
+      {
+        "what": "All deaths from war-related hunger or disease",
+        "instead": null
+      },
+      {
+        "what": "Aid projects in conflict zones",
+        "instead": "iati-activities"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "admin1",
+      "admin2",
+      "locality",
+      "point"
+    ],
+    "country": "world"
+  },
+  "world-bank-source-66": {
+    "answers": "Compare how shipping professionals rated customs, freight services and delivery reliability across countries in surveys from 2007 through 2023.",
+    "say": [
+      "World Bank LPI",
+      "logistics rankings",
+      "shipping reliability",
+      "customs clearance",
+      "border delays",
+      "freight forwarding",
+      "trade infrastructure",
+      "supply chains",
+      "on-time delivery",
+      "international shipments",
+      "tracking and tracing",
+      "freight quality",
+      "ease of shipping",
+      "logistics score",
+      "LPI",
+      "Logistics Performance Index"
+    ],
+    "not_for": [
+      {
+        "what": "Live shipment tracking",
+        "instead": null
+      },
+      {
+        "what": "US imports by product",
+        "instead": "census-timeseries-intltrade-imports-hs"
+      },
+      {
+        "what": "Actual freight quotes",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation"
+    ],
+    "country": "world"
+  },
+  "iati-activities": {
+    "answers": "Follow aid projects, budgets and payments worldwide by recipient country and sometimes project site, with many organizations reporting quarterly.",
+    "say": [
+      "IATI",
+      "foreign aid",
+      "development assistance",
+      "aid money",
+      "donor funding",
+      "who funds this project",
+      "humanitarian relief",
+      "NGO projects",
+      "aid flows",
+      "disbursements",
+      "recipient countries",
+      "aid commitments",
+      "project budgets",
+      "international development",
+      "aid transparency",
+      "foreign assistance",
+      "ODA"
+    ],
+    "not_for": [
+      {
+        "what": "Complete government budgets",
+        "instead": null
+      },
+      {
+        "what": "Verified project results for every grant",
+        "instead": null
+      },
+      {
+        "what": "Conflict deaths",
+        "instead": "ucdp-ged"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "admin1",
+      "locality",
+      "point"
+    ],
+    "country": "world"
+  },
+  "census-timeseries-intltrade-imports-hs": {
+    "answers": "Track the value and quantity of goods entering the US each month by product, source country and customs district.",
+    "say": [
+      "Census trade",
+      "US imports",
+      "HS codes",
+      "HTS",
+      "import value",
+      "goods from China",
+      "import volume",
+      "country of origin",
+      "customs value",
+      "trade flows",
+      "merchandise imports",
+      "shipping weight",
+      "import duties",
+      "tariff codes",
+      "trading partners",
+      "Harmonized System",
+      "HTSUS",
+      "international trade"
+    ],
+    "not_for": [
+      {
+        "what": "Exports from the US",
+        "instead": null
+      },
+      {
+        "what": "Names on individual shipping manifests",
+        "instead": null
+      },
+      {
+        "what": "Country logistics rankings",
+        "instead": "world-bank-source-66"
+      }
+    ],
+    "places": [
+      "nation",
+      "customs_district"
+    ],
+    "country": "US"
+  },
+  "social-capital-atlas": {
+    "answers": "Compare friendships across income groups, volunteering and community ties in US counties, ZIP codes, high schools and colleges in a 2022 snapshot.",
+    "say": [
+      "social capital",
+      "Opportunity Insights",
+      "Facebook friendships",
+      "rich and poor friends",
+      "economic connectedness",
+      "cross-class ties",
+      "friendship networks",
+      "community cohesion",
+      "volunteering",
+      "civic engagement",
+      "friending bias",
+      "social mixing",
+      "neighborhood connections",
+      "Chetty",
+      "EC",
+      "social capital atlas",
+      "social connectedness"
+    ],
+    "not_for": [
+      {
+        "what": "Individual friend lists",
+        "instead": null
+      },
+      {
+        "what": "Annual changes in friendships",
+        "instead": null
+      },
+      {
+        "what": "Neighborhood income levels",
+        "instead": "acs-5year"
+      }
+    ],
+    "places": [
+      "county",
+      "zip",
+      "school",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "our-world-in-data-co2": {
+    "answers": "Compare yearly carbon dioxide and other greenhouse gas emissions worldwide, by country and region, including totals and emissions per person.",
+    "say": [
+      "OWID",
+      "CO2",
+      "CO₂",
+      "GHG",
+      "carbon footprint",
+      "climate pollution",
+      "emissions per capita",
+      "largest emitters",
+      "historical emissions",
+      "fossil fuels",
+      "methane",
+      "cumulative carbon",
+      "consumption emissions",
+      "global warming",
+      "carbon dioxide",
+      "greenhouse gases",
+      "Our World in Data"
+    ],
+    "not_for": [
+      {
+        "what": "Emissions from individual US factories",
+        "instead": "epa-ghgrp"
+      },
+      {
+        "what": "Air quality today in the US",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Daily local temperatures",
+        "instead": "noaa-ghcn-daily"
+      }
+    ],
+    "places": [
+      "world",
+      "region",
+      "nation"
+    ],
+    "country": "world"
+  },
+  "epa-tri": {
+    "answers": "See which toxic chemicals US facilities report releasing to air, water or land each year and where they send waste.",
+    "say": [
+      "EPA TRI",
+      "toxic releases",
+      "factory pollution",
+      "chemical dumping",
+      "hazardous chemicals",
+      "industrial waste",
+      "air releases",
+      "water discharges",
+      "polluters near me",
+      "offsite transfers",
+      "carcinogens",
+      "waste disposal",
+      "facility emissions",
+      "right to know",
+      "pounds released",
+      "TRI"
+    ],
+    "not_for": [
+      {
+        "what": "Measured exposure at my house",
+        "instead": null
+      },
+      {
+        "what": "Environmental fines and inspections",
+        "instead": "epa-echo"
+      },
+      {
+        "what": "Greenhouse gases by plant",
+        "instead": "epa-ghgrp"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "watershed",
+      "facility",
+      "address",
+      "point"
+    ],
+    "country": "US"
+  },
+  "openfema-nfip": {
+    "answers": "Compare federal flood insurance policies, claims and payouts across US ZIP codes, counties and census tracts in monthly updates.",
+    "say": [
+      "NFIP",
+      "FEMA flood claims",
+      "flood insurance payouts",
+      "flood losses",
+      "water damage",
+      "insured flood damage",
+      "policy counts",
+      "flood coverage",
+      "insurance premiums",
+      "repetitive losses",
+      "building damage",
+      "contents payments",
+      "claim amounts",
+      "flood zones",
+      "OpenFEMA",
+      "NFIP policies",
+      "claim payments"
+    ],
+    "not_for": [
+      {
+        "what": "Exact addresses of flooded homes",
+        "instead": null
+      },
+      {
+        "what": "Disaster relief grants",
+        "instead": "fema-assistance-grants"
+      },
+      {
+        "what": "Private homeowners insurance rate filings",
+        "instead": "state-property-insurance-rate-filings"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "zip",
+      "tract",
+      "point"
+    ],
+    "country": "US"
+  },
+  "hud-fmr": {
+    "answers": "Find yearly rent benchmarks by bedroom count for US metro areas and counties, with ZIP code figures where available.",
+    "say": [
+      "HUD rents",
+      "FMR",
+      "SAFMR",
+      "small area rents",
+      "Section 8 rent",
+      "voucher rent",
+      "two bedroom rent",
+      "rent ceiling",
+      "fair rent",
+      "area rents",
+      "housing allowance",
+      "rent standard",
+      "gross rent",
+      "utilities included",
+      "rental benchmark"
+    ],
+    "not_for": [
+      {
+        "what": "Individual apartments for rent",
+        "instead": null
+      },
+      {
+        "what": "Income cutoffs for housing help",
+        "instead": "hud-income-limits"
+      },
+      {
+        "what": "Average rents paid by assisted tenants",
+        "instead": "hud-picture-subsidized-households"
+      }
+    ],
+    "places": [
+      "state",
+      "metro",
+      "county",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "acs-1year": {
+    "answers": "Compare income, housing, population and commuting each year across US states, metro areas and communities with at least 65,000 residents.",
+    "say": [
+      "ACS 1-year",
+      "ACS annual",
+      "Census estimates",
+      "latest demographics",
+      "city income",
+      "median rent",
+      "commuting to work",
+      "poverty rate",
+      "education attainment",
+      "health coverage",
+      "language at home",
+      "population profile",
+      "annual survey",
+      "margin of error",
+      "large counties",
+      "ACS",
+      "ACS1"
+    ],
+    "not_for": [
+      {
+        "what": "Small towns or census tracts",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Official annual population totals",
+        "instead": "census-pep"
+      },
+      {
+        "what": "Monthly unemployment",
+        "instead": "bls-laus"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "city",
+      "place",
+      "congressional_district",
+      "school_district"
+    ],
+    "country": "US"
+  },
+  "bls-cpi": {
+    "answers": "Track monthly US price changes for groceries, rent, fuel and more, with some metro areas measured every other month.",
+    "say": [
+      "CPI",
+      "CPI-U",
+      "CPI-W",
+      "BLS",
+      "inflation",
+      "cost of living",
+      "purchasing power",
+      "grocery prices",
+      "core inflation",
+      "consumer prices",
+      "price index",
+      "rent inflation",
+      "food at home",
+      "how much prices rose",
+      "inflation adjustment",
+      "all items"
+    ],
+    "not_for": [
+      {
+        "what": "Which city is most expensive",
+        "instead": null
+      },
+      {
+        "what": "Home sale price changes",
+        "instead": "fhfa-hpi"
+      },
+      {
+        "what": "Weekly gas prices",
+        "instead": "eia-natural-gas-petroleum"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "bls-laus": {
+    "answers": "See how many residents work or are looking for work and compare monthly unemployment rates across US states, counties, cities and metro areas.",
+    "say": [
+      "LAUS",
+      "jobless rate",
+      "unemployment",
+      "local labor force",
+      "people out of work",
+      "county unemployment",
+      "employed residents",
+      "labor market",
+      "city unemployment",
+      "seasonally adjusted",
+      "monthly joblessness",
+      "workforce size",
+      "BLS",
+      "looking for work"
+    ],
+    "not_for": [
+      {
+        "what": "Jobs located in the county",
+        "instead": "bls-qcew"
+      },
+      {
+        "what": "Unemployment benefit claims",
+        "instead": null
+      },
+      {
+        "what": "Job openings",
+        "instead": "bls-jolts"
+      }
+    ],
+    "places": [
+      "region",
+      "division",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "city"
+    ],
+    "country": "US"
+  },
+  "bls-oews": {
+    "answers": "Compare yearly estimates of pay and job counts for occupations across US states, metro areas and regions outside cities.",
+    "say": [
+      "OEWS",
+      "OES",
+      "BLS wages",
+      "typical salary",
+      "what nurses make",
+      "hourly pay",
+      "median wage",
+      "pay range",
+      "annual salary",
+      "occupation",
+      "job title",
+      "salary percentiles",
+      "SOC",
+      "local wages",
+      "employment by occupation"
+    ],
+    "not_for": [
+      {
+        "what": "Individual employee salaries",
+        "instead": null
+      },
+      {
+        "what": "Estimated number of job openings",
+        "instead": "bls-jolts"
+      },
+      {
+        "what": "Total payroll by county and industry",
+        "instead": "bls-qcew"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "nonmetro"
+    ],
+    "country": "US"
+  },
+  "bts-ontime": {
+    "answers": "Check delays, cancellations and diversions for US domestic flights by airline and airport pair, published monthly about two months later.",
+    "say": [
+      "BTS",
+      "on-time flights",
+      "flight delays",
+      "late arrivals",
+      "canceled flights",
+      "cancelled departures",
+      "diversions",
+      "airport delays",
+      "airline reliability",
+      "tarmac time",
+      "flight number",
+      "delay reasons",
+      "weather delays",
+      "route performance",
+      "departure time",
+      "flight performance"
+    ],
+    "not_for": [
+      {
+        "what": "Live flight status",
+        "instead": null
+      },
+      {
+        "what": "Ticket prices",
+        "instead": null
+      },
+      {
+        "what": "Plane crashes",
+        "instead": "ntsb-aviation-accidents"
+      }
+    ],
+    "places": [
+      "airport",
+      "route"
+    ],
+    "country": "US"
+  },
+  "census-bps": {
+    "answers": "Track how many new homes US permit offices authorize each month by city, county, metro area and state.",
+    "say": [
+      "BPS",
+      "housing permits",
+      "new construction",
+      "homes approved",
+      "building boom",
+      "apartments authorized",
+      "single family homes",
+      "multifamily units",
+      "residential development",
+      "housing pipeline",
+      "permit counts",
+      "new housing supply",
+      "construction permits",
+      "Census permits"
+    ],
+    "not_for": [
+      {
+        "what": "Street addresses and remodeling permits",
+        "instead": "local-building-permits-code-enforcement"
+      },
+      {
+        "what": "Completed homes",
+        "instead": null
+      },
+      {
+        "what": "Vacancy rates",
+        "instead": "census-hvs"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "county",
+      "place",
+      "city"
+    ],
+    "country": "US"
+  },
+  "census-pep": {
+    "answers": "See annual population estimates for US cities, towns, counties and states and how much they've grown or shrunk since the census.",
+    "say": [
+      "PEP",
+      "population estimates",
+      "how many people live here",
+      "city size",
+      "county growth",
+      "fastest growing towns",
+      "population decline",
+      "resident population",
+      "July 1 estimates",
+      "population change",
+      "headcount",
+      "Census estimates",
+      "city rankings",
+      "yearly growth",
+      "population estimates program"
+    ],
+    "not_for": [
+      {
+        "what": "Block population counts",
+        "instead": "decennial-census"
+      },
+      {
+        "what": "Neighborhood income and age",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Moves between counties by tax filers",
+        "instead": "irs-migration"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "city",
+      "place",
+      "county_subdivision"
+    ],
+    "country": "US"
+  },
+  "census-saipe": {
+    "answers": "Compare yearly poverty estimates for US counties and states, including median household income, and school-age child poverty by school district.",
+    "say": [
+      "SAIPE",
+      "child poverty",
+      "poor families",
+      "low income students",
+      "school district poverty",
+      "Title I",
+      "children in poverty",
+      "county poverty rate",
+      "median household income",
+      "school age poverty",
+      "income estimates",
+      "poverty line",
+      "ages 5 to 17",
+      "Census poverty"
+    ],
+    "not_for": [
+      {
+        "what": "School lunch eligibility counts",
+        "instead": "nces-ccd"
+      },
+      {
+        "what": "Neighborhood poverty",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Individual families receiving food stamps",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "school_district"
+    ],
+    "country": "US"
+  },
+  "cfpb-consumer-complaints": {
+    "answers": "Read complaints about financial companies and their responses across US states and available ZIP codes, with new records added daily.",
+    "say": [
+      "CFPB",
+      "bank complaints",
+      "credit report errors",
+      "debt collectors",
+      "mortgage problems",
+      "credit card disputes",
+      "student loan complaints",
+      "unfair fees",
+      "banking trouble",
+      "company response",
+      "consumer stories",
+      "complaint narratives",
+      "credit bureaus",
+      "payday lenders",
+      "financial complaints",
+      "consumer complaints"
+    ],
+    "not_for": [
+      {
+        "what": "Proven violations",
+        "instead": null
+      },
+      {
+        "what": "Broader scam and identity theft trends",
+        "instead": "ftc-consumer-sentinel"
+      },
+      {
+        "what": "Mortgage application denials",
+        "instead": "hmda"
+      }
+    ],
+    "places": [
+      "state",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "eac-eavs": {
+    "answers": "Compare registration, turnout, polling sites and rejected ballots across US counties and towns after each even-year federal general election.",
+    "say": [
+      "EAVS",
+      "EAC",
+      "voter turnout",
+      "absentee voting",
+      "mail ballot rejection",
+      "provisional ballots",
+      "registered voters",
+      "poll workers",
+      "polling sites",
+      "early voting",
+      "overseas voters",
+      "UOCAVA",
+      "ballots cast",
+      "election administration",
+      "voter roll removals",
+      "vote by mail"
+    ],
+    "not_for": [
+      {
+        "what": "Votes for each candidate by precinct",
+        "instead": "mit-precinct-elections"
+      },
+      {
+        "what": "Individual voter histories",
+        "instead": "state-voter-registration-files"
+      },
+      {
+        "what": "Campaign contributions",
+        "instead": "fec-bulk"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "town",
+      "election_jurisdiction"
+    ],
+    "country": "US"
+  },
+  "ed-college-scorecard": {
+    "answers": "Compare US colleges' costs, graduation rates, debt and later earnings in yearly releases, with some outcomes available by major.",
+    "say": [
+      "College Scorecard",
+      "student debt",
+      "earnings by major",
+      "college payoff",
+      "tuition",
+      "net price",
+      "graduation rate",
+      "student loans",
+      "return on investment",
+      "ROI",
+      "college costs",
+      "graduate salaries",
+      "admissions rate",
+      "degree programs",
+      "CIP",
+      "UNITID",
+      "Department of Education"
+    ],
+    "not_for": [
+      {
+        "what": "An individual's salary",
+        "instead": null
+      },
+      {
+        "what": "Detailed college finances and staffing",
+        "instead": "nces-ipeds"
+      },
+      {
+        "what": "University research spending",
+        "instead": "nsf-herd"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "fhfa-hpi": {
+    "answers": "Track quarterly changes in US home values across states and metro areas, with monthly figures for the nation and broad regions.",
+    "say": [
+      "FHFA",
+      "HPI",
+      "house price index",
+      "home appreciation",
+      "property values",
+      "housing market",
+      "home price growth",
+      "price changes",
+      "repeat sales",
+      "home prices over time",
+      "house values",
+      "metro housing trends",
+      "purchase only",
+      "all transactions"
+    ],
+    "not_for": [
+      {
+        "what": "Price of a particular house",
+        "instead": null
+      },
+      {
+        "what": "ZIP code figures in the master file",
+        "instead": null
+      },
+      {
+        "what": "Rental benchmarks",
+        "instead": "hud-fmr"
+      }
+    ],
+    "places": [
+      "nation",
+      "division",
+      "state",
+      "territory",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "fhwa-nbi": {
+    "answers": "Check the location, age, traffic and condition of individual US highway bridges and large culverts in yearly records.",
+    "say": [
+      "NBI",
+      "FHWA",
+      "bridge ratings",
+      "unsafe bridges",
+      "poor condition",
+      "structurally deficient",
+      "bridge repairs",
+      "bridge age",
+      "bridge deck",
+      "weight limits",
+      "culverts",
+      "inspection records",
+      "bridge inventory",
+      "traffic on bridge",
+      "year built"
+    ],
+    "not_for": [
+      {
+        "what": "Live road closures",
+        "instead": null
+      },
+      {
+        "what": "Conditions on road segments",
+        "instead": "fhwa-hpms"
+      },
+      {
+        "what": "Fatal crashes",
+        "instead": "nhtsa-fars"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "route",
+      "bridge",
+      "point"
+    ],
+    "country": "US"
+  },
+  "hud-pit": {
+    "answers": "Compare annual counts of people in shelters or sleeping outside on one winter night across US homeless service areas from 2007 to 2024.",
+    "say": [
+      "HUD PIT",
+      "point in time",
+      "homeless count",
+      "CoC",
+      "Continuum of Care",
+      "unsheltered",
+      "sleeping rough",
+      "street homelessness",
+      "sheltered homeless",
+      "tent camps",
+      "homeless veterans",
+      "homeless families",
+      "chronic homelessness",
+      "January count",
+      "people without housing",
+      "PIT count",
+      "homelessness"
+    ],
+    "not_for": [
+      {
+        "what": "Everyone who experienced homelessness during a year",
+        "instead": null
+      },
+      {
+        "what": "Beds available tonight",
+        "instead": null
+      },
+      {
+        "what": "Eviction filings",
+        "instead": "eviction-lab"
+      }
+    ],
+    "places": [
+      "coc"
+    ],
+    "country": "US"
+  },
+  "irs-form-990-eo-bmf": {
+    "answers": "Look up US tax-exempt groups, their mailing addresses, tax status and available financial totals in monthly IRS lists.",
+    "say": [
+      "EO BMF",
+      "IRS nonprofits",
+      "501(c)(3)",
+      "charity lookup",
+      "EIN",
+      "tax exempt status",
+      "nonprofit directory",
+      "registered charities",
+      "foundation assets",
+      "organization revenue",
+      "exempt organizations",
+      "Form 990 totals",
+      "charity address",
+      "ruling date",
+      "nonprofit income",
+      "BMF",
+      "EO",
+      "990",
+      "IRS Business Master File"
+    ],
+    "not_for": [
+      {
+        "what": "Full itemized tax returns in the directory",
+        "instead": null
+      },
+      {
+        "what": "Political group spending reports",
+        "instead": "irs-form-8872-527"
+      },
+      {
+        "what": "Federal grant audit findings",
+        "instead": "fac-single-audits"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "address",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "nces-ipeds": {
+    "answers": "Compare enrollment, degrees, tuition, finances and staffing at US colleges and universities by campus and state each year.",
+    "say": [
+      "IPEDS",
+      "NCES",
+      "college enrollment",
+      "degrees awarded",
+      "students by race",
+      "faculty salaries",
+      "tuition and fees",
+      "college graduation",
+      "retention rates",
+      "university finances",
+      "student body",
+      "community colleges",
+      "completions",
+      "major",
+      "UNITID",
+      "campus statistics"
+    ],
+    "not_for": [
+      {
+        "what": "Earnings and debt by major",
+        "instead": "ed-college-scorecard"
+      },
+      {
+        "what": "Research spending by field",
+        "instead": "nsf-herd"
+      },
+      {
+        "what": "Public elementary schools",
+        "instead": "nces-ccd"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "nhtsa-fars": {
+    "answers": "Find where fatal US traffic crashes happened each year, who was involved and whether speeding or alcohol played a role.",
+    "say": [
+      "FARS",
+      "NHTSA",
+      "traffic deaths",
+      "deadly crashes",
+      "fatal accidents",
+      "road fatalities",
+      "drunk driving",
+      "pedestrian deaths",
+      "bicyclists killed",
+      "motorcycle fatalities",
+      "seat belt use",
+      "highway deaths",
+      "speeding",
+      "crash map",
+      "deadly intersections",
+      "fatal car crashes"
+    ],
+    "not_for": [
+      {
+        "what": "Crashes without deaths",
+        "instead": null
+      },
+      {
+        "what": "Vehicle defect complaints",
+        "instead": "nhtsa-recalls-complaints"
+      },
+      {
+        "what": "Traffic volume by road",
+        "instead": "fhwa-hpms"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "road",
+      "point"
+    ],
+    "country": "US"
+  },
+  "usaspending-awards": {
+    "answers": "Compare US Small Business Administration contracts, financial aid and award changes by recipient and project location for fiscal year 2025.",
+    "say": [
+      "USAspending",
+      "SBA spending",
+      "FY25",
+      "2025 federal awards",
+      "small business contracts",
+      "SBA assistance",
+      "federal grant money",
+      "award transactions",
+      "obligations",
+      "award modifications",
+      "place of performance",
+      "contract recipients",
+      "SBA vendors",
+      "agency spending",
+      "DATA Act",
+      "SBA",
+      "USA Spending",
+      "government spending"
+    ],
+    "not_for": [
+      {
+        "what": "All federal agencies and years",
+        "instead": null
+      },
+      {
+        "what": "PPP and SBA loan histories",
+        "instead": "sba-loans-ppp"
+      },
+      {
+        "what": "Federal contractor registrations",
+        "instead": "sam-gov-entities-exclusions"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "congressional_district"
+    ],
+    "country": "US"
+  },
+  "cdc-svi": {
+    "answers": "Compare US neighborhoods and counties on factors that complicate disaster recovery, like poverty and limited transportation, in updates roughly every two years.",
+    "say": [
+      "SVI",
+      "CDC vulnerability",
+      "ATSDR",
+      "social vulnerability",
+      "at risk neighborhoods",
+      "disaster preparedness",
+      "people without cars",
+      "language barriers",
+      "poverty",
+      "housing crowding",
+      "vulnerable communities",
+      "emergency planning",
+      "limited English",
+      "percentile ranking",
+      "transportation barriers",
+      "vulnerability index",
+      "CDC SVI"
+    ],
+    "not_for": [
+      {
+        "what": "Expected annual disaster losses",
+        "instead": "fema-national-risk-index"
+      },
+      {
+        "what": "Local pollution burdens",
+        "instead": "epa-ejscreen"
+      },
+      {
+        "what": "Actual disaster declarations",
+        "instead": "fema-disaster-declarations"
+      }
+    ],
+    "places": [
+      "county",
+      "tract"
+    ],
+    "country": "US"
+  },
+  "cms-open-payments": {
+    "answers": "See what drug and device companies paid US clinicians and teaching hospitals for meals, consulting, research and more in yearly reports.",
+    "say": [
+      "Open Payments",
+      "Sunshine Act",
+      "pharma money",
+      "doctor payments",
+      "drug company gifts",
+      "free meals",
+      "speaking fees",
+      "consulting fees",
+      "industry ties",
+      "conflicts of interest",
+      "research payments",
+      "teaching hospitals",
+      "NPI",
+      "CMS",
+      "medical device payments"
+    ],
+    "not_for": [
+      {
+        "what": "Doctors' Medicare prescribing",
+        "instead": "cms-medicare-part-d-prescribers"
+      },
+      {
+        "what": "Patient medical bills",
+        "instead": null
+      },
+      {
+        "what": "Proof of improper influence",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "address",
+      "provider",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "epa-sdwis": {
+    "answers": "Check which US public water systems serve a county and what drinking water violations or enforcement actions appear in quarterly records.",
+    "say": [
+      "SDWIS",
+      "EPA drinking water",
+      "tap water safety",
+      "water utility",
+      "water violations",
+      "Safe Drinking Water Act",
+      "SDWA",
+      "PWSID",
+      "contamination",
+      "lead rule",
+      "monitoring failures",
+      "water supplier",
+      "compliance history",
+      "public water supply",
+      "county served"
+    ],
+    "not_for": [
+      {
+        "what": "Test results for my kitchen tap",
+        "instead": null
+      },
+      {
+        "what": "Private well safety",
+        "instead": null
+      },
+      {
+        "what": "River measurements",
+        "instead": "usgs-nwis"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "water_system"
+    ],
+    "country": "US"
+  },
+  "fema-disaster-declarations": {
+    "answers": "See when federal officials declared disasters or emergencies and which US counties, parishes or tribal areas qualified, updated with each declaration.",
+    "say": [
+      "FEMA",
+      "disaster declaration",
+      "major disaster",
+      "federal emergency",
+      "disaster area",
+      "designated counties",
+      "disaster number",
+      "hurricane declaration",
+      "wildfire emergency",
+      "eligible counties",
+      "public assistance designation",
+      "tribal disaster",
+      "OpenFEMA",
+      "incident period",
+      "disaster history"
+    ],
+    "not_for": [
+      {
+        "what": "Actual aid amounts",
+        "instead": "fema-assistance-grants"
+      },
+      {
+        "what": "Storm damage even without a declaration",
+        "instead": "noaa-storm-events"
+      },
+      {
+        "what": "Federal flood insurance payouts",
+        "instead": "openfema-nfip"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "tribal_area",
+      "territory"
+    ],
+    "country": "US"
+  },
+  "noaa-storm-events": {
+    "answers": "Explore reported US storms, injuries, deaths and damage by county or weather zone, updated monthly about three months after events.",
+    "say": [
+      "NOAA",
+      "NCEI",
+      "storm reports",
+      "tornadoes",
+      "hail damage",
+      "flash floods",
+      "thunderstorms",
+      "high winds",
+      "lightning deaths",
+      "blizzards",
+      "hurricane damage",
+      "severe weather history",
+      "property damage",
+      "crop losses",
+      "storm tracks",
+      "NWS"
+    ],
+    "not_for": [
+      {
+        "what": "Live weather alerts",
+        "instead": null
+      },
+      {
+        "what": "Daily rain totals",
+        "instead": "noaa-ghcn-daily"
+      },
+      {
+        "what": "Federal disaster designations",
+        "instead": "fema-disaster-declarations"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "forecast_zone",
+      "marine_zone",
+      "point"
+    ],
+    "country": "US"
+  },
+  "decennial-census": {
+    "answers": "Count people and homes across the US down to individual blocks every ten years, with more detail for larger areas.",
+    "say": [
+      "decennial census",
+      "2020 Census",
+      "2010 Census",
+      "population count",
+      "headcount",
+      "how many residents",
+      "census blocks",
+      "households",
+      "race and ethnicity",
+      "age groups",
+      "housing units",
+      "occupied homes",
+      "vacant homes",
+      "population density",
+      "census day"
+    ],
+    "not_for": [
+      {
+        "what": "Current city population estimates",
+        "instead": "census-pep"
+      },
+      {
+        "what": "Household income",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Voting district tables for redistricting",
+        "instead": "census-dec-pl"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "county_subdivision",
+      "city",
+      "place",
+      "zip",
+      "tract",
+      "block_group",
+      "block",
+      "tribal_area",
+      "congressional_district",
+      "school_district"
+    ],
+    "country": "US"
+  },
+  "census-cps": {
+    "answers": "See who works or is looking for work in monthly US household surveys covering states and some larger counties and metro areas.",
+    "say": [
+      "CPS",
+      "household survey",
+      "labor force participation",
+      "employment status",
+      "national unemployment",
+      "job seekers",
+      "part time work",
+      "hours worked",
+      "unemployment duration",
+      "discouraged workers",
+      "jobless rate",
+      "U-3",
+      "U-6",
+      "employment population ratio",
+      "working age adults"
+    ],
+    "not_for": [
+      {
+        "what": "Consistent monthly county unemployment rates",
+        "instead": "bls-laus"
+      },
+      {
+        "what": "Employer payroll counts",
+        "instead": "bls-ces"
+      },
+      {
+        "what": "Home and workplace locations",
+        "instead": "census-lodes"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "county"
+    ],
+    "country": "US"
+  },
+  "census-lodes": {
+    "answers": "See how many jobs connect home blocks to workplace blocks across the US in yearly files, including workers' earnings groups.",
+    "say": [
+      "LODES",
+      "LEHD",
+      "OnTheMap",
+      "commuting patterns",
+      "where workers live",
+      "where residents work",
+      "job flows",
+      "commuter destinations",
+      "daytime workers",
+      "job density",
+      "workplace locations",
+      "origin destination",
+      "OD",
+      "WAC",
+      "RAC",
+      "neighborhood jobs"
+    ],
+    "not_for": [
+      {
+        "what": "How long a commute takes",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Weekday household trip estimates",
+        "instead": "bts-latch"
+      },
+      {
+        "what": "Individual workers' addresses",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "tract",
+      "block_group",
+      "block"
+    ],
+    "country": "US"
+  },
+  "irs-migration": {
+    "answers": "See how many US tax filers and dependents moved between counties or states from one year to the next and their reported income.",
+    "say": [
+      "IRS migration",
+      "SOI",
+      "who moved here",
+      "where people moved",
+      "county to county",
+      "outmigration",
+      "inflows",
+      "outflows",
+      "people leaving",
+      "net migration",
+      "income moving out",
+      "AGI",
+      "tax returns",
+      "domestic migration",
+      "moving trends",
+      "exemptions",
+      "tax migration"
+    ],
+    "not_for": [
+      {
+        "what": "Every move including nonfilers",
+        "instead": null
+      },
+      {
+        "what": "Total population growth",
+        "instead": "census-pep"
+      },
+      {
+        "what": "Where residents work",
+        "instead": "census-lodes"
+      }
+    ],
+    "places": [
+      "state",
+      "county"
+    ],
+    "country": "US"
+  },
+  "census-tiger-line": {
+    "answers": "Download yearly US maps of roads, water and boundaries for places ranging from states and voting districts to census blocks.",
+    "say": [
+      "TIGER/Line",
+      "TIGER",
+      "GIS",
+      "shapefile",
+      "boundary files",
+      "tract shapes",
+      "county outlines",
+      "census geography",
+      "block maps",
+      "street network",
+      "ZIP boundaries",
+      "ZCTA",
+      "district lines",
+      "map polygons",
+      "FIPS",
+      "GEOID",
+      "TIGER Line"
+    ],
+    "not_for": [
+      {
+        "what": "Population counts",
+        "instead": "decennial-census"
+      },
+      {
+        "what": "Simple area and coordinate lists",
+        "instead": "census-gazetteer"
+      },
+      {
+        "what": "Who owns a particular parcel",
+        "instead": "local-property-tax-assessments"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "division",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "county_subdivision",
+      "city",
+      "place",
+      "zip",
+      "tract",
+      "block_group",
+      "block",
+      "tribal_area",
+      "congressional_district",
+      "legislative_district",
+      "school_district",
+      "road"
+    ],
+    "country": "US"
+  },
+  "hud-picture-subsidized-households": {
+    "answers": "Compare yearly counts, incomes, rents and household characteristics for US subsidized housing residents by housing agency, project or neighborhood.",
+    "say": [
+      "HUD assisted housing",
+      "Section 8",
+      "housing vouchers",
+      "HCV",
+      "public housing",
+      "subsidized tenants",
+      "rental assistance",
+      "tenant income",
+      "tenant rent",
+      "who lives in public housing",
+      "project based assistance",
+      "PHA",
+      "assisted units",
+      "housing projects",
+      "subsidy amounts",
+      "Section 8 vouchers",
+      "tenant demographics",
+      "HUD Picture",
+      "low income renters"
+    ],
+    "not_for": [
+      {
+        "what": "Names of tenants",
+        "instead": null
+      },
+      {
+        "what": "Vacancies or open waiting lists",
+        "instead": null
+      },
+      {
+        "what": "Tax credit property locations",
+        "instead": "hud-lihtc"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "county",
+      "city",
+      "place",
+      "tract",
+      "agency",
+      "project"
+    ],
+    "country": "US"
+  },
+  "hud-lihtc": {
+    "answers": "Find US properties built or renovated with affordable housing tax credits, their addresses and unit counts in a list updated yearly.",
+    "say": [
+      "LIHTC",
+      "tax credit housing",
+      "affordable apartments",
+      "low income units",
+      "subsidized developments",
+      "affordable housing construction",
+      "project address",
+      "placed in service",
+      "rental projects",
+      "restricted units",
+      "rehab projects",
+      "9 percent credits",
+      "4 percent credits",
+      "HUD housing database"
+    ],
+    "not_for": [
+      {
+        "what": "Apartments available now",
+        "instead": null
+      },
+      {
+        "what": "Voucher household characteristics",
+        "instead": "hud-picture-subsidized-households"
+      },
+      {
+        "what": "Local income limits",
+        "instead": "hud-income-limits"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "tract",
+      "address",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "eviction-lab": {
+    "answers": "Compare US eviction filings and judgments for 2000–2018 and follow monthly filings in selected cities and states.",
+    "say": [
+      "Eviction Lab",
+      "ETS",
+      "eviction rate",
+      "landlord filings",
+      "renters facing eviction",
+      "housing court",
+      "eviction judgments",
+      "tenants sued",
+      "eviction hotspots",
+      "repeat filings",
+      "eviction tracker",
+      "forced moves",
+      "rental displacement",
+      "eviction trends"
+    ],
+    "not_for": [
+      {
+        "what": "Named court cases",
+        "instead": "local-eviction-court-dockets"
+      },
+      {
+        "what": "Confirmed physical removals",
+        "instead": null
+      },
+      {
+        "what": "Counts of people without housing",
+        "instead": "hud-pit"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "city",
+      "tract",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "census-hvs": {
+    "answers": "Compare the share of homes sitting empty for rent or sale and homeownership rates quarterly across US states and large metro areas.",
+    "say": [
+      "HVS",
+      "CPS HVS",
+      "vacancy rate",
+      "rental vacancies",
+      "empty apartments",
+      "homes for sale",
+      "homeowner vacancy",
+      "homeownership rate",
+      "renters versus owners",
+      "housing inventory",
+      "unoccupied houses",
+      "vacant rentals",
+      "available rentals",
+      "housing supply"
+    ],
+    "not_for": [
+      {
+        "what": "Listings of vacant addresses",
+        "instead": null
+      },
+      {
+        "what": "Neighborhood vacancy estimates",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "New housing permits",
+        "instead": "census-bps"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "local-property-tax-assessments": {
+    "answers": "Look up a property's assessed value, lot details and often its listed owner in annual US city or county tax records.",
+    "say": [
+      "property assessment",
+      "tax assessor",
+      "who owns this house",
+      "parcel lookup",
+      "property tax roll",
+      "assessed value",
+      "land value",
+      "building value",
+      "lot size",
+      "taxable value",
+      "owner name",
+      "real estate records",
+      "APN",
+      "parcel ID",
+      "property card"
+    ],
+    "not_for": [
+      {
+        "what": "Guaranteed market price",
+        "instead": null
+      },
+      {
+        "what": "Actual tax payment history",
+        "instead": null
+      },
+      {
+        "what": "Construction permits",
+        "instead": "local-building-permits-code-enforcement"
+      }
+    ],
+    "places": [
+      "county",
+      "city",
+      "parcel",
+      "address"
+    ],
+    "country": "US"
+  },
+  "local-eviction-court-dockets": {
+    "answers": "Follow eviction filings, hearing dates and case outcomes as participating US local courts update public records.",
+    "say": [
+      "eviction court",
+      "housing court",
+      "landlord tenant cases",
+      "unlawful detainer",
+      "nonpayment of rent",
+      "eviction lawsuit",
+      "tenant names",
+      "case lookup",
+      "writ of possession",
+      "summary process",
+      "dispossessory",
+      "hearing date",
+      "eviction order",
+      "docket number",
+      "landlord filings"
+    ],
+    "not_for": [
+      {
+        "what": "Proof a tenant actually moved out",
+        "instead": null
+      },
+      {
+        "what": "Comparable area eviction rates",
+        "instead": "eviction-lab"
+      },
+      {
+        "what": "Federal court documents",
+        "instead": "pacer-recap"
+      }
+    ],
+    "places": [
+      "county",
+      "city",
+      "court",
+      "address",
+      "parcel"
+    ],
+    "country": "US"
+  },
+  "bls-ces": {
+    "answers": "Track monthly changes in payroll jobs, working hours and pay across US industries, states and metro areas.",
+    "say": [
+      "CES",
+      "establishment survey",
+      "BLS jobs report",
+      "nonfarm payrolls",
+      "NFP",
+      "jobs added",
+      "jobs lost",
+      "payroll employment",
+      "industry hiring",
+      "average hourly earnings",
+      "workweek",
+      "monthly job growth",
+      "manufacturing jobs",
+      "seasonally adjusted"
+    ],
+    "not_for": [
+      {
+        "what": "Unemployment rate among residents",
+        "instead": "bls-laus"
+      },
+      {
+        "what": "Job vacancies and quits",
+        "instead": "bls-jolts"
+      },
+      {
+        "what": "County payroll totals",
+        "instead": "bls-qcew"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "bls-jolts": {
+    "answers": "See how many jobs are open and how many workers get hired, quit or lose jobs each month across US states.",
+    "say": [
+      "JOLTS",
+      "job openings",
+      "vacancies",
+      "unfilled positions",
+      "help wanted",
+      "hiring rate",
+      "quits rate",
+      "workers quitting",
+      "layoffs and discharges",
+      "turnover",
+      "separations",
+      "labor demand",
+      "job market",
+      "Great Resignation",
+      "BLS"
+    ],
+    "not_for": [
+      {
+        "what": "Individual job ads",
+        "instead": null
+      },
+      {
+        "what": "Specific mass layoff notices",
+        "instead": "state-warn-notices"
+      },
+      {
+        "what": "Net payroll growth",
+        "instead": "bls-ces"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state"
+    ],
+    "country": "US"
+  },
+  "census-cbp": {
+    "answers": "Compare workplaces with paid employees, employment and payroll by industry each year across US counties, ZIP codes and larger areas.",
+    "say": [
+      "CBP",
+      "ZIP Code Business Patterns",
+      "ZBP",
+      "local business counts",
+      "how many restaurants",
+      "establishments",
+      "industry mix",
+      "NAICS",
+      "paid employees",
+      "annual payroll",
+      "employer size",
+      "small businesses",
+      "March employment",
+      "business density"
+    ],
+    "not_for": [
+      {
+        "what": "Business names and addresses",
+        "instead": null
+      },
+      {
+        "what": "Businesses without employees",
+        "instead": "census-nes"
+      },
+      {
+        "what": "Business openings and closures",
+        "instead": "census-bds"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "micro",
+      "county",
+      "zip",
+      "congressional_district"
+    ],
+    "country": "US"
+  },
+  "census-bds": {
+    "answers": "Compare yearly business openings, closures, job gains and job losses by business age and size across US states, metro areas and counties.",
+    "say": [
+      "BDS",
+      "startup rate",
+      "company births",
+      "firm deaths",
+      "business survival",
+      "job creation",
+      "job destruction",
+      "establishment openings",
+      "shutdowns",
+      "employer churn",
+      "business exits",
+      "young firms",
+      "net job growth",
+      "entrepreneurship",
+      "business dynamism"
+    ],
+    "not_for": [
+      {
+        "what": "New business applications",
+        "instead": "census-bfs"
+      },
+      {
+        "what": "Employers announcing large closures",
+        "instead": "state-warn-notices"
+      },
+      {
+        "what": "Sole operators without payroll",
+        "instead": "census-nes"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "micro",
+      "county"
+    ],
+    "country": "US"
+  },
+  "bea-regional-accounts": {
+    "answers": "Compare yearly economic output and personal income across US counties and states, with older figures for metro areas.",
+    "say": [
+      "BEA",
+      "regional accounts",
+      "local economy",
+      "county GDP",
+      "gross domestic product",
+      "economic growth",
+      "output by industry",
+      "personal income",
+      "income per person",
+      "per capita income",
+      "PCPI",
+      "real GDP",
+      "earnings by industry",
+      "transfer receipts",
+      "metro GDP",
+      "GDP"
+    ],
+    "not_for": [
+      {
+        "what": "Median household income",
+        "instead": "acs-5year"
+      },
+      {
+        "what": "Monthly unemployment",
+        "instead": "bls-laus"
+      },
+      {
+        "what": "City government revenue",
+        "instead": "census-asslgf"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "metro",
+      "micro",
+      "county"
+    ],
+    "country": "US"
+  },
+  "sba-loans-ppp": {
+    "answers": "Look up US small business borrowers, lenders and loan amounts by location in quarterly 7(a) and 504 releases and historical pandemic records.",
+    "say": [
+      "SBA loans",
+      "PPP",
+      "Paycheck Protection Program",
+      "pandemic loans",
+      "forgiven loans",
+      "who got PPP",
+      "small business financing",
+      "7(a)",
+      "504 loans",
+      "borrower name",
+      "loan approval",
+      "lender",
+      "loan forgiveness",
+      "business relief",
+      "jobs reported",
+      "FOIA loans",
+      "SBA",
+      "PPP loans",
+      "7a"
+    ],
+    "not_for": [
+      {
+        "what": "All business borrowing",
+        "instead": null
+      },
+      {
+        "what": "SBA contracts in fiscal 2025",
+        "instead": "usaspending-awards"
+      },
+      {
+        "what": "Bank balance sheets",
+        "instead": "fdic-institution-call-reports"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility",
+      "congressional_district"
+    ],
+    "country": "US"
+  },
+  "osha-inspections": {
+    "answers": "Look up US workplace safety inspections, violations and proposed penalties by employer or worksite as enforcement records are updated.",
+    "say": [
+      "OSHA",
+      "workplace safety",
+      "inspection history",
+      "unsafe workplace",
+      "safety violations",
+      "citations",
+      "employer fines",
+      "job site hazards",
+      "willful violations",
+      "construction safety",
+      "OSHA penalties",
+      "company safety record",
+      "complaint inspection",
+      "accident investigation"
+    ],
+    "not_for": [
+      {
+        "what": "Severe injuries reported without an inspection",
+        "instead": "osha-severe-injury"
+      },
+      {
+        "what": "Wage theft cases",
+        "instead": "dol-whd-enforcement"
+      },
+      {
+        "what": "Environmental violations",
+        "instead": "epa-echo"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "address",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "osha-severe-injury": {
+    "answers": "Find reported hospitalizations, amputations and eye losses by US worksite in periodic updates limited to workplaces covered by federal safety regulators.",
+    "say": [
+      "OSHA SIR",
+      "severe injuries",
+      "work accident",
+      "hurt on the job",
+      "worker hospitalized",
+      "amputations",
+      "loss of an eye",
+      "industrial accidents",
+      "worksite injuries",
+      "machinery accidents",
+      "injury reports",
+      "workplace trauma",
+      "injury descriptions",
+      "job site accidents",
+      "OSHA",
+      "SIR",
+      "work injuries"
+    ],
+    "not_for": [
+      {
+        "what": "All state-run safety programs",
+        "instead": null
+      },
+      {
+        "what": "A complete workplace death count",
+        "instead": null
+      },
+      {
+        "what": "Inspection penalties",
+        "instead": "osha-inspections"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "address",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "dol-whd-enforcement": {
+    "answers": "Find US employers cited for wage or child labor violations, workers affected and back wages owed by location in quarterly updates.",
+    "say": [
+      "WHD",
+      "DOL",
+      "wage theft",
+      "unpaid overtime",
+      "back pay",
+      "minimum wage violations",
+      "child labor",
+      "employer investigations",
+      "FLSA",
+      "stolen wages",
+      "workers shortchanged",
+      "Wage and Hour",
+      "back wages",
+      "civil money penalties",
+      "labor law violations",
+      "wage violations"
+    ],
+    "not_for": [
+      {
+        "what": "Workplace safety citations",
+        "instead": "osha-inspections"
+      },
+      {
+        "what": "Employment discrimination charges",
+        "instead": "eeoc-charges-eeo1"
+      },
+      {
+        "what": "Individual workers' paychecks",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "address",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "state-warn-notices": {
+    "answers": "Find employers announcing large layoffs or closures, affected US worksites, expected dates and job cuts as states publish notices.",
+    "say": [
+      "WARN",
+      "layoff notice",
+      "plant closing",
+      "mass layoffs",
+      "job cuts",
+      "company downsizing",
+      "workers affected",
+      "factory shutdown",
+      "pink slips",
+      "upcoming layoffs",
+      "layoff list",
+      "closure date",
+      "workforce reduction",
+      "advance notice",
+      "mini-WARN"
+    ],
+    "not_for": [
+      {
+        "what": "Every firing or small layoff",
+        "instead": null
+      },
+      {
+        "what": "Statewide layoffs and quits",
+        "instead": "bls-jolts"
+      },
+      {
+        "what": "Confirmed individual unemployment claims",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "facility",
+      "address"
+    ],
+    "country": "US"
+  },
+  "fred-economic-series": {
+    "answers": "Track economic trends worldwide, from daily US interest rates to annual county income, with locations and timing varying by measure.",
+    "say": [
+      "FRED",
+      "St Louis Fed",
+      "economic indicators",
+      "time series",
+      "macro data",
+      "recession",
+      "inflation history",
+      "unemployment trends",
+      "interest rate chart",
+      "GDP growth",
+      "money supply",
+      "mortgage rates",
+      "yield curve",
+      "consumer sentiment",
+      "Federal Reserve data",
+      "Federal Reserve Economic Data"
+    ],
+    "not_for": [
+      {
+        "what": "Individual home loan applications",
+        "instead": "hmda"
+      },
+      {
+        "what": "Bank financial statements",
+        "instead": "fdic-institution-call-reports"
+      },
+      {
+        "what": "Company financial filings",
+        "instead": "sec-edgar"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "metro",
+      "county"
+    ],
+    "country": "world"
+  },
+  "census-bfs": {
+    "answers": "Track monthly US business applications and likely new employers by state, with annual application counts by county.",
+    "say": [
+      "BFS",
+      "new business applications",
+      "EIN applications",
+      "startups",
+      "starting a business",
+      "new companies",
+      "entrepreneurship",
+      "high propensity applications",
+      "HBA",
+      "business formations",
+      "projected employers",
+      "business creation",
+      "employer identification number",
+      "startup surge"
+    ],
+    "not_for": [
+      {
+        "what": "List of newly registered companies",
+        "instead": null
+      },
+      {
+        "what": "Actual employer openings and closures",
+        "instead": "census-bds"
+      },
+      {
+        "what": "Employer counts by industry",
+        "instead": "census-cbp"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "county"
+    ],
+    "country": "US"
+  },
+  "census-nes": {
+    "answers": "Compare yearly sales or receipts for businesses without paid employees and count them by industry across US counties and states.",
+    "say": [
+      "NES",
+      "nonemployers",
+      "self employed",
+      "freelancers",
+      "solo businesses",
+      "one person shops",
+      "independent contractors",
+      "gig workers",
+      "sole proprietors",
+      "no payroll",
+      "gross receipts",
+      "business revenue",
+      "side businesses",
+      "NAICS"
+    ],
+    "not_for": [
+      {
+        "what": "Profits after expenses",
+        "instead": null
+      },
+      {
+        "what": "Businesses with employees",
+        "instead": "census-cbp"
+      },
+      {
+        "what": "New business applications",
+        "instead": "census-bfs"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "micro",
+      "county"
+    ],
+    "country": "US"
+  },
+  "usda-ers-rucc": {
+    "answers": "See how rural each US county is based on population and proximity to metro areas in classifications updated about every decade.",
+    "say": [
+      "RUCC",
+      "USDA rural codes",
+      "ERS",
+      "Beale codes",
+      "rural counties",
+      "urban rural classification",
+      "metro status",
+      "nonmetro",
+      "remote counties",
+      "urbanization",
+      "adjacent to metro",
+      "rurality",
+      "county type",
+      "rural urban scale"
+    ],
+    "not_for": [
+      {
+        "what": "Rural classification of a street address",
+        "instead": null
+      },
+      {
+        "what": "Annual population estimates",
+        "instead": "census-pep"
+      },
+      {
+        "what": "Travel between home and work",
+        "instead": "census-lodes"
+      }
+    ],
+    "places": [
+      "county"
+    ],
+    "country": "US"
+  },
+  "cdc-wonder-mortality": {
+    "answers": "Compare yearly US deaths and death rates by cause, age and other characteristics across states and counties, with earlier preliminary updates.",
+    "say": [
+      "CDC WONDER",
+      "mortality",
+      "death certificates",
+      "causes of death",
+      "death rate",
+      "overdose deaths",
+      "cancer deaths",
+      "heart disease deaths",
+      "suicide rate",
+      "age adjusted deaths",
+      "ICD-10",
+      "underlying cause",
+      "death counts",
+      "county deaths",
+      "CDC",
+      "death statistics"
+    ],
+    "not_for": [
+      {
+        "what": "Names on death certificates",
+        "instead": null
+      },
+      {
+        "what": "Estimates of adults living with chronic illness",
+        "instead": "cdc-places"
+      },
+      {
+        "what": "Locations of fatal road crashes",
+        "instead": "nhtsa-fars"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county"
+    ],
+    "country": "US"
+  },
+  "cdc-wonder-natality": {
+    "answers": "Compare yearly US births, birth weights, prenatal care and mothers' ages by state and for counties with at least 100,000 residents.",
+    "say": [
+      "CDC WONDER",
+      "natality",
+      "birth records",
+      "babies born",
+      "birth rate",
+      "fertility",
+      "teen births",
+      "low birth weight",
+      "premature births",
+      "preterm delivery",
+      "prenatal care",
+      "C-section",
+      "maternal age",
+      "live births",
+      "birth certificates"
+    ],
+    "not_for": [
+      {
+        "what": "Individual birth certificates",
+        "instead": null
+      },
+      {
+        "what": "Every small county separately",
+        "instead": null
+      },
+      {
+        "what": "Infant death counts",
+        "instead": "cdc-wonder-mortality"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county"
+    ],
+    "country": "US"
+  },
+  "cdc-brfss": {
+    "answers": "Compare what adults report about health, smoking, exercise and medical care each year across US states and selected metro areas.",
+    "say": [
+      "BRFSS",
+      "CDC survey",
+      "adult health",
+      "smoking rate",
+      "binge drinking",
+      "exercise habits",
+      "obesity",
+      "diabetes",
+      "health insurance",
+      "preventive screening",
+      "self reported health",
+      "telephone survey",
+      "SMART",
+      "risk factors",
+      "physical activity",
+      "BRFSS SMART"
+    ],
+    "not_for": [
+      {
+        "what": "Neighborhood estimates",
+        "instead": "cdc-places"
+      },
+      {
+        "what": "Measured blood pressure and lab tests",
+        "instead": "cdc-nhanes"
+      },
+      {
+        "what": "Children's health survey",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "territory",
+      "metro",
+      "micro"
+    ],
+    "country": "US"
+  },
+  "cdc-nhanes": {
+    "answers": "Explore measured health, diet and lab results for people across the US in survey cycles usually covering two years.",
+    "say": [
+      "NHANES",
+      "CDC health exams",
+      "nutrition survey",
+      "what Americans eat",
+      "diet recall",
+      "blood tests",
+      "cholesterol",
+      "blood pressure",
+      "measured weight",
+      "BMI",
+      "blood lead",
+      "biomarkers",
+      "dental exams",
+      "body measurements",
+      "lab results"
+    ],
+    "not_for": [
+      {
+        "what": "Public county or state breakdowns",
+        "instead": null
+      },
+      {
+        "what": "State health habits",
+        "instead": "cdc-brfss"
+      },
+      {
+        "what": "Hospital quality scores",
+        "instead": "cms-care-compare-hospitals"
+      }
+    ],
+    "places": [
+      "nation"
+    ],
+    "country": "US"
+  },
+  "cms-care-compare-hospitals": {
+    "answers": "Compare US hospitals' quality, readmissions, patient experiences and safety by location in quarterly updates, with star ratings updated annually.",
+    "say": [
+      "CMS",
+      "Care Compare",
+      "Hospital Compare",
+      "best hospitals",
+      "hospital ratings",
+      "star ratings",
+      "readmission rate",
+      "patient satisfaction",
+      "HCAHPS",
+      "hospital infections",
+      "death rates",
+      "quality of care",
+      "emergency wait times",
+      "CCN",
+      "patient safety"
+    ],
+    "not_for": [
+      {
+        "what": "Live emergency room queues",
+        "instead": null
+      },
+      {
+        "what": "Nursing home inspections",
+        "instead": "cms-nursing-home-compare"
+      },
+      {
+        "what": "Payments from drug companies",
+        "instead": "cms-open-payments"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "cms-nursing-home-compare": {
+    "answers": "Compare ratings, inspections, fines and staffing at US nursing homes by location, with monthly provider updates and quarterly staffing records.",
+    "say": [
+      "CMS",
+      "Nursing Home Compare",
+      "skilled nursing",
+      "SNF",
+      "nursing home ratings",
+      "care home violations",
+      "inspection deficiencies",
+      "staffing hours",
+      "nurse shortages",
+      "PBJ",
+      "penalties",
+      "health inspections",
+      "star ratings",
+      "care quality",
+      "Medicare facilities",
+      "Care Compare",
+      "nursing homes"
+    ],
+    "not_for": [
+      {
+        "what": "Assisted living facilities generally",
+        "instead": null
+      },
+      {
+        "what": "Individual resident files",
+        "instead": null
+      },
+      {
+        "what": "Hospital ratings",
+        "instead": "cms-care-compare-hospitals"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "cms-medicare-part-d-prescribers": {
+    "answers": "Compare yearly prescription counts and costs by medicine and clinician under Medicare Part D across US cities and states.",
+    "say": [
+      "Part D",
+      "Medicare prescriptions",
+      "CMS",
+      "NPI",
+      "doctor prescribing",
+      "drug costs",
+      "who prescribes",
+      "prescription volume",
+      "brand name drugs",
+      "generics",
+      "opioid prescribing",
+      "drug claims",
+      "prescriber lookup",
+      "refills",
+      "beneficiary counts",
+      "Medicare Part D"
+    ],
+    "not_for": [
+      {
+        "what": "Patient prescription histories",
+        "instead": null
+      },
+      {
+        "what": "Medicaid drug spending",
+        "instead": "cms-medicaid-drug-utilization"
+      },
+      {
+        "what": "Industry payments to prescribers",
+        "instead": "cms-open-payments"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "provider"
+    ],
+    "country": "US"
+  },
+  "cms-medicaid-drug-utilization": {
+    "answers": "Compare how many prescriptions Medicaid paid for and amounts reimbursed by drug across US states each quarter.",
+    "say": [
+      "SDUD",
+      "Medicaid prescriptions",
+      "drug utilization",
+      "pharmacy spending",
+      "drug reimbursement",
+      "NDC",
+      "national drug code",
+      "units reimbursed",
+      "prescription counts",
+      "managed care",
+      "fee for service",
+      "drug spending",
+      "Medicaid costs",
+      "quarterly drug use"
+    ],
+    "not_for": [
+      {
+        "what": "Drug costs after rebates",
+        "instead": null
+      },
+      {
+        "what": "Named prescribers under Medicare",
+        "instead": "cms-medicare-part-d-prescribers"
+      },
+      {
+        "what": "Reported drug side effects",
+        "instead": "fda-faers"
+      }
+    ],
+    "places": [
+      "nation",
+      "state"
+    ],
+    "country": "US"
+  },
+  "hrsa-hpsa": {
+    "answers": "Check which US communities, population groups and facilities lack primary, dental or mental health providers and see shortage scores updated daily.",
+    "say": [
+      "HRSA",
+      "HPSA",
+      "doctor shortage",
+      "dentist shortage",
+      "mental health shortage",
+      "underserved communities",
+      "primary care access",
+      "shortage score",
+      "too few doctors",
+      "health workforce",
+      "provider shortage",
+      "shortage designation",
+      "rural health",
+      "NHSC sites"
+    ],
+    "not_for": [
+      {
+        "what": "List of doctors accepting patients",
+        "instead": null
+      },
+      {
+        "what": "Hospital quality",
+        "instead": "cms-care-compare-hospitals"
+      },
+      {
+        "what": "Uninsured adult estimates",
+        "instead": "cdc-places"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "county_subdivision",
+      "tract",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "fda-openfda-recalls": {
+    "answers": "Find foods, medicines and devices recalled under US oversight, reasons for recalls and reported distribution areas in weekly updates.",
+    "say": [
+      "FDA recalls",
+      "openFDA",
+      "food recall",
+      "drug recall",
+      "medical device recall",
+      "unsafe products",
+      "contamination",
+      "undeclared allergens",
+      "lot number",
+      "recall reason",
+      "Class I recall",
+      "enforcement report",
+      "recalled brands",
+      "distribution area",
+      "product withdrawal",
+      "FDA"
+    ],
+    "not_for": [
+      {
+        "what": "Every store that sold a batch",
+        "instead": null
+      },
+      {
+        "what": "Reports of drug reactions",
+        "instead": "fda-faers"
+      },
+      {
+        "what": "Vehicle recalls",
+        "instead": "nhtsa-recalls-complaints"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city"
+    ],
+    "country": "US"
+  },
+  "fda-faers": {
+    "answers": "Explore suspected side effects reported to US regulators for medicines worldwide by country, drug and patient outcome in quarterly files.",
+    "say": [
+      "FAERS",
+      "AEMS",
+      "FDA",
+      "adverse events",
+      "drug reactions",
+      "side effects",
+      "safety signals",
+      "medicine complaints",
+      "serious reactions",
+      "reported deaths",
+      "drug safety",
+      "suspect drugs",
+      "medication errors",
+      "pharmacovigilance",
+      "patient outcomes"
+    ],
+    "not_for": [
+      {
+        "what": "Proof a drug caused symptoms",
+        "instead": null
+      },
+      {
+        "what": "How often reactions occur among all users",
+        "instead": null
+      },
+      {
+        "what": "Official recalls",
+        "instead": "fda-openfda-recalls"
+      }
+    ],
+    "places": [
+      "nation"
+    ],
+    "country": "world"
+  },
+  "samhsa-nsduh": {
+    "answers": "Compare yearly US estimates of substance use, mental illness and treatment, with several years combined for states and smaller regions.",
+    "say": [
+      "NSDUH",
+      "SAMHSA",
+      "drug use",
+      "alcohol use",
+      "marijuana use",
+      "opioid misuse",
+      "addiction",
+      "substance use disorder",
+      "SUD",
+      "binge drinking",
+      "depression",
+      "mental health treatment",
+      "unmet treatment need",
+      "teen drug use",
+      "illicit drugs"
+    ],
+    "not_for": [
+      {
+        "what": "Overdose deaths",
+        "instead": "cdc-wonder-mortality"
+      },
+      {
+        "what": "Insurance claims for treatment",
+        "instead": "state-apcd-claims"
+      },
+      {
+        "what": "Every town separately",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "substate_region"
+    ],
+    "country": "US"
+  },
+  "state-apcd-claims": {
+    "answers": "Compare medical costs and services across insurers in participating US states, with quarterly to yearly updates and local detail that varies by state.",
+    "say": [
+      "APCD",
+      "health insurance claims",
+      "medical bills",
+      "procedure costs",
+      "what insurers paid",
+      "hospital prices",
+      "allowed amounts",
+      "health spending",
+      "cost of care",
+      "claims database",
+      "provider costs",
+      "service utilization",
+      "out of pocket costs",
+      "claims by ZIP"
+    ],
+    "not_for": [
+      {
+        "what": "All uninsured care",
+        "instead": null
+      },
+      {
+        "what": "National hospital quality ratings",
+        "instead": "cms-care-compare-hospitals"
+      },
+      {
+        "what": "Publicly named patients",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "zip",
+      "provider"
+    ],
+    "country": "US"
+  },
+  "ed-crdc": {
+    "answers": "Compare discipline, harassment reports and access to classes by student group across US public schools and districts, usually every two years.",
+    "say": [
+      "CRDC",
+      "OCR",
+      "school civil rights",
+      "suspensions",
+      "expulsions",
+      "discipline gap",
+      "school arrests",
+      "bullying",
+      "restraint and seclusion",
+      "AP access",
+      "gifted programs",
+      "disabled students",
+      "racial disparities",
+      "school police",
+      "advanced courses",
+      "school discipline"
+    ],
+    "not_for": [
+      {
+        "what": "Individual discipline records",
+        "instead": null
+      },
+      {
+        "what": "Annual exam scores",
+        "instead": "ed-edfacts"
+      },
+      {
+        "what": "Full public school directory",
+        "instead": "nces-ccd"
+      }
+    ],
+    "places": [
+      "state",
+      "school_district",
+      "school"
+    ],
+    "country": "US"
+  },
+  "nces-naep": {
+    "answers": "Compare reading and math results for fourth and eighth graders nationwide, across US states and selected urban districts, usually every two years.",
+    "say": [
+      "NAEP",
+      "Nation's Report Card",
+      "TUDA",
+      "national test scores",
+      "reading proficiency",
+      "math scores",
+      "achievement gaps",
+      "fourth grade",
+      "eighth grade",
+      "student achievement",
+      "learning loss",
+      "state rankings",
+      "below basic",
+      "educational progress",
+      "urban districts"
+    ],
+    "not_for": [
+      {
+        "what": "Test results for individual schools",
+        "instead": "ed-edfacts"
+      },
+      {
+        "what": "Student report cards",
+        "instead": null
+      },
+      {
+        "what": "Attendance and state accountability ratings",
+        "instead": "state-school-performance-reports"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "school_district"
+    ],
+    "country": "US"
+  },
+  "ed-edfacts": {
+    "answers": "Compare annual public school graduation rates and shares passing state tests across US schools and districts, including results by student group.",
+    "say": [
+      "EDFacts",
+      "ACGR",
+      "graduation rate",
+      "four year graduation",
+      "high school completion",
+      "state tests",
+      "percent proficient",
+      "math proficiency",
+      "reading scores",
+      "ELA",
+      "achievement gaps",
+      "school results",
+      "assessment data",
+      "cohort graduation",
+      "student subgroups"
+    ],
+    "not_for": [
+      {
+        "what": "One common exam across states",
+        "instead": "nces-naep"
+      },
+      {
+        "what": "Individual student grades",
+        "instead": null
+      },
+      {
+        "what": "Suspensions or expulsions",
+        "instead": "ed-crdc"
+      }
+    ],
+    "places": [
+      "state",
+      "school_district",
+      "school"
+    ],
+    "country": "US"
+  },
+  "nsf-herd": {
+    "answers": "Compare yearly research spending at US colleges and universities by field, funding source and state.",
+    "say": [
+      "HERD",
+      "NSF",
+      "NCSES",
+      "university research",
+      "R&D",
+      "research funding",
+      "campus research budgets",
+      "federal research dollars",
+      "science spending",
+      "academic research",
+      "industry sponsored research",
+      "engineering research",
+      "research expenditures",
+      "university rankings",
+      "grant funding"
+    ],
+    "not_for": [
+      {
+        "what": "Individual grant awards",
+        "instead": null
+      },
+      {
+        "what": "College revenue and expenses",
+        "instead": "nces-ipeds"
+      },
+      {
+        "what": "Patents granted",
+        "instead": "uspto-patentsview"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "state-school-performance-reports": {
+    "answers": "Check annual school ratings, test results and other performance measures for US schools and districts using each state's own standards.",
+    "say": [
+      "state report card",
+      "school ratings",
+      "school grades",
+      "accountability scores",
+      "school rankings",
+      "student growth",
+      "school performance",
+      "school improvement",
+      "chronically absent",
+      "test results",
+      "proficiency levels",
+      "district report card",
+      "ESSA",
+      "school quality"
+    ],
+    "not_for": [
+      {
+        "what": "Comparable national tests",
+        "instead": "nces-naep"
+      },
+      {
+        "what": "Student transcripts",
+        "instead": null
+      },
+      {
+        "what": "District spending plans",
+        "instead": "local-school-district-budgets"
+      }
+    ],
+    "places": [
+      "state",
+      "school_district",
+      "school"
+    ],
+    "country": "US"
+  },
+  "local-school-district-budgets": {
+    "answers": "See how much US school districts plan to spend, where money comes from and actual spending in annual local financial reports.",
+    "say": [
+      "school budget",
+      "district finances",
+      "per pupil spending",
+      "education funding",
+      "school taxes",
+      "teacher payroll",
+      "classroom spending",
+      "school board budget",
+      "budget cuts",
+      "state aid",
+      "local school revenue",
+      "school expenditures",
+      "fiscal year",
+      "LEA finances"
+    ],
+    "not_for": [
+      {
+        "what": "Individual teacher paychecks",
+        "instead": null
+      },
+      {
+        "what": "Student outcomes",
+        "instead": "ed-edfacts"
+      },
+      {
+        "what": "Citywide spending across agencies",
+        "instead": "local-open-checkbooks-budgets"
+      }
+    ],
+    "places": [
+      "city",
+      "school_district"
+    ],
+    "country": "US"
+  },
+  "usda-snap-retailers": {
+    "answers": "Find US stores that accept food stamps by address in monthly listings and check past participation in historical files.",
+    "say": [
+      "SNAP stores",
+      "EBT",
+      "food stamps",
+      "where can I use my card",
+      "grocery stores near me",
+      "accepts EBT",
+      "farmers markets",
+      "authorized retailers",
+      "supermarkets",
+      "convenience stores",
+      "SNAP locator",
+      "USDA FNS",
+      "store address",
+      "retailer history",
+      "SNAP",
+      "EBT card"
+    ],
+    "not_for": [
+      {
+        "what": "How many households get benefits",
+        "instead": "usda-fns-snap-participation"
+      },
+      {
+        "what": "Stores' sales totals",
+        "instead": null
+      },
+      {
+        "what": "Neighborhood supermarket access",
+        "instead": "usda-food-access"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "usda-fns-snap-participation": {
+    "answers": "Track US food benefit recipients, households and amounts monthly by state and twice yearly for reporting counties and local program areas.",
+    "say": [
+      "SNAP participation",
+      "food stamps",
+      "EBT benefits",
+      "FNS",
+      "people on food stamps",
+      "caseload",
+      "benefit amounts",
+      "households served",
+      "food assistance",
+      "average monthly benefit",
+      "SNAP spending",
+      "benefits issued",
+      "recipients by county",
+      "nutrition assistance"
+    ],
+    "not_for": [
+      {
+        "what": "Names of recipients",
+        "instead": null
+      },
+      {
+        "what": "Stores accepting EBT",
+        "instead": "usda-snap-retailers"
+      },
+      {
+        "what": "Cash welfare assistance",
+        "instead": "acf-tanf-childcare"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "project_area"
+    ],
+    "country": "US"
+  },
+  "usda-food-access": {
+    "answers": "See how many people in US census tracts lived far from supermarkets in 2010, 2015 and 2019, including households without cars.",
+    "say": [
+      "food desert",
+      "food access",
+      "USDA atlas",
+      "grocery gap",
+      "nearest supermarket",
+      "low income low access",
+      "LILA",
+      "no car",
+      "fresh food access",
+      "walk to groceries",
+      "supermarket distance",
+      "food insecurity risk",
+      "underserved neighborhoods",
+      "ERS",
+      "low vehicle access",
+      "Food Access Research Atlas",
+      "FARA",
+      "LRAM"
+    ],
+    "not_for": [
+      {
+        "what": "Current store locations accepting food stamps",
+        "instead": "usda-snap-retailers"
+      },
+      {
+        "what": "Measured household hunger",
+        "instead": null
+      },
+      {
+        "what": "Food benefit enrollment",
+        "instead": "usda-fns-snap-participation"
+      }
+    ],
+    "places": [
+      "tract"
+    ],
+    "country": "US"
+  },
+  "ssa-oasdi-ssi-county-zip": {
+    "answers": "Compare December counts and payments for Social Security and Supplemental Security Income by US county each year, with Social Security figures by ZIP code.",
+    "say": [
+      "SSA",
+      "Social Security",
+      "OASDI",
+      "SSI",
+      "SSDI",
+      "retirement checks",
+      "disability benefits",
+      "survivor benefits",
+      "retired workers",
+      "beneficiaries",
+      "monthly payments",
+      "supplemental security income",
+      "disability rolls",
+      "seniors receiving benefits",
+      "benefits by ZIP",
+      "old age benefits"
+    ],
+    "not_for": [
+      {
+        "what": "Named beneficiaries",
+        "instead": null
+      },
+      {
+        "what": "Food assistance",
+        "instead": "usda-fns-snap-participation"
+      },
+      {
+        "what": "Individual retirement benefit projections",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "zip",
+      "congressional_district"
+    ],
+    "country": "US"
+  },
+  "acf-tanf-childcare": {
+    "answers": "Compare families receiving cash assistance and children receiving child care subsidies across US states and territories in quarterly or annual reports.",
+    "say": [
+      "TANF",
+      "CCDF",
+      "ACF",
+      "cash welfare",
+      "temporary assistance",
+      "child care vouchers",
+      "daycare subsidies",
+      "welfare rolls",
+      "needy families",
+      "children served",
+      "cash aid",
+      "childcare assistance",
+      "caseload",
+      "subsidized daycare",
+      "family assistance"
+    ],
+    "not_for": [
+      {
+        "what": "Food stamp participation",
+        "instead": "usda-fns-snap-participation"
+      },
+      {
+        "what": "Social Security disability counts",
+        "instead": "ssa-oasdi-ssi-county-zip"
+      },
+      {
+        "what": "Child care center vacancies",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "territory"
+    ],
+    "country": "US"
+  },
+  "fdic-summary-of-deposits": {
+    "answers": "See where US bank branches are and how much they hold in deposits each June, with local market shares.",
+    "say": [
+      "FDIC",
+      "SOD",
+      "branch deposits",
+      "bank branches",
+      "local banks",
+      "deposit market share",
+      "banking deserts",
+      "branch locations",
+      "bank concentration",
+      "largest bank in town",
+      "deposits by county",
+      "branch network",
+      "June 30",
+      "bank offices"
+    ],
+    "not_for": [
+      {
+        "what": "Individual account balances",
+        "instead": null
+      },
+      {
+        "what": "Bankwide profits and loans",
+        "instead": "fdic-institution-call-reports"
+      },
+      {
+        "what": "Credit union finances",
+        "instead": "ncua-call-reports"
+      }
+    ],
+    "places": [
+      "state",
+      "metro",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "fdic-institution-call-reports": {
+    "answers": "Find US banks by headquarters and compare their assets, loans, deposits and profits in quarterly financial reports.",
+    "say": [
+      "FDIC",
+      "BankFind",
+      "call reports",
+      "FFIEC",
+      "bank directory",
+      "bank assets",
+      "bank earnings",
+      "loan portfolio",
+      "bad loans",
+      "capital ratios",
+      "return on assets",
+      "ROA",
+      "bank health",
+      "bank mergers",
+      "CERT",
+      "RSSD",
+      "031",
+      "041",
+      "051"
+    ],
+    "not_for": [
+      {
+        "what": "Deposits by individual branch",
+        "instead": "fdic-summary-of-deposits"
+      },
+      {
+        "what": "Credit union reports",
+        "instead": "ncua-call-reports"
+      },
+      {
+        "what": "Consumer complaints",
+        "instead": "cfpb-consumer-complaints"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "ncua-call-reports": {
+    "answers": "Compare membership, deposits, loans, assets and earnings at US credit unions by headquarters location each quarter.",
+    "say": [
+      "NCUA",
+      "5300",
+      "credit union call report",
+      "member count",
+      "member shares",
+      "credit union assets",
+      "loan delinquency",
+      "net worth ratio",
+      "credit union earnings",
+      "charter number",
+      "credit union deposits",
+      "financial health",
+      "loan balances",
+      "federal credit union"
+    ],
+    "not_for": [
+      {
+        "what": "Commercial bank finances",
+        "instead": "fdic-institution-call-reports"
+      },
+      {
+        "what": "Deposits by credit union branch",
+        "instead": null
+      },
+      {
+        "what": "Member account details",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "institution"
+    ],
+    "country": "US"
+  },
+  "sec-edgar": {
+    "answers": "Find annual reports, quarterly results and major announcements as companies file with US regulators, searchable by company location and state of incorporation.",
+    "say": [
+      "SEC",
+      "EDGAR",
+      "10-K",
+      "10-Q",
+      "8-K",
+      "XBRL",
+      "CIK",
+      "company filings",
+      "annual report",
+      "quarterly earnings",
+      "balance sheet",
+      "corporate disclosures",
+      "company revenue",
+      "financial statements",
+      "material events",
+      "public companies"
+    ],
+    "not_for": [
+      {
+        "what": "Live stock prices",
+        "instead": null
+      },
+      {
+        "what": "All private company accounts",
+        "instead": null
+      },
+      {
+        "what": "Nonprofit tax status",
+        "instead": "irs-form-990-eo-bmf"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "address"
+    ],
+    "country": "US"
+  },
+  "ftc-consumer-sentinel": {
+    "answers": "Compare reports of scams, identity theft and money lost across US states and metro areas in quarterly summaries and annual reports.",
+    "say": [
+      "FTC",
+      "Consumer Sentinel",
+      "scam reports",
+      "fraud losses",
+      "identity theft",
+      "imposter scams",
+      "online shopping scams",
+      "phone scams",
+      "stolen identity",
+      "credit card fraud",
+      "median loss",
+      "people scammed",
+      "fraud hotspots",
+      "consumer fraud",
+      "Data Book",
+      "fraud reports"
+    ],
+    "not_for": [
+      {
+        "what": "Individual complaint narratives about banks",
+        "instead": "cfpb-consumer-complaints"
+      },
+      {
+        "what": "Confirmed criminal convictions",
+        "instead": null
+      },
+      {
+        "what": "All fraud including unreported cases",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "fcc-broadband-map": {
+    "answers": "Check which providers say they offer internet at a US location and compare advertised speeds and technologies twice a year.",
+    "say": [
+      "FCC broadband map",
+      "BDC",
+      "internet providers",
+      "ISP",
+      "who serves my address",
+      "fiber availability",
+      "cable internet",
+      "DSL",
+      "fixed wireless",
+      "unserved homes",
+      "broadband coverage",
+      "upload speed",
+      "download speed",
+      "BSL",
+      "digital divide",
+      "mobile coverage",
+      "National Broadband Map",
+      "FCC"
+    ],
+    "not_for": [
+      {
+        "what": "Actual speed inside a home",
+        "instead": null
+      },
+      {
+        "what": "Monthly internet bills",
+        "instead": null
+      },
+      {
+        "what": "Household internet subscriptions",
+        "instead": "acs-5year"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "block",
+      "address",
+      "point"
+    ],
+    "country": "US"
+  },
+  "uspto-patentsview": {
+    "answers": "Find US patents by inventor, owner and technology, with locations worldwide and new grants added quarterly.",
+    "say": [
+      "USPTO",
+      "PatentsView",
+      "inventions",
+      "patent grants",
+      "inventor lookup",
+      "patent holders",
+      "assignee",
+      "innovation clusters",
+      "patents by city",
+      "who invented",
+      "technology classes",
+      "CPC",
+      "patent citations",
+      "patent number",
+      "company patents",
+      "patents"
+    ],
+    "not_for": [
+      {
+        "what": "All pending applications in the grants file",
+        "instead": null
+      },
+      {
+        "what": "Current legal ownership after transfers",
+        "instead": null
+      },
+      {
+        "what": "University research spending",
+        "instead": "nsf-herd"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "city",
+      "point"
+    ],
+    "country": "US"
+  },
+  "fbi-hate-crime": {
+    "answers": "Compare reported US hate crimes by bias, offense and victim type each year across states and participating police agencies.",
+    "say": [
+      "FBI hate crimes",
+      "UCR",
+      "bias incidents",
+      "hate motivated attacks",
+      "racial bias",
+      "antisemitism",
+      "anti Muslim hate",
+      "anti Asian violence",
+      "anti Black hate",
+      "anti LGBTQ crimes",
+      "religious bias",
+      "disability bias",
+      "bias motivation",
+      "hate crime victims",
+      "reported hate"
+    ],
+    "not_for": [
+      {
+        "what": "Unreported incidents",
+        "instead": null
+      },
+      {
+        "what": "Broader police crime totals",
+        "instead": "fbi-ucr-nibrs"
+      },
+      {
+        "what": "Workplace discrimination charges",
+        "instead": "eeoc-charges-eeo1"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "fbi-leoka": {
+    "answers": "See how many US law enforcement officers were killed or assaulted and under what circumstances in annual agency and state reports.",
+    "say": [
+      "LEOKA",
+      "FBI",
+      "officers killed",
+      "police deaths",
+      "line of duty deaths",
+      "officers assaulted",
+      "attacks on police",
+      "officers injured",
+      "felonious deaths",
+      "accidental deaths",
+      "police ambushes",
+      "officer safety",
+      "weapons used",
+      "fallen officers"
+    ],
+    "not_for": [
+      {
+        "what": "Civilians hurt by police",
+        "instead": "local-police-use-of-force-stops"
+      },
+      {
+        "what": "Reported homicides generally",
+        "instead": "fbi-ucr-nibrs"
+      },
+      {
+        "what": "Police misconduct findings",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "bjs-ncvs": {
+    "answers": "See how often US residents experience crime, including incidents they never report to police, in annual national survey results.",
+    "say": [
+      "NCVS",
+      "BJS",
+      "crime victims",
+      "unreported crime",
+      "victimization rate",
+      "reported to police",
+      "violent victimization",
+      "property theft",
+      "household burglary",
+      "sexual assault",
+      "robbery victims",
+      "crime survey",
+      "dark figure of crime",
+      "why victims don't report",
+      "victim survey"
+    ],
+    "not_for": [
+      {
+        "what": "Neighborhood crime maps",
+        "instead": null
+      },
+      {
+        "what": "Police agency crime reports",
+        "instead": "fbi-ucr-nibrs"
+      },
+      {
+        "what": "Homicide death rates",
+        "instead": "cdc-wonder-mortality"
+      }
+    ],
+    "places": [
+      "nation"
+    ],
+    "country": "US"
+  },
+  "bjs-nps": {
+    "answers": "Compare yearly counts of people in US state and federal prison systems, including how many entered or left prison.",
+    "say": [
+      "BJS",
+      "NPS",
+      "prison population",
+      "incarceration rate",
+      "people in prison",
+      "prisoners",
+      "corrections statistics",
+      "prison admissions",
+      "prison releases",
+      "state prisons",
+      "federal prisoners",
+      "sentenced inmates",
+      "year end count",
+      "imprisonment trends"
+    ],
+    "not_for": [
+      {
+        "what": "Who's in the county jail today",
+        "instead": "local-jail-rosters"
+      },
+      {
+        "what": "Deaths behind bars",
+        "instead": "bjs-mci"
+      },
+      {
+        "what": "Federal sentence details",
+        "instead": "ussc-individual-offenders"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "federal_jurisdiction"
+    ],
+    "country": "US"
+  },
+  "bjs-mci": {
+    "answers": "Compare annual deaths and causes in US jails and prisons by state and prison system in historical records through 2019.",
+    "say": [
+      "MCI",
+      "DCRP",
+      "BJS",
+      "deaths in custody",
+      "jail deaths",
+      "prison deaths",
+      "inmate mortality",
+      "suicides in jail",
+      "overdoses in custody",
+      "deaths behind bars",
+      "correctional mortality",
+      "prison homicide",
+      "cause of death",
+      "incarcerated people dying"
+    ],
+    "not_for": [
+      {
+        "what": "Current jail rosters",
+        "instead": "local-jail-rosters"
+      },
+      {
+        "what": "Deaths during police encounters outside custody",
+        "instead": null
+      },
+      {
+        "what": "Current prison population statistics",
+        "instead": "bjs-nps"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "prison_system",
+      "jail_jurisdiction"
+    ],
+    "country": "US"
+  },
+  "stanford-open-policing": {
+    "answers": "Compare traffic stops, searches and outcomes by driver race across selected US cities and state patrols for varying years between 2000 and 2020.",
+    "say": [
+      "Stanford Open Policing",
+      "traffic stops",
+      "pulled over",
+      "racial profiling",
+      "driving while Black",
+      "police searches",
+      "search rates",
+      "contraband found",
+      "hit rate",
+      "tickets",
+      "warnings",
+      "stop outcomes",
+      "traffic enforcement",
+      "state troopers",
+      "driver race"
+    ],
+    "not_for": [
+      {
+        "what": "Current nationwide stop totals",
+        "instead": null
+      },
+      {
+        "what": "Local police uses of force",
+        "instead": "local-police-use-of-force-stops"
+      },
+      {
+        "what": "Crash fatalities",
+        "instead": "nhtsa-fars"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "police_district",
+      "agency",
+      "point"
+    ],
+    "country": "US"
+  },
+  "pacer-recap": {
+    "answers": "Find cases, filings and available documents from US federal courts as contributors add copies from the official court system.",
+    "say": [
+      "PACER",
+      "RECAP",
+      "CourtListener",
+      "federal lawsuit",
+      "court records",
+      "docket search",
+      "case number",
+      "court filings",
+      "complaint PDF",
+      "legal motions",
+      "judicial opinions",
+      "bankruptcy cases",
+      "appeals",
+      "district court",
+      "free court documents",
+      "court docket"
+    ],
+    "not_for": [
+      {
+        "what": "Complete or sealed case files",
+        "instead": null
+      },
+      {
+        "what": "Local housing court cases",
+        "instead": "local-eviction-court-dockets"
+      },
+      {
+        "what": "Federal sentencing statistics",
+        "instead": "ussc-individual-offenders"
+      }
+    ],
+    "places": [
+      "court",
+      "judicial_district",
+      "circuit"
+    ],
+    "country": "US"
+  },
+  "ussc-individual-offenders": {
+    "answers": "Compare offenses, sentencing guidelines and penalties for people sentenced in US federal courts by district and circuit each fiscal year.",
+    "say": [
+      "USSC",
+      "federal sentencing",
+      "sentence length",
+      "prison terms",
+      "mandatory minimums",
+      "guideline range",
+      "offense level",
+      "criminal history",
+      "downward departures",
+      "variances",
+      "plea agreements",
+      "drug trafficking sentences",
+      "sentencing disparities",
+      "individual offender files"
+    ],
+    "not_for": [
+      {
+        "what": "Named case documents",
+        "instead": "pacer-recap"
+      },
+      {
+        "what": "State court sentences",
+        "instead": null
+      },
+      {
+        "what": "Yearly prison population counts",
+        "instead": "bjs-nps"
+      }
+    ],
+    "places": [
+      "judicial_district",
+      "circuit"
+    ],
+    "country": "US"
+  },
+  "local-police-use-of-force-stops": {
+    "answers": "Explore police stops and force incidents by location and outcome in participating US cities, with updates ranging from monthly to yearly.",
+    "say": [
+      "police use of force",
+      "UOF",
+      "stop and frisk",
+      "pedestrian stops",
+      "police shootings",
+      "Taser",
+      "force reports",
+      "officer involved incidents",
+      "street stops",
+      "police encounters",
+      "subject injuries",
+      "precinct stops",
+      "police searches",
+      "force by race"
+    ],
+    "not_for": [
+      {
+        "what": "Officers killed or assaulted nationwide",
+        "instead": "fbi-leoka"
+      },
+      {
+        "what": "Every complaint against police",
+        "instead": null
+      },
+      {
+        "what": "Historical traffic stop comparisons",
+        "instead": "stanford-open-policing"
+      }
+    ],
+    "places": [
+      "city",
+      "agency",
+      "precinct",
+      "beat",
+      "point"
+    ],
+    "country": "US"
+  },
+  "local-jail-rosters": {
+    "answers": "See who appeared on participating US jail rosters on a given day and follow bookings and releases through daily snapshots.",
+    "say": [
+      "jail roster",
+      "inmate lookup",
+      "who's in jail",
+      "booking log",
+      "jail census",
+      "county lockup",
+      "people detained",
+      "daily jail population",
+      "arrest bookings",
+      "release date",
+      "time in jail",
+      "JDI",
+      "Jail Data Initiative",
+      "pretrial detention"
+    ],
+    "not_for": [
+      {
+        "what": "Proof of conviction",
+        "instead": null
+      },
+      {
+        "what": "National prison totals",
+        "instead": "bjs-nps"
+      },
+      {
+        "what": "Immigration detention statistics",
+        "instead": "ice-detention-removal-stats"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "opensecrets-state-campaign-finance": {
+    "answers": "Trace who funded US governor and state legislative campaigns by state, district and election cycle through 2024.",
+    "say": [
+      "OpenSecrets",
+      "FollowTheMoney",
+      "state campaign finance",
+      "state political donors",
+      "governor fundraising",
+      "state senate contributions",
+      "money in state politics",
+      "campaign donations",
+      "state PACs",
+      "legislative races",
+      "donor industries",
+      "who backed this candidate",
+      "statehouse money",
+      "ballot measure funding",
+      "Follow the Money"
+    ],
+    "not_for": [
+      {
+        "what": "Federal candidate contributions",
+        "instead": "fec-bulk"
+      },
+      {
+        "what": "Federal lobbying reports",
+        "instead": "senate-lda-lobbying"
+      },
+      {
+        "what": "Votes won by precinct",
+        "instead": "mit-precinct-elections"
+      }
+    ],
+    "places": [
+      "state",
+      "legislative_district"
+    ],
+    "country": "US"
+  },
+  "senate-lda-lobbying": {
+    "answers": "See which clients hire US federal lobbyists, where they're based, what issues they raise and how much they spend each quarter.",
+    "say": [
+      "LDA",
+      "LD-1",
+      "LD-2",
+      "LD-203",
+      "Senate lobbying",
+      "registered lobbyists",
+      "K Street",
+      "lobbying firms",
+      "clients",
+      "lobbying expenses",
+      "lobbying income",
+      "issues lobbied",
+      "who hired lobbyists",
+      "federal lobbying",
+      "agencies contacted",
+      "lobbying disclosure",
+      "lobbying spending"
+    ],
+    "not_for": [
+      {
+        "what": "Statehouse lobbying records",
+        "instead": null
+      },
+      {
+        "what": "Foreign agent filings",
+        "instead": "doj-fara"
+      },
+      {
+        "what": "Federal campaign donations generally",
+        "instead": "fec-bulk"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "zip",
+      "address"
+    ],
+    "country": "US"
+  },
+  "doj-fara": {
+    "answers": "See who represents foreign interests in the US, which countries clients come from and what agents disclose at registration and every six months.",
+    "say": [
+      "FARA",
+      "DOJ",
+      "foreign agents",
+      "foreign influence",
+      "foreign lobbying",
+      "foreign principals",
+      "foreign governments",
+      "overseas clients",
+      "political consulting",
+      "public relations",
+      "informational materials",
+      "registration statements",
+      "supplemental filings",
+      "foreign payments"
+    ],
+    "not_for": [
+      {
+        "what": "Federal lobbying for domestic clients",
+        "instead": "senate-lda-lobbying"
+      },
+      {
+        "what": "Proof someone committed espionage",
+        "instead": null
+      },
+      {
+        "what": "All foreign political spending",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "address"
+    ],
+    "country": "US"
+  },
+  "mit-precinct-elections": {
+    "answers": "Compare votes for candidates and parties by US precinct, county and district in available election returns released after election cycles.",
+    "say": [
+      "MIT election lab",
+      "MEDSL",
+      "precinct results",
+      "vote totals",
+      "election returns",
+      "who won my neighborhood",
+      "vote share",
+      "party margins",
+      "presidential results",
+      "House races",
+      "down ballot",
+      "precinct swings",
+      "ballots by candidate",
+      "two party vote"
+    ],
+    "not_for": [
+      {
+        "what": "Who an individual voted for",
+        "instead": null
+      },
+      {
+        "what": "Mail ballot rejection rates",
+        "instead": "eac-eavs"
+      },
+      {
+        "what": "Population for redistricting",
+        "instead": "census-dec-pl"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "congressional_district",
+      "legislative_district",
+      "precinct"
+    ],
+    "country": "US"
+  },
+  "census-dec-pl": {
+    "answers": "Count US residents and voting-age people by race and ethnicity down to blocks and voting districts every ten years for redrawing districts.",
+    "say": [
+      "PL 94-171",
+      "P.L. 94-171",
+      "redistricting",
+      "2020 blocks",
+      "VTD",
+      "voting age population",
+      "VAP",
+      "district maps",
+      "reapportionment",
+      "racial composition",
+      "Hispanic population",
+      "block counts",
+      "majority minority districts",
+      "Redistricting Data Hub",
+      "equal population"
+    ],
+    "not_for": [
+      {
+        "what": "Registered voters",
+        "instead": "state-voter-registration-files"
+      },
+      {
+        "what": "Election results",
+        "instead": "mit-precinct-elections"
+      },
+      {
+        "what": "Citizenship estimates",
+        "instead": "acs-5year"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "county_subdivision",
+      "city",
+      "place",
+      "tract",
+      "block_group",
+      "block",
+      "voting_district",
+      "congressional_district",
+      "legislative_district",
+      "tribal_area"
+    ],
+    "country": "US"
+  },
+  "state-voter-registration-files": {
+    "answers": "Look up registration status, precinct and sometimes party or voting history in US state voter files typically refreshed monthly to quarterly.",
+    "say": [
+      "voter rolls",
+      "voter file",
+      "registered voters",
+      "voter list",
+      "party affiliation",
+      "active voters",
+      "inactive voters",
+      "voter registration date",
+      "turnout history",
+      "voter address",
+      "precinct lookup",
+      "party registration",
+      "electoral roll",
+      "registration records",
+      "voter history",
+      "voting history"
+    ],
+    "not_for": [
+      {
+        "what": "How a person voted",
+        "instead": null
+      },
+      {
+        "what": "Candidate vote totals",
+        "instead": "mit-precinct-elections"
+      },
+      {
+        "what": "How election offices manage voter rolls",
+        "instead": "eac-eavs"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "precinct",
+      "congressional_district",
+      "legislative_district",
+      "address"
+    ],
+    "country": "US"
+  },
+  "congress-gov-legislation-votes": {
+    "answers": "Follow US bills, sponsors and recorded votes by legislator, state and House district, updated throughout congressional sessions.",
+    "say": [
+      "Congress.gov",
+      "roll call",
+      "how my representative voted",
+      "House votes",
+      "Senate votes",
+      "bill status",
+      "legislation",
+      "cosponsors",
+      "amendments",
+      "yeas and nays",
+      "congressional record",
+      "bill text",
+      "lawmakers",
+      "voting record",
+      "committee actions"
+    ],
+    "not_for": [
+      {
+        "what": "State legislature votes",
+        "instead": null
+      },
+      {
+        "what": "Campaign donors",
+        "instead": "fec-bulk"
+      },
+      {
+        "what": "Lobbyists working on issues",
+        "instead": "senate-lda-lobbying"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "congressional_district"
+    ],
+    "country": "US"
+  },
+  "irs-form-8872-527": {
+    "answers": "Track donations and spending reported by US political groups on IRS Form 8872, with contributor locations and weekly updates.",
+    "say": [
+      "IRS 527",
+      "Form 8872",
+      "political organizations",
+      "527 groups",
+      "political donations",
+      "political committees",
+      "contributors",
+      "itemized spending",
+      "political expenditures",
+      "independent political groups",
+      "advocacy group money",
+      "donor addresses",
+      "EIN",
+      "political fundraising"
+    ],
+    "not_for": [
+      {
+        "what": "Federal candidate campaign reports",
+        "instead": "fec-bulk"
+      },
+      {
+        "what": "General charity directory",
+        "instead": "irs-form-990-eo-bmf"
+      },
+      {
+        "what": "Lobbying fees",
+        "instead": "senate-lda-lobbying"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "zip",
+      "address",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "sam-gov-entities-exclusions": {
+    "answers": "Check which organizations are registered or barred from doing business with the US government, including overseas locations, in daily or monthly updates.",
+    "say": [
+      "SAM.gov",
+      "SAM",
+      "UEI",
+      "CAGE code",
+      "federal vendors",
+      "contractor lookup",
+      "registered suppliers",
+      "debarred companies",
+      "suspended contractors",
+      "exclusions",
+      "blocked vendors",
+      "federal procurement",
+      "entity registration",
+      "eligible bidders",
+      "unique entity ID"
+    ],
+    "not_for": [
+      {
+        "what": "Proof a vendor won a contract",
+        "instead": null
+      },
+      {
+        "what": "Federal award audit findings",
+        "instead": "fac-single-audits"
+      },
+      {
+        "what": "City vendor payments",
+        "instead": "local-open-checkbooks-budgets"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "zip",
+      "address",
+      "congressional_district",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "fac-single-audits": {
+    "answers": "Find annual audits of US organizations spending federal funds, including award amounts and reported problems, by location as audits arrive.",
+    "say": [
+      "FAC",
+      "single audit",
+      "federal grants",
+      "audit findings",
+      "questioned costs",
+      "material weakness",
+      "grant compliance",
+      "Uniform Guidance",
+      "SEFA",
+      "auditee",
+      "corrective action",
+      "nonprofit audits",
+      "federal funds spent",
+      "school district audit",
+      "ALN",
+      "Federal Audit Clearinghouse"
+    ],
+    "not_for": [
+      {
+        "what": "Every federal award regardless of audit",
+        "instead": null
+      },
+      {
+        "what": "Tax-exempt organization directory",
+        "instead": "irs-form-990-eo-bmf"
+      },
+      {
+        "what": "Federal contractor exclusions",
+        "instead": "sam-gov-entities-exclusions"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "zip",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "census-asslgf": {
+    "answers": "Compare US state and local taxes, revenue, spending and debt annually, with a full count of governments every five years.",
+    "say": [
+      "Census of Governments",
+      "government finances",
+      "local taxes",
+      "public spending",
+      "municipal debt",
+      "city revenue",
+      "county expenditures",
+      "state budgets",
+      "property tax collections",
+      "sales tax receipts",
+      "government borrowing",
+      "public finance",
+      "ASSLGF",
+      "individual government finances"
+    ],
+    "not_for": [
+      {
+        "what": "Named vendor payments",
+        "instead": "local-open-checkbooks-budgets"
+      },
+      {
+        "what": "Individual property valuations",
+        "instead": "local-property-tax-assessments"
+      },
+      {
+        "what": "Local economic output",
+        "instead": "bea-regional-accounts"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "city",
+      "school_district",
+      "government_unit"
+    ],
+    "country": "US"
+  },
+  "opm-fedscope": {
+    "answers": "Track civilian US federal employment, hiring, departures and pay by agency and work location in monthly or quarterly snapshots.",
+    "say": [
+      "OPM",
+      "FedScope",
+      "federal workforce",
+      "civil servants",
+      "government jobs",
+      "agency headcount",
+      "federal employees",
+      "federal hiring",
+      "separations",
+      "retirements",
+      "duty station",
+      "pay grade",
+      "GS level",
+      "federal salaries",
+      "workforce cuts",
+      "federal payroll"
+    ],
+    "not_for": [
+      {
+        "what": "Complete named employee directory",
+        "instead": null
+      },
+      {
+        "what": "Federal contractor registrations",
+        "instead": "sam-gov-entities-exclusions"
+      },
+      {
+        "what": "Private sector job growth",
+        "instead": "bls-ces"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "local-open-checkbooks-budgets": {
+    "answers": "See what participating US cities and counties budget and pay vendors by department, with updates ranging from daily to quarterly.",
+    "say": [
+      "open checkbook",
+      "city budget",
+      "where taxes go",
+      "vendor payments",
+      "municipal spending",
+      "county contracts",
+      "checks issued",
+      "department expenses",
+      "public money",
+      "budget versus actual",
+      "purchase orders",
+      "city hall spending",
+      "accounts payable",
+      "local government purchases"
+    ],
+    "not_for": [
+      {
+        "what": "Comparable nationwide local finances",
+        "instead": "census-asslgf"
+      },
+      {
+        "what": "Federal small business awards for fiscal 2025",
+        "instead": "usaspending-awards"
+      },
+      {
+        "what": "Assessed property values",
+        "instead": "local-property-tax-assessments"
+      }
+    ],
+    "places": [
+      "city",
+      "county",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "local-building-permits-code-enforcement": {
+    "answers": "Find permits, construction work and code violations by property in participating US communities, often updated daily or weekly.",
+    "say": [
+      "building permit",
+      "code enforcement",
+      "construction next door",
+      "renovation permits",
+      "demolition permits",
+      "illegal construction",
+      "building violations",
+      "unsafe buildings",
+      "stop work order",
+      "housing code",
+      "inspections",
+      "parcel lookup",
+      "permit status",
+      "zoning violations",
+      "contractor name",
+      "building code violations"
+    ],
+    "not_for": [
+      {
+        "what": "National totals for new housing approvals",
+        "instead": "census-bps"
+      },
+      {
+        "what": "Property tax assessments",
+        "instead": "local-property-tax-assessments"
+      },
+      {
+        "what": "New York City service complaints",
+        "instead": "nyc-311"
+      }
+    ],
+    "places": [
+      "city",
+      "county",
+      "neighborhood",
+      "tract",
+      "parcel",
+      "address"
+    ],
+    "country": "US"
+  },
+  "muckrock-public-records-logs": {
+    "answers": "Follow public records requests, agency responses and released documents across participating US agencies as logs change.",
+    "say": [
+      "MuckRock",
+      "FOIA",
+      "FOIL",
+      "open records",
+      "public records request",
+      "sunshine law",
+      "freedom of information",
+      "request log",
+      "agency response",
+      "records denial",
+      "response delay",
+      "documents released",
+      "government transparency",
+      "records backlog"
+    ],
+    "not_for": [
+      {
+        "what": "Every request to every agency",
+        "instead": null
+      },
+      {
+        "what": "Federal court filings",
+        "instead": "pacer-recap"
+      },
+      {
+        "what": "Federal legislation",
+        "instead": "congress-gov-legislation-votes"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "city",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "eoir-trac-immigration-court": {
+    "answers": "Follow US immigration court cases, decisions and backlogs by court, hearing location or judge in monthly releases.",
+    "say": [
+      "EOIR",
+      "TRAC",
+      "immigration judges",
+      "immigration court backlog",
+      "asylum decisions",
+      "removal orders",
+      "deportation proceedings",
+      "pending cases",
+      "case outcomes",
+      "asylum denial rate",
+      "hearing delays",
+      "notice to appear",
+      "NTA",
+      "immigration hearings",
+      "immigration proceedings"
+    ],
+    "not_for": [
+      {
+        "what": "Actual deportations and detention",
+        "instead": "ice-detention-removal-stats"
+      },
+      {
+        "what": "Border encounters",
+        "instead": "cbp-southwest-land-border-encounters"
+      },
+      {
+        "what": "An individual's live case status",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "court",
+      "hearing_location"
+    ],
+    "country": "US"
+  },
+  "dhs-ohss-immigration-yearbook": {
+    "answers": "Compare US green cards, citizenship, refugee arrivals and other immigration totals by year, origin country and available destination states or metro areas.",
+    "say": [
+      "DHS",
+      "OHSS",
+      "immigration yearbook",
+      "green cards",
+      "permanent residents",
+      "LPR",
+      "naturalizations",
+      "new citizens",
+      "refugees admitted",
+      "asylees",
+      "immigrant origins",
+      "legal immigration",
+      "nonimmigrant admissions",
+      "country of birth",
+      "immigration trends"
+    ],
+    "not_for": [
+      {
+        "what": "Current court backlogs",
+        "instead": "eoir-trac-immigration-court"
+      },
+      {
+        "what": "Monthly southwest border encounters",
+        "instead": "cbp-southwest-land-border-encounters"
+      },
+      {
+        "what": "Estimates of foreign-born residents",
+        "instead": "acs-5year"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "territory",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "cbp-southwest-land-border-encounters": {
+    "answers": "Compare monthly encounters along the US southwest border by patrol sector, field office, citizenship and demographic group.",
+    "say": [
+      "CBP",
+      "Border Patrol",
+      "southern border",
+      "migrant encounters",
+      "border crossings",
+      "apprehensions",
+      "inadmissibles",
+      "ports of entry",
+      "unaccompanied children",
+      "family units",
+      "Title 42",
+      "Title 8",
+      "OFO",
+      "border sectors",
+      "Mexico border",
+      "border arrests"
+    ],
+    "not_for": [
+      {
+        "what": "Unique people crossing",
+        "instead": null
+      },
+      {
+        "what": "Undetected crossings",
+        "instead": null
+      },
+      {
+        "what": "Court decisions on asylum",
+        "instead": "eoir-trac-immigration-court"
+      }
+    ],
+    "places": [
+      "border_sector",
+      "field_office",
+      "nation"
+    ],
+    "country": "US"
+  },
+  "ice-detention-removal-stats": {
+    "answers": "Track US immigration detention by facility and region in reports issued about every two weeks and compare yearly deportations.",
+    "say": [
+      "ICE",
+      "ERO",
+      "immigration detention",
+      "detention centers",
+      "immigrant detainees",
+      "people in ICE custody",
+      "deportations",
+      "removals",
+      "detention beds",
+      "average daily population",
+      "detention facilities",
+      "enforcement operations",
+      "AOR",
+      "detention population"
+    ],
+    "not_for": [
+      {
+        "what": "Individual detainee locator",
+        "instead": null
+      },
+      {
+        "what": "Removal orders issued in court",
+        "instead": "eoir-trac-immigration-court"
+      },
+      {
+        "what": "Border Patrol encounters",
+        "instead": "cbp-southwest-land-border-encounters"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "facility",
+      "enforcement_area"
+    ],
+    "country": "US"
+  },
+  "dol-oflc-h1b-perm": {
+    "answers": "Find US employers seeking foreign workers, job locations, pay offers and labor certification decisions in quarterly files.",
+    "say": [
+      "H-1B",
+      "H1B",
+      "PERM",
+      "LCA",
+      "OFLC",
+      "visa sponsorship",
+      "foreign workers",
+      "green card sponsorship",
+      "prevailing wage",
+      "offered salary",
+      "worksite",
+      "employer petitions",
+      "labor certification",
+      "sponsored jobs",
+      "job title",
+      "DOL disclosures"
+    ],
+    "not_for": [
+      {
+        "what": "Visas actually issued",
+        "instead": null
+      },
+      {
+        "what": "Proof a worker was hired",
+        "instead": null
+      },
+      {
+        "what": "Typical occupation pay",
+        "instead": "bls-oews"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility"
+    ],
+    "country": "US"
+  },
+  "eeoc-charges-eeo1": {
+    "answers": "Compare annual US workplace discrimination charges by state and workforce composition by industry, job group and available metro area.",
+    "say": [
+      "EEOC",
+      "EEO-1",
+      "employment discrimination",
+      "workplace complaints",
+      "harassment charges",
+      "retaliation",
+      "sex discrimination",
+      "racial discrimination",
+      "disability discrimination",
+      "workforce diversity",
+      "minority employment",
+      "women in management",
+      "job categories",
+      "equal employment"
+    ],
+    "not_for": [
+      {
+        "what": "Names of individual complainants",
+        "instead": null
+      },
+      {
+        "what": "Public workforce breakdown for each employer",
+        "instead": null
+      },
+      {
+        "what": "Wage and hour violations",
+        "instead": "dol-whd-enforcement"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "metro"
+    ],
+    "country": "US"
+  },
+  "hud-fheo-complaints": {
+    "answers": "Check periodic updates on US fair housing cases by filing date, reason for the complaint and county or state of the alleged violation.",
+    "say": [
+      "HUD FHEO",
+      "Fair Housing Act",
+      "Title VIII",
+      "housing discrimination",
+      "landlord discrimination",
+      "rental bias",
+      "refused housing",
+      "disability accommodation",
+      "family status",
+      "racial discrimination",
+      "retaliation",
+      "fair housing complaints",
+      "housing rights",
+      "case filings",
+      "FHEO",
+      "HUD",
+      "FHA"
+    ],
+    "not_for": [
+      {
+        "what": "Proof of a violation",
+        "instead": null
+      },
+      {
+        "what": "Mortgage lending patterns",
+        "instead": "hmda"
+      },
+      {
+        "what": "Eviction dockets",
+        "instead": "local-eviction-court-dockets"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "hud_region"
+    ],
+    "country": "US"
+  },
+  "doj-crt-enforcement": {
+    "answers": "Follow US Justice Department civil rights cases, agreements and settlements by location or organization as actions are announced.",
+    "say": [
+      "DOJ",
+      "ADA",
+      "Civil Rights Division",
+      "disability access",
+      "accessibility lawsuits",
+      "civil rights enforcement",
+      "consent decrees",
+      "settlement agreements",
+      "discrimination lawsuits",
+      "police reform",
+      "pattern or practice",
+      "Americans with Disabilities Act",
+      "barriers to access",
+      "justice department cases"
+    ],
+    "not_for": [
+      {
+        "what": "All private discrimination suits",
+        "instead": null
+      },
+      {
+        "what": "Housing complaints filed with HUD",
+        "instead": "hud-fheo-complaints"
+      },
+      {
+        "what": "Employment charge totals",
+        "instead": "eeoc-charges-eeo1"
+      }
+    ],
+    "places": [
+      "state",
+      "city",
+      "judicial_district",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "epa-echo": {
+    "answers": "Check inspections, pollution violations and penalties at regulated US facilities by location in weekly updates.",
+    "say": [
+      "EPA ECHO",
+      "environmental violations",
+      "pollution fines",
+      "compliance history",
+      "facility inspections",
+      "environmental enforcement",
+      "permit violations",
+      "industrial polluters",
+      "clean water violations",
+      "air permit",
+      "noncompliance",
+      "FRS ID",
+      "nearby factories",
+      "environmental penalties",
+      "ECHO"
+    ],
+    "not_for": [
+      {
+        "what": "Amount of toxic chemicals released",
+        "instead": "epa-tri"
+      },
+      {
+        "what": "Today's local air quality",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Workplace safety fines",
+        "instead": "osha-inspections"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "zip",
+      "address",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "epa-aqs": {
+    "answers": "Compare historical hourly and daily pollution readings from US air monitors by site, county or metro area in files refreshed twice yearly.",
+    "say": [
+      "EPA AQS",
+      "AirData",
+      "air monitors",
+      "historical air quality",
+      "PM2.5",
+      "PM10",
+      "ozone",
+      "smog",
+      "particulate matter",
+      "NO2",
+      "pollutant concentrations",
+      "bad air days",
+      "daily AQI",
+      "monitor readings",
+      "air quality trends",
+      "AQS"
+    ],
+    "not_for": [
+      {
+        "what": "Air quality right now",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Pollution produced by each source",
+        "instead": "epa-nei"
+      },
+      {
+        "what": "Personal exposure measurements",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "metro",
+      "county",
+      "station",
+      "point"
+    ],
+    "country": "US"
+  },
+  "epa-airnow": {
+    "answers": "Check hourly air quality and ozone at monitors across the US and parts of Canada and Mexico, plus forecasts where available.",
+    "say": [
+      "AirNow",
+      "AQI",
+      "air quality now",
+      "is it safe outside",
+      "wildfire smoke",
+      "unhealthy air",
+      "smog alert",
+      "fine particles",
+      "PM2.5",
+      "ozone today",
+      "air quality forecast",
+      "smoke map",
+      "haze",
+      "air quality index",
+      "current pollution",
+      "EPA"
+    ],
+    "not_for": [
+      {
+        "what": "Reviewed historical monitoring data",
+        "instead": "epa-aqs"
+      },
+      {
+        "what": "Wildfire boundaries",
+        "instead": "nifc-wildfire-perimeters"
+      },
+      {
+        "what": "Factory emissions inventory",
+        "instead": "epa-nei"
+      }
+    ],
+    "places": [
+      "nation",
+      "reporting_area",
+      "station",
+      "point",
+      "grid"
+    ],
+    "country": "US"
+  },
+  "epa-ejscreen": {
+    "answers": "Compare local pollution burdens and population characteristics across US census block groups in yearly snapshots archived before the federal tool closed in 2025.",
+    "say": [
+      "EJScreen",
+      "EJ",
+      "environmental justice",
+      "pollution burden",
+      "overburdened communities",
+      "environmental inequality",
+      "diesel particles",
+      "traffic proximity",
+      "lead paint risk",
+      "nearby hazardous sites",
+      "demographic index",
+      "low income neighborhoods",
+      "block group",
+      "environmental disparities",
+      "screening tool"
+    ],
+    "not_for": [
+      {
+        "what": "Live air readings",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Proven health effects on residents",
+        "instead": null
+      },
+      {
+        "what": "Community vulnerability to disasters",
+        "instead": "cdc-svi"
+      }
+    ],
+    "places": [
+      "block_group"
+    ],
+    "country": "US"
+  },
+  "epa-superfund-sems": {
+    "answers": "Find US hazardous waste sites, federal cleanup priorities and progress at each site or cleanup area as records change.",
+    "say": [
+      "EPA Superfund",
+      "SEMS",
+      "NPL",
+      "National Priorities List",
+      "contaminated land",
+      "toxic waste sites",
+      "hazardous dumps",
+      "cleanup status",
+      "remediation",
+      "abandoned industrial sites",
+      "CERCLA",
+      "operable unit",
+      "contaminated groundwater",
+      "Superfund near me",
+      "Superfund"
+    ],
+    "not_for": [
+      {
+        "what": "Every polluted parcel",
+        "instead": null
+      },
+      {
+        "what": "Routine factory violations",
+        "instead": "epa-echo"
+      },
+      {
+        "what": "Annual toxic releases",
+        "instead": "epa-tri"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "city",
+      "congressional_district",
+      "facility",
+      "site",
+      "point",
+      "operable_unit"
+    ],
+    "country": "US"
+  },
+  "epa-ghgrp": {
+    "answers": "Compare annual greenhouse gas emissions reported by large US facilities, including power plants and factories, by location and industry.",
+    "say": [
+      "GHGRP",
+      "EPA climate data",
+      "facility emissions",
+      "biggest emitters",
+      "carbon pollution",
+      "CO2e",
+      "carbon dioxide equivalent",
+      "methane leaks",
+      "industrial emissions",
+      "plant carbon footprint",
+      "greenhouse gases",
+      "GHG",
+      "FLIGHT",
+      "emissions by sector",
+      "tons of carbon"
+    ],
+    "not_for": [
+      {
+        "what": "Total national emissions across countries",
+        "instead": "our-world-in-data-co2"
+      },
+      {
+        "what": "Air pollution from traffic and other sources",
+        "instead": "epa-nei"
+      },
+      {
+        "what": "Current outdoor air quality",
+        "instead": "epa-airnow"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "usgs-nwis": {
+    "answers": "Check river levels, streamflow, groundwater and water quality at US stations and wells, from live readings to daily and yearly records.",
+    "say": [
+      "USGS",
+      "NWIS",
+      "stream gauge",
+      "streamgage",
+      "river height",
+      "water level",
+      "river flow",
+      "discharge",
+      "cubic feet per second",
+      "cfs",
+      "groundwater depth",
+      "well levels",
+      "water temperature",
+      "flood gauge",
+      "water quality samples"
+    ],
+    "not_for": [
+      {
+        "what": "Tap water violations",
+        "instead": "epa-sdwis"
+      },
+      {
+        "what": "Tide predictions",
+        "instead": "noaa-co-ops"
+      },
+      {
+        "what": "Drought classification",
+        "instead": "us-drought-monitor"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "watershed",
+      "station",
+      "well",
+      "point"
+    ],
+    "country": "US"
+  },
+  "us-drought-monitor": {
+    "answers": "See weekly maps of drought severity and how much of each US state, county, tribal area or watershed is affected.",
+    "say": [
+      "USDM",
+      "drought map",
+      "dry spell",
+      "drought conditions",
+      "water shortage",
+      "abnormally dry",
+      "D0",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "exceptional drought",
+      "severe drought",
+      "percent in drought",
+      "drought history",
+      "Thursday drought update",
+      "Drought Monitor"
+    ],
+    "not_for": [
+      {
+        "what": "Rainfall measured at a station",
+        "instead": "noaa-ghcn-daily"
+      },
+      {
+        "what": "River levels",
+        "instead": "usgs-nwis"
+      },
+      {
+        "what": "Future drought forecasts",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "county",
+      "tribal_area",
+      "watershed",
+      "polygon"
+    ],
+    "country": "US"
+  },
+  "noaa-high-tide-flooding": {
+    "answers": "Find when US coastal gauges may see flooding at high tide, with monthly updates and yearly outlooks for flood days.",
+    "say": [
+      "NOAA",
+      "HTF",
+      "king tides",
+      "sunny day flooding",
+      "nuisance flooding",
+      "coastal inundation",
+      "high tide flood days",
+      "tidal flooding",
+      "minor coastal flooding",
+      "monthly flood outlook",
+      "coastal flood calendar",
+      "annual outlook",
+      "tide gauge",
+      "flood thresholds",
+      "high tide flooding"
+    ],
+    "not_for": [
+      {
+        "what": "Exact flooded streets or buildings",
+        "instead": null
+      },
+      {
+        "what": "Live tide height",
+        "instead": "noaa-co-ops"
+      },
+      {
+        "what": "Flood insurance losses",
+        "instead": "openfema-nfip"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "station",
+      "point"
+    ],
+    "country": "US"
+  },
+  "noaa-co-ops": {
+    "answers": "Check tides, currents, water levels and weather at US coastal and Great Lakes stations, often every six minutes, alongside predictions.",
+    "say": [
+      "NOAA",
+      "CO-OPS",
+      "tide chart",
+      "high tide time",
+      "low tide",
+      "water level",
+      "tide tables",
+      "ocean currents",
+      "tide predictions",
+      "tide station",
+      "wind speed",
+      "water temperature",
+      "Great Lakes levels",
+      "storm surge",
+      "observed tides",
+      "COOPS"
+    ],
+    "not_for": [
+      {
+        "what": "Annual high tide flood outlook",
+        "instead": "noaa-high-tide-flooding"
+      },
+      {
+        "what": "Inland streamflow",
+        "instead": "usgs-nwis"
+      },
+      {
+        "what": "Street flood depths",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "station",
+      "point"
+    ],
+    "country": "US"
+  },
+  "fema-national-risk-index": {
+    "answers": "Compare estimated yearly losses and risk from natural hazards across US counties and census tracts in rankings updated every year or two.",
+    "say": [
+      "FEMA NRI",
+      "National Risk Index",
+      "natural disaster risk",
+      "hazard map",
+      "expected annual loss",
+      "EAL",
+      "flood risk",
+      "wildfire risk",
+      "earthquake risk",
+      "community resilience",
+      "social vulnerability",
+      "risk score",
+      "disaster exposure",
+      "most at risk counties",
+      "NRI"
+    ],
+    "not_for": [
+      {
+        "what": "Risk for a specific house",
+        "instead": null
+      },
+      {
+        "what": "Actual past disaster declarations",
+        "instead": "fema-disaster-declarations"
+      },
+      {
+        "what": "Proposed home insurance rate changes",
+        "instead": "state-property-insurance-rate-filings"
+      }
+    ],
+    "places": [
+      "county",
+      "tract"
+    ],
+    "country": "US"
+  },
+  "fema-assistance-grants": {
+    "answers": "Track US disaster aid for households and public rebuilding projects by ZIP code, county or recipient organization in weekly to monthly updates.",
+    "say": [
+      "FEMA grants",
+      "OpenFEMA",
+      "disaster assistance",
+      "public assistance",
+      "individual assistance",
+      "PA",
+      "IA",
+      "IHP",
+      "disaster relief money",
+      "home repair aid",
+      "hurricane recovery",
+      "infrastructure rebuilding",
+      "approved assistance",
+      "project funding",
+      "debris removal"
+    ],
+    "not_for": [
+      {
+        "what": "National flood insurance claims",
+        "instead": "openfema-nfip"
+      },
+      {
+        "what": "Disaster designations alone",
+        "instead": "fema-disaster-declarations"
+      },
+      {
+        "what": "Names of individual aid recipients",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "zip",
+      "organization"
+    ],
+    "country": "US"
+  },
+  "nifc-wildfire-perimeters": {
+    "answers": "Follow current US wildfires and mapped burn boundaries as reports arrive, or explore past fire locations and sizes in annual archives.",
+    "say": [
+      "NIFC",
+      "WFIGS",
+      "wildfire map",
+      "active fires",
+      "forest fires",
+      "fire perimeter",
+      "burn footprint",
+      "acres burned",
+      "ignition point",
+      "fire starts",
+      "incident location",
+      "fire boundaries",
+      "wildland fire",
+      "where is the fire",
+      "historical fires"
+    ],
+    "not_for": [
+      {
+        "what": "Official evacuation orders",
+        "instead": null
+      },
+      {
+        "what": "Local smoke readings",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Long-term wildfire risk",
+        "instead": "fema-national-risk-index"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "point",
+      "perimeter"
+    ],
+    "country": "US"
+  },
+  "usgs-earthquake-catalog": {
+    "answers": "Find earthquake locations, times, depths and magnitudes worldwide, often within minutes, with details revised after review.",
+    "say": [
+      "USGS",
+      "ComCat",
+      "earthquakes near me",
+      "did I feel a quake",
+      "earthquake today",
+      "tremors",
+      "epicenter",
+      "magnitude",
+      "aftershocks",
+      "seismic activity",
+      "quake depth",
+      "fault activity",
+      "earthquake swarm",
+      "earthquake history",
+      "recent quakes"
+    ],
+    "not_for": [
+      {
+        "what": "Predictions of future earthquakes",
+        "instead": null
+      },
+      {
+        "what": "Building damage totals",
+        "instead": null
+      },
+      {
+        "what": "US neighborhood hazard risk",
+        "instead": "fema-national-risk-index"
+      }
+    ],
+    "places": [
+      "point"
+    ],
+    "country": "world"
+  },
+  "state-property-insurance-rate-filings": {
+    "answers": "See what rate changes home insurers request as US states publish filings, sometimes with details by pricing area or ZIP code.",
+    "say": [
+      "SERFF",
+      "NAIC",
+      "insurance rate hike",
+      "homeowners premiums",
+      "property insurance",
+      "home insurance increases",
+      "rate requests",
+      "insurer filings",
+      "rate approval",
+      "rating territory",
+      "proposed rates",
+      "premium changes",
+      "insurance department",
+      "rate filing access",
+      "home insurance costs",
+      "insurance rate filings"
+    ],
+    "not_for": [
+      {
+        "what": "A quote for my house",
+        "instead": null
+      },
+      {
+        "what": "Actual claims paid by private insurers",
+        "instead": null
+      },
+      {
+        "what": "Federal flood insurance claims",
+        "instead": "openfema-nfip"
+      }
+    ],
+    "places": [
+      "state",
+      "rating_territory",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "nhtsa-recalls-complaints": {
+    "answers": "Check US vehicle recalls, safety complaints and investigations by make, model and year, with local complaint details and daily or weekly updates.",
+    "say": [
+      "NHTSA",
+      "car recalls",
+      "vehicle defects",
+      "owner complaints",
+      "auto safety",
+      "airbag recall",
+      "brake failure",
+      "engine fires",
+      "defect investigations",
+      "safety campaign",
+      "model year",
+      "manufacturer recall",
+      "car problems",
+      "recall remedy"
+    ],
+    "not_for": [
+      {
+        "what": "Whether a specific vehicle was repaired",
+        "instead": null
+      },
+      {
+        "what": "Fatal crashes involving vehicles",
+        "instead": "nhtsa-fars"
+      },
+      {
+        "what": "Food and drug recalls",
+        "instead": "fda-openfda-recalls"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city"
+    ],
+    "country": "US"
+  },
+  "fhwa-hpms": {
+    "answers": "Compare annual traffic volumes, lanes and pavement conditions on reported US road segments by state, county or urban area.",
+    "say": [
+      "FHWA",
+      "HPMS",
+      "traffic counts",
+      "AADT",
+      "average daily traffic",
+      "busy roads",
+      "highway use",
+      "road condition",
+      "pavement quality",
+      "road mileage",
+      "lane count",
+      "truck traffic",
+      "functional class",
+      "roughness",
+      "road segments"
+    ],
+    "not_for": [
+      {
+        "what": "Live congestion",
+        "instead": null
+      },
+      {
+        "what": "Individual bridge ratings",
+        "instead": "fhwa-nbi"
+      },
+      {
+        "what": "Deadly crash locations",
+        "instead": "nhtsa-fars"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "urban_area",
+      "road",
+      "segment"
+    ],
+    "country": "US"
+  },
+  "faa-wildlife-strikes": {
+    "answers": "Find reported US aircraft collisions with wildlife by airport, species and damage as reports arrive, with records dating to 1990.",
+    "say": [
+      "FAA",
+      "bird strikes",
+      "wildlife strikes",
+      "planes hitting birds",
+      "airport wildlife",
+      "engine ingestion",
+      "geese",
+      "runway animals",
+      "bird collision",
+      "aircraft damage",
+      "takeoff strikes",
+      "landing strikes",
+      "species",
+      "airport hazards",
+      "NWSD",
+      "wildlife strike database"
+    ],
+    "not_for": [
+      {
+        "what": "Plane crash investigations",
+        "instead": "ntsb-aviation-accidents"
+      },
+      {
+        "what": "Flight cancellations by route",
+        "instead": "bts-ontime"
+      },
+      {
+        "what": "Local wildlife population counts",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "airport"
+    ],
+    "country": "US"
+  },
+  "ntsb-aviation-accidents": {
+    "answers": "Explore US civil aircraft accidents and selected incidents since 1962 by crash site or airport, with investigation findings added as available.",
+    "say": [
+      "NTSB",
+      "CAROL",
+      "plane crash",
+      "aviation accident",
+      "aircraft incident",
+      "helicopter crash",
+      "probable cause",
+      "tail number",
+      "air crash investigation",
+      "flight safety",
+      "preliminary report",
+      "pilot error",
+      "general aviation",
+      "fatal aircraft accidents",
+      "accident location"
+    ],
+    "not_for": [
+      {
+        "what": "Domestic airline delay records",
+        "instead": "bts-ontime"
+      },
+      {
+        "what": "Bird strike reports",
+        "instead": "faa-wildlife-strikes"
+      },
+      {
+        "what": "All crashes worldwide",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "city",
+      "airport",
+      "point"
+    ],
+    "country": "US"
+  },
+  "fra-rail-safety": {
+    "answers": "Track US train accidents, derailments and road crossing collisions by location and railroad in monthly reports about two to three months later.",
+    "say": [
+      "FRA",
+      "train wreck",
+      "rail safety",
+      "derailment",
+      "railroad accidents",
+      "grade crossing",
+      "train hit car",
+      "crossing ID",
+      "rail collisions",
+      "freight train accident",
+      "railroad injuries",
+      "train fatalities",
+      "equipment damage",
+      "highway rail crossing"
+    ],
+    "not_for": [
+      {
+        "what": "Train schedules",
+        "instead": "mobility-database"
+      },
+      {
+        "what": "Fatal road crashes generally",
+        "instead": "nhtsa-fars"
+      },
+      {
+        "what": "Live crossing blockages",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "crossing",
+      "point",
+      "railroad_subdivision"
+    ],
+    "country": "US"
+  },
+  "fta-ntd": {
+    "answers": "Compare monthly ridership and yearly costs, fleets and safety across US transit agencies, states and urban areas.",
+    "say": [
+      "FTA",
+      "NTD",
+      "public transportation",
+      "bus ridership",
+      "subway trips",
+      "passenger miles",
+      "unlinked passenger trips",
+      "UPT",
+      "transit funding",
+      "operating expenses",
+      "vehicle revenue miles",
+      "service levels",
+      "fleet size",
+      "transit safety",
+      "agency performance"
+    ],
+    "not_for": [
+      {
+        "what": "Next bus arrival",
+        "instead": "mobility-database"
+      },
+      {
+        "what": "Individual rider journeys",
+        "instead": null
+      },
+      {
+        "what": "Household travel estimates",
+        "instead": "bts-latch"
+      }
+    ],
+    "places": [
+      "state",
+      "urban_area",
+      "agency"
+    ],
+    "country": "US"
+  },
+  "mobility-database": {
+    "answers": "Find transit routes, stops, schedules and sometimes live arrivals worldwide through a directory that checks for updates daily.",
+    "say": [
+      "MobilityData",
+      "GTFS",
+      "GTFS-RT",
+      "transit feeds",
+      "bus stops",
+      "train timetable",
+      "subway routes",
+      "bus schedule",
+      "service calendar",
+      "next bus",
+      "real time arrivals",
+      "vehicle locations",
+      "route shapes",
+      "transit agency",
+      "service alerts",
+      "public transit data"
+    ],
+    "not_for": [
+      {
+        "what": "Guaranteed live data for every route",
+        "instead": null
+      },
+      {
+        "what": "US transit passenger totals",
+        "instead": "fta-ntd"
+      },
+      {
+        "what": "Railway accidents",
+        "instead": "fra-rail-safety"
+      }
+    ],
+    "places": [
+      "nation",
+      "city",
+      "agency",
+      "service_area",
+      "route",
+      "stop",
+      "point"
+    ],
+    "country": "world"
+  },
+  "uscg-misle-casualties": {
+    "answers": "Explore periodically released US Coast Guard investigations of vessel accidents and pollution by waterway, port area or incident location.",
+    "say": [
+      "USCG",
+      "MISLE",
+      "marine casualties",
+      "boat accident",
+      "ship collision",
+      "vessel grounding",
+      "sinking",
+      "marine pollution",
+      "oil spill",
+      "barge accident",
+      "Coast Guard investigation",
+      "maritime injuries",
+      "port safety",
+      "waterway incidents",
+      "COTP"
+    ],
+    "not_for": [
+      {
+        "what": "Live ship tracking",
+        "instead": null
+      },
+      {
+        "what": "Every recreational boating mishap",
+        "instead": null
+      },
+      {
+        "what": "Pipeline spill records",
+        "instead": "phmsa-pipeline-incidents"
+      }
+    ],
+    "places": [
+      "waterway",
+      "port_zone",
+      "point"
+    ],
+    "country": "US"
+  },
+  "eia-860-923": {
+    "answers": "Check US power plants and generators, capacity, fuel use and electricity production by location in monthly updates and final annual files.",
+    "say": [
+      "EIA-860",
+      "EIA-860M",
+      "EIA-923",
+      "power plants",
+      "electric generators",
+      "megawatts",
+      "MW",
+      "MWh",
+      "generation capacity",
+      "net generation",
+      "fuel mix",
+      "solar farms",
+      "wind turbines",
+      "coal plants",
+      "planned retirements",
+      "power output"
+    ],
+    "not_for": [
+      {
+        "what": "Household electricity prices",
+        "instead": "eia-electricity-retail"
+      },
+      {
+        "what": "Today's nuclear reactor status",
+        "instead": "nrc-reactor-status"
+      },
+      {
+        "what": "Reported greenhouse emissions",
+        "instead": "epa-ghgrp"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "balancing_authority",
+      "facility",
+      "generator",
+      "point"
+    ],
+    "country": "US"
+  },
+  "eia-electricity-retail": {
+    "answers": "Compare electricity sales, revenue and average prices for homes and businesses across US states and utilities in monthly and yearly reports.",
+    "say": [
+      "EIA-861",
+      "861M",
+      "electric rates",
+      "power bills",
+      "cents per kWh",
+      "electricity prices",
+      "residential rates",
+      "utility sales",
+      "commercial power",
+      "industrial electricity",
+      "kilowatt hours",
+      "utility revenue",
+      "average electricity cost",
+      "customer counts",
+      "retail power",
+      "EIA-861M",
+      "EIA"
+    ],
+    "not_for": [
+      {
+        "what": "Individual household bills",
+        "instead": null
+      },
+      {
+        "what": "Wholesale power deals",
+        "instead": "ferc-eqr-hydropower"
+      },
+      {
+        "what": "Electricity generated by each plant",
+        "instead": "eia-860-923"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "service_area",
+      "utility"
+    ],
+    "country": "US"
+  },
+  "eia-natural-gas-petroleum": {
+    "answers": "Track US gasoline prices, oil supplies and natural gas storage by state, region or trading hub in weekly and monthly figures.",
+    "say": [
+      "EIA",
+      "gas prices",
+      "price at the pump",
+      "gasoline",
+      "diesel prices",
+      "crude oil",
+      "petroleum stocks",
+      "natural gas storage",
+      "refinery runs",
+      "Henry Hub",
+      "Cushing",
+      "WTI",
+      "PADD",
+      "fuel costs",
+      "gas inventories",
+      "oil supply"
+    ],
+    "not_for": [
+      {
+        "what": "Prices at a specific gas station",
+        "instead": null
+      },
+      {
+        "what": "Electricity rates",
+        "instead": "eia-electricity-retail"
+      },
+      {
+        "what": "Pipeline accidents",
+        "instead": "phmsa-pipeline-incidents"
+      }
+    ],
+    "places": [
+      "nation",
+      "region",
+      "state",
+      "pricing_hub"
+    ],
+    "country": "US"
+  },
+  "phmsa-pipeline-incidents": {
+    "answers": "Find US oil and gas pipeline leaks, spills and injuries by location as incidents are reported, plus yearly mileage by operator.",
+    "say": [
+      "PHMSA",
+      "pipeline accidents",
+      "gas leaks",
+      "oil spills",
+      "pipeline rupture",
+      "gas explosion",
+      "transmission lines",
+      "distribution mains",
+      "hazardous liquids",
+      "incident cause",
+      "pipeline operator",
+      "significant incidents",
+      "miles of pipe",
+      "pipeline safety",
+      "LNG"
+    ],
+    "not_for": [
+      {
+        "what": "Exact routes of every pipeline",
+        "instead": null
+      },
+      {
+        "what": "Ship spills",
+        "instead": "uscg-misle-casualties"
+      },
+      {
+        "what": "Natural gas prices",
+        "instead": "eia-natural-gas-petroleum"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "point",
+      "pipeline_system"
+    ],
+    "country": "US"
+  },
+  "ferc-eqr-hydropower": {
+    "answers": "Compare quarterly US wholesale electricity sales by trading location and look up hydropower projects by river or state as records change.",
+    "say": [
+      "FERC",
+      "EQR",
+      "wholesale power",
+      "electricity trading",
+      "power contracts",
+      "transaction prices",
+      "power sellers",
+      "energy buyers",
+      "trading hub",
+      "balancing authority",
+      "point of delivery",
+      "hydropower dams",
+      "hydroelectric projects",
+      "dam licenses",
+      "river projects"
+    ],
+    "not_for": [
+      {
+        "what": "Average household electricity prices",
+        "instead": "eia-electricity-retail"
+      },
+      {
+        "what": "Monthly power plant generation",
+        "instead": "eia-860-923"
+      },
+      {
+        "what": "All dams including those without generators",
+        "instead": null
+      }
+    ],
+    "places": [
+      "pricing_hub",
+      "balancing_authority",
+      "state",
+      "river",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "nrc-reactor-status": {
+    "answers": "Check what percentage of full power each US nuclear reactor reported each morning and which units were offline.",
+    "say": [
+      "NRC",
+      "reactor status",
+      "nuclear power plants",
+      "reactor outage",
+      "plant shutdown",
+      "offline reactors",
+      "percent power",
+      "operating status",
+      "nuclear units",
+      "power reduction",
+      "reactor restart",
+      "daily power levels",
+      "nuclear generation status",
+      "reactor availability"
+    ],
+    "not_for": [
+      {
+        "what": "Monthly plant electricity production",
+        "instead": "eia-860-923"
+      },
+      {
+        "what": "Radiation readings",
+        "instead": null
+      },
+      {
+        "what": "Future outage schedules",
+        "instead": null
+      }
+    ],
+    "places": [
+      "region",
+      "state",
+      "facility",
+      "reactor"
+    ],
+    "country": "US"
+  },
+  "usgs-pad-us": {
+    "answers": "Map protected lands and waters across the US and compare managers, conservation status and public access in periodically updated inventories.",
+    "say": [
+      "PAD-US",
+      "USGS",
+      "GAP",
+      "protected areas",
+      "public lands",
+      "park boundaries",
+      "nature preserves",
+      "conservation easements",
+      "wildlife refuges",
+      "marine reserves",
+      "land managers",
+      "public access",
+      "conservation status",
+      "protected acreage",
+      "federal land",
+      "PADUS"
+    ],
+    "not_for": [
+      {
+        "what": "Live park closures",
+        "instead": null
+      },
+      {
+        "what": "Private lot ownership in local tax rolls",
+        "instead": "local-property-tax-assessments"
+      },
+      {
+        "what": "Current fire boundaries",
+        "instead": "nifc-wildfire-perimeters"
+      }
+    ],
+    "places": [
+      "state",
+      "tribal_area",
+      "parcel",
+      "management_unit",
+      "marine_area",
+      "polygon"
+    ],
+    "country": "US"
+  },
+  "usda-nass-census-ag": {
+    "answers": "Compare US farms, acreage, crops, livestock and farm sales every five years by county and state, with selected watershed and ZIP code tables.",
+    "say": [
+      "Census of Agriculture",
+      "ag census",
+      "USDA",
+      "NASS",
+      "farm count",
+      "farmland acres",
+      "farm size",
+      "cattle inventory",
+      "crop acreage",
+      "farm sales",
+      "producer demographics",
+      "small farms",
+      "agricultural land",
+      "farm operators",
+      "2022 Census",
+      "farm census",
+      "county farm data"
+    ],
+    "not_for": [
+      {
+        "what": "Monthly crop and livestock updates",
+        "instead": "usda-nass-census"
+      },
+      {
+        "what": "Names and addresses of farmers",
+        "instead": null
+      },
+      {
+        "what": "Individual land assessments",
+        "instead": "local-property-tax-assessments"
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "congressional_district",
+      "watershed",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "hud-income-limits": {
+    "answers": "Find annual income limits for US housing assistance by household size and location, including metro areas and rural counties.",
+    "say": [
+      "HUD income limits",
+      "AMI",
+      "area median income",
+      "30% AMI",
+      "50% AMI",
+      "80% AMI",
+      "very low income",
+      "extremely low income",
+      "Section 8 eligibility",
+      "affordable housing cutoff",
+      "income cap",
+      "family size",
+      "qualifying income",
+      "HMFA",
+      "low income limits",
+      "HUD"
+    ],
+    "not_for": [
+      {
+        "what": "Guaranteed eligibility or an available voucher",
+        "instead": null
+      },
+      {
+        "what": "Rent benchmarks",
+        "instead": "hud-fmr"
+      },
+      {
+        "what": "Actual neighborhood income estimates",
+        "instead": "acs-5year"
+      }
+    ],
+    "places": [
+      "state",
+      "metro",
+      "county",
+      "hud_area"
+    ],
+    "country": "US"
+  },
+  "epa-nei": {
+    "answers": "Compare estimated US air pollution from factories, vehicles, fires and other sources by county and facility every three years.",
+    "say": [
+      "NEI",
+      "EPA emissions",
+      "air pollution sources",
+      "emissions inventory",
+      "tailpipe pollution",
+      "smokestacks",
+      "industrial emissions",
+      "point sources",
+      "nonpoint sources",
+      "NOx",
+      "SO2",
+      "VOCs",
+      "PM2.5",
+      "tons per year",
+      "road emissions",
+      "wildfire emissions",
+      "National Emissions Inventory"
+    ],
+    "not_for": [
+      {
+        "what": "Pollution measured at monitors",
+        "instead": "epa-aqs"
+      },
+      {
+        "what": "Today's air quality",
+        "instead": "epa-airnow"
+      },
+      {
+        "what": "Greenhouse gas reports by plant",
+        "instead": "epa-ghgrp"
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "facility",
+      "point"
+    ],
+    "country": "US"
+  },
+  "census-gazetteer": {
+    "answers": "Find names, codes, land and water areas and map coordinates for US towns, counties, tracts and other areas in yearly lists.",
+    "say": [
+      "Census gazetteer",
+      "place names",
+      "FIPS",
+      "GEOID",
+      "Census place codes",
+      "land area",
+      "water area",
+      "square miles",
+      "latitude and longitude",
+      "internal point",
+      "place coordinates",
+      "tract lookup",
+      "ZCTA",
+      "county codes",
+      "geographic identifiers"
+    ],
+    "not_for": [
+      {
+        "what": "Full boundary shapes",
+        "instead": "census-tiger-line"
+      },
+      {
+        "what": "Population totals",
+        "instead": "census-pep"
+      },
+      {
+        "what": "Street address geocoding",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county",
+      "county_subdivision",
+      "city",
+      "place",
+      "tract",
+      "zip",
+      "congressional_district",
+      "legislative_district",
+      "school_district",
+      "tribal_area",
+      "urban_area"
+    ],
+    "country": "US"
+  },
+  "cdc-epht-heat": {
+    "answers": "Compare annual emergency visits and hospital stays for heat illness across counties in participating US states.",
+    "say": [
+      "CDC Tracking",
+      "EPHT",
+      "heat illness",
+      "heatstroke",
+      "heat exhaustion",
+      "heat related ER visits",
+      "emergency department visits",
+      "heat hospitalizations",
+      "extreme heat",
+      "people sick from heat",
+      "heat stress",
+      "heat wave health effects",
+      "heat morbidity",
+      "HRI",
+      "heat related illness",
+      "heat wave ER trips"
+    ],
+    "not_for": [
+      {
+        "what": "Daily high temperatures",
+        "instead": "noaa-ghcn-daily"
+      },
+      {
+        "what": "All causes of death",
+        "instead": "cdc-wonder-mortality"
+      },
+      {
+        "what": "Today's emergency room wait",
+        "instead": null
+      }
+    ],
+    "places": [
+      "state",
+      "county"
+    ],
+    "country": "US"
+  },
+  "bts-latch": {
+    "answers": "Compare estimated weekday trips and miles traveled per household across US census tracts using occasional travel surveys, including the 2017 survey.",
+    "say": [
+      "BTS",
+      "LATCH",
+      "NHTS",
+      "household travel",
+      "weekday trips",
+      "trips per day",
+      "vehicle miles traveled",
+      "VMT",
+      "person miles",
+      "PMT",
+      "car trips",
+      "daily driving",
+      "travel demand",
+      "neighborhood travel",
+      "household mileage",
+      "trip generation",
+      "miles driven"
+    ],
+    "not_for": [
+      {
+        "what": "Observed traffic on a road",
+        "instead": "fhwa-hpms"
+      },
+      {
+        "what": "Home and workplace pairs",
+        "instead": "census-lodes"
+      },
+      {
+        "what": "Public transit agency ridership",
+        "instead": "fta-ntd"
+      }
+    ],
+    "places": [
+      "tract"
+    ],
+    "country": "US"
+  },
+  "usda-nass-census": {
+    "answers": "Find US crop, livestock and farm statistics by state and county from monthly or yearly surveys and the farm census every five years.",
+    "say": [
+      "NASS Quick Stats",
+      "USDA",
+      "ag statistics",
+      "crop yields",
+      "harvested acres",
+      "planted acres",
+      "corn production",
+      "soybeans",
+      "livestock numbers",
+      "cattle on feed",
+      "milk production",
+      "farm prices",
+      "ag census",
+      "crop progress",
+      "agricultural surveys",
+      "commodity data",
+      "Quick Stats",
+      "USDA NASS",
+      "QuickStats"
+    ],
+    "not_for": [
+      {
+        "what": "Monthly estimates by ZIP code",
+        "instead": null
+      },
+      {
+        "what": "Distances to supermarkets",
+        "instead": "usda-food-access"
+      },
+      {
+        "what": "Individual farm records",
+        "instead": null
+      }
+    ],
+    "places": [
+      "nation",
+      "state",
+      "county",
+      "congressional_district",
+      "watershed",
+      "zip"
+    ],
+    "country": "US"
+  },
+  "fed-h15-rates": {
+    "answers": "Check US Treasury yields for different borrowing periods, the federal funds rate and other national interest rates each business day.",
+    "say": [
+      "H.15",
+      "H15",
+      "Fed rates",
+      "Treasury yields",
+      "10 year Treasury",
+      "2 year Treasury",
+      "30 year Treasury",
+      "constant maturity",
+      "CMT",
+      "yield curve",
+      "federal funds rate",
+      "prime rate",
+      "commercial paper",
+      "interest rates",
+      "bond yields",
+      "T-bills",
+      "Treasury constant maturity",
+      "effective fed funds",
+      "Treasury rates"
+    ],
+    "not_for": [
+      {
+        "what": "Personal mortgage quotes",
+        "instead": null
+      },
+      {
+        "what": "Individual bank profits",
+        "instead": "fdic-institution-call-reports"
+      },
+      {
+        "what": "Consumer inflation",
+        "instead": "bls-cpi"
+      }
+    ],
+    "places": [
+      "nation"
+    ],
+    "country": "US"
+  }
+}

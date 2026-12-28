@@ -139,7 +139,8 @@ evidence to change the earlier finding's scope.
       **What it cannot answer**. Guides without those parts hold cited notes that
       were mostly read in a source and not tried on data; say so if you rely on one.
       If the Kickstand MCP server is installed, `kickstand_start` does this
-      offline from the question in ordinary words.
+      offline from the question in ordinary words. It says so when Kickstand has
+      nothing. `kickstand_compare` tests whether two survey estimates differ.
    5. **Kickstand’s report directory.** Thirteen longer reports, mostly New Jersey
       schools, are in this [JSON index](https://raw.githubusercontent.com/lavallee/kickstand-directory/main/directory.json).
 

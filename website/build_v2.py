@@ -1394,6 +1394,10 @@ License: Guides & data CC BY 4.0 · Code MIT.
         encoding="utf-8",
     )
 
+    offline = repo_dir / "docs" / "prepare-offline.md"
+    if offline.is_file():
+        (site_dir / "prepare-offline.md").write_text(offline.read_text(encoding="utf-8"), encoding="utf-8")
+
     # 4. Editor's Receipt page
     rec_dir = site_dir / "receipt"
     rec_dir.mkdir(parents=True, exist_ok=True)
@@ -1582,7 +1586,7 @@ curl -fsSL {SITE_URL}/receipt/SKILL.md -o ~/.agents/skills/editors-receipt/SKILL
         <h3>Local MCP server (Claude Code, Codex, Cursor)</h3>
         <pre class="v2-code">git clone https://github.com/lavallee/kickstand.git
 python3 kickstand/mcp/kickstand_mcp.py</pre>
-        <p>Zero-dependency stdio MCP server exposing all {total_datasets} datasets, {total_items} v1 caveats (searchable by family or keyword), and the show-your-work skill locally. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
+        <p>Zero-dependency stdio MCP server exposing all {total_datasets} datasets, {total_items} v1 caveats (searchable by family or keyword), a test for whether two survey estimates differ, and the show-your-work skill locally. To work with no internet, <a href="prepare-offline.md">prepare the data first</a>. Also available via <a href="index.json"><code>index.json</code></a> and <a href="llms.txt"><code>llms.txt</code></a>.</p>
       </div>
     </div>
   </section>

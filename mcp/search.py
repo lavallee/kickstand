@@ -37,7 +37,7 @@ class BM25:
     def __init__(self, docs: list[str], k1: float = 1.2, b: float = 0.75):
         self.tf = [Counter(words(d)) for d in docs]
         self.len = [sum(t.values()) for t in self.tf]
-        self.avg = (sum(self.len) / len(docs)) if docs else 1
+        self.avg = (sum(self.len) / len(docs) if docs else 0) or 1
         df = Counter(w for t in self.tf for w in t)
         self.idf = {w: math.log(1 + (len(docs) - n + 0.5) / (n + 0.5)) for w, n in df.items()}
         self.k1, self.b = k1, b
@@ -107,30 +107,6 @@ class Index:
             rows.append((-(s * (1.15 if i.get("tested") else 1)), n, d, i))
         rows.sort(key=lambda x: x[:2])
         return [{"dataset": d["slug"], **note_view(i)} for _, _, d, i in rows[:limit]]
-
-    def start(self, question: str, limit: int = 3) -> list[dict]:
-        out = []
-        for d in self.find_datasets(question, limit):
-            view, p = dict(d), self.packs.get(d["slug"])
-            if p:
-                r = p["route"]
-                view["get_the_file"] = {k: r[k] for k in ("access", "steps", "breaks", "latest_check")}
-                view["get_the_file"]["files_we_downloaded"] = [f["url"] for f in r["files"]]
-                view["edition_tested"] = p["edition"]
-                view["one_row_is"] = p["shape"]["grain"]
-                view["read_as"] = p["shape"]["read_as"]
-                view["check_your_total"] = [
-                    {k: c[k] for k in ("what", "computed", "published", "unit", "published_url", "difference") if c.get(k) not in (None, "")}
-                    for c in p["check_figures"]
-                ]
-                view["cannot_answer"] = p["not_for"]
-            view["notes"] = [] if d["coverage"] == "listed only" else (
-                self.find_notes(question, dataset=d["slug"], limit=4) or self.find_notes(dataset=d["slug"], limit=4)
-            )
-            if d["coverage"] == "listed only":
-                view["warning"] = "Kickstand has not examined this dataset. The link is a starting point, not an endorsement."
-            out.append(view)
-        return out
 
 
 def note_view(i: dict) -> dict:

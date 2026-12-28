@@ -6,7 +6,8 @@ directory, and show-your-work check skill to any MCP-compatible agent harness (C
 Codex, Cursor, or local Ollama/LM Studio runners).
 
 Tools exposed:
-- kickstand_start: From a plain-English question to the official file, a total to check against, and the traps that matter.
+- kickstand_start: One way in. From a plain-English question to the official file (or the files already here), what to watch for, and a total to check against. Says so when Kickstand has nothing.
+- kickstand_compare: Is a change between two survey estimates real, or could it be survey noise?
 - kickstand_list_datasets: List all covered civic datasets and note counts.
 - kickstand_search_caveats: Search caveats by dataset slug, v1 issue family, or keyword.
 - kickstand_find_consolidators: Wayfind to vetted civic-data consolidation/enrichment projects (e.g. OpenElections, IPUMS/NHGIS, Urban Institute Education Data Portal) with open lineage and provenance.
@@ -20,13 +21,14 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from search import Index  # noqa: E402
+from guide import Guide, compare  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CONSOLIDATORS_PATH = REPO_ROOT / "website" / "consolidators-data.json"
 SKILL_PATH = REPO_ROOT / "skills" / "editors-receipt" / "SKILL.md"
 
-INDEX = Index()
+GUIDE = Guide()
+INDEX = GUIDE.ix
 CORPUS = INDEX.corpus
 CONSOLIDATORS = json.loads(CONSOLIDATORS_PATH.read_text(encoding="utf-8")) if CONSOLIDATORS_PATH.is_file() else []
 SKILL_TEXT = SKILL_PATH.read_text(encoding="utf-8") if SKILL_PATH.is_file() else ""
@@ -34,14 +36,33 @@ SKILL_TEXT = SKILL_PATH.read_text(encoding="utf-8") if SKILL_PATH.is_file() else
 TOOLS = [
     {
         "name": "kickstand_start",
-        "description": "Call this first, before searching the web or downloading anything, when a question needs US public or civic data. Takes the question in plain English and returns the most likely official datasets, how to get the right file, a published total to check your work against, what the data cannot answer, and the notes that matter for this question.",
+        "description": "Call this first, before searching the web or opening data files, when a question needs public data. Send the question as the person asked it. It returns the closest datasets to choose from; call it again with `dataset` for how to get the right file, what to watch for and a total to check against. It says so when Kickstand has nothing.",
         "inputSchema": {
             "type": "object",
             "properties": {
-                "question": {"type": "string", "description": "The question as the person asked it, or a dataset name or URL."},
-                "limit": {"type": "integer", "description": "How many datasets to return (default 3, max 5)."},
+                "question": {"type": "string", "description": "The question as the person asked it, in full."},
+                "dataset": {"type": "string", "description": "A dataset name from an earlier reply, once you have chosen one."},
+                "files": {"type": "array", "items": {"type": "string"}, "description": "Names of data files already on this computer, if any. Add a file's column headings after its name if you know them."},
+                "offline": {"type": "boolean", "description": "True if there is no internet and the work has to use files already here."},
             },
             "required": ["question"],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "name": "kickstand_compare",
+        "description": "Test whether two survey estimates really differ, given their published margins of error. Use it for any change or gap between Census survey figures instead of working it out by hand.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "old": {"type": "number", "description": "The first or earlier estimate."},
+                "old_margin": {"type": "number", "description": "Its published margin of error, unchanged."},
+                "new": {"type": "number", "description": "The second or later estimate."},
+                "new_margin": {"type": "number", "description": "Its published margin of error, unchanged."},
+                "confidence": {"type": "number", "description": "Confidence wanted: 90 (default), 95 or 99."},
+                "margin_confidence": {"type": "number", "description": "Confidence the published margins use: 90 for the Census Bureau (default)."},
+            },
+            "required": ["old", "old_margin", "new", "new_margin"],
             "additionalProperties": False,
         },
     },
@@ -100,9 +121,10 @@ def handle_tool_call(name: str, args: dict) -> str:
         return json.dumps({"datasets": rows, "total_notes": sum(r["notes"] for r in rows)}, indent=2)
 
     if name == "kickstand_start":
-        found = INDEX.start(args.get("question") or "", min(max(int(args.get("limit") or 3), 1), 5))
-        note = "" if found else "Kickstand lists no dataset for this. That is not evidence that none exists."
-        return json.dumps({"datasets": found, "note": note}, indent=2, ensure_ascii=False)
+        return GUIDE.start(args.get("question") or "", (args.get("dataset") or "").strip(), bool(args.get("offline")), args.get("files") or [])
+
+    if name == "kickstand_compare":
+        return compare(*(float(args[k]) for k in ("old", "old_margin", "new", "new_margin")), float(args.get("confidence") or 90), float(args.get("margin_confidence") or 90))
 
     if name == "kickstand_search_caveats":
         matches = INDEX.find_notes(
@@ -161,7 +183,7 @@ def main() -> int:
                     "result": {
                         "protocolVersion": "2024-11-05",
                         "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "kickstand-mcp", "version": "1.0.0"},
+                        "serverInfo": {"name": "kickstand-mcp", "version": "1.1.0"},
                     },
                 }
             )
