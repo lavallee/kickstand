@@ -16,7 +16,7 @@ Propose a plain-English question, pinned public source URL, what a bare AI got w
 Clone https://github.com/lavallee/kickstand, run `python3 evals/civic-suite-v0/runner.py --help`, and submit a PR that improves the score without increasing false alarms.
 
 ## 4. Steward a dataset or run a newsroom pilot
-Start a thread at https://github.com/lavallee/kickstand/discussions to adopt a dataset across releases or test Kickstand on 1–2 upcoming public-data stories with maintainer Marc Lavallee.
+Start a thread at https://github.com/lavallee/kickstand/issues to adopt a dataset across releases or test Kickstand on 1–2 upcoming public-data stories with maintainer Marc Lavallee.
 
 ## Privacy rule
 Public evidence only. Never submit unpublished reporting, confidential tips, or personal records.
