@@ -177,8 +177,9 @@ def foot_html(prefix: str, total_datasets: int, total_items: int) -> str:
       <a href="{prefix}format.html">Format spec</a> ·
       <a href="{prefix}privacy/">Privacy</a> ·
       <a href="{prefix}llms.txt">llms.txt</a> ·
-      <a href="https://github.com/lavallee/kickstand/discussions">Pilots &amp; Contact</a> ·
-      <a href="https://github.com/lavallee/kickstand">GitHub</a>
+      <a href="https://github.com/lavallee/kickstand/issues">Pilots &amp; Contact</a> ·
+      <a href="https://github.com/lavallee/kickstand">GitHub</a> ·
+      <a href="https://lyra-forge.com/open-source/">Part of Lyra Forge open source</a>
     </div>
   </div>
 </footer>"""
@@ -719,7 +720,7 @@ def build_v2(artifact_dir: Path, site_dir: Path, repo_dir: Path) -> None:
           <div class="v2-orient-role">Newsrooms &amp; partners</div>
           <h3>Run a low-lift desk pilot</h3>
           <p>Initiated by <strong>Marc Lavallee</strong> (<a href="https://github.com/lavallee">github.com/lavallee</a>). Share 1–2 upcoming public-data stories to test Kickstand alongside your normal fact-check.</p>
-          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a pilot thread →</a></p>
+          <p style="margin-top:0.5rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Start a pilot thread →</a></p>
         </div>
       </div>
     </div>
@@ -1869,7 +1870,7 @@ python3 evals/civic-suite-v0/runner.py --help</code>
         <h3>For domain stewards &amp; newsroom pilots</h3>
         <p><strong>Adopt a dataset:</strong> Volunteer to re-check one dataset guide (e.g., HMDA, FEC, QCEW, or a local city portal) when the agency ships its next release.</p>
         <p><strong>Run a low-lift desk pilot:</strong> Share 1–2 upcoming public-data stories with project maintainer <strong>Marc Lavallee</strong> to test Kickstand alongside your normal fact-check.</p>
-        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Start a steward or pilot thread on GitHub →</a></p>
+        <p><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Start a steward or pilot thread on GitHub →</a></p>
       </div>
     </div>
   </section>
@@ -1945,7 +1946,7 @@ Propose a plain-English question, pinned public source URL, what a bare AI got w
 Clone https://github.com/lavallee/kickstand, run `python3 evals/civic-suite-v0/runner.py --help`, and submit a PR that improves the score without increasing false alarms.
 
 ## 4. Steward a dataset or run a newsroom pilot
-Start a thread at https://github.com/lavallee/kickstand/discussions to adopt a dataset across releases or test Kickstand on 1–2 upcoming public-data stories with maintainer Marc Lavallee.
+Start a thread at https://github.com/lavallee/kickstand/issues to adopt a dataset across releases or test Kickstand on 1–2 upcoming public-data stories with maintainer Marc Lavallee.
 
 ## Privacy rule
 Public evidence only. Never submit unpublished reporting, confidential tips, or personal records.
@@ -2272,7 +2273,7 @@ Public evidence only. Never submit unpublished reporting, confidential tips, or 
       <li><strong>Public-evidence-only contributions:</strong> Community caveats and open benchmark cases cite only public official documentation, codebooks, release notes, or reproducible public checks.</li>
       <li><strong>Open licenses:</strong> Code, skills, and MCP server are dual-licensed under <a href="https://github.com/lavallee/kickstand/blob/main/LICENSE">MIT</a>; dataset guides, caveats, and the Kickstand v1 taxonomy are published under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
     </ul>
-    <p style="margin-top:1rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/discussions">Questions or pilot inquiries on GitHub Discussions →</a></p>
+    <p style="margin-top:1rem;"><a class="v2-link-quiet" href="https://github.com/lavallee/kickstand/issues">Questions or pilot inquiries on GitHub Issues →</a></p>
   </section>
 </main>"""
     (priv_dir / "index.html").write_text(
